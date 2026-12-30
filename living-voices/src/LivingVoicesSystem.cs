@@ -1006,6 +1006,8 @@ public sealed partial class LivingVoicesSystem :
 
     public void SlowWorld(World world)
     {
+        if (!LivingVoicesApi.IsReady(world))
+            LivingVoicesApi.Bind(world, this);
         long started = Perf.Now;
         SlowStep(world);
         Perf.Add(Perf.Part.Step, started);

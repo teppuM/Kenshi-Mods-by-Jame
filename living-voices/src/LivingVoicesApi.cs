@@ -116,7 +116,7 @@ public static class LivingVoicesApi
     /// Returns the persistent <see cref="PersonalityProfile"/> for <paramref name="lastingId"/>, or null if not profiled yet.
     /// </summary>
     public static PersonalityProfile? GetPersonality(World world, ulong lastingId)
-        => s_systems.TryGetValue(world, out var sys) ? sys.GetPersonality(lastingId) : null;
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.GetPersonality(lastingId) : null;
 
     /// <summary>
     /// Returns the <see cref="PersonalityProfile"/> for <paramref name="lastingId"/>, rolling it now if the character has not been
@@ -130,44 +130,44 @@ public static class LivingVoicesApi
     /// Whether <paramref name="lastingId"/> holds <paramref name="traitId"/> (hidden or known).
     /// </summary>
     public static bool HasTrait(World world, ulong lastingId, string traitId)
-        => s_systems.TryGetValue(world, out var sys) && sys.HasTrait(lastingId, traitId);
+        => world is not null && s_systems.TryGetValue(world, out var sys) && sys.HasTrait(lastingId, traitId);
 
     /// <summary>
     /// Returns a read-only snapshot of all traits held by <paramref name="lastingId"/> (empty when not profiled yet).
     /// </summary>
     public static IReadOnlyList<TraitSnapshot> GetTraits(World world, ulong lastingId)
-        => s_systems.TryGetValue(world, out var sys) ? sys.GetTraitSnapshots(lastingId) : [];
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.GetTraitSnapshots(lastingId) : [];
 
     /// <summary>
     /// Marks <paramref name="traitId"/> as known to the player on <paramref name="lastingId"/> (returns true when newly revealed).
     /// </summary>
     public static bool RevealTrait(World world, ulong lastingId, string traitId)
-        => s_systems.TryGetValue(world, out var sys) && sys.RevealTrait(lastingId, traitId);
+        => world is not null && s_systems.TryGetValue(world, out var sys) && sys.RevealTrait(lastingId, traitId);
 
     /// <summary>
     /// Advances reveal progress for a non-criminal trait on <paramref name="lastingId"/> and reveals it once the threshold is reached.
     /// Criminal traits never reveal from progress alone; call <see cref="RevealTrait"/> when caught or audited.
     /// </summary>
     public static bool NoteTraitActed(World world, ulong lastingId, string traitId, int steps = 1)
-        => s_systems.TryGetValue(world, out var sys) && sys.NoteTraitActed(lastingId, traitId, steps);
+        => world is not null && s_systems.TryGetValue(world, out var sys) && sys.NoteTraitActed(lastingId, traitId, steps);
 
     /// <summary>
     /// Returns the live <see cref="MoodKind"/> for <paramref name="lastingId"/> (defaults to <see cref="MoodKind.Steady"/>).
     /// </summary>
     public static MoodKind GetMood(World world, ulong lastingId)
-        => s_systems.TryGetValue(world, out var sys) ? sys.GetMood(lastingId) : MoodKind.Steady;
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.GetMood(lastingId) : MoodKind.Steady;
 
     /// <summary>
     /// Returns the directional <see cref="BondRecord"/> from <paramref name="observerId"/> toward <paramref name="targetId"/>, or null if none.
     /// </summary>
     public static BondRecord? GetBond(World world, ulong observerId, ulong targetId)
-        => s_systems.TryGetValue(world, out var sys) ? sys.GetBond(observerId, targetId) : null;
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.GetBond(observerId, targetId) : null;
 
     /// <summary>
     /// Returns the lasting ids of characters who hold at least <paramref name="minWarmth"/> effective Warmth toward <paramref name="targetId"/>.
     /// </summary>
     public static IReadOnlyList<ulong> GetCloseFriends(World world, ulong targetId, int minWarmth = 35)
-        => s_systems.TryGetValue(world, out var sys) ? sys.GetCloseFriends(targetId, minWarmth) : [];
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.GetCloseFriends(targetId, minWarmth) : [];
 
     /// <summary>
     /// Allows an external mod to record a social shift and optional shared memory between two characters by lasting ID.
@@ -175,7 +175,7 @@ public static class LivingVoicesApi
     public static void RecordEvent(World world, ulong observerId, ulong targetId, int dWarmth, int dTrust, int dRespect,
         MemoryKind memory = MemoryKind.None, string detail = "", int strength = 3)
     {
-        if (s_systems.TryGetValue(world, out var sys))
+        if (world is not null && s_systems.TryGetValue(world, out var sys))
             sys.RecordExternalEvent(world, observerId, targetId, dWarmth, dTrust, dRespect, memory, detail, strength);
     }
 
@@ -234,7 +234,7 @@ public static class LivingVoicesApi
     /// </summary>
     public static void NotifyHarmOrWrong(World world, ulong victimId, ulong culpritId, string detail = "")
     {
-        if (s_systems.TryGetValue(world, out var sys))
+        if (world is not null && s_systems.TryGetValue(world, out var sys))
             sys.TriggerProtectiveBacklash(world, victimId, culpritId, detail);
     }
 }
