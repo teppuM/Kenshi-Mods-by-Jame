@@ -115,7 +115,10 @@ public sealed partial class LivingVoicesSystem
         {
             TryCombatBark(world, hit.Attacker, aSlot, attacker, DialogueTopic.CombatTaunt,
                 enemyName: SquadRegistry.IsAnimal(victim) ? "" : FactionName(victim.Faction),
-                enemyFaction: SquadRegistry.IsAnimal(victim) ? -1 : victim.Faction);
+                subjectIsRobot: victim.Race?.IsRobot ?? false,
+                subjectIsFemale: victim.Appearance?.Female == true,
+                enemyFaction: SquadRegistry.IsAnimal(victim) ? -1 : victim.Faction,
+                targetCold: victim);
         }
 
         // Player-faction character striking an enemy: credit shared battle with nearby player-faction allies who also fought this enemy faction.

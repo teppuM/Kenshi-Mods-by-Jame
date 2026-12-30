@@ -29,51 +29,57 @@
     "character.bayan.tavern.open": [
       {
         "id": "uniq_bayan_tav_o_01",
-        "text": "Esata calls diplomacy gum flapping, though somebody has to keep Admag fed...",
+        "text": "Esata hates long talk, though somebody has to keep Admag fed...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_02",
-        "text": "Speak cleanly, {listener}. I'm a busy man.",
+        "text": "Speak cleanly, {listener}. I'm busy.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_bayan_tav_o_03",
         "text": "Telling Shager suicide wasn't a war plan cost me my horns.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_bayan_tav_o_04",
-        "text": "Market stalls in {town} fill storehouses faster than last stands.",
+        "text": "Trade in {town} fills storehouses better than last stands ever did.",
         "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_05",
-        "text": "Quiet table under a roof to count rations...",
+        "text": "Good to be under a roof long enough to count rations...",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_tav_o_06",
-        "text": "Flying Bull calls patience cowardice. Dead purists hold very few hills.",
+        "text": "Flying Bull calls patience cowardice, though dead Shek hold no ground.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_07",
@@ -83,62 +89,69 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_tav_o_08",
-        "text": "Staying alive to fix a broken kingdom takes more spine than dying.",
-        "stance": "Bragging",
+        "text": "Keeping the Kingdom alive takes more spine than dying for pride.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_09",
-        "text": "Have you noticed how {town}'s grain carts run?",
+        "text": "Have you watched how {town}'s trade caravans come and go?",
         "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_10",
-        "text": "Hope our lead scout isn't walking us blind into a gully...",
+        "text": "Hate walking blind through gullies after dark...",
         "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_bayan_tav_o_11",
-        "text": "Seto's learning restraint alongside strength.",
+        "text": "Seto's learning patience, slow as it comes.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_12",
-        "text": "Ten minutes near a bar counter tells you more than three scouts.",
+        "text": "Listening in a town bar tells you more than three scouts.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_tav_o_13",
-        "text": "Dust storm stalling the trail, how's our water?",
+        "text": "Dust's thick out there, so how's our water holding?",
         "stance": "Wary",
         "when": {
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_tav_o_14",
@@ -148,7 +161,8 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Praise"
       }
     ],
     "character.bayan.tavern.reply": [
@@ -161,25 +175,26 @@
       },
       {
         "id": "uniq_bayan_tav_r_02",
-        "text": "Esata would snarl at talk that long, though I see your point.",
+        "text": "Esata would just snarl, though I see your point.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_bayan_tav_r_03",
-        "text": "Lower your voice in here, ears are cheap...",
+        "text": "Lower your voice in here, or half the town will hear it...",
         "stance": "Wary",
         "when": {
           "indoors": true,
-          "prevStance": "Bragging,Accusing,Wary"
+          "prevStance": "Bragging,Accusing,Wary",
+          "inTown": true
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_tav_r_04",
-        "text": "Impatience. Complaining doesn't change the weather.",
+        "text": "Impatience. Complaining changes nothing.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Grumbling"
@@ -189,7 +204,7 @@
       },
       {
         "id": "uniq_bayan_tav_r_05",
-        "text": "Anyone watching that pass while we talk?",
+        "text": "Anyone watching our back while we talk?",
         "stance": "Wary",
         "when": {
           "inSettlement": false,
@@ -220,7 +235,7 @@
       },
       {
         "id": "uniq_bayan_tav_r_08",
-        "text": "Thinking two steps ahead of the swing?",
+        "text": "Always thinking a step ahead, aren't you?",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -230,12 +245,13 @@
       },
       {
         "id": "uniq_bayan_tav_r_09",
-        "text": "Full water barrels beat battle songs out in this rock.",
+        "text": "Full packs beat battle songs out on the road.",
         "stance": "Neutral",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Supplies,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -250,7 +266,7 @@
       },
       {
         "id": "uniq_bayan_tav_r_11",
-        "text": "Keep lookouts sharp past this stretch.",
+        "text": "Keep your eyes open along this stretch.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -269,90 +285,112 @@
     "character.bayan.road.open": [
       {
         "id": "uniq_bayan_rd_o_01",
-        "text": "Buy supplies in {town} briskly and skip gatehouse arguments.",
+        "text": "Buy what we need in {town} and don't argue with the gate guards.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_rd_o_02",
-        "text": "Checked the bounty board in {town} yet, {listener}?",
+        "text": "Any wanted posters worth our time in {town}, {listener}?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_rd_o_03",
-        "text": "Weapons away entering {town}, stupid wars start over shoving.",
+        "text": "Keep weapons put away in {town}, since stupid fights start over shoving.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_bayan_rd_o_04",
-        "text": "Reached {town} intact and stocked.",
+        "text": "Made it to {town} in one piece.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_rd_o_05",
-        "text": "This old advisor's legs still keep pace...",
+        "text": "My legs still keep pace well enough...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_bayan_rd_o_06",
-        "text": "Check the high rocks before dropping packs.",
+        "text": "Check around us before we drop packs.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_bayan_rd_o_07",
-        "text": "Walking foreign roads firsthand sharpens Shek counsel more than maps ever do.",
+        "text": "Seeing these roads myself teaches more than maps ever did.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_rd_o_08",
-        "text": "Split guard shifts evenly so nobody nods off.",
+        "text": "Take turns watching when we stop so nobody nods off.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_bayan_rd_o_09",
-        "text": "Keep the fire low...",
+        "text": "Keep quiet out here after dark...",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_bayan_rd_o_10",
         "text": "Have we counted med kits and dried meat lately?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_rd_o_11",
         "text": "Another stretch crossed without wasting lives.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_rd_o_12",
-        "text": "Dry ground and clear sightlines.",
+        "text": "Open ground here makes trouble easy to spot.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.bayan.road.reply": [
@@ -365,12 +403,13 @@
       },
       {
         "id": "uniq_bayan_rd_r_02",
-        "text": "Watching the pass for inquisitors or raiders...",
+        "text": "Watching the road for paladins or raiders...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "inSettlement": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -385,7 +424,7 @@
       },
       {
         "id": "uniq_bayan_rd_r_04",
-        "text": "Clean exit if things turn sour.",
+        "text": "Good, long as we keep a clean way out.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Neutral,Reassuring,Bragging"
@@ -397,8 +436,11 @@
         "id": "uniq_bayan_rd_r_05",
         "text": "Spread the heavy bags across the strongest backs.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_bayan_rd_r_06",
@@ -414,84 +456,96 @@
         "text": "{enemy} down and everyone here still standing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_02",
-        "text": "Esata lives for battle... I prefer ending them fast.",
+        "text": "Esata lives for a fight... I'd rather end it fast.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_03",
         "text": "{enemy} charged in blind, just like Shager's old hotheads.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_04",
-        "text": "Patch the bleeders now, losing fighters afterward is pure stupidity.",
+        "text": "Patch the wounded now, because losing people afterward is pure stupidity.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_05",
         "text": "Take med kits and rations off {enemy}.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_06",
         "text": "Cool head against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_07",
         "text": "Any stragglers from {enemy} circling back?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_08",
-        "text": "Horns or none, I still swing heavy when {enemy} crowds me.",
+        "text": "Horns or none, {enemy} learned I still swing heavy.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_09",
-        "text": "Smart fights save veterans for wars that actually matter.",
+        "text": "Fighting smart keeps veterans alive for wars that actually matter.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_10",
-        "text": "Check {enemy} on the dirt so nobody stabs a medic.",
+        "text": "Make sure {enemy} won't get back up and stab a medic.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_11",
-        "text": "Clean work. Even the Stone Golem's hall couldn't fault that fight.",
+        "text": "Clean work. Even Esata couldn't fault that fight.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_bayan_ab_o_12",
         "text": "Take what's useful and leave the junk.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.bayan.afterbattle.reply": [
@@ -518,7 +572,7 @@
       },
       {
         "id": "uniq_bayan_ab_r_03",
-        "text": "Watching the trail while you check {enemy}.",
+        "text": "Keeping an eye out while you check {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -528,7 +582,7 @@
       },
       {
         "id": "uniq_bayan_ab_r_04",
-        "text": "Steady calls broke {enemy} early.",
+        "text": "Staying steady broke {enemy} fast.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -555,7 +609,7 @@
       },
       {
         "id": "uniq_bayan_ab_r_07",
-        "text": "Wrap those cuts while it's quiet.",
+        "text": "Patch up while it's quiet.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -571,7 +625,7 @@
     "character.bayan.patching.open": [
       {
         "id": "uniq_bayan_pat_o_01",
-        "text": "Wrap it quick, no time for slow bleeding.",
+        "text": "Wrap it quick so we can get moving.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -592,28 +646,28 @@
       },
       {
         "id": "uniq_bayan_pat_o_04",
-        "text": "Snug wrap, don't waste the roll.",
+        "text": "Tie it tight and don't waste the bandages.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_pat_o_05",
-        "text": "Keep an eye down the trail while tying this...",
+        "text": "Keep an eye out while you wrap this...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_pat_o_06",
-        "text": "Reminder not to step slow at my age.",
+        "text": "Got sloppy on my feet there.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_bayan_pat_o_07",
-        "text": "Check the front fighters next.",
+        "text": "Check the others next.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -627,7 +681,7 @@
       },
       {
         "id": "uniq_bayan_pat_o_09",
-        "text": "Arm still bends fine?",
+        "text": "Is that going to hold?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -643,7 +697,7 @@
     "character.bayan.patching.reply": [
       {
         "id": "uniq_bayan_pat_r_01",
-        "text": "Hold still, keeping good fighters alive is basic sense.",
+        "text": "Hold still so I can keep a good fighter alive.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -663,7 +717,7 @@
       },
       {
         "id": "uniq_bayan_pat_r_03",
-        "text": "Breathe slow, not losing good kin here...",
+        "text": "Breathe slow so we don't lose you here...",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -683,7 +737,7 @@
       },
       {
         "id": "uniq_bayan_pat_r_05",
-        "text": "Old fools let wounded Shek die for pride, while I bandage mine.",
+        "text": "Fools let wounded fighters die for pride, so hold still.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -713,7 +767,7 @@
       },
       {
         "id": "uniq_bayan_pat_r_08",
-        "text": "Clean bandage, zero wasted med kit.",
+        "text": "Bandage is tight and we barely used the kit.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -742,14 +796,14 @@
     "character.bayan.grief.open": [
       {
         "id": "uniq_bayan_grf_o_01",
-        "text": "Losing {dead} leaves a hard gap...",
+        "text": "We can't replace someone like {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_bayan_grf_o_02",
-        "text": "I defied kings precisely to stop burying capable warriors like {dead}.",
+        "text": "I lost my horns trying to stop us burying good fighters like {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -763,14 +817,14 @@
       },
       {
         "id": "uniq_bayan_grf_o_04",
-        "text": "{dead} walked steady, zero bluster.",
+        "text": "{dead} kept steady and never wasted breath bragging.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_bayan_grf_o_05",
-        "text": "Make what we win next worth {dead}.",
+        "text": "Standing here won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
@@ -786,7 +840,7 @@
     "character.bayan.grief.reply": [
       {
         "id": "uniq_bayan_grf_r_01",
-        "text": "Mourn {dead} plain, then keep the living alive.",
+        "text": "Remember {dead}, then keep the rest of us alive.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -800,7 +854,7 @@
       },
       {
         "id": "uniq_bayan_grf_r_03",
-        "text": "Don't charge blind for revenge, strike smart for {dead}.",
+        "text": "Getting ourselves killed for revenge won't help {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -830,7 +884,7 @@
     "character.bayan.crime.open": [
       {
         "id": "uniq_bayan_crm_o_01",
-        "text": "Put those slaver irons down.",
+        "text": "Put those shackles down.",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -840,7 +894,7 @@
       },
       {
         "id": "uniq_bayan_crm_o_02",
-        "text": "Turning {town} hostile over {crime} wrecks months of diplomacy.",
+        "text": "Getting {town} hostile over {crime} is going to cost us.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -851,7 +905,7 @@
       },
       {
         "id": "uniq_bayan_crm_o_03",
-        "text": "Do not drag us into {crime}.",
+        "text": "You'll answer for {crime} if you don't stop.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -865,19 +919,21 @@
         "stance": "Grumbling",
         "when": {
           "crime": "Stealing",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_crm_o_05",
-        "text": "Opening cages hurts slavers, just mind the turrets.",
+        "text": "If you're opening that cage, watch who's looking.",
         "stance": "Wary",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -895,9 +951,10 @@
         "text": "Guards shouting about {crime}...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -914,17 +971,18 @@
     "character.bayan.crime.reply": [
       {
         "id": "uniq_bayan_crm_r_01",
-        "text": "Argue about {crime} after we clear {town}'s side alley.",
+        "text": "Argue about {crime} once we're clear of {town}.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_crm_r_02",
-        "text": "Keep your voice down about {crime}, necessity isn't pretty.",
+        "text": "Keep your voice down about {crime}, because we didn't have a cleaner option.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -944,20 +1002,24 @@
       },
       {
         "id": "uniq_bayan_crm_r_04",
-        "text": "Walk calm past the gate, running draws bolts.",
+        "text": "Walk calm past the gate, or we'll draw bolts.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_crm_r_05",
-        "text": "Necessity leaves thin room for local rules on {crime}...",
+        "text": "Never liked {crime}, though we didn't have much choice...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_bayan_crm_r_06",
@@ -987,21 +1049,21 @@
       },
       {
         "id": "uniq_bayan_taunt_03",
-        "text": "Walked straight into a raptor nest!",
+        "text": "Wrong fight to pick!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_taunt_04",
-        "text": "Cross my lady and pay for it!",
+        "text": "Cross Admag and pay for it!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_taunt_05",
-        "text": "{enemy} walked right onto heavy iron!",
+        "text": "{enemy} won't walk away from this!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1043,7 +1105,7 @@
       },
       {
         "id": "uniq_bayan_taunt_11",
-        "text": "Taste Admag iron!",
+        "text": "End this!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1073,7 +1135,7 @@
       },
       {
         "id": "uniq_bayan_ad_03",
-        "text": "{subject} lost a limb, bandages tight before they bleed out!",
+        "text": "{subject} lost a limb, so get bandages on before they bleed out!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1094,7 +1156,7 @@
       },
       {
         "id": "uniq_bayan_ad_05",
-        "text": "Medics to {subject}, we don't waste comrades!",
+        "text": "Get med kits to {subject} before we lose them!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1111,13 +1173,10 @@
       },
       {
         "id": "uniq_bayan_ad_07",
-        "text": "Step toward {subject} and bleed for it!",
+        "text": "Touch {subject} and you're dead!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Gain",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bayan_ad_08",
@@ -1147,21 +1206,21 @@
     "character.bayan.intro.give": [
       {
         "id": "uniq_bayan_int_g_01",
-        "text": "Bayan, right hand to Esata, make it quick.",
+        "text": "I'm Bayan, right hand to Esata, so keep it short.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_int_g_02",
-        "text": "My lady saves her breath for fighting, so talk to Bayan.",
+        "text": "I'm Bayan, since Esata leaves the talking to me.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_int_g_03",
-        "text": "Bayan of Admag, keep it plain.",
+        "text": "Bayan, from Admag. Keep it plain.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1175,7 +1234,7 @@
       },
       {
         "id": "uniq_bayan_int_g_05",
-        "text": "Words are wind unless deeds back them... I'm Bayan.",
+        "text": "Spare me the speeches... I'm Bayan.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1191,21 +1250,21 @@
     "character.bayan.intro.reply": [
       {
         "id": "uniq_bayan_int_r_01",
-        "text": "Nice meeting someone who doesn't ramble, {listener}.",
+        "text": "Rare to meet someone who doesn't ramble, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_bayan_int_r_02",
-        "text": "Hotheads die young out here.",
+        "text": "Keep your head and we'll get along.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_bayan_int_r_03",
-        "text": "Mind your water stores.",
+        "text": "Noted. Stay sharp out here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1238,42 +1297,51 @@
         "text": "What hotheads call gum flapping keeps grain in Admag's bins.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_any_02",
         "text": "Counting rations against the miles left...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_bayan_any_03",
-        "text": "Esata broke old madness so Shek children might actually grow old.",
+        "text": "Esata stopped the suicide charges so Shek children might actually grow up.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_any_04",
-        "text": "Ambushers love noisy travellers...",
+        "text": "Ambushers love noisy travelers...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_bayan_any_05",
         "text": "Horns don't do your thinking for you.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_bayan_any_06",
         "text": "... Impatience.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       }
     ],
     "character.bayan.mask_strain.compliance": [
@@ -1342,7 +1410,7 @@
     "character.bayan.memory.snapped_at_ally": [
       {
         "id": "uniq_bayan_snp_01",
-        "text": "Too curt earlier, old headaches...",
+        "text": "Too curt earlier... shouldn't have snapped at you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -1358,24 +1426,26 @@
     "character.bayan.stress": [
       {
         "id": "uniq_bayan_str_01",
-        "text": "Ugly odds reward cold heads over chest-beating.",
+        "text": "Odds are ugly, so keep your head and skip the bluster.",
         "stance": "Reassuring",
         "when": {
           "underStress": true,
           "robot": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_bayan_str_02",
-        "text": "Protect the wounded and don't give them cheap openings.",
+        "text": "We're stretched thin, so stay sharp and don't hand anyone an easy fight.",
         "stance": "Wary",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ]
   }

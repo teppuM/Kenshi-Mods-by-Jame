@@ -40,14 +40,16 @@
         "text": "I studied Skeleton psychology for three years when I was ten, you know...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_02",
         "text": "Heft calls me 'Skin Eater'. Tailoring isn't dining.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       },
       {
         "id": "uniq_savant_tav_o_03",
@@ -57,14 +59,16 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_04",
         "text": "Ashlands cinders poison Skeleton minds.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_05",
@@ -74,8 +78,9 @@
           "indoors": true,
           "listenerRobot": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_savant_tav_o_06",
@@ -85,28 +90,32 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_07",
         "text": "Shek plates and Hiver shells peel far too stiff.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_savant_tav_o_08",
         "text": "Small minds fear bold workshop craft.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_09",
-        "text": "Aim low, {listener}, punctures ruin a pattern.",
+        "text": "Aim low, {listener}, since punctures ruin a pattern.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_savant_tav_o_10",
@@ -116,7 +125,8 @@
           "weather": "Acid"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_savant_tav_o_11",
@@ -126,7 +136,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_tav_o_12",
@@ -137,7 +148,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_savant_tav_o_13",
@@ -147,17 +159,19 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_savant_tav_o_14",
-        "text": "Relax, colleagues skip the Peeler.",
+        "text": "Relax... colleagues skip the Peeler.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Affection"
       }
     ],
     "character.savant.tavern.reply": [
@@ -180,12 +194,13 @@
       },
       {
         "id": "uniq_savant_tav_r_03",
-        "text": "Keep your voice down indoors, townsfolk panic at the word 'Peeler'...",
+        "text": "Keep your voice down in here, because townsfolk panic at the word 'Peeler'...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -193,14 +208,18 @@
         "text": "Skeletons can't eat or sleep off the cinders, so warm skin calms them.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "when": {
+          "prevSubject": "ShelterRest,RoadAndTown"
+        }
       },
       {
         "id": "uniq_savant_tav_r_05",
         "text": "Clumsy raiders out there hack wild and ruin good hides...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -227,12 +246,13 @@
       },
       {
         "id": "uniq_savant_tav_r_08",
-        "text": "Mind the acid out here, real human skin blisters fast.",
+        "text": "Mind the acid out here, since real human skin blisters fast.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "weather": "Acid"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -240,7 +260,10 @@
         "text": "Whenever bounty hunters visit Sonorous Dark, my flesh brothers get new suits.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "uniq_savant_tav_r_10",
@@ -275,57 +298,71 @@
         "id": "uniq_savant_rd_o_01",
         "text": "Smile warmly at {town}'s gate...",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_savant_rd_o_02",
-        "text": "Keep my face shaded in {town}.",
+        "text": "I'd better keep my face shaded in {town}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_rd_o_03",
         "text": "Unscarred locals in {town}... purely academic, of course.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_rd_o_04",
         "text": "Buy oil and heavy thread in {town} quietly.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_savant_rd_o_05",
         "text": "Walking keeps human skin elastic.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_rd_o_06",
         "text": "Calmer out here than dodging Sniperbots.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_rd_o_07",
-        "text": "Avoid Ashlands patrols, cinders make them rude.",
+        "text": "Avoid Ashlands patrols, since the cinders make them rude.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_savant_rd_o_08",
         "text": "Set a tidy camp, {listener}.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "ShelterRest",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_savant_rd_o_09",
@@ -335,28 +372,32 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_savant_rd_o_10",
         "text": "Check our med kits and heavy clubs before resting.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_savant_rd_o_11",
         "text": "How I envy Skeleton legs on a long hike...",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_rd_o_12",
         "text": "Stopping here? Real lungs do need a breather.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.savant.road.reply": [
@@ -379,7 +420,7 @@
       },
       {
         "id": "uniq_savant_rd_r_03",
-        "text": "Keep heavy scrap off my back, Doctor Savant saves his hands for stitching.",
+        "text": "Keep heavy scrap off my back, as Doctor Savant saves his hands for stitching.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Gain",
@@ -392,7 +433,10 @@
         "text": "Pleasant spot to rest mortal knees.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "SelfCondition,ShelterRest,Aftermath"
+        }
       },
       {
         "id": "uniq_savant_rd_r_05",
@@ -412,87 +456,99 @@
     "character.savant.afterbattle.open": [
       {
         "id": "uniq_savant_ab_o_01",
-        "text": "Tsk, look how badly {enemy} got hacked up, barely a usable square foot...",
+        "text": "Tsk, look how badly {enemy} got hacked up, with barely a usable square foot left...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_02",
         "text": "Hard telling what possessed {enemy} to attack Doctor Savant.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_03",
-        "text": "At Sonorous Dark, {enemy} would already be folded in Skinhouse chests.",
+        "text": "In Sonorous Dark, {enemy} would already be folded in Skinhouse chests.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_04",
-        "text": "Patch our own people quickly, ruining friendly skin is wasteful.",
+        "text": "Patch our own people quickly, because ruining friendly skin is wasteful.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_05",
-        "text": "Another bounty pack down, and {enemy} donated decent supplies.",
+        "text": "Not bad, and {enemy} even donated decent supplies.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_06",
         "text": "Surgical precision against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_07",
-        "text": "Keep eyes out, friends of {enemy} often rush back blindly.",
+        "text": "Keep an eye out, since friends of {enemy} often rush back blindly.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_08",
-        "text": "Blunt clubs bruise less than jagged swords, just a friendly tip...",
+        "text": "Blunt clubs tear less skin than jagged swords, just a friendly tip...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_09",
-        "text": "Take the med kits and cats off {enemy}, leave the shredded rags.",
+        "text": "Take the med kits and cats off {enemy} and leave the shredded rags.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_10",
         "text": "Even cinder-addled Skeletons show better manners than {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_11",
         "text": "Make sure none of {enemy} grab at my ankles.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_ab_o_12",
         "text": "Everyone's own skin still attached?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.savant.afterbattle.reply": [
@@ -565,21 +621,21 @@
     "character.savant.patching.open": [
       {
         "id": "uniq_savant_pat_o_01",
-        "text": "Stitch that neatly, I actually grew this skin myself...",
+        "text": "Stitch that neatly, because I actually grew this skin myself...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_pat_o_02",
-        "text": "Mind the seam alignment, crooked scars embarrass a tailor.",
+        "text": "Mind the seam alignment, since crooked scars embarrass a tailor.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_03",
-        "text": "Delicate fingers, you have real workshop promise.",
+        "text": "Delicate fingers... you have real workshop promise.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
@@ -593,7 +649,7 @@
       },
       {
         "id": "uniq_savant_pat_o_05",
-        "text": "Check the road while I'm open, {listener}?",
+        "text": "Keep an eye on the road while you wrap that, {listener}?",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -614,7 +670,7 @@
       },
       {
         "id": "uniq_savant_pat_o_08",
-        "text": "Hardly a blemish, lovely.",
+        "text": "Hardly a blemish... lovely.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -637,7 +693,7 @@
     "character.savant.patching.reply": [
       {
         "id": "uniq_savant_pat_r_01",
-        "text": "Hold still, nobody stitches human skin finer than Doctor Savant.",
+        "text": "Hold still, since nobody stitches skin finer than Doctor Savant.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -657,7 +713,7 @@
       },
       {
         "id": "uniq_savant_pat_r_03",
-        "text": "Don't bleed out, living skin needs steady pressure.",
+        "text": "Don't bleed out, because living skin needs steady pressure.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -667,7 +723,7 @@
       },
       {
         "id": "uniq_savant_pat_r_04",
-        "text": "Oiling your joints gently, see how well I treat Skeletons?",
+        "text": "Oiling your joints gently... see how well I treat Skeletons?",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -687,7 +743,7 @@
       },
       {
         "id": "uniq_savant_pat_r_06",
-        "text": "Plating clamped snug, zero cinder-madness here.",
+        "text": "Plating's clamped snug, and there's zero cinder-madness here.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -704,7 +760,7 @@
       },
       {
         "id": "uniq_savant_pat_r_08",
-        "text": "Neat bandage, minimal scarring.",
+        "text": "Nice neat bandage, so that should barely scar.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -714,7 +770,7 @@
       },
       {
         "id": "uniq_savant_pat_r_09",
-        "text": "Rest five breaths so the stitches settle.",
+        "text": "Sit still a minute so the stitches settle.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -724,7 +780,7 @@
       },
       {
         "id": "uniq_savant_pat_r_10",
-        "text": "Good as freshly tailored new.",
+        "text": "Good as new, and neatly tailored.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -761,14 +817,14 @@
       },
       {
         "id": "uniq_savant_grf_o_05",
-        "text": "Whoever took {dead} from us belongs in my Peeler rollers!",
+        "text": "Whoever took {dead} from us belongs in my Peeler!",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_06",
-        "text": "Sleep well, colleague {dead}.",
+        "text": "Rest easy, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -784,21 +840,21 @@
       },
       {
         "id": "uniq_savant_grf_r_02",
-        "text": "{dead} walked grim country beside us cheerfully.",
+        "text": "{dead} stayed cheerful even in the worst country.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_03",
-        "text": "Do take care of yourself, dear friends like {dead} are irreplaceable.",
+        "text": "Do take care of yourself, because good colleagues like {dead} are irreplaceable.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_04",
-        "text": "Cold, patient payback for {dead}.",
+        "text": "Whoever did that to {dead} owes my workshop a visit.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
@@ -812,7 +868,7 @@
       },
       {
         "id": "uniq_savant_grf_r_06",
-        "text": "Genuine respect for {dead}.",
+        "text": "My sincere respects to {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -825,9 +881,10 @@
         "stance": "Wary",
         "when": {
           "crime": "Kidnapping",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -846,14 +903,15 @@
         "text": "Unlocking cages? Charming, provided crossbows don't perforate us.",
         "stance": "Reassuring",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_savant_crm_o_04",
-        "text": "Alarms in {town} over {crime} wake bounty hunters.",
+        "text": "Getting pinched in {town} for {crime} brings out the bounty hunters.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -864,7 +922,7 @@
       },
       {
         "id": "uniq_savant_crm_o_05",
-        "text": "Step off, ruffian, don't drag {crime} near Doctor Savant!",
+        "text": "Step off, ruffian, and keep your {crime} well away from Doctor Savant!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -874,7 +932,7 @@
       },
       {
         "id": "uniq_savant_crm_o_06",
-        "text": "Polite hospitality accomplishes ten times what alarms over {crime} botch.",
+        "text": "Polite hospitality works ten times better than getting caught for {crime}.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -884,34 +942,37 @@
       },
       {
         "id": "uniq_savant_crm_o_07",
-        "text": "Guards shouting about {crime}, smile warmly and walk.",
+        "text": "If the guards start shouting about {crime}, just smile warmly and keep walking.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_08",
-        "text": "Did we really need street noise over {crime}?",
+        "text": "Did we really need a street scene for {crime}?",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.savant.crime.reply": [
       {
         "id": "uniq_savant_crm_r_01",
-        "text": "Stroll calmly out of {town}, running after {crime} looks guilty.",
+        "text": "Stroll calmly out of {town}, because running after {crime} looks guilty.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -926,30 +987,34 @@
       },
       {
         "id": "uniq_savant_crm_r_03",
-        "text": "Lower your voice, fellow human, fussing over {crime} is bad for your skin.",
+        "text": "Lower your voice, fellow human, since fussing over {crime} is bad for your skin.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile",
           "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_r_04",
         "text": "Narrow minds call everything {crime} when a scientist improvises.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_savant_crm_r_05",
         "text": "Slip down the side street pleasantly.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -957,9 +1022,10 @@
         "text": "Smile at the guards and keep walking.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -973,7 +1039,7 @@
       },
       {
         "id": "uniq_savant_taunt_02",
-        "text": "Mind the skin, flesh brothers, club them cleanly!",
+        "text": "Mind the skin, flesh brothers, and club them cleanly!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1055,7 +1121,7 @@
     "character.savant.combat.ally_down": [
       {
         "id": "uniq_savant_ad_01",
-        "text": "{subject} collapsed! Keep those butchers off {subject}!",
+        "text": "{subject} collapsed! Keep those butchers back!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1080,7 +1146,7 @@
       },
       {
         "id": "uniq_savant_ad_04",
-        "text": "{subject} went down! Repair kit on our fellow human {subject}!",
+        "text": "{subject} went down! Get a repair kit on our fellow human!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1097,7 +1163,7 @@
       },
       {
         "id": "uniq_savant_ad_06",
-        "text": "Bandages coming to {subject}!",
+        "text": "Get bandages on {subject}!",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -1131,7 +1197,7 @@
       },
       {
         "id": "uniq_savant_ad_10",
-        "text": "Stay with us, colleague {subject}!",
+        "text": "Stay with us, {subject}!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1147,7 +1213,7 @@
       },
       {
         "id": "uniq_savant_int_g_02",
-        "text": "I'm Savant of Sonorous Dark, ignore those 'Skin Eater' posters...",
+        "text": "I'm Savant of Sonorous Dark, and you can ignore those 'Skin Eater' posters...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1186,7 +1252,7 @@
         "id": "uniq_savant_int_r_01",
         "text": "Charmed. Do take care of your skin out here.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
@@ -1234,42 +1300,48 @@
         "text": "One calm human keeping fifty ancient Skeletons happy...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_any_02",
         "text": "'Skin Eater'... magistrates understand nothing of tailoring.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_savant_any_03",
         "text": "Working out smoother Peeler roller spacing in my head.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_any_04",
         "text": "If only humans lasted ten centuries like Skeletons do...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_any_05",
         "text": "Flesh brothers share.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_savant_any_06",
-        "text": "Genius always walks misunderstood.",
+        "text": "Genius is always misunderstood.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.savant.mask_strain.compliance": [
@@ -1301,14 +1373,14 @@
         "domain": "Truth",
         "when": {
           "maskStrain": true,
-          "robot": false
+          "listenerRobot": false
         }
       }
     ],
     "character.savant.mask_strain.defiance": [
       {
         "id": "uniq_savant_msd_01",
-        "text": "Doctor Savant refuses that vulgar outburst.",
+        "text": "Doctor Savant won't put up with that vulgar outburst.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1318,7 +1390,7 @@
       },
       {
         "id": "uniq_savant_msd_02",
-        "text": "Fifty ancient Skeletons heed my voice, don't bark at me!",
+        "text": "Fifty ancient Skeletons heed my voice, so don't bark at me!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1328,7 +1400,7 @@
       },
       {
         "id": "uniq_savant_msd_03",
-        "text": "Push me further, and test my Peeler rollers firsthand!",
+        "text": "Push me any further and you can test my Peeler firsthand!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1370,7 +1442,7 @@
       },
       {
         "id": "uniq_savant_snp_02",
-        "text": "Doctor Savant rarely raises his voice at colleagues, sorry.",
+        "text": "Doctor Savant rarely raises his voice at colleagues... my apologies.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1386,35 +1458,38 @@
     "character.savant.stress": [
       {
         "id": "uniq_savant_str_01",
-        "text": "Steady hands, panic only ruins hides...",
+        "text": "Steady hands, since panic only ruins hides...",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_str_02",
-        "text": "Bounty hounds and raiders at once, dreadful working conditions.",
+        "text": "Bounty hounds and raiders everywhere... truly dreadful working conditions.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_savant_str_03",
-        "text": "Keep jagged blades off your doctor's own skin!",
+        "text": "My nerves are frayed and my own skin's taken enough knocks already...",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_str_04",
@@ -1424,7 +1499,8 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "character.savant.scar.active.starvation_scarred": [
@@ -1436,17 +1512,19 @@
         "domain": "Truth",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_sas_02",
-        "text": "Hunger dries human skin brittle as paper, guard the rations.",
+        "text": "Hunger dries human skin brittle as paper, so guard the rations.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "character.savant.scar.weathered.starvation_scarred": [
@@ -1455,33 +1533,38 @@
         "text": "Regular meals keep mortal bodies supple.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_savant_sws_02",
-        "text": "Eat your share, lean days taught me pantry discipline.",
+        "text": "Eat your share, because going hungry taught me to keep the packs stocked.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       }
     ],
     "character.savant.scar.active.betrayal_hardened": [
       {
         "id": "uniq_savant_sab_01",
-        "text": "Small minds scream for guards the instant Peeler sketches appear...",
+        "text": "Timid guests scream for guards the instant Peeler sketches appear...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       },
       {
         "id": "uniq_savant_sab_02",
         "text": "Even ash-addled Skeletons need gentle words before old tempers flare.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.savant.scar.weathered.betrayal_hardened": [
@@ -1490,30 +1573,34 @@
         "text": "Outsiders slander bold craft, while you stay polite.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_savant_swb_02",
         "text": "Studying minds at ten taught me how to spot liars early.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       }
     ],
     "character.savant.scar.active.battle_tested": [
       {
         "id": "uniq_savant_sat_01",
-        "text": "Barbaric hacking back there, zero intact specimens...",
+        "text": "All that barbaric hacking out there ruins every decent specimen...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_sat_02",
-        "text": "Check every stitch, dirty cuts fester fast.",
+        "text": "Check every stitch, since sloppy knots tear open fast.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.savant.scar.weathered.battle_tested": [
@@ -1522,17 +1609,19 @@
         "text": "Surviving Sonorous Dark taught me never to waste a cut.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_savant_swt_02",
-        "text": "Steady pulse, one clean stroke, quiet again.",
+        "text": "Keep your pulse steady and finish the work in one clean stroke.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "character.savant.scar.active.mercy_touched": [
@@ -1541,30 +1630,34 @@
         "text": "You bandaged Doctor Savant without asking one cat of bounty... curious.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Affection"
       },
       {
         "id": "uniq_savant_sam_02",
-        "text": "Unasked human kindness outside my crater, genuinely touching.",
+        "text": "Unasked kindness outside my crater... genuinely touching.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Affection"
       }
     ],
     "character.savant.scar.weathered.mercy_touched": [
       {
         "id": "uniq_savant_swm_01",
-        "text": "You saved my skin, count on my finest stitching.",
+        "text": "You saved my skin, so you can count on my finest stitching.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Affection"
       },
       {
         "id": "uniq_savant_swm_02",
         "text": "Civilized colleagues patch one another up out here.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Kinship"
       }
     ],
     "character.savant.scar.active.limb_lost": [
@@ -1576,7 +1669,8 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_sal_02",
@@ -1586,7 +1680,8 @@
         "domain": "Truth",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "character.savant.scar.weathered.limb_lost": [
@@ -1598,14 +1693,16 @@
         "domain": "Truth",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_savant_swl_02",
-        "text": "Closer to eternal metal every year.",
+        "text": "Missing a limb hasn't slowed my tailoring a bit.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

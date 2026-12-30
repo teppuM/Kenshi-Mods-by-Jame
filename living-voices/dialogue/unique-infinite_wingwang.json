@@ -27,54 +27,60 @@
     "character.infinite_wingwang.tavern.open": [
       {
         "id": "uniq_infinite_wingwang_tav_o_01",
-        "text": "Behold, Infinite Wingwang graces this bar... why isn't anyone looking?",
+        "text": "Behold, Infinite Wingwang graces this town... why isn't anyone looking?",
         "stance": "Bragging",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_02",
-        "text": "Five thousand cats was an absolute steal for me, you realize that, right?",
+        "text": "Five thousand cats was an absolute steal for me... you realize that, right?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_03",
         "text": "Wait... nobody said I smell weird again, did they?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_04",
         "text": "Mongrel's fog ruined my hair.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_05",
-        "text": "Oi, barkeep, got anything better than swamp water?",
-        "stance": "Bragging",
+        "text": "Somebody in this dump better sell something stronger than swamp water!",
+        "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_06",
-        "text": "Stick by me, {listener}, I practically radiate greatness.",
-        "stance": "Reassuring",
+        "text": "Stick by me, {listener}, because I practically radiate greatness.",
+        "stance": "Bragging",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_07",
@@ -84,7 +90,8 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_08",
@@ -94,31 +101,36 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_09",
-        "text": "Don't bring up the hundred-thousand-cat thing, I gave you a friend discount...",
+        "text": "Don't bring up the hundred-thousand-cat thing... I cut you a deal, alright?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_10",
         "text": "Ack, dust in my mouth... hard looking heroic in this weather.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_11",
         "text": "You aren't still thinking of changing my name, right?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_12",
@@ -128,38 +140,44 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_13",
         "text": "Did something just growl out there in the dark...?",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_14",
-        "text": "Admit it, this crew got ten times classier the day Infinite Wingwang joined.",
+        "text": "Admit it... this crew got ten times classier the day Infinite Wingwang joined.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.infinite_wingwang.tavern.reply": [
       {
         "id": "uniq_infinite_wingwang_tav_r_01",
         "text": "Took the words right out of my mouth.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Bragging,Grumbling"
+        }
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_02",
-        "text": "Relax, you've got a master swordsman right here.",
+        "text": "Relax... you've got a master swordsman right here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -186,17 +204,17 @@
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_05",
-        "text": "Pour one for me too.",
-        "stance": "Bragging",
+        "text": "Somebody in town better pour me a drink soon.",
+        "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_06",
-        "text": "Quit moaning, kills the mood...",
+        "text": "Quit moaning because it kills the mood...",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
@@ -216,7 +234,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_08",
-        "text": "Out in the middle of nowhere and I still sound brilliant.",
+        "text": "Out in the middle of nowhere and I still look brilliant.",
         "stance": "Bragging",
         "when": {
           "inSettlement": false
@@ -241,13 +259,13 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "prevStance": "Wary,Somber"
+          "prevStance": "Wary,Neutral"
         }
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_11",
-        "text": "Exactly what I was just about to say.",
-        "stance": "Bragging",
+        "text": "Sure, if you want to play it safe.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -256,7 +274,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_12",
-        "text": "Write that down, that sounded legendary.",
+        "text": "Write that down... that sounded legendary.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -268,97 +286,116 @@
     "character.infinite_wingwang.road.open": [
       {
         "id": "uniq_infinite_wingwang_rd_o_01",
-        "text": "Rejoice, {town}, Infinite Wingwang has arrived!",
+        "text": "Rejoice, {town}... Infinite Wingwang has arrived!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_02",
         "text": "Gate guards in {town} didn't even recognize me... uncultured.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_03",
         "text": "Think {town} gives discounts to famous swordsmen?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_04",
         "text": "Finally, {town}... does anyone have cats for a drink?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_05",
         "text": "Barely broke a sweat... mostly.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_06",
-        "text": "My boots are full of sand, can we stop five minutes?",
+        "text": "My boots are full of dirt, so can we stop five minutes?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_07",
         "text": "Mongrel's hills were steeper.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_08",
         "text": "That boulder looks worthy of a heroic Infinite Wingwang pose...",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_09",
         "text": "My pace kept everyone going, didn't it, {listener}?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_10",
         "text": "Pitch dark out here... who's taking first lookout?",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_11",
         "text": "My feet are killing me... heroically, of course.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_12",
-        "text": "Rest your legs, Infinite Wingwang has the lookout!",
+        "text": "Rest your legs while Infinite Wingwang takes the lookout!",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       }
     ],
     "character.infinite_wingwang.road.reply": [
       {
         "id": "uniq_infinite_wingwang_rd_r_01",
         "text": "Right beside you.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -371,7 +408,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_03",
-        "text": "Sneaking? Yeah, I'm stealthy...",
+        "text": "Staying quiet? Yeah, I can be stealthy...",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -381,14 +418,14 @@
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_04",
-        "text": "Give me the important job, no lugging firewood.",
-        "stance": "Reassuring",
+        "text": "Give me the important job and skip hauling packs.",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_05",
-        "text": "Quit sighing, you're travelling with top talent.",
+        "text": "Quit sighing when you're traveling with top talent.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Gain",
@@ -410,84 +447,96 @@
         "text": "Did you see that?! None dare cross Infinite Wingwang!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_02",
-        "text": "{enemy} folded against Infinite Wingwang, mostly me anyway!",
+        "text": "{enemy} folded against us... mostly Infinite Wingwang, anyway!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_03",
-        "text": "Still think five thousand cats was too much after {enemy}?",
+        "text": "Still think five thousand cats was too much after we dropped {enemy}?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_04",
         "text": "We won... nobody saw me trip back there, right?",
-        "stance": "Bragging",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_05",
         "text": "Almost pity {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_06",
         "text": "Admit you were impressed out there.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_07",
         "text": "Wait, did {enemy} get blood on my good shirt?!",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_08",
-        "text": "Fogmen hit scarier than {enemy} just did...",
+        "text": "Fogmen hit harder than {enemy} just did...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_09",
-        "text": "Keep your eyes open, {listener}, more of {enemy} might sneak back.",
+        "text": "Keep your eyes open, {listener}, because {enemy} might send more.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_10",
         "text": "Barely even panicked.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_11",
         "text": "I call first pick on loot.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_12",
         "text": "Everyone still in one piece?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       }
     ],
     "character.infinite_wingwang.afterbattle.reply": [
@@ -500,7 +549,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_02",
-        "text": "Not bad yourself, been studying my footwork?",
+        "text": "Not bad yourself... been studying my footwork?",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
@@ -520,7 +569,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_04",
-        "text": "Watching the scrub in case {enemy} crawls back.",
+        "text": "Keeping an eye out in case {enemy} didn't run far.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -537,7 +586,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_06",
-        "text": "Shake it off after {enemy}, we're alive.",
+        "text": "Shake it off... we beat {enemy} and we're still alive.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Gain",
@@ -573,14 +622,14 @@
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_02",
-        "text": "I'm not crying, dust blew in my eyes...",
+        "text": "I'm not crying... dust blew in my eyes.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_03",
-        "text": "Wrap it neat, I've got an image to keep.",
+        "text": "Wrap it neat because I've got an image to keep.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -609,14 +658,14 @@
       {
         "id": "uniq_infinite_wingwang_pat_o_07",
         "text": "Not so tight!",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_08",
         "text": "Ow, ow, easy on the ribs, {listener}!",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Gain"
       },
@@ -629,7 +678,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_10",
-        "text": "Appreciate it, owe you one.",
+        "text": "Appreciate it, and I owe you one.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
@@ -638,7 +687,7 @@
     "character.infinite_wingwang.patching.reply": [
       {
         "id": "uniq_infinite_wingwang_pat_r_01",
-        "text": "Hold still, I actually tie a decent bandage.",
+        "text": "Hold still... I actually tie a decent bandage.",
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
@@ -649,7 +698,7 @@
       {
         "id": "uniq_infinite_wingwang_pat_r_02",
         "text": "Clamping that plate.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "listenerRobot": true
         },
@@ -658,8 +707,8 @@
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_03",
-        "text": "Don't pass out on me, that's way too much blood...",
-        "stance": "Reassuring",
+        "text": "Don't pass out on me... that's way too much blood.",
+        "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
@@ -669,7 +718,7 @@
       {
         "id": "uniq_infinite_wingwang_pat_r_04",
         "text": "Bolts tightened snug.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "when": {
           "listenerRobot": true
         },
@@ -678,8 +727,8 @@
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_05",
-        "text": "Stop squirming, wasting good bandages.",
-        "stance": "Reassuring",
+        "text": "Stop squirming... you're wasting good bandages.",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -689,7 +738,7 @@
       {
         "id": "uniq_infinite_wingwang_pat_r_06",
         "text": "Oil leak's sealed.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "when": {
           "listenerRobot": true
         },
@@ -698,7 +747,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_07",
-        "text": "Nobody dies here, hold still.",
+        "text": "Nobody dies here, so hold still.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -723,7 +772,7 @@
       {
         "id": "uniq_infinite_wingwang_pat_r_10",
         "text": "All patched. Feel okay?",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -789,21 +838,21 @@
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_03",
-        "text": "Stay close, I don't want anyone else dying after {dead}.",
+        "text": "Stay close, because I don't want anyone else dying after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_04",
-        "text": "Next fight we win is for {dead}.",
+        "text": "Still doesn't feel real that {dead}'s gone.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_05",
-        "text": "Let's bury {dead} right before we move on.",
+        "text": "Come on... standing around thinking about {dead} just makes it worse.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -819,7 +868,7 @@
     "character.infinite_wingwang.crime.open": [
       {
         "id": "uniq_infinite_wingwang_crm_o_01",
-        "text": "Put that back, petty thieving ruins my reputation!",
+        "text": "Put that back because petty thieving ruins my reputation!",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -860,7 +909,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_05",
-        "text": "Getting wanted for {crime} puts ugly sketches of my face up...",
+        "text": "Get us wanted for {crime} and they'll hang ugly sketches of my face everywhere...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -870,7 +919,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_06",
-        "text": "Quit brawling in the street, guards are coming!",
+        "text": "Quit brawling before the guards show up!",
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
@@ -890,7 +939,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_08",
-        "text": "Guards are yelling about {crime}, walk faster...",
+        "text": "Guards are yelling about {crime}, so walk faster...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -902,7 +951,7 @@
     "character.infinite_wingwang.crime.reply": [
       {
         "id": "uniq_infinite_wingwang_crm_r_01",
-        "text": "I'm not wearing prison rags for {crime}, move quick...",
+        "text": "I'm not wearing prison rags for {crime}, so move quick...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -922,7 +971,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_03",
-        "text": "Keep your voice down, nobody saw me do it...",
+        "text": "Keep your voice down because nobody saw me do it...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -942,7 +991,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_05",
-        "text": "Act important, guards hesitate around famous people...",
+        "text": "Act important, because guards hesitate around famous people...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -996,7 +1045,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_taunt_06",
-        "text": "Did {enemy} think common thugs could beat me?!",
+        "text": "Did {enemy} really think they could beat me?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1057,7 +1106,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ad_02",
-        "text": "Get away from {subject}, fight me!",
+        "text": "Get away from {subject} and fight me!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1075,7 +1124,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ad_04",
-        "text": "{subject} buckled, repair kit right now!",
+        "text": "{subject}'s down! Get a repair kit over here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1092,7 +1141,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ad_06",
-        "text": "Bandage {subject}, I'm holding 'em back!",
+        "text": "Bandage {subject} while I hold 'em back!",
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
@@ -1109,7 +1158,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_ad_08",
-        "text": "Hang on, {subject}, coming!",
+        "text": "Hang on, {subject}... I'm coming!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1139,7 +1188,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_int_g_02",
-        "text": "Greetings, my feathered friend, I'm Infinite Wingwang.",
+        "text": "Pleasure's all yours... I'm Infinite Wingwang.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1161,7 +1210,7 @@
       {
         "id": "uniq_infinite_wingwang_int_g_05",
         "text": "Please don't laugh at the name... it's Infinite Wingwang.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1197,7 +1246,7 @@
       },
       {
         "id": "uniq_infinite_wingwang_int_r_04",
-        "text": "Thanks for not making fun of my name...",
+        "text": "Name's Infinite Wingwang... glad you're polite enough not to laugh.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1212,7 +1261,7 @@
       {
         "id": "uniq_infinite_wingwang_int_r_06",
         "text": "Safe travels out there.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -1220,45 +1269,51 @@
     "character.infinite_wingwang.any": [
       {
         "id": "uniq_infinite_wingwang_any_01",
-        "text": "Sword's ready for glory... or lunch, either works.",
+        "text": "Sword's ready for glory or lunch... either works.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_infinite_wingwang_any_02",
         "text": "Nothing stops Infinite Wingwang, except maybe blisters.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_any_03",
-        "text": "Wait... does this armor make my shoulders look wide?",
+        "text": "Wait... do my shoulders look wider from over there?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_any_04",
         "text": "Best swordsman since old Catun, probably.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_any_05",
         "text": "Beats sitting broke in Mongrel waiting on fogmen...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_infinite_wingwang_any_06",
         "text": "Anybody got chewsticks?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.infinite_wingwang.mask_strain.compliance": [
@@ -1296,7 +1351,7 @@
     "character.infinite_wingwang.mask_strain.defiance": [
       {
         "id": "uniq_infinite_wingwang_msd_01",
-        "text": "Dare you talk to Infinite Wingwang like that?!",
+        "text": "You dare talk to Infinite Wingwang like that?!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1360,7 +1415,7 @@
     "character.infinite_wingwang.memory.snapped_at_ally": [
       {
         "id": "uniq_infinite_wingwang_snp_01",
-        "text": "Ahem... got a bit heated earlier, sorry about that.",
+        "text": "Ahem... got a bit heated back there and I'm sorry about that.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1389,17 +1444,19 @@
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_str_02",
-        "text": "Okay, that's a lot of 'em... nobody panic...",
-        "stance": "Bragging",
+        "text": "Okay, keep it together... nobody panic...",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_str_03",
@@ -1409,7 +1466,8 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_infinite_wingwang_str_04",
@@ -1419,29 +1477,32 @@
         "domain": "Gain",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "character.infinite_wingwang.scar.active.starvation_scarred": [
       {
         "id": "uniq_infinite_wingwang_sas_01",
-        "text": "My stomach's eating itself... count every bite left.",
+        "text": "Never going empty like that again... count every bite left.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "uniq_infinite_wingwang_sas_02",
-        "text": "Can't swing a sabre on empty guts, don't waste a crumb...",
+        "text": "Can't fight on empty guts, so don't waste a crumb...",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "character.infinite_wingwang.scar.weathered.starvation_scarred": [
@@ -1449,47 +1510,59 @@
         "id": "uniq_infinite_wingwang_sws_01",
         "text": "Nearly starving knocked the bragging out of me... take half.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Supplies",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_infinite_wingwang_sws_02",
         "text": "Food first, boasting second. Learned that the hard way.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.infinite_wingwang.scar.active.betrayal_hardened": [
       {
         "id": "uniq_infinite_wingwang_sab_01",
-        "text": "Got stabbed in the back once, watching everybody twice now...",
+        "text": "Got stabbed in the back once, so I'm watching everybody twice now...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "uniq_infinite_wingwang_sab_02",
         "text": "Flattery's cheap.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       }
     ],
     "character.infinite_wingwang.scar.weathered.betrayal_hardened": [
       {
         "id": "uniq_infinite_wingwang_swb_01",
-        "text": "Lot of liars out here, glad you aren't one of 'em.",
+        "text": "Lot of liars out here, and I'm glad you aren't one of 'em.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_infinite_wingwang_swb_02",
         "text": "Don't need fake praise when I've got real teammates.",
-        "stance": "Neutral",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       }
     ],
     "character.infinite_wingwang.scar.active.battle_tested": [
@@ -1497,104 +1570,126 @@
         "id": "uniq_infinite_wingwang_sat_01",
         "text": "Bar bragging in Mongrel didn't prepare me for real blood...",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Honor",
-        "when": {
-          "indoors": true
-        }
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_sat_02",
-        "text": "Check your armor straps, nobody's too famous to bleed.",
+        "text": "Check your armor straps because nobody's too famous to bleed.",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Danger"
       }
     ],
     "character.infinite_wingwang.scar.weathered.battle_tested": [
       {
         "id": "uniq_infinite_wingwang_swt_01",
-        "text": "Used to just talk big, actually earned my keep beside you.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Honor"
+        "text": "Used to just talk big, until I earned my keep beside you.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_infinite_wingwang_swt_02",
         "text": "Funny how you brag less once you've won real fights.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.infinite_wingwang.scar.active.mercy_touched": [
       {
         "id": "uniq_infinite_wingwang_sam_01",
-        "text": "You dragged me out of the dirt instead of laughing... thanks.",
+        "text": "Thought folks'd laugh and leave me in the dirt... good to know this crew doesn't.",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_infinite_wingwang_sam_02",
-        "text": "Thought I was dead back there until you pulled me out.",
+        "text": "Thought I was done for back there... nobody in Mongrel would've pulled me out.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.infinite_wingwang.scar.weathered.mercy_touched": [
       {
         "id": "uniq_infinite_wingwang_swm_01",
-        "text": "You saved my hide once, I don't leave downed teammates.",
+        "text": "This crew saved my hide once, so I don't leave downed teammates.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_infinite_wingwang_swm_02",
-        "text": "Fighting for more than a stupid name since you pulled me up.",
+        "text": "Fighting for more than just my own name since this crew pulled me up.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.infinite_wingwang.scar.active.limb_lost": [
       {
         "id": "uniq_infinite_wingwang_sal_01",
-        "text": "My limb! My priceless limb!",
-        "stance": "Accusing",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Still can't believe I lost a limb... that was a priceless limb!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "SelfCondition",
+        "when": {
+          "missingLimb": true
+        }
       },
       {
         "id": "uniq_infinite_wingwang_sal_02",
         "text": "Balance feels all wrong...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.infinite_wingwang.scar.weathered.limb_lost": [
       {
         "id": "uniq_infinite_wingwang_swl_01",
-        "text": "Look at this metal limb! Cyber Infinite Wingwang!",
+        "text": "Look at this metal limb! Infinite Wingwang's even deadlier now!",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_infinite_wingwang_swl_02",
-        "text": "Lost one limb and still look better than half this desert.",
+        "text": "Lost a limb and I still look better than half the folks out here.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

@@ -30,41 +30,46 @@
         "text": "Armour King! Armour King! Saving lives with armouring!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_02",
-        "text": "Opened my shop in Catch during the Second Empire, right before it sank...",
+        "text": "Opened my shop in Catch back in the Second Empire, before the town sank...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_03",
-        "text": "Nine hundred and thirty-seven years at the anvil, not bad, eh?",
+        "text": "Nine hundred and thirty-seven years at the anvil isn't bad, eh?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_04",
         "text": "Have you seen the tin scrap they sell in {town}?",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_armour_king_tav_o_05",
-        "text": "My shop thralls back in Wend hear a shoplifter from three rooms off.",
+        "text": "My thralls back in Wend hear a shoplifter before they even touch a shelf.",
         "stance": "Bragging",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_06",
@@ -74,62 +79,69 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_07",
-        "text": "Last time I stepped out to check if the world ended, it took sixty-seven years...",
+        "text": "Took me sixty-seven years checking other armourers, and mine's still the best...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_08",
-        "text": "Dry roof overhead, keeps river damp out of cheap rivets.",
+        "text": "A dry roof keeps damp out of the rivets, at least.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_armour_king_tav_o_09",
         "text": "Why do drifters buy an expensive sword and wear rags?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_armour_king_tav_o_10",
-        "text": "Acid rain eats cheap iron in minutes, while my blackened chain ignores it.",
+        "text": "Acid rain chews right through cheap iron, not good blackened chain.",
         "stance": "Bragging",
         "when": {
           "weather": "Acid"
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_11",
         "text": "Good quiet stretch to check your harness straps.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_armour_king_tav_o_12",
-        "text": "The guards in {town} wear stamped factory harnesses... tragic.",
+        "text": "The guards in {town} are wearing shoddy tin... tragic.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_13",
@@ -139,14 +151,16 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_tav_o_14",
-        "text": "Your buckles sound loose, want me to check them?",
-        "stance": "Grumbling",
+        "text": "Can I check those buckles before they come loose?",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.armour_king.tavern.reply": [
@@ -169,7 +183,7 @@
       },
       {
         "id": "uniq_armour_king_tav_r_03",
-        "text": "After nine centuries beside a forge, I barely hear whispers...",
+        "text": "Nothing in here can dent good plate, so relax a little...",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -217,7 +231,7 @@
       },
       {
         "id": "uniq_armour_king_tav_r_08",
-        "text": "Catun smiths wish they knew half of that.",
+        "text": "Fair point, though proper armouring still matters more.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
@@ -227,14 +241,15 @@
         "text": "Watching the rocks for raiders, mostly to judge their helmets...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_armour_king_tav_r_10",
-        "text": "Chin up, your chestplate's still intact.",
+        "text": "At least your chestplate's still intact.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
@@ -255,7 +270,7 @@
       {
         "id": "uniq_armour_king_tav_r_12",
         "text": "I was busy making armour...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -266,56 +281,64 @@
         "text": "Let's inspect {town}'s local armour shop and have a quiet laugh.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_armour_king_rd_o_02",
         "text": "Gate guards in {town} are wearing absolute scrap...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_03",
         "text": "Not everyone in {town} appreciates an ancient smith.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_04",
         "text": "Reached {town} with all your limbs? Thank good armouring.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_05",
         "text": "Easier trek than swimming up Wend to my shop...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_06",
         "text": "Heavy plate only feels clumsy until you break it in.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_07",
         "text": "Check your straps while we've got a minute.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_08",
         "text": "Not one loose rivet on the whole march.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_09",
@@ -325,34 +348,38 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_armour_king_rd_o_10",
-        "text": "Shake the grit out of your legplates, {listener}, sand ruins good joints.",
+        "text": "Shake the dust out of your legplates, {listener}, before it ruins the joints.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_11",
-        "text": "Empires crumble, good iron stays.",
+        "text": "Empires fall apart, though good iron holds up.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_rd_o_12",
         "text": "Any pinched shoulders?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.armour_king.road.reply": [
       {
         "id": "uniq_armour_king_rd_r_01",
-        "text": "Right beside you, not a rattle.",
+        "text": "Right beside you, and not a single rattle.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -370,7 +397,7 @@
       {
         "id": "uniq_armour_king_rd_r_03",
         "text": "Hand me the heavy salvage if it's dragging.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -394,7 +421,7 @@
       {
         "id": "uniq_armour_king_rd_r_06",
         "text": "Lead on.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -405,84 +432,99 @@
         "text": "Thrill! Excitement! Armour!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_02",
         "text": "{enemy} wore stamped tin and folded immediately.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_03",
         "text": "Did you hear {enemy} clang right off my chestplate?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_04",
         "text": "Protection wins fights.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_05",
         "text": "Deep creases in a breastplate need a hammer right away.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_06",
-        "text": "Leave the tin on {enemy}, I wouldn't line a bucket with it...",
+        "text": "Leave the tin on {enemy}, since I wouldn't line a bucket with it...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_07",
         "text": "Stragglers from {enemy} might still circle back, {listener}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_08",
         "text": "Did {enemy} really think rusty iron punches through masterwork plate?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_09",
-        "text": "Check the squishy teammates first, thin padding lets cuts slip under.",
+        "text": "Check the squishy ones first, since thin padding lets cuts right through.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_10",
-        "text": "Rival smiths who challenged me ended up flatter than {enemy}.",
+        "text": "Should've sold {enemy} real plate before they picked that fight.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_armour_king_ab_o_11",
         "text": "Not a single cracked plate on me.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "subject": "Aftermath",
+        "when": {
+          "wounded": false
+        }
       },
       {
         "id": "uniq_armour_king_ab_o_12",
         "text": "Wipe the scuffs off before rust sets in.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.armour_king.afterbattle.reply": [
@@ -490,7 +532,7 @@
         "id": "uniq_armour_king_ab_r_01",
         "text": "Better a gouged chestplate than a missing rib, eh?",
         "stance": "Bragging",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
@@ -498,7 +540,7 @@
       },
       {
         "id": "uniq_armour_king_ab_r_02",
-        "text": "Minor dent, pass me a repair kit...",
+        "text": "Just a minor dent, so pass me a repair kit...",
         "stance": "Neutral",
         "when": {
           "wounded": true
@@ -535,7 +577,7 @@
       },
       {
         "id": "uniq_armour_king_ab_r_06",
-        "text": "Melt their scrap down, don't wear it...",
+        "text": "Melt their scrap down instead of wearing it...",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
@@ -549,7 +591,7 @@
       },
       {
         "id": "uniq_armour_king_ab_r_08",
-        "text": "Dents hammered flat.",
+        "text": "Good armouring pulls through again.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -558,7 +600,7 @@
     "character.armour_king.patching.open": [
       {
         "id": "uniq_armour_king_pat_o_01",
-        "text": "Easy with that wrench, nine-century craft under there...",
+        "text": "Easy with that wrench, since that's Second Empire craft under there...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -566,7 +608,7 @@
       {
         "id": "uniq_armour_king_pat_o_02",
         "text": "Someone actually scratched my outer plate!",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Loyalty"
       },
@@ -593,7 +635,7 @@
       },
       {
         "id": "uniq_armour_king_pat_o_06",
-        "text": "Seal the casing tight so river damp stays out.",
+        "text": "Seal the casing tight so dust and damp stay out.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -614,7 +656,7 @@
       },
       {
         "id": "uniq_armour_king_pat_o_09",
-        "text": "Swinging smooth again, thank you, {listener}.",
+        "text": "Swings smooth again, and thank you, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -650,7 +692,7 @@
       },
       {
         "id": "uniq_armour_king_pat_r_03",
-        "text": "Hold pressure on that bleed, thin armour nearly cost you...",
+        "text": "Hold pressure on that cut, because thin armour nearly cost you...",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -660,8 +702,8 @@
       },
       {
         "id": "uniq_armour_king_pat_r_04",
-        "text": "Tightening your cracked casing up snug.",
-        "stance": "Bragging",
+        "text": "Sealing that cracked casing up snug.",
+        "stance": "Reassuring",
         "when": {
           "listenerRobot": true
         },
@@ -700,7 +742,7 @@
       },
       {
         "id": "uniq_armour_king_pat_r_08",
-        "text": "Bolts locked down clean, test that arm.",
+        "text": "Bolts are locked down clean, so test that arm.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -740,7 +782,7 @@
       },
       {
         "id": "uniq_armour_king_grf_o_03",
-        "text": "Organic lives go out so fast... {dead} was a good one.",
+        "text": "People go out far too fast out here... {dead} was a good one.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -777,14 +819,14 @@
       },
       {
         "id": "uniq_armour_king_grf_r_02",
-        "text": "{dead} stood firmer than tempered iron.",
+        "text": "{dead} was solid, right up to the end.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_armour_king_grf_r_03",
-        "text": "Check every buckle on your harness, not losing you after {dead}.",
+        "text": "Check every buckle on your harness, because I'm not losing you after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -814,12 +856,13 @@
     "character.armour_king.crime.open": [
       {
         "id": "uniq_armour_king_crm_o_01",
-        "text": "I am sorry, customer, truly. Put that back or I kill you.",
+        "text": "I am sorry, customer, truly. Put that back or I'll have to kill you.",
         "stance": "Accusing",
         "when": {
-          "crime": "Stealing"
+          "crime": "Stealing",
+          "factionRel": "neutral,hostile"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -844,7 +887,7 @@
       },
       {
         "id": "uniq_armour_king_crm_o_04",
-        "text": "Turret bolts in {town} punch straight through light plate over {crime}...",
+        "text": "{town} guards fire turrets for {crime}, and light plate won't stop them...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -868,9 +911,11 @@
         "text": "Picking cage locks? Mind the turrets...",
         "stance": "Wary",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -888,9 +933,10 @@
         "text": "Guards shouting about {crime}...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -907,7 +953,7 @@
       },
       {
         "id": "uniq_armour_king_crm_r_02",
-        "text": "Hush about {crime}, I was merely appraising the ironwork...",
+        "text": "Hush about {crime}, because I was merely appraising the ironwork...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied",
@@ -918,7 +964,7 @@
       },
       {
         "id": "uniq_armour_king_crm_r_03",
-        "text": "I am sorry, customer, truly, accuse me of {crime} again and we fight.",
+        "text": "I am sorry, customer, truly, though accuse me of {crime} again and we fight.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -930,25 +976,32 @@
         "id": "uniq_armour_king_crm_r_04",
         "text": "Nine centuries of honest armouring, and now they fuss over {crime}...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_armour_king_crm_r_05",
-        "text": "Heavy plate clanks, walk casual.",
+        "text": "Heavy plate clanks, so try walking casual.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_armour_king_crm_r_06",
         "text": "Hands off weapons and keep walking.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.armour_king.combat.taunt": [
@@ -1003,7 +1056,7 @@
       },
       {
         "id": "uniq_armour_king_taunt_08",
-        "text": "Robbing the Armour King?!",
+        "text": "Picking a fight with the Armour King?!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1047,14 +1100,14 @@
       },
       {
         "id": "uniq_armour_king_ad_02",
-        "text": "Off {subject}, hit real plate instead!",
+        "text": "Get off {subject} and hit real plate instead!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_armour_king_ad_03",
-        "text": "{subject} lost a limb, bandages quick!",
+        "text": "{subject} lost a limb, so grab bandages quick!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1065,7 +1118,7 @@
       },
       {
         "id": "uniq_armour_king_ad_04",
-        "text": "Repair kit on {subject}, hurry!",
+        "text": "Get a repair kit on {subject} right now!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1082,8 +1135,8 @@
       },
       {
         "id": "uniq_armour_king_ad_06",
-        "text": "Bandages on {subject}, I'll block!",
-        "stance": "Bragging",
+        "text": "Get bandages on {subject} while I block!",
+        "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
@@ -1106,7 +1159,7 @@
       },
       {
         "id": "uniq_armour_king_ad_09",
-        "text": "Stop {subject}'s bleeding, hurry!",
+        "text": "Hurry and stop {subject}'s bleeding!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1132,7 +1185,7 @@
       },
       {
         "id": "uniq_armour_king_int_g_02",
-        "text": "Greetings, customer, I'm the Armour King.",
+        "text": "Greetings, customer... I'm the Armour King.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1177,7 +1230,7 @@
       {
         "id": "uniq_armour_king_int_r_02",
         "text": "Forgive me if I keep an eye on your hands...",
-        "stance": "Bragging",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1205,7 +1258,7 @@
       {
         "id": "uniq_armour_king_int_r_06",
         "text": "Always glad to meet a paying customer.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -1216,42 +1269,48 @@
         "text": "The Second Empire fell into disrepair once everyone left. Not me.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_any_02",
         "text": "Still working out a tighter chainmail weave...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_any_03",
         "text": "Hope the thralls are dusting the shelves back in Wend.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_any_04",
         "text": "Towns sink into rivers while good plate stays.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_any_05",
-        "text": "... Awful rivet spacing on these roads.",
+        "text": "... Awful rivet work on half the gear out here.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_any_06",
         "text": "Zero living customers have ever complained about my chestplates.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.armour_king.mask_strain.compliance": [
@@ -1267,7 +1326,7 @@
       },
       {
         "id": "uniq_armour_king_msc_02",
-        "text": "Save that sharp tone for tin peddlers.",
+        "text": "I'm no tin peddler to be barked at.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
@@ -1309,7 +1368,7 @@
       },
       {
         "id": "uniq_armour_king_msd_03",
-        "text": "Did a club dent your skull?",
+        "text": "Have you been taking blows without a helmet?",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Truth",
@@ -1344,7 +1403,7 @@
     "character.armour_king.memory.snapped_at_ally": [
       {
         "id": "uniq_armour_king_snp_01",
-        "text": "Pardon my temper earlier, thin armour makes me anxious.",
+        "text": "Pardon my temper earlier, because thin armour makes me anxious.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1373,7 +1432,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_armour_king_str_02",
@@ -1383,27 +1443,30 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_armour_king_str_03",
-        "text": "Stay behind me, cheap tin won't stop this lot.",
+        "text": "Stick close while things are rough, since thin tin won't hold up out here.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_armour_king_str_04",
-        "text": "My shop survived Catch sinking into a gorge, we'll survive this.",
+        "text": "My shop survived Catch sinking into a gorge, so we'll survive this too.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "character.armour_king.scar.active.starvation_scarred": [
@@ -1412,14 +1475,16 @@
         "text": "Squishy travellers drop fast when ration packs run dry...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_armour_king_sas_02",
         "text": "Got enough rations? Masterwork plate won't prop up starving organics.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.armour_king.scar.weathered.starvation_scarred": [
@@ -1428,14 +1493,16 @@
         "text": "Counting ration packs right alongside harness straps now...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_armour_king_sws_02",
         "text": "Full supply bags keep my customers upright.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.armour_king.scar.active.betrayal_hardened": [
@@ -1444,14 +1511,16 @@
         "text": "Centuries of shoplifters in Wend taught me to check every hand...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_armour_king_sab_02",
         "text": "Test a stranger's word like raw iron before trusting it.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       }
     ],
     "character.armour_king.scar.weathered.betrayal_hardened": [
@@ -1460,46 +1529,52 @@
         "text": "Met plenty of thieves, and you're solid.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_armour_king_swb_02",
         "text": "Good iron and proven company... rare things.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.armour_king.scar.active.battle_tested": [
       {
         "id": "uniq_armour_king_sat_01",
-        "text": "Fresh dents on the chestplate, field testing at its finest.",
+        "text": "Fresh dents on the chestplate are field testing at its finest.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_sat_02",
         "text": "Heavy hits shake rivets loose...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.armour_king.scar.weathered.battle_tested": [
       {
         "id": "uniq_armour_king_swt_01",
-        "text": "Settled scores with rival smiths ages ago.",
+        "text": "Dealing with armed shoplifters in Wend kept my swing sharp.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_swt_02",
-        "text": "Watched empires rust under Catch, one brawl barely rattles me.",
+        "text": "I watched Catch sink into a river, so one brawl barely rattles me.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.armour_king.scar.active.mercy_touched": [
@@ -1508,14 +1583,16 @@
         "text": "Spending a good repair kit on an old smith?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_armour_king_sam_02",
         "text": "Not many drifters fix an old shopkeeper up for free...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.armour_king.scar.weathered.mercy_touched": [
@@ -1524,30 +1601,34 @@
         "text": "Saving lives isn't just a jingle when comrades save yours back.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_armour_king_swm_02",
         "text": "Best plate goes to the people who pick you up.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.armour_king.scar.active.limb_lost": [
       {
         "id": "uniq_armour_king_sal_01",
         "text": "A missing limb on the Armour King?!",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_armour_king_sal_02",
         "text": "Balance feels off where that joint sheared clean...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.armour_king.scar.weathered.limb_lost": [
@@ -1556,14 +1637,16 @@
         "text": "Replacement limb swings truer than the old one.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_armour_king_swl_02",
         "text": "Even with spare parts bolted on, Second Empire craft endures.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       }
     ]
   }

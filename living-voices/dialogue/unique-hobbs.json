@@ -35,29 +35,32 @@
       {
         "id": "uniq_hobbs_tav_o_01",
         "text": "Afraid the ol' rum bottle's completely drained, so it is...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_tav_o_02",
         "text": "Wonder if {town}'s barkeep pours on credit?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_tav_o_03",
-        "text": "Be wary of talking cacti out here, they'll rob you blind...",
+        "text": "Be wary of talking cacti out here. They'll rob you blind...",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_04",
@@ -67,17 +70,19 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_05",
         "text": "Last time I drank in {town}, I woke up on a roof in somebody else's boots.",
         "stance": "Bragging",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_06",
@@ -88,54 +93,61 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_07",
         "text": "Banshee treasure? Sounds awfully silly... *yawn*",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_08",
         "text": "Dry throat ruins a man's sense of direction.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_tav_o_09",
-        "text": "Stick with me, {listener}, bound to trip over poobillions of cats eventually.",
+        "text": "Stick with me, {listener}. Bound to trip over poobillions of cats eventually.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_10",
         "text": "That gnarled rock over there looks just like my Aunt Una...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
-          "morning": true
+          "morning": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_11",
-        "text": "Dry bench and a mug, can't ask much more.",
+        "text": "Roof overhead and out of the dust. Can't ask for much more.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_hobbs_tav_o_12",
@@ -145,7 +157,8 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_13",
@@ -155,24 +168,27 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_tav_o_14",
         "text": "Rain's washing the dust right into my boots, so it is.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "when": {
-          "weather": "Rain"
+          "weather": "Rain",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Gain"
+        "specificity": 2,
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       }
     ],
     "character.hobbs.tavern.reply": [
       {
         "id": "uniq_hobbs_tav_r_01",
         "text": "Reminds me of a fellow in Shark who owed three crabs money...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -185,8 +201,8 @@
       },
       {
         "id": "uniq_hobbs_tav_r_03",
-        "text": "We're all slowly dying anyway, might as well not whine about it.",
-        "stance": "Reassuring",
+        "text": "We're all slowly dying anyway. Might as well not whine about it.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -218,15 +234,16 @@
         "text": "Sharp head on you, so there is.",
         "stance": "Reassuring",
         "when": {
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Wary"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_07",
         "text": "Big talk... almost as big as a gurgler king.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -235,10 +252,10 @@
       },
       {
         "id": "uniq_hobbs_tav_r_08",
-        "text": "Keep it down near the counter, barkeep's squinting at me...",
+        "text": "Keep it down. Half the folks in town already squint at me.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
         "domain": "Survival"
@@ -246,7 +263,7 @@
       {
         "id": "uniq_hobbs_tav_r_09",
         "text": "Cruel world, sure enough.",
-        "stance": "Reassuring",
+        "stance": "Somber",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -256,7 +273,7 @@
       {
         "id": "uniq_hobbs_tav_r_10",
         "text": "Where were we walking again?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
@@ -272,7 +289,7 @@
       },
       {
         "id": "uniq_hobbs_tav_r_12",
-        "text": "Count me in, long as nobody expects sprinting.",
+        "text": "Could be worse. Nobody's chasing us right now.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -282,101 +299,113 @@
       {
         "id": "uniq_hobbs_rd_o_01",
         "text": "{town} ahead... hope the barkeep forgot my face.",
-        "stance": "Bragging",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_rd_o_02",
         "text": "Think {town} has decent rum?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_rd_o_03",
-        "text": "Gate lamps on {town} at last, my feet are knackered...",
-        "stance": "Reassuring",
+        "text": "Gate lamps on {town} at last. My feet are knackered...",
+        "stance": "Grumbling",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_rd_o_04",
-        "text": "Walk casual past {town}'s guards, might be an old bar tab lingering...",
+        "text": "Walk casual past {town}'s guards. Might be an old bar tab lingering...",
         "stance": "Wary",
         "when": {
           "wanted": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hobbs_rd_o_05",
         "text": "Made it without getting chewed on, so we did.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_rd_o_06",
         "text": "Are we stopping here?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_hobbs_rd_o_07",
         "text": "Surprised my boots held together that whole way...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_rd_o_08",
         "text": "Check behind the bushes for talking cacti.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_rd_o_09",
         "text": "Got any grub left? Stomach's hollow.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
           "hungry": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_rd_o_10",
-        "text": "Best bandage those cuts before they turn nasty.",
+        "text": "Best bandage my cuts before they turn nasty.",
         "stance": "Wary",
         "when": {
           "wounded": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_rd_o_11",
-        "text": "Easy miles walking with you, {listener}.",
+        "text": "Good company on the road, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       },
       {
         "id": "uniq_hobbs_rd_o_12",
-        "text": "Legend? What legend...? *Yawn*",
-        "stance": "Reassuring",
+        "text": "If anybody asks about a banshee treasure, I never heard of it... *yawn*",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.hobbs.road.reply": [
@@ -385,9 +414,10 @@
         "text": "Drop the bags and wet our throats.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
@@ -403,28 +433,32 @@
       {
         "id": "uniq_hobbs_rd_r_03",
         "text": "Still got all our parts attached, anyway.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "missingLimb": false
+        }
       },
       {
         "id": "uniq_hobbs_rd_r_04",
         "text": "Mind your pockets near town gates.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_r_05",
         "text": "Sore legs mean you didn't get eaten.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "prevStance": "Grumbling,Accusing",
+          "prevStance": "Grumbling",
           "listenerRobot": false
         }
       },
@@ -432,66 +466,77 @@
         "id": "uniq_hobbs_rd_r_06",
         "text": "Any rum left in the packs?",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       }
     ],
     "character.hobbs.afterbattle.open": [
       {
         "id": "uniq_hobbs_ab_o_01",
         "text": "Rougher than a randy gorillo, that lot...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_02",
-        "text": "{enemy} hit hard, nothing like the wailing banshee though... wait, what banshee?",
+        "text": "{enemy} hit hard. Nothing like the wailing banshee though... wait, what banshee?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_03",
         "text": "Check {enemy} for flasks and cats.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_04",
-        "text": "Still know which end of a sword's sharp, ask {enemy}.",
+        "text": "Still know which end of a sword's sharp. Ask {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_05",
         "text": "Everyone still in one piece after {enemy}?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_06",
         "text": "Kick the weapons off {enemy} before one of 'em plays cute.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_07",
-        "text": "{enemy} saw grey hair and figured an easy mugging, so they did.",
+        "text": "{enemy} saw grey hair and figured on an easy mugging, so they did.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_08",
         "text": "Think {enemy} brought cousins over the hill?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_09",
@@ -501,28 +546,32 @@
           "respect": "High"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_hobbs_ab_o_10",
         "text": "Shit, think I dropped my flask...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_11",
         "text": "Strip whatever {enemy} dropped before bonedogs show up.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hobbs_ab_o_12",
         "text": "Ugh... my head...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.hobbs.afterbattle.reply": [
@@ -556,7 +605,7 @@
       {
         "id": "uniq_hobbs_ab_r_04",
         "text": "Any decent gear on {enemy}?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -599,17 +648,17 @@
       },
       {
         "id": "uniq_hobbs_ab_r_09",
-        "text": "Bleeding beats dying, save the grumbling.",
+        "text": "Bleeding beats dying. Save the grumbling.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling"
         }
       },
       {
         "id": "uniq_hobbs_ab_r_10",
-        "text": "Ugly place out here, didn't get us today though...",
+        "text": "Ugly place out here. Didn't get us today though...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Survival",
@@ -621,22 +670,22 @@
     "character.hobbs.patching.open": [
       {
         "id": "uniq_hobbs_pat_o_01",
-        "text": "Barely a scratch, had worse tripping out of a Hub bar.",
+        "text": "Barely a scratch. Had worse tripping out of a Hub bar.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_02",
-        "text": "Wrap it snug, {listener}, still need that arm for lifting mugs.",
+        "text": "Wrap it snug, {listener}. Still need this arm for lifting mugs.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_03",
-        "text": "Ow, try not to sew my shirt into the cut this time...",
-        "stance": "Reassuring",
+        "text": "Ow. Try not to sew my shirt into the cut this time...",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -649,8 +698,8 @@
       },
       {
         "id": "uniq_hobbs_pat_o_05",
-        "text": "Don't fuss, just tie it off.",
-        "stance": "Reassuring",
+        "text": "Don't fuss. Just tie it off.",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -664,7 +713,7 @@
       {
         "id": "uniq_hobbs_pat_o_07",
         "text": "Easy with the needle...",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -693,7 +742,7 @@
     "character.hobbs.patching.reply": [
       {
         "id": "uniq_hobbs_pat_r_01",
-        "text": "Hold still, stitched plenty of bar cuts in my day.",
+        "text": "Hold still. Stitched plenty of bar cuts in my day.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -713,7 +762,7 @@
       },
       {
         "id": "uniq_hobbs_pat_r_03",
-        "text": "Easy breaths, pressing the bandage down tight.",
+        "text": "Easy breaths. Pressing the bandage down tight.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -789,14 +838,14 @@
     "character.hobbs.grief.open": [
       {
         "id": "uniq_hobbs_grf_o_01",
-        "text": "Seen plenty of drifters drop, losing {dead} still hits hard...",
+        "text": "Seen plenty of drifters drop. Losing {dead} still hits hard...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_02",
-        "text": "No tall tale fixes an empty spot where {dead} walked.",
+        "text": "Keep expecting {dead} to walk up behind us...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -810,7 +859,7 @@
       },
       {
         "id": "uniq_hobbs_grf_o_04",
-        "text": "{dead} was worth ten of the fools I drank with in the Hub.",
+        "text": "{dead} was worth ten of the bastards I drank with in the Hub.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -861,7 +910,7 @@
       },
       {
         "id": "uniq_hobbs_grf_r_05",
-        "text": "{dead} stood firm right to the end.",
+        "text": "{dead} got us out of plenty of bad spots.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -880,14 +929,15 @@
         "text": "Put that down before the guards club us all.",
         "stance": "Accusing",
         "when": {
-          "crime": "Stealing"
+          "crime": "Stealing",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_02",
-        "text": "Put the weapon away before turret harpoons start flying!",
+        "text": "Put the weapon away before you start a bloodbath!",
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
@@ -897,7 +947,7 @@
       },
       {
         "id": "uniq_hobbs_crm_o_03",
-        "text": "Wrong door to pry open, back outside.",
+        "text": "Wrong place to wander into. Back outside.",
         "stance": "Accusing",
         "when": {
           "crime": "Trespassing"
@@ -917,7 +967,7 @@
       },
       {
         "id": "uniq_hobbs_crm_o_05",
-        "text": "Really, {crime} in broad daylight...?",
+        "text": "Really, {crime} right out in the open...?",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -935,7 +985,7 @@
       },
       {
         "id": "uniq_hobbs_crm_o_07",
-        "text": "I don't like you, keep us clear of alarms over {crime}.",
+        "text": "I don't like you, so keep your {crime} away from me.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -957,24 +1007,25 @@
     "character.hobbs.crime.reply": [
       {
         "id": "uniq_hobbs_crm_r_01",
-        "text": "Walk casual toward the gate before {crime} draws guards...",
+        "text": "Walk casual toward the gate before they pin {crime} on us...",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_02",
-        "text": "Pure misunderstanding, wasn't me at all, so it wasn't.",
+        "text": "Pure misunderstanding. Wasn't me at all, so it wasn't.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_03",
-        "text": "Down the back lane quick, {town}'s guards swing heavy...",
+        "text": "Down the back lane quick. {town}'s guards swing heavy...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -985,13 +1036,13 @@
       },
       {
         "id": "uniq_hobbs_crm_r_04",
-        "text": "Merely inspecting it, stranger, nothing like {crime}...",
+        "text": "Merely having a look around, stranger. Nothing like {crime}...",
         "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile",
           "crime": "Stealing,Trespassing"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -999,14 +1050,15 @@
         "text": "Don't fight the gate guards unless you fancy cages.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_hobbs_crm_r_06",
-        "text": "Eyes front, act bored.",
+        "text": "Eyes front. Act bored.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1026,7 +1078,7 @@
       {
         "id": "uniq_hobbs_taunt_02",
         "text": "I don't like you!",
-        "stance": "Bragging",
+        "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1053,7 +1105,7 @@
       },
       {
         "id": "uniq_hobbs_taunt_06",
-        "text": "{enemy} fought worse than gurglers!",
+        "text": "Gurglers put up a better scrap than {enemy}!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1118,7 +1170,7 @@
       },
       {
         "id": "uniq_hobbs_ad_03",
-        "text": "{subject} lost a limb, bandages tight!",
+        "text": "{subject} lost a limb! Get bandages on 'em!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1129,7 +1181,7 @@
       },
       {
         "id": "uniq_hobbs_ad_04",
-        "text": "{subject} lost a limb, cover 'em!",
+        "text": "{subject} lost a limb! Cover 'em!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1174,7 +1226,7 @@
       },
       {
         "id": "uniq_hobbs_ad_09",
-        "text": "{subject} hit the dirt, pull 'em clear!",
+        "text": "{subject} hit the dirt! Pull 'em clear!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1212,7 +1264,7 @@
       {
         "id": "uniq_hobbs_int_g_04",
         "text": "Hobbs. Walked half this continent looking for... uh, something.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1262,14 +1314,14 @@
       },
       {
         "id": "uniq_hobbs_int_r_05",
-        "text": "Seen any open taverns down that trail?",
+        "text": "Know any decent taverns around here?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_06",
-        "text": "Fair travels, so it is.",
+        "text": "Fair travels to you, then.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1278,45 +1330,54 @@
     "character.hobbs.any": [
       {
         "id": "uniq_hobbs_any_01",
-        "text": "Bottle's still empty, checked three times...",
-        "stance": "Bragging",
+        "text": "Bottle's still empty. Checked three times...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_any_02",
         "text": "Never trust a bartender who doesn't drink his own rum.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hobbs_any_03",
         "text": "My left knee's clicking... means rain or gurglers.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_any_04",
         "text": "... *Yawn*",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_hobbs_any_05",
         "text": "That bush looked just like Aunt Una...",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_hobbs_any_06",
         "text": "Where'd I put my other sock?",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.hobbs.mask_strain.compliance": [
@@ -1332,8 +1393,8 @@
       },
       {
         "id": "uniq_hobbs_msc_02",
-        "text": "Doing it your way, quit barking.",
-        "stance": "Wary",
+        "text": "Doing it your way. Quit barking.",
+        "stance": "Grumbling",
         "specificity": 1,
         "domain": "Truth",
         "when": {
@@ -1354,7 +1415,7 @@
     "character.hobbs.mask_strain.defiance": [
       {
         "id": "uniq_hobbs_msd_01",
-        "text": "Climb off your high perch, I've walked out on meaner bosses!",
+        "text": "Climb off your high perch. I've walked out on meaner bosses!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Survival",
@@ -1364,7 +1425,7 @@
       },
       {
         "id": "uniq_hobbs_msd_02",
-        "text": "Not for poobillions of cats do I take barking like a dog!",
+        "text": "I wouldn't let you bark at me like a dog for poobillions of cats!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1400,7 +1461,7 @@
       },
       {
         "id": "uniq_hobbs_sil_03",
-        "text": "...Sorry.",
+        "text": "... Sorry.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1409,7 +1470,7 @@
     "character.hobbs.memory.snapped_at_ally": [
       {
         "id": "uniq_hobbs_snp_01",
-        "text": "Dry throat made me cranky earlier, sorry.",
+        "text": "Dry throat made me cranky earlier. Sorry.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1432,13 +1493,15 @@
     "character.hobbs.stress": [
       {
         "id": "uniq_hobbs_str_01",
-        "text": "Wind's gone dead quiet, I don't like it...",
+        "text": "Wind's gone dead quiet. I don't like it...",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_hobbs_str_02",
@@ -1448,27 +1511,30 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_hobbs_str_03",
         "text": "Keep your weapon handy.",
-        "stance": "Bragging",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_hobbs_str_04",
-        "text": "Stick close, somehow I always limp back out.",
+        "text": "Stick close. Somehow I always limp back out.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "character.hobbs.scar.active.starvation_scarred": [
@@ -1479,46 +1545,48 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hobbs_sas_02",
         "text": "Did anyone count the ration bags?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.hobbs.scar.weathered.starvation_scarred": [
       {
         "id": "uniq_hobbs_sws_01",
-        "text": "Kept spare jerky tucked in my coat, take half.",
+        "text": "Kept spare jerky tucked in my coat. Take half.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Supplies",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_hobbs_sws_02",
         "text": "Thin rations don't rattle me long as everyone splits fair.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Loyalty",
-        "when": {
-          "robot": false
-        }
+        "subject": "Supplies"
       }
     ],
     "character.hobbs.scar.active.betrayal_hardened": [
       {
         "id": "uniq_hobbs_sab_01",
-        "text": "Drinking buddy stabbed me over a fake map once...",
+        "text": "Drinking mate stabbed me over a fake map once...",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Truth",
-        "when": {
-          "robot": false
-        }
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_sab_02",
@@ -1527,8 +1595,9 @@
         "specificity": 1,
         "domain": "Truth",
         "when": {
-          "indoors": true
-        }
+          "inTown": true
+        },
+        "subject": "Danger"
       }
     ],
     "character.hobbs.scar.weathered.betrayal_hardened": [
@@ -1536,117 +1605,143 @@
         "id": "uniq_hobbs_swb_01",
         "text": "Met enough liars to know you're alright.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "trust": "NotLow"
+        }
       },
       {
         "id": "uniq_hobbs_swb_02",
         "text": "Trust takes more than buying one drink.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       }
     ],
     "character.hobbs.scar.active.battle_tested": [
       {
         "id": "uniq_hobbs_sat_01",
-        "text": "Rougher than my worst night outside Mongrel...",
+        "text": "My nerves still twitch after a bad scrap. Reminds me of Mongrel...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_sat_02",
-        "text": "Check your straps, lucky dodges run out eventually.",
+        "text": "Check your straps. Lucky dodges run out eventually.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.hobbs.scar.weathered.battle_tested": [
       {
         "id": "uniq_hobbs_swt_01",
         "text": "Survived worse ambushes than most folks believe.",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_swt_02",
         "text": "Been jumped enough times that drawn swords feel like bar dice.",
         "stance": "Bragging",
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Survival",
-        "when": {
-          "indoors": true
-        }
+        "subject": "SelfCondition"
       }
     ],
     "character.hobbs.scar.active.mercy_touched": [
       {
         "id": "uniq_hobbs_sam_01",
-        "text": "Usually I'm limping off alone... thanks for hauling me out.",
+        "text": "Usually I'm limping off alone... good to have folks who haul you out.",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_hobbs_sam_02",
-        "text": "You patched me up when bonedogs were circling, so you did.",
+        "text": "Didn't figure anybody'd bother patching an old drunk up, so I didn't.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       }
     ],
     "character.hobbs.scar.weathered.mercy_touched": [
       {
         "id": "uniq_hobbs_swm_01",
-        "text": "You didn't leave me in the dirt, so I won't leave any of ours.",
+        "text": "You lot didn't leave me in the dirt, so I won't leave any of ours.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_hobbs_swm_02",
-        "text": "Best treasure I tripped into was a crew that brings med kits.",
+        "text": "Turns out a crew with spare med kits beats chasing treasure, so it does.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       }
     ],
     "character.hobbs.scar.active.limb_lost": [
       {
         "id": "uniq_hobbs_sal_01",
-        "text": "Well... lost a whole piece of myself, balance feels crooked.",
+        "text": "Well... lost a whole piece of myself. Balance feels crooked.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "SelfCondition",
+        "when": {
+          "missingLimb": true
+        }
       },
       {
         "id": "uniq_hobbs_sal_02",
         "text": "Hurts worse than the gorillo bite, so it does...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ],
     "character.hobbs.scar.weathered.limb_lost": [
       {
         "id": "uniq_hobbs_swl_01",
-        "text": "Missing a limb earns free drinks at bars, at least.",
+        "text": "Losing a limb earns free drinks at bars, at least.",
         "stance": "Bragging",
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Gain",
-        "when": {
-          "indoors": true
-        }
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hobbs_swl_02",
-        "text": "Found my footing fine, takes more than that to finish me.",
+        "text": "Found my footing fine. Takes more than that to finish me.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

@@ -1610,6 +1610,26 @@
     "twr_rk_v3_01": "¡{rival} no va a intimidar a esta banda! ¡Nos hacemos más fuertes cada legua!",
     "twr_rk_v3_02": "El rencor de {rival} sigue pudriéndose ahí fuera. Volveremos a cruzar acero.",
     "twr_rk_v3_03": "Cuenta pendiente con {rival}. Mejor elegir nosotros el suelo al saldarla.",
-    "twr_rk_v3_04": "¡El nombre de {rival} sigue zumbando agrio por los llanos de hierro!"
+    "twr_rk_v3_04": "¡El nombre de {rival} sigue zumbando agrio por los llanos de hierro!",
+    "ern_tav_r_21": "Me parece justo.",
+    "ern_tav_r_22": "Sí, buen punto.",
+    "ern_tav_r_23": "Podría ir mucho peor por aquí.",
+    "ern_tav_r_24": "Totalmente de acuerdo contigo.",
+    "ern_tav_r_25": "Da gusto tener un minuto tranquilo por una vez.",
+    "ern_tav_r_26": "Nada que discutir ahí.",
+    "ern_tav_r_27": "Te entiendo. Más vale prevenir.",
+    "ern_tav_r_28": "Mientras sigamos juntos, deberíamos salir adelante.",
+    "fat_tav_r_21": "Podría ser peor... y suele serlo.",
+    "fat_tav_r_22": "Claro. Ya puestos.",
+    "fat_tav_r_23": "Mientras aguante el techo.",
+    "fat_tav_r_24": "Ya dejé de discutir con cómo van las cosas por aquí...",
+    "smo_tav_r_21": "Por mí perfecto.",
+    "smo_tav_r_22": "Sin prisa. Tampoco conviene parecer apurados.",
+    "smo_tav_r_23": "Puedo vivir con eso.",
+    "smo_tav_r_24": "Me vale. Sin complicarnos.",
+    "ecc_tav_r_21": "Ajá. Sí, me parece bien.",
+    "ecc_tav_r_22": "Me sirve. Mejor que mirar el polvo.",
+    "ecc_tav_r_23": "Por mí bien, mientras nadie empiece a disparar.",
+    "ecc_tav_r_24": "Claro, ¿por qué no? Cosas más raras han funcionado."
   }
 }

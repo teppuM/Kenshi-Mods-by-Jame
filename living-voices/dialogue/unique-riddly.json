@@ -28,34 +28,40 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_02",
-        "text": "Walking dunes solo is suicide, sitting in one dusty town was worse though.",
+        "text": "Walking out here solo is suicide, though sitting stuck in one dusty town was worse.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_03",
-        "text": "Cold drink, dry bench, nobody shaking us down... fancy another round?",
+        "text": "Nice being out of the dust with nobody shaking us down... fancy a drink after this?",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true,
+          "listenerRobot": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 3,
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_riddly_tav_o_04",
-        "text": "Shops in {town} overcharge for med kits, cheaper than dying though.",
+        "text": "Shops in {town} overcharge for med kits, though it's still cheaper than dying.",
         "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_tav_o_05",
@@ -65,14 +71,16 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_tav_o_06",
         "text": "Sit in one town too long and my feet get itchy...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_07",
@@ -82,27 +90,30 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_riddly_tav_o_08",
-        "text": "Guards in {town} leave you alone long as you don't look broke.",
+        "text": "Guards in {town} leave you alone long as you don't start trouble.",
         "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_09",
-        "text": "Sandstorm's chewing our pack straps, check yours?",
+        "text": "Is this sandstorm chewing through your pack straps too?",
         "stance": "Wary",
         "when": {
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_tav_o_10",
@@ -113,7 +124,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_11",
@@ -123,31 +135,35 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_riddly_tav_o_12",
-        "text": "Let's check rations before heading back past the walls.",
+        "text": "Let's check rations before heading back out of town.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_tav_o_13",
-        "text": "Glad I turned down farming, I'd have died of boredom.",
+        "text": "Glad I turned down farming, or I'd have died of boredom.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_tav_o_14",
         "text": "Decent crew you've got here, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.riddly.tavern.reply": [
@@ -155,12 +171,15 @@
         "id": "uniq_riddly_tav_r_01",
         "text": "Sounds good to me.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "uniq_riddly_tav_r_02",
-        "text": "Drunks two tables down look ready to swing...",
+        "text": "Yeah... let's keep an eye on the door.",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -184,9 +203,11 @@
         "text": "I'll take my turn staying up.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Neutral"
+          "night": true,
+          "prevStance": "Reassuring,Neutral",
+          "prevSubject": "ShelterRest,Danger"
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -202,7 +223,7 @@
       },
       {
         "id": "uniq_riddly_tav_r_06",
-        "text": "Ease off, fighting each other gets everyone killed.",
+        "text": "Ease off before fighting each other gets us all killed.",
         "stance": "Wary",
         "when": {
           "prevStance": "Accusing"
@@ -212,7 +233,7 @@
       },
       {
         "id": "uniq_riddly_tav_r_07",
-        "text": "Could be worse, could be hoeing turnips in one town forever.",
+        "text": "Could be worse... least we aren't stuck farming greenfruit forever.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Grumbling"
@@ -222,7 +243,7 @@
       },
       {
         "id": "uniq_riddly_tav_r_08",
-        "text": "Take five minutes, rough days pass.",
+        "text": "Take five minutes if you need it, since we aren't moving yet.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -234,8 +255,11 @@
         "id": "uniq_riddly_tav_r_09",
         "text": "Keep a med kit near the top of your bag.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_riddly_tav_r_10",
@@ -246,17 +270,20 @@
       },
       {
         "id": "uniq_riddly_tav_r_11",
-        "text": "Boots laced, ready whenever.",
+        "text": "Ready to move whenever.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_tav_r_12",
-        "text": "Good travelling with level heads.",
+        "text": "Beats traveling with hotheads, anyway.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       }
     ],
     "character.riddly.road.open": [
@@ -265,87 +292,99 @@
         "text": "{town} ahead... got spare cats if gate guards fish for bribes?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_rd_o_02",
-        "text": "Made {town} intact, let's grab food before my feet get itchy again.",
+        "text": "Made it to {town} in one piece, so let's grab food before my feet get itchy again.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_rd_o_03",
         "text": "Walking into {town} with a crew beats sneaking past thugs solo.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_rd_o_04",
-        "text": "Any manhunters trailing us toward {town}?",
+        "text": "Anyone trailing us toward {town}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_riddly_rd_o_05",
         "text": "Easy enough pace, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_rd_o_06",
-        "text": "Careful over blind dunes, skimmers love dropping on stragglers...",
+        "text": "Careful over blind rises, because plenty of hungry things love jumping stragglers...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_riddly_rd_o_07",
         "text": "Boots held together fine.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_rd_o_08",
-        "text": "I can stand first lookout while the rest sit.",
+        "text": "I'll keep an eye out while the rest of you sit.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_riddly_rd_o_09",
-        "text": "Pitch black out there, stay low behind the rocks.",
+        "text": "Pitch black out here, so stick close.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_riddly_rd_o_10",
         "text": "How's everyone doing on water?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_rd_o_11",
         "text": "Long walks go way quicker with people to talk to.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_rd_o_12",
-        "text": "Good view from these rocks, resting here?",
+        "text": "Looks like a decent spot, so are we stopping here?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.riddly.road.reply": [
@@ -358,10 +397,10 @@
       },
       {
         "id": "uniq_riddly_rd_r_02",
-        "text": "Checking that gully over there...",
+        "text": "Thought I saw something moving back there...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Somber"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Loyalty"
@@ -371,14 +410,15 @@
         "text": "Toss half that heavy stuff my way if your back hurts.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth"
       },
       {
         "id": "uniq_riddly_rd_r_04",
-        "text": "Open sky and moving boots, can't complain.",
+        "text": "Out on the road and still upright, so I can't complain.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Bragging,Reassuring"
@@ -390,8 +430,11 @@
         "id": "uniq_riddly_rd_r_05",
         "text": "Good spot for a drink of water.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_riddly_rd_r_06",
@@ -407,84 +450,96 @@
         "text": "{enemy} went down and nobody died. I'll take that.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_02",
         "text": "Meeting {enemy} alone out here would've finished me.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_03",
-        "text": "Bandage the bleeders first, loot {enemy} after.",
+        "text": "Bandage the bleeders first and loot {enemy} after.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_04",
         "text": "{enemy} got sloppy once we didn't run.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_05",
         "text": "Getting slightly better at not dying...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_06",
         "text": "Keep someone looking out in case {enemy} had friends nearby.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_07",
         "text": "Cool head when {enemy} rushed us, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_08",
-        "text": "Grab med kits and dried meat off {enemy}, leave heavy junk.",
+        "text": "Grab the med kits and dried meat off {enemy} and leave the heavy junk.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_09",
-        "text": "Nobody left unconscious for skimmers. Good.",
+        "text": "Nobody left lying out for the scavengers. Good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_10",
-        "text": "Wipe the sand and blood off before sheathing up.",
+        "text": "Wipe the dirt and blood off your gear before we move.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_11",
         "text": "{enemy} figured travellers were soft pickings.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_riddly_ab_o_12",
         "text": "Everyone still breathing okay?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.riddly.afterbattle.reply": [
@@ -497,7 +552,7 @@
       },
       {
         "id": "uniq_riddly_ab_r_02",
-        "text": "Just a scrape, bandage'll hold it.",
+        "text": "Just a scrape, so a bandage'll hold it.",
         "stance": "Neutral",
         "when": {
           "wounded": true
@@ -517,7 +572,7 @@
       },
       {
         "id": "uniq_riddly_ab_r_04",
-        "text": "Solid work beside you.",
+        "text": "Glad I wasn't solo for that one.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
@@ -544,14 +599,14 @@
       },
       {
         "id": "uniq_riddly_ab_r_07",
-        "text": "Everybody bandaged and upright.",
+        "text": "Everybody's patched up and upright.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_ab_r_08",
-        "text": "Ration packs didn't get slashed open, lucky us.",
+        "text": "At least our ration packs didn't get slashed open.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -560,14 +615,14 @@
     "character.riddly.patching.open": [
       {
         "id": "uniq_riddly_pat_o_01",
-        "text": "Wrap it snug, doesn't need to look pretty.",
+        "text": "Wrap it snug and don't worry about making it pretty.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_pat_o_02",
-        "text": "Thanks, {listener}, solo drifters don't get up from cuts like that.",
+        "text": "Thanks, {listener}, because solo drifters don't walk off cuts like that.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -581,14 +636,14 @@
       },
       {
         "id": "uniq_riddly_pat_o_04",
-        "text": "Ow... beats bleeding into sand alone, though.",
+        "text": "Ow... beats bleeding out in the dirt alone, though.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_pat_o_05",
-        "text": "Sure glad I asked you for that drink.",
+        "text": "Sure glad I asked for that drink and signed on.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -602,7 +657,7 @@
       },
       {
         "id": "uniq_riddly_pat_o_07",
-        "text": "Glance around while you tie this off?",
+        "text": "See anyone else coming while you tie that off?",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -616,7 +671,7 @@
       },
       {
         "id": "uniq_riddly_pat_o_09",
-        "text": "Bandage feels solid, obliged.",
+        "text": "Bandage feels solid. Appreciate it.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -632,7 +687,7 @@
     "character.riddly.patching.reply": [
       {
         "id": "uniq_riddly_pat_r_01",
-        "text": "Hold still, drifters learn bandages early.",
+        "text": "Hold still, 'cause you learn to patch cuts fast out here.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -642,7 +697,7 @@
       },
       {
         "id": "uniq_riddly_pat_r_02",
-        "text": "Clamping that dented plate, keep your arm still.",
+        "text": "Hold still while I clamp this dented plate back down.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -652,7 +707,7 @@
       },
       {
         "id": "uniq_riddly_pat_r_03",
-        "text": "Breathe slow, stopping that bleeding now!",
+        "text": "Breathe slow while I get this bleeding stopped.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -692,7 +747,7 @@
       },
       {
         "id": "uniq_riddly_pat_r_07",
-        "text": "Stings a bit, nearly done...",
+        "text": "Might sting a bit, but I'm nearly done...",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
@@ -731,7 +786,7 @@
     "character.riddly.grief.open": [
       {
         "id": "uniq_riddly_grf_o_01",
-        "text": "People vanish on desert roads all the time... losing {dead} hits different.",
+        "text": "People vanish out on the road all the time... didn't think it'd be {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -759,14 +814,14 @@
       },
       {
         "id": "uniq_riddly_grf_o_05",
-        "text": "Let's keep everyone left alive for {dead}.",
+        "text": "Let's make sure the rest of us make it back, since {dead} didn't.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_riddly_grf_o_06",
-        "text": "Easy trails wherever you are, {dead}.",
+        "text": "Keep expecting to turn around and see {dead} still walking behind us.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -789,7 +844,7 @@
       },
       {
         "id": "uniq_riddly_grf_r_03",
-        "text": "Careful up front, can't lose another after {dead}.",
+        "text": "Stay careful up front, because we can't lose anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -803,7 +858,7 @@
       },
       {
         "id": "uniq_riddly_grf_r_05",
-        "text": "Bury {dead} deep before bone dogs smell blood.",
+        "text": "Let's keep moving... standing around thinking about {dead} just makes it worse.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -829,7 +884,7 @@
       },
       {
         "id": "uniq_riddly_crm_o_02",
-        "text": "Riling samurai in {town} over {crime} shuts every shop gate to us...",
+        "text": "Riling the guards in {town} over {crime} shuts every shop to us...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -840,7 +895,7 @@
       },
       {
         "id": "uniq_riddly_crm_o_03",
-        "text": "Hold on, take {crime} away from us!",
+        "text": "Hey, don't drag us into {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -850,7 +905,7 @@
       },
       {
         "id": "uniq_riddly_crm_o_04",
-        "text": "Getting wanted for {crime} ruins safe supply stops.",
+        "text": "If we get wanted for {crime}, good luck stopping anywhere for supplies.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -863,14 +918,16 @@
         "text": "Unlocking prisoners? Watch for gate crossbows.",
         "stance": "Reassuring",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_riddly_crm_o_06",
-        "text": "Bounty posters for {crime} make crossing towns miserable...",
+        "text": "Having a price on our heads for {crime} makes walking into town miserable...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -880,12 +937,13 @@
       },
       {
         "id": "uniq_riddly_crm_o_07",
-        "text": "Guards are yelling about {crime}, let's move!",
+        "text": "Guards are yelling about {crime}, so let's move!",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -903,17 +961,18 @@
     "character.riddly.crime.reply": [
       {
         "id": "uniq_riddly_crm_r_01",
-        "text": "Side street, sprinting after {crime} flags every guard...",
+        "text": "Take the side street, 'cause running after {crime} brings the guards straight to us...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_crm_r_02",
-        "text": "Didn't hit the road just to sit in chains for {crime}, keep moving.",
+        "text": "Didn't hit the road just to sit in chains for {crime}, so keep moving.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -923,39 +982,46 @@
       },
       {
         "id": "uniq_riddly_crm_r_03",
-        "text": "Whoa, relax, no need calling the guards over {crime}, I'm leaving!",
-        "stance": "Accusing",
+        "text": "Whoa, easy... no need to call the guards over {crime} when I'm already leaving.",
+        "stance": "Wary",
         "when": {
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_crm_r_04",
         "text": "Weapon's handy if guards corner us over {crime}...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied",
+          "inTown": true
+        }
       },
       {
         "id": "uniq_riddly_crm_r_05",
         "text": "Head down past the gate.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_crm_r_06",
-        "text": "Meet you outside the wall, walk normal.",
+        "text": "Just walk normal and I'll meet you outside the wall.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -997,7 +1063,7 @@
       },
       {
         "id": "uniq_riddly_taunt_06",
-        "text": "{enemy} hit the dirt!",
+        "text": "Time to put {enemy} in the dirt!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1018,7 +1084,7 @@
       },
       {
         "id": "uniq_riddly_taunt_09",
-        "text": "{enemy} picked the wrong shakedown!",
+        "text": "{enemy} picked the wrong crew!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1051,7 +1117,7 @@
     "character.riddly.combat.ally_down": [
       {
         "id": "uniq_riddly_ad_01",
-        "text": "{subject} dropped! Cover {subject}!",
+        "text": "{subject}'s down! Cover them!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1065,7 +1131,7 @@
       },
       {
         "id": "uniq_riddly_ad_03",
-        "text": "{subject} lost a limb, wrap that bleeding fast!",
+        "text": "{subject} lost a limb, so stop that bleeding fast!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1076,7 +1142,7 @@
       },
       {
         "id": "uniq_riddly_ad_04",
-        "text": "{subject} dropped, bring repair tools!",
+        "text": "{subject}'s down, so bring a repair kit!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1117,7 +1183,7 @@
       },
       {
         "id": "uniq_riddly_ad_09",
-        "text": "Get wraps on {subject}!",
+        "text": "Get bandages on {subject}!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1146,7 +1212,7 @@
       },
       {
         "id": "uniq_riddly_int_g_02",
-        "text": "Name's Riddly, got itchy feet sitting in one town too long.",
+        "text": "Name's Riddly, and I get itchy feet sitting in one town too long.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1160,14 +1226,14 @@
       },
       {
         "id": "uniq_riddly_int_g_04",
-        "text": "Call me Riddly, always nice meeting non-bandits.",
+        "text": "Call me Riddly, and it's nice meeting folks who aren't trying to rob me.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_riddly_int_g_05",
-        "text": "Riddly. Travelling with company beats tempting suicide solo.",
+        "text": "Riddly. Traveling with company beats getting killed out here alone.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1183,7 +1249,7 @@
     "character.riddly.intro.reply": [
       {
         "id": "uniq_riddly_int_r_01",
-        "text": "Pack extra water on the dunes. I'm Riddly.",
+        "text": "Pack extra med kits out here. I'm Riddly.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1197,14 +1263,17 @@
       },
       {
         "id": "uniq_riddly_int_r_03",
-        "text": "First drink's on me if we cross paths indoors.",
+        "text": "First drink's on me if we hit a bar together.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_riddly_int_r_04",
-        "text": "Don't cross deep sand solo if you can help it.",
+        "text": "Don't walk the open road solo if you can help it.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1218,7 +1287,7 @@
       },
       {
         "id": "uniq_riddly_int_r_06",
-        "text": "Easy trails ahead, {listener}.",
+        "text": "Good meeting you, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1227,51 +1296,60 @@
     "character.riddly.any": [
       {
         "id": "uniq_riddly_any_01",
-        "text": "Company beats crossing dead sand alone.",
+        "text": "Company beats walking the wilds alone.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_any_02",
-        "text": "Ration pack's full, boots holding up.",
+        "text": "Pack's holding together and my boots haven't split yet.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_riddly_any_03",
         "text": "Itchy feet stay quiet long as we're moving.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_any_04",
-        "text": "Checking dune crests out of habit...",
+        "text": "Still checking over my shoulder out of habit...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_riddly_any_05",
         "text": "Funny where asking for one drink lands you.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_riddly_any_06",
         "text": "Wonder what's over that next rise?",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.riddly.mask_strain.compliance": [
       {
         "id": "uniq_riddly_msc_01",
-        "text": "On it, no need for the barking.",
+        "text": "I'm on it, so no need to bark.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
@@ -1281,7 +1359,7 @@
       },
       {
         "id": "uniq_riddly_msc_02",
-        "text": "Heard you fine, save the edge for bandits...",
+        "text": "Heard you fine, so save the attitude for the bandits...",
         "stance": "Wary",
         "when": {
           "maskStrain": true
@@ -1293,7 +1371,7 @@
     "character.riddly.mask_strain.defiance": [
       {
         "id": "uniq_riddly_msd_01",
-        "text": "Dial it back, I joined to see the world, not get kicked around.",
+        "text": "Dial it back, because I joined to see the world, not get kicked around.",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1303,7 +1381,7 @@
       },
       {
         "id": "uniq_riddly_msd_02",
-        "text": "Keep talking like that, and my feet'll walk right off.",
+        "text": "Keep talking like that and I'm walking right back down the road.",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1334,7 +1412,7 @@
     "character.riddly.memory.snapped_at_ally": [
       {
         "id": "uniq_riddly_snp_01",
-        "text": "Sorry I snapped earlier, dry heat got to me...",
+        "text": "Sorry I snapped earlier... been a long road.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1350,24 +1428,25 @@
     "character.riddly.stress": [
       {
         "id": "uniq_riddly_str_01",
-        "text": "Ugly spot... don't burn all your wind at once.",
+        "text": "Rough stretch lately... just trying to keep my head straight.",
         "stance": "Wary",
         "when": {
-          "underStress": true,
-          "robot": false
+          "underStress": true
         },
-        "specificity": 2,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_riddly_str_02",
-        "text": "Panicking gets people eaten, stick together.",
+        "text": "Losing our heads out here gets people killed, so let's stick together.",
         "stance": "Reassuring",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ]
   }

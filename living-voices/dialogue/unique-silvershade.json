@@ -26,30 +26,33 @@
     "character.silvershade.tavern.open": [
       {
         "id": "uniq_silvershade_tav_o_01",
-        "text": "Noisy bars keep my head off things... don't mind the racket.",
+        "text": "Never minded a noisy bar... keeps my mind off things.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_02",
-        "text": "Getting used to crowds isn't missing the Hive, I'd rather die than go back.",
+        "text": "Liking crowds isn't missing the Hive, and I'd rather die than go back.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_03",
-        "text": "Loud enough in here to drown out the quiet...",
+        "text": "At least there's a roof and some company in here...",
         "stance": "Reassuring",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_silvershade_tav_o_04",
@@ -59,7 +62,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_05",
@@ -69,41 +73,47 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_06",
-        "text": "Never trust swamp casino dice, nearly cost me my legs.",
+        "text": "Swamp casino dice nearly cost me my legs once.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_07",
-        "text": "Sitting with a crew beats drinking alone in a corner...",
+        "text": "Traveling with a crew beats drinking alone in a corner...",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_08",
         "text": "Pickpocket, bandit, hired sword... bit of a jack of all trades, me.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_09",
-        "text": "Acid rain never bothers Hive shell. Watch your gear out here.",
+        "text": "Acid rain doesn't bother Hive shell, so take cover if you need it.",
         "stance": "Neutral",
         "when": {
-          "weather": "Acid"
+          "weather": "Acid",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Loyalty"
+        "specificity": 2,
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_silvershade_tav_o_10",
@@ -114,7 +124,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_silvershade_tav_o_11",
@@ -124,7 +135,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_silvershade_tav_o_12",
@@ -134,27 +146,30 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_silvershade_tav_o_13",
         "text": "Survival is a drag, yet here we are clinging to it.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_tav_o_14",
         "text": "Even listening to you lot complain beats walking alone.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.silvershade.tavern.reply": [
       {
         "id": "uniq_silvershade_tav_r_01",
-        "text": "Keep talking, cuts the quiet.",
+        "text": "Keep talking so it's not so quiet.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -164,14 +179,15 @@
         "text": "Long as nobody brings out loaded dice under this roof...",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "ShelterRest,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_tav_r_03",
-        "text": "Complain all you want, better than dead silence.",
+        "text": "Complain all you want since anything beats dead silence.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Grumbling"
@@ -203,7 +219,7 @@
       },
       {
         "id": "uniq_silvershade_tav_r_06",
-        "text": "Smart call.",
+        "text": "Fair enough.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Neutral"
@@ -216,14 +232,14 @@
         "text": "Easy... nobody owns me, not anymore.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Accusing,Bragging"
+          "prevStance": "Accusing"
         },
         "specificity": 1,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_silvershade_tav_r_08",
-        "text": "Don't wander off alone with dark thoughts.",
+        "text": "Stay with the rest of us instead of brooding alone.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -233,7 +249,7 @@
       },
       {
         "id": "uniq_silvershade_tav_r_09",
-        "text": "Talking shrinks empty country.",
+        "text": "Talking makes the empty miles go faster.",
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
@@ -259,59 +275,75 @@
         "id": "uniq_silvershade_tav_r_12",
         "text": "I'm watching our backs.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevStance": "Wary"
+        }
       }
     ],
     "character.silvershade.road.open": [
       {
         "id": "uniq_silvershade_rd_o_01",
-        "text": "Can hear {town} past the walls already... good.",
+        "text": "Can hear {town} from out here already... good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_02",
         "text": "Do any of my old gambling creditors live in {town}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_03",
         "text": "Busy alleys in {town} beat staring at empty dirt.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_silvershade_rd_o_04",
-        "text": "Mind your coin pouch in {town}, {listener}, I know a cutpurse crowd.",
+        "text": "Mind your purse in {town}, {listener}, because I know a cutpurse crowd.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_silvershade_rd_o_05",
         "text": "Hearing footsteps behind me beats walking alone...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_06",
         "text": "Trail ahead looks empty.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_07",
         "text": "Hiver stomachs stretch thin rations fine.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_silvershade_rd_o_08",
@@ -321,35 +353,40 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_silvershade_rd_o_09",
         "text": "Are we resting here a minute?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_silvershade_rd_o_10",
-        "text": "Give me two paces of personal space while we stop...",
+        "text": "Give me a couple paces of room while we stop...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_11",
-        "text": "Walking on my own terms, no Queen, no boss.",
+        "text": "At least I'm walking on my own terms without a Queen or a boss.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_rd_o_12",
         "text": "I'll stand lookout close enough to hear you lot.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.silvershade.road.reply": [
@@ -365,14 +402,14 @@
         "text": "Watching that scrub ahead...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Somber"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_rd_r_03",
-        "text": "Gripe away, beats marching mute.",
+        "text": "Gripe all you want because it beats walking in silence.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Grumbling,Accusing"
@@ -411,84 +448,96 @@
         "text": "Everyone still answering back? Good...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_02",
         "text": "{enemy} didn't last long.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_03",
         "text": "Beats getting jumped alone in an alley by {enemy}.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_04",
-        "text": "Sound off, who's hurt?",
+        "text": "Everyone alright, or who's hurt?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_05",
         "text": "{enemy} rushed in blind and lost.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_06",
         "text": "Clinging to life with med kits again after {enemy}...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_07",
         "text": "Keep an eye out in case more of {enemy} crawl back.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_08",
         "text": "Handled {enemy} cleanly, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_09",
         "text": "Search whatever {enemy} dropped for cats and med kits.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_10",
         "text": "Both legs intact and nobody dead. I'll take it.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_11",
-        "text": "Hivers bleed out quick, wrap any deep cuts first...",
+        "text": "Hivers don't take heavy hits well, so patch the worst cuts first...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_silvershade_ab_o_12",
         "text": "Winning's exhausting... everyone okay?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.silvershade.afterbattle.reply": [
@@ -511,7 +560,7 @@
       },
       {
         "id": "uniq_silvershade_ab_r_03",
-        "text": "Watching the brush while you search {enemy}.",
+        "text": "Keeping an eye out while you search {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary,Somber"
@@ -555,7 +604,7 @@
       },
       {
         "id": "uniq_silvershade_ab_r_08",
-        "text": "Wiping my sword off, give me a second.",
+        "text": "Give me a second to catch my breath.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -572,20 +621,20 @@
       {
         "id": "uniq_silvershade_pat_o_02",
         "text": "No, don't touch me... okay, hurry it up.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_silvershade_pat_o_03",
         "text": "Too close... tie it off and step back.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_pat_o_04",
-        "text": "I don't like people touching me, just stop the bleeding.",
+        "text": "I don't like people touching me, so just stop the bleeding.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -606,7 +655,7 @@
       },
       {
         "id": "uniq_silvershade_pat_o_07",
-        "text": "Keep an eye on the brush instead of staring at me.",
+        "text": "Keep an eye out instead of staring at me.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -636,7 +685,7 @@
     "character.silvershade.patching.reply": [
       {
         "id": "uniq_silvershade_pat_r_01",
-        "text": "Hold still, no-hive... wrapping this quick for you.",
+        "text": "Hold still... wrapping this quick for you.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -646,7 +695,7 @@
       },
       {
         "id": "uniq_silvershade_pat_r_02",
-        "text": "Clamping that cracked plate, jack of all trades...",
+        "text": "Clamping that cracked plate... good thing I'm a jack of all trades.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -656,7 +705,7 @@
       },
       {
         "id": "uniq_silvershade_pat_r_03",
-        "text": "Fragile soft-skins leaking everywhere... stay awake!",
+        "text": "Leaking everywhere here... stay awake.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -676,7 +725,7 @@
       },
       {
         "id": "uniq_silvershade_pat_r_05",
-        "text": "Keep breathing, don't go quiet on us.",
+        "text": "Keep breathing and don't go quiet on us.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -703,7 +752,7 @@
       },
       {
         "id": "uniq_silvershade_pat_r_08",
-        "text": "Bandaged up, catch your breath.",
+        "text": "Bandaged up, so catch your breath.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -764,7 +813,7 @@
       },
       {
         "id": "uniq_silvershade_grf_o_06",
-        "text": "Rest free of every master, {dead}.",
+        "text": "Still doesn't feel right moving on without {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -773,35 +822,35 @@
     "character.silvershade.grief.reply": [
       {
         "id": "uniq_silvershade_grf_r_01",
-        "text": "The silence where {dead} stood hits hard...",
+        "text": "Keep expecting to hear {dead} chime in...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_grf_r_02",
-        "text": "Don't wander off alone with it, not after {dead}.",
+        "text": "Stick with the rest of us after losing {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_grf_r_03",
-        "text": "Stay close, can't afford losing another voice after {dead}.",
+        "text": "Stay close because we can't afford to lose anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_grf_r_04",
-        "text": "{dead} lived free right to the end.",
+        "text": "At least {dead} didn't go out alone.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_grf_r_05",
-        "text": "Let's bury {dead} and get moving...",
+        "text": "Come on... standing here won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -827,7 +876,7 @@
       },
       {
         "id": "uniq_silvershade_crm_o_02",
-        "text": "Getting pinched for {crime} in {town} gets us barred from the bars...",
+        "text": "Getting pinched for {crime} in {town} will get us kicked out of every bar...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -838,7 +887,7 @@
       },
       {
         "id": "uniq_silvershade_crm_o_03",
-        "text": "Move along, stranger, don't pin {crime} on us!",
+        "text": "Move along, stranger, and don't pin {crime} on us.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -848,7 +897,7 @@
       },
       {
         "id": "uniq_silvershade_crm_o_04",
-        "text": "I've pulled shady jobs, getting sloppy with {crime} costs limbs.",
+        "text": "I've pulled shady jobs too, but getting sloppy with {crime} costs limbs.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -861,9 +910,10 @@
         "text": "Picking cage locks? Good, just watch the crossbows.",
         "stance": "Wary",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -878,7 +928,7 @@
       },
       {
         "id": "uniq_silvershade_crm_o_07",
-        "text": "Crowd in {town} just went quiet... someone noticed {crime}.",
+        "text": "Crowd in {town} just went quiet... we're about to get pinned for {crime}.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -889,24 +939,26 @@
       },
       {
         "id": "uniq_silvershade_crm_o_08",
-        "text": "Guards looked over after {crime}, act normal.",
+        "text": "Guards just looked over because of {crime}, so act normal.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.silvershade.crime.reply": [
       {
         "id": "uniq_silvershade_crm_r_01",
-        "text": "Don't bolt, blend into the street before they pin {crime} on me...",
+        "text": "Stay calm and blend into the street before they pin {crime} on me...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -921,7 +973,7 @@
       },
       {
         "id": "uniq_silvershade_crm_r_03",
-        "text": "Mind your own purse, stranger, yelling about {crime} won't pay you.",
+        "text": "Mind your own business, stranger, because yelling about {crime} won't pay you.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -931,27 +983,36 @@
       },
       {
         "id": "uniq_silvershade_crm_r_04",
-        "text": "Keep walking calm, don't let the guards pin {crime} on me...",
+        "text": "Just keep walking so the guards don't pin {crime} on me...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_crm_r_05",
         "text": "Weapon stays down unless guards corner me.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_silvershade_crm_r_06",
         "text": "Easy pace past the gate...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       }
     ],
     "character.silvershade.combat.taunt": [
@@ -1043,7 +1104,7 @@
     "character.silvershade.combat.ally_down": [
       {
         "id": "uniq_silvershade_ad_01",
-        "text": "{subject} went down, block 'em off!",
+        "text": "{subject} went down, so block 'em off!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1057,7 +1118,7 @@
       },
       {
         "id": "uniq_silvershade_ad_03",
-        "text": "{subject} lost a limb, wrap that quick!",
+        "text": "{subject} lost a limb, so wrap that quick!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1068,7 +1129,7 @@
       },
       {
         "id": "uniq_silvershade_ad_04",
-        "text": "{subject} collapsed, get a repair kit!",
+        "text": "{subject} went down, so get a repair kit!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1095,13 +1156,10 @@
       },
       {
         "id": "uniq_silvershade_ad_07",
-        "text": "Come near {subject} and get cut!",
+        "text": "Come near {subject} and you're next!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Loyalty",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_ad_08",
@@ -1131,21 +1189,21 @@
     "character.silvershade.intro.give": [
       {
         "id": "uniq_silvershade_int_g_01",
-        "text": "Silvershade. Hiveless, jack of all trades, fond of noisy bars.",
+        "text": "Silvershade. Bit of a jack of all trades.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_int_g_02",
-        "text": "I'm Silvershade, walked out of the Hive and kept walking.",
+        "text": "I'm Silvershade, Hiveless by choice.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_silvershade_int_g_03",
-        "text": "Name's Silvershade, swear off crooked dice if you know what's good for you.",
+        "text": "Name's Silvershade, and I'm done with crooked dice.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1159,7 +1217,7 @@
       },
       {
         "id": "uniq_silvershade_int_g_05",
-        "text": "I'm Silvershade. Just don't crowd my personal space.",
+        "text": "I'm Silvershade. Just don't stand too close.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1182,21 +1240,21 @@
       },
       {
         "id": "uniq_silvershade_int_r_02",
-        "text": "Stay away from swamp gambling dens...",
+        "text": "I'm Silvershade, and I'd steer clear of swamp casinos if I were you.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_silvershade_int_r_03",
-        "text": "Travel with company, silence wears the mind thin.",
+        "text": "Name's Silvershade, and I'm always glad for some company.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_silvershade_int_r_04",
-        "text": "Well met.",
+        "text": "Good to meet you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1210,7 +1268,7 @@
       },
       {
         "id": "uniq_silvershade_int_r_06",
-        "text": "Safe trails.",
+        "text": "Take it easy out here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1219,51 +1277,60 @@
     "character.silvershade.any": [
       {
         "id": "uniq_silvershade_any_01",
-        "text": "Footsteps and voices beat empty desert quiet...",
+        "text": "Footsteps and voices beat dead silence...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_any_02",
-        "text": "Don't miss the Hive, don't miss my bar tab either.",
+        "text": "I don't miss the Hive, and I don't miss my casino debt either.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_any_03",
         "text": "Whoa, bit too close...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_any_04",
-        "text": "Left one master behind forever.",
-        "stance": "Reassuring",
+        "text": "Walked away from one master, and I'm not taking another.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_any_05",
         "text": "Wonder what the odds were on us making it this far?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_silvershade_any_06",
         "text": "Too quiet out there...",
-        "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.silvershade.mask_strain.compliance": [
       {
         "id": "uniq_silvershade_msc_01",
-        "text": "Heard you, drop the Queen-and-drone tone...",
+        "text": "Heard you, so drop the Queen-and-drone tone...",
         "stance": "Grumbling",
         "when": {
           "maskStrain": true
@@ -1273,7 +1340,7 @@
       },
       {
         "id": "uniq_silvershade_msc_02",
-        "text": "Paying a man's bar debt doesn't buy you a slave.",
+        "text": "Paying off my casino debt doesn't buy you a slave.",
         "stance": "Wary",
         "when": {
           "maskStrain": true
@@ -1285,7 +1352,7 @@
     "character.silvershade.mask_strain.defiance": [
       {
         "id": "uniq_silvershade_msd_01",
-        "text": "Nobody owns me! I walked out on a Queen, don't push me!",
+        "text": "Nobody owns me! I walked out on a Queen, so don't push me!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1295,7 +1362,7 @@
       },
       {
         "id": "uniq_silvershade_msd_02",
-        "text": "I won't serve another master, talk civil.",
+        "text": "I'm not serving another master, so talk civil.",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1326,14 +1393,14 @@
     "character.silvershade.memory.snapped_at_ally": [
       {
         "id": "uniq_silvershade_snp_01",
-        "text": "Sorry I snapped earlier, cold silence is worse...",
+        "text": "Sorry I snapped earlier, because cold silence between us is worse...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_silvershade_snp_02",
-        "text": "My fault back there, got crowded and jumpy.",
+        "text": "That was on me for getting crowded and jumpy.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1348,17 +1415,19 @@
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_silvershade_str_02",
-        "text": "Don't panic and scatter, stay within earshot.",
+        "text": "Stay within earshot so nobody wanders off if things go south.",
         "stance": "Wary",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ]
   }

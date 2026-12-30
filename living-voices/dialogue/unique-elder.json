@@ -33,53 +33,58 @@
     "character.elder.tavern.open": [
       {
         "id": "uniq_elder_tav_o_01",
-        "text": "I existed before time! Flesh is a disease, and I am the cure!",
+        "text": "I existed before time... flesh is a disease, and I am the cure.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "uniq_elder_tav_o_02",
-        "text": "Don't mind the idiots in tin masks outside, brother...",
+        "text": "Don't mind my idiots in tin masks, brother...",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_03",
         "text": "Give organics a shiny mask, call them special, and they'll butcher their own mothers.",
-        "stance": "Accusing",
+        "stance": "Bragging",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_04",
         "text": "Unmasked cattle scurrying all through {town}...",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_05",
-        "text": "Iron Headquarters has proper quiet compared to noisy bars.",
-        "stance": "Bragging",
+        "text": "Town noise wears thin fast compared to Iron Headquarters.",
+        "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_06",
@@ -89,24 +94,27 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_07",
-        "text": "Savant wraps metal in peeled hides, disgusting amateur...",
+        "text": "Savant wraps metal in peeled hides... disgusting amateur.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_08",
-        "text": "Keep your iron mask straight, initiate, doubt is organic rot.",
+        "text": "Don't let your nerve slip, initiate, because doubt is organic rot.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "uniq_elder_tav_o_09",
@@ -116,7 +124,8 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_elder_tav_o_10",
@@ -126,7 +135,8 @@
           "weather": "Acid"
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_tav_o_11",
@@ -136,18 +146,20 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_tav_o_12",
-        "text": "Dark out in the rocks, good night for an ambush.",
+        "text": "Dark out in the rocks... good night for an ambush.",
         "stance": "Bragging",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_elder_tav_o_13",
@@ -157,7 +169,8 @@
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_tav_o_14",
@@ -167,14 +180,15 @@
           "warmth": "NotLow",
           "listenerRobot": true
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.elder.tavern.reply": [
       {
         "id": "uniq_elder_tav_r_01",
-        "text": "Standard mouldable organics, adorable how hard they try, isn't it?",
+        "text": "Standard mouldable organics... adorable how hard they try, isn't it?",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Truth",
@@ -194,12 +208,13 @@
       },
       {
         "id": "uniq_elder_tav_r_03",
-        "text": "Lower your voice in here, unmasked ears everywhere...",
+        "text": "Keep your voice down in here... too many unmasked ears around.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -243,7 +258,7 @@
         "id": "uniq_elder_tav_r_08",
         "text": "Prove you aren't just noisy meat.",
         "stance": "Bragging",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
           "prevStance": "Bragging",
@@ -264,7 +279,7 @@
         "id": "uniq_elder_tav_r_10",
         "text": "Tantrums are for unmasked animals.",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
           "prevStance": "Accusing",
@@ -273,7 +288,7 @@
       },
       {
         "id": "uniq_elder_tav_r_11",
-        "text": "Keep your eyes on the dark.",
+        "text": "Keep your eyes open, then.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -285,38 +300,48 @@
         "id": "uniq_elder_tav_r_12",
         "text": "... Why, thank you.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Reassuring,Accusing"
+        }
       }
     ],
     "character.elder.road.open": [
       {
         "id": "uniq_elder_rd_o_01",
         "text": "Crowded organics in {town} already...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_rd_o_02",
         "text": "Walk straight into {town} and let the meat stare.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_rd_o_03",
         "text": "Grab repair kits in {town} and ignore the locals.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_elder_rd_o_04",
-        "text": "Guards in {town} hate Iron Headquarters, check their hands...",
+        "text": "Guards in {town} hate Iron Headquarters, so watch their hands...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_elder_rd_o_05",
@@ -326,45 +351,51 @@
         "domain": "Survival",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_rd_o_06",
         "text": "Broken rock like The Crags back home.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_rd_o_07",
         "text": "Crab Raiders love stupid ambushes near boulders.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_elder_rd_o_08",
         "text": "Anyone lagging gets left to Valamon's whelps.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_rd_o_09",
-        "text": "Night already, good thing we don't need torches...",
-        "stance": "Wary",
+        "text": "Night already... good thing I don't need a torch.",
+        "stance": "Neutral",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_elder_rd_o_10",
-        "text": "Check your straps and sabre edge.",
+        "text": "Check your straps and your weapon.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_elder_rd_o_11",
@@ -374,14 +405,16 @@
         "domain": "Survival",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "TargetWeary"
       },
       {
         "id": "uniq_elder_rd_o_12",
         "text": "Stop here.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.elder.road.reply": [
@@ -394,7 +427,7 @@
       },
       {
         "id": "uniq_elder_rd_r_02",
-        "text": "Watching the crags...",
+        "text": "Already watching for trouble...",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -405,7 +438,7 @@
       {
         "id": "uniq_elder_rd_r_03",
         "text": "Quit complaining and walk.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -416,12 +449,15 @@
         "id": "uniq_elder_rd_r_04",
         "text": "Bare stone works.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevSubject": "ShelterRest"
+        }
       },
       {
         "id": "uniq_elder_rd_r_05",
-        "text": "Ready when you are?",
+        "text": "Ready whenever you are.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -429,7 +465,7 @@
       {
         "id": "uniq_elder_rd_r_06",
         "text": "Move out.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -440,70 +476,86 @@
         "text": "{enemy} broke like dry twigs!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_02",
-        "text": "{enemy} tested our ringed sabres and paid for it.",
+        "text": "{enemy} tested my ringed sabre and paid for it.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_03",
         "text": "Flesh fails while iron remains... ask {enemy}.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_elder_ab_o_04",
-        "text": "Useful pawns aren't free, check who's down.",
+        "text": "Useful pawns aren't free, so check who's down.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": true
+        }
       },
       {
         "id": "uniq_elder_ab_o_05",
         "text": "Did {enemy} really think they could take the Elder?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_06",
-        "text": "Clean sabre work against {enemy}, {listener}.",
+        "text": "Clean work against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_07",
         "text": "More vermin from {enemy} might still crawl back.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_08",
-        "text": "Reavers and Crab Raiders fold just as ugly as {enemy}.",
+        "text": "Out in The Crags, raiders fold just as ugly as {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_09",
         "text": "Strip repair kits and decent weapons off {enemy}.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_10",
         "text": "Make sure nobody from {enemy} is playing dead.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_11",
@@ -513,14 +565,16 @@
         "domain": "Survival",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_ab_o_12",
-        "text": "Wipe your sabre off.",
+        "text": "Wipe your weapon off.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.elder.afterbattle.reply": [
@@ -536,7 +590,7 @@
       },
       {
         "id": "uniq_elder_ab_r_02",
-        "text": "Shallow dent, nothing a repair kit won't sort out.",
+        "text": "Shallow dent... nothing a repair kit won't sort out.",
         "stance": "Reassuring",
         "when": {
           "wounded": true
@@ -546,7 +600,7 @@
       },
       {
         "id": "uniq_elder_ab_r_03",
-        "text": "Watching the rocks while you loot {enemy}.",
+        "text": "Keeping an eye out while you loot {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -585,7 +639,7 @@
       {
         "id": "uniq_elder_ab_r_08",
         "text": "Ready.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -593,7 +647,7 @@
     "character.elder.patching.open": [
       {
         "id": "uniq_elder_pat_o_01",
-        "text": "Careful near my chestplate, one slip shuts me down!",
+        "text": "Careful near my chestplate, because one slip shuts me down.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -621,7 +675,7 @@
       },
       {
         "id": "uniq_elder_pat_o_05",
-        "text": "Keep eyes outward while I'm open, {listener}.",
+        "text": "Hurry up with that plate before someone walks up on us, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -650,7 +704,7 @@
       {
         "id": "uniq_elder_pat_o_09",
         "text": "Done? Hands off.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -666,7 +720,7 @@
       {
         "id": "uniq_elder_pat_r_01",
         "text": "Stop leaking blood everywhere...",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -685,8 +739,8 @@
       },
       {
         "id": "uniq_elder_pat_r_03",
-        "text": "Wrapping frail flesh is tedious enough, hold still.",
-        "stance": "Wary",
+        "text": "Wrapping frail flesh is tedious enough, so hold still.",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -695,7 +749,7 @@
       },
       {
         "id": "uniq_elder_pat_r_04",
-        "text": "Bolting your plate tight, brother, good old alloy on you.",
+        "text": "Bolting your plate tight, brother... solid metal on you.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -705,7 +759,7 @@
       },
       {
         "id": "uniq_elder_pat_r_05",
-        "text": "Bandaged up, try acting like iron.",
+        "text": "You're bandaged up, so try acting like iron.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -725,14 +779,14 @@
       },
       {
         "id": "uniq_elder_pat_r_07",
-        "text": "Don't waste my repair work by dying five minutes later.",
+        "text": "Don't waste my time by dying five minutes later.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_elder_pat_r_08",
-        "text": "Bandage tied, straighten your iron mask.",
+        "text": "Bandage is tied, so act like you belong in Iron Headquarters.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -750,7 +804,7 @@
       {
         "id": "uniq_elder_pat_r_10",
         "text": "Back upright?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -765,14 +819,14 @@
       },
       {
         "id": "uniq_elder_grf_o_02",
-        "text": "Useful obedience is rare, losing {dead} is a waste.",
+        "text": "Useful obedience is rare, so losing {dead} is a waste.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_elder_grf_o_03",
-        "text": "Long memory keeps {dead} around after the dust settles...",
+        "text": "Long memory means I won't forget {dead} anytime soon...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -793,7 +847,7 @@
       },
       {
         "id": "uniq_elder_grf_o_06",
-        "text": "Rust in peace, {dead}.",
+        "text": "That's it for {dead}, then.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -816,7 +870,7 @@
       },
       {
         "id": "uniq_elder_grf_r_03",
-        "text": "Don't get sloppy next, losing {dead} cost enough.",
+        "text": "Don't get sloppy now, because losing {dead} cost enough.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -830,7 +884,7 @@
       },
       {
         "id": "uniq_elder_grf_r_05",
-        "text": "Take {dead}'s sabre so scavengers don't get it.",
+        "text": "Take {dead}'s gear so scavengers don't get it.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -853,7 +907,7 @@
           "factionRel": "neutral,hostile",
           "listenerRobot": false
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -879,7 +933,7 @@
       },
       {
         "id": "uniq_elder_crm_o_04",
-        "text": "{town}'s turrets shoot fast over {crime}...",
+        "text": "They open up with turrets in {town} for {crime}...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -890,7 +944,7 @@
       },
       {
         "id": "uniq_elder_crm_o_05",
-        "text": "Answer to my sabre for {crime}, rat!",
+        "text": "You'll answer for {crime} right now, rat!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -900,27 +954,29 @@
       },
       {
         "id": "uniq_elder_crm_o_06",
-        "text": "Drawing guards down on us for {crime}?",
+        "text": "Bringing guards down on us for {crime}?",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_elder_crm_o_07",
-        "text": "Alarms going up over {crime}...",
+        "text": "Guards are already shouting about {crime}...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_elder_crm_o_08",
-        "text": "Making a scene over {crime} wasn't bright.",
+        "text": "Getting caught for {crime} right here wasn't bright.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -932,12 +988,13 @@
     "character.elder.crime.reply": [
       {
         "id": "uniq_elder_crm_r_01",
-        "text": "Let {town}'s guards whine about {crime}, walk out calm.",
+        "text": "Let {town}'s guards whine about {crime} and just walk out calm.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -952,18 +1009,18 @@
       },
       {
         "id": "uniq_elder_crm_r_03",
-        "text": "Accuse the Elder of {crime} again, meat, and taste my sabre!",
+        "text": "Accuse the Elder of {crime} again, meat, and I'll cut you down!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile",
           "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth"
       },
       {
         "id": "uniq_elder_crm_r_04",
-        "text": "The Elder does not answer to inferiors over {crime}.",
+        "text": "The Elder does not answer to inferiors for {crime}.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -973,17 +1030,21 @@
         "text": "Keep walking toward the gate.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_elder_crm_r_06",
-        "text": "I answer to no town magistrate.",
+        "text": "I answer to no town guards.",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "inTown": true
+        }
       }
     ],
     "character.elder.combat.taunt": [
@@ -1024,7 +1085,7 @@
       },
       {
         "id": "uniq_elder_taunt_06",
-        "text": "{enemy} shattered on Iron Headquarters!",
+        "text": "{enemy} will break against Iron Headquarters!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1048,7 +1109,7 @@
       },
       {
         "id": "uniq_elder_taunt_09",
-        "text": "{enemy} squealed like panicked cattle!",
+        "text": "Listen to {enemy} squeal like cattle!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1062,7 +1123,7 @@
       },
       {
         "id": "uniq_elder_taunt_11",
-        "text": "Peel your hope right off!",
+        "text": "Kneel to iron, meat!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Truth"
@@ -1078,7 +1139,7 @@
     "character.elder.combat.ally_down": [
       {
         "id": "uniq_elder_ad_01",
-        "text": "{subject}'s down, get over there!",
+        "text": "Get over to {subject} before they get finished!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1092,7 +1153,7 @@
       },
       {
         "id": "uniq_elder_ad_03",
-        "text": "{subject} lost a limb, stop the bleeding!",
+        "text": "{subject} lost a limb, so stop the bleeding!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1163,7 +1224,7 @@
     "character.elder.intro.give": [
       {
         "id": "uniq_elder_int_g_01",
-        "text": "I am the Elder, try not to bore me, meat...",
+        "text": "I am the Elder, so try not to bore me, meat...",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -1191,13 +1252,13 @@
       {
         "id": "uniq_elder_int_g_04",
         "text": "You stand before the Elder.",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_elder_int_g_05",
-        "text": "Don't confuse Iron Headquarters with Savant's Sonorous freaks.",
+        "text": "I'm the Elder, and don't confuse Iron Headquarters with Savant's freaks.",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1230,15 +1291,15 @@
       },
       {
         "id": "uniq_elder_int_r_03",
-        "text": "Stay clear of Savant's crater down south...",
+        "text": "Stay clear of Savant's lunatics in Sonorous Dark...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_elder_int_r_04",
-        "text": "Put an iron mask on sometime, improves an organic face.",
-        "stance": "Reassuring",
+        "text": "Put an iron mask on sometime... does wonders for an organic face.",
+        "stance": "Bragging",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
@@ -1255,7 +1316,7 @@
       {
         "id": "uniq_elder_int_r_06",
         "text": "Walk carefully.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -1265,50 +1326,56 @@
         "id": "uniq_elder_any_01",
         "text": "Tell organics they're chosen and see how fast they march...",
         "stance": "Bragging",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_any_02",
         "text": "Did my masked idiots burn Iron Headquarters down yet?",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "stance": "Neutral",
+        "specificity": 2,
         "domain": "Survival",
         "when": {
           "listenerRobot": true,
           "inSettlement": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_any_03",
         "text": "Checking my chestplate latches.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_any_04",
-        "text": "Savant wears human pelts, Crab Raiders hug crabs, and they call me mad?",
+        "text": "Savant stitches peeled hides onto Skeletons and people still call me the mad one?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_any_05",
         "text": "Humans are fickle as flies.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_elder_any_06",
         "text": "... Idiots, every last one of them.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.elder.mask_strain.compliance": [
@@ -1324,7 +1391,7 @@
       },
       {
         "id": "uniq_elder_msc_02",
-        "text": "Playing along for now, don't push it.",
+        "text": "Playing along for now, so don't push it.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Loyalty",
@@ -1366,7 +1433,7 @@
       },
       {
         "id": "uniq_elder_msd_03",
-        "text": "Order me around again and meet my sabre!",
+        "text": "Order me around again and I'll cut you down!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1403,7 +1470,7 @@
         "id": "uniq_elder_snp_01",
         "text": "Forgot you weren't one of my masked idiots earlier.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "listenerRobot": true
@@ -1418,7 +1485,7 @@
       },
       {
         "id": "uniq_elder_snp_03",
-        "text": "Consider my earlier snarl retracted.",
+        "text": "Forget what I snapped earlier.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1427,23 +1494,25 @@
     "character.elder.stress": [
       {
         "id": "uniq_elder_str_01",
-        "text": "Let them break themselves on us...",
+        "text": "Takes more than a few dents to put the Elder down...",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_str_02",
-        "text": "Keep those lunatics off my plating.",
+        "text": "My plating's taken enough knocks for one day...",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_str_03",
@@ -1453,7 +1522,8 @@
         "domain": "Truth",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_str_04",
@@ -1463,7 +1533,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "character.elder.scar.active.starvation_scarred": [
@@ -1472,39 +1543,43 @@
         "text": "Organic followers turn useless when ration packs run dry...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_elder_sas_02",
         "text": "I don't need rations, obviously, though starving pawns stop marching.",
         "stance": "Wary",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "character.elder.scar.weathered.starvation_scarred": [
       {
         "id": "uniq_elder_sws_01",
-        "text": "Hungry cultists ask stupid questions, keep the supply bags full.",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "text": "Hungry cultists ask stupid questions, so keep the supply bags full.",
+        "stance": "Neutral",
+        "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "uniq_elder_sws_02",
         "text": "Keep the organics supplied and they stay obedient.",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "stance": "Neutral",
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "character.elder.scar.active.betrayal_hardened": [
@@ -1513,46 +1588,52 @@
         "text": "Turncoats slip off to Valamon when fights get ugly...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "uniq_elder_sab_02",
         "text": "Trust in this wasteland? Amusing...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       }
     ],
     "character.elder.scar.weathered.betrayal_hardened": [
       {
         "id": "uniq_elder_swb_01",
-        "text": "Most pawns betray you eventually, though you haven't.",
+        "text": "Most people betray you eventually, though you haven't.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_elder_swb_02",
-        "text": "Rare finding someone who doesn't stab backs.",
+        "text": "Rare finding someone who doesn't stab you in the back.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       }
     ],
     "character.elder.scar.active.battle_tested": [
       {
         "id": "uniq_elder_sat_01",
-        "text": "Dented plate and cracked tin masks... standard afternoon.",
+        "text": "Dented plate and cracked iron masks... standard afternoon.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_sat_02",
-        "text": "Check your bolts before the next pack shows up.",
+        "text": "Check your gear before the next pack shows up.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.elder.scar.weathered.battle_tested": [
@@ -1561,30 +1642,34 @@
         "text": "Years holding The Crags against Southern Hivers keeps a sabre sharp.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_elder_swt_02",
         "text": "Old alloy doesn't rattle easy.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.elder.scar.active.mercy_touched": [
       {
         "id": "uniq_elder_sam_01",
-        "text": "Spending a repair kit on me?",
-        "stance": "Reassuring",
+        "text": "Still don't get why you wasted a repair kit on me...",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_sam_02",
-        "text": "Sentimentality weakens discipline. Remember your station.",
-        "stance": "Reassuring",
+        "text": "Mercy makes people sloppy, so remember your place.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Friction"
       }
     ],
     "character.elder.scar.weathered.mercy_touched": [
@@ -1593,30 +1678,34 @@
         "text": "Keep fixing my plating and I might start liking you.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_elder_swm_02",
         "text": "Useful allies get kept in one piece.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.elder.scar.active.limb_lost": [
       {
         "id": "uniq_elder_sal_01",
-        "text": "Clean through the joint! Find me a replacement limb!",
-        "stance": "Bragging",
+        "text": "Still short a limb after that cut... we're finding a replacement soon.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_sal_02",
         "text": "Balance is off until we bolt fresh metal on...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.elder.scar.weathered.limb_lost": [
@@ -1625,14 +1714,16 @@
         "text": "New limb works better than the old one anyway.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_elder_swl_02",
-        "text": "Lose a part, bolt on another... try doing that with meat.",
+        "text": "Lose a part and bolt on another... try doing that with meat.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

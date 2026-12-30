@@ -16,7 +16,6 @@
     "Inquisitors",
     "Light",
     "Moll",
-    "Naevia",
     "Narko",
     "Nation",
     "Okran",
@@ -53,85 +52,95 @@
     "character.moll.tavern.open": [
       {
         "id": "uniq_moll_tav_o_01",
-        "text": "Drop two of Phoenix, Seta, and Valtena, and Blister Hill cracks.",
+        "text": "Once Seta and Valtena are out of the way, Blister Hill's wide open.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_02",
         "text": "Seta or Valtena, all Inquisitor rats look alike to me...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_03",
-        "text": "Hidden Forest shacks leak rain, still beats Blister Hill.",
+        "text": "The shacks in Hidden Forest leak, but it still beats Blister Hill.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_04",
-        "text": "Women walking {town} alone would give priests a fit.",
-        "stance": "Bragging",
+        "text": "Seeing women walking around {town} alone would give the priests a fit.",
+        "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_05",
-        "text": "A dry bench beats midnight Rebirth breakouts.",
+        "text": "A dry roof beats sneaking out of Rebirth in the dark.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_moll_tav_o_06",
-        "text": "Open dirt gets small crews killed, stick to low cuts.",
+        "text": "Open ground gets small squads killed, so stick to cover.",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_07",
-        "text": "Phoenix hung his fattest warrant on me, touchy guy...",
+        "text": "Phoenix put his biggest bounty on my head... touchy guy.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_08",
-        "text": "Half my sisters pray to Okran; I think it's all garbage.",
+        "text": "Half my sisters still pray to Okran, though I think it's all garbage.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_09",
         "text": "Wish the northern cannibals would learn to wear pants...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_10",
-        "text": "Spot white paladin armor out there, holler early.",
+        "text": "If you spot white paladin armor out there, yell early.",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_11",
@@ -141,28 +150,32 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_12",
-        "text": "Paladins hate night raids, hard to preach in the dark.",
+        "text": "Paladins hate night raids... hard to preach in the dark.",
         "stance": "Bragging",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_tav_o_13",
-        "text": "Dust hides us cleaner than trees.",
+        "text": "Dust hides us better than trees do.",
         "stance": "Reassuring",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_tav_o_14",
@@ -172,7 +185,8 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       }
     ],
     "character.moll.tavern.reply": [
@@ -192,40 +206,47 @@
       },
       {
         "id": "uniq_moll_tav_r_03",
-        "text": "Voices down in here, my bounty draws broke idiots.",
+        "text": "Keep your voice down in here before my bounty draws some broke idiot.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "Danger,RoadAndTown",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Gain"
       },
       {
         "id": "uniq_moll_tav_r_04",
-        "text": "Don't underestimate Seta or Valtena, fanatics with brains bite.",
+        "text": "Don't write off Seta or Valtena, because fanatics with brains are dangerous.",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "prevStance": "Grumbling"
+          "prevStance": "Grumbling",
+          "prevSubject": "Danger"
         }
       },
       {
         "id": "uniq_moll_tav_r_05",
-        "text": "Hit their supply carts and vanish.",
+        "text": "If we spot a paladin supply cart out here, we hit it and vanish.",
         "stance": "Neutral",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_tav_r_06",
         "text": "Ugh, cut me the corny bullshit.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevStance": "Bragging,Reassuring"
+        }
       },
       {
         "id": "uniq_moll_tav_r_07",
@@ -242,14 +263,15 @@
         "text": "Keep an eye down the trail for five minutes.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "ShelterRest,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_tav_r_09",
-        "text": "Save speeches for priests, quiet knives free captives.",
+        "text": "Save the speeches for the priests... loud mouths don't get anyone out of Rebirth.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
@@ -269,17 +291,19 @@
       },
       {
         "id": "uniq_moll_tav_r_11",
-        "text": "Check the street past that door?",
+        "text": "Mind checking the street outside that door?",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true,
+          "prevSubject": "Danger,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_tav_r_12",
-        "text": "Ugly war, sure, still beats kneeling...",
+        "text": "It's an ugly war, sure, but it still beats kneeling...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Survival",
@@ -291,90 +315,105 @@
     "character.moll.road.open": [
       {
         "id": "uniq_moll_rd_o_01",
-        "text": "Check {town}'s banners first, my face hangs on Holy Nation boards.",
+        "text": "Check {town}'s banners first, because my face is on every Holy Nation board.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_rd_o_02",
-        "text": "Nice entering {town} without Sentinels demanding a prayer book.",
+        "text": "Nice walking into {town} without a Sentinel demanding a prayer book.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_rd_o_03",
         "text": "Grab med kits and dried meat in {town} quick.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_moll_rd_o_04",
         "text": "Anyone staring at us in {town}, {listener}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_rd_o_05",
-        "text": "Outrun paladin plate or end up in Rebirth.",
-        "stance": "Reassuring",
+        "text": "Keep your pack light, because anyone too slow to outrun paladins ends up in Rebirth.",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_rd_o_06",
-        "text": "Broken rocks ahead, clumsy ground for heavy armor.",
+        "text": "Rough road getting here... glad we don't march around in heavy plate.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_rd_o_07",
-        "text": "Every woman reaching Hidden Forest walked worse miles than this...",
+        "text": "Every woman who makes it to Hidden Forest walked through worse than this...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_rd_o_08",
-        "text": "I've got first shift, rest your legs.",
+        "text": "Go rest your legs while I keep an eye out.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_moll_rd_o_09",
-        "text": "No high campfires after dark, paladins spot smoke miles off.",
+        "text": "Easier slipping in after dark without half the road staring at us.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_rd_o_10",
-        "text": "Count med kits and splints before unrolling sleeping bags.",
+        "text": "Check our med kits and splints before we settle in.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_moll_rd_o_11",
-        "text": "Ten miles with zero priests yelling... bliss.",
+        "text": "Ten miles with no priests yelling... bliss.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_rd_o_12",
         "text": "Stopping here?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.moll.road.reply": [
@@ -387,7 +426,7 @@
       },
       {
         "id": "uniq_moll_rd_r_02",
-        "text": "Checking the rocks ahead.",
+        "text": "I'll keep an eye on the road ahead.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -399,20 +438,23 @@
         "id": "uniq_moll_rd_r_03",
         "text": "Pack light so we outrun what we can't stab.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_moll_rd_r_04",
-        "text": "Decent dip to catch a breather.",
+        "text": "Decent enough spot to catch a breather.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_moll_rd_r_05",
-        "text": "Quit whining about sore calves.",
-        "stance": "Reassuring",
+        "text": "Quit whining and keep moving.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
@@ -433,84 +475,96 @@
         "text": "Phew... did a real number on {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_02",
         "text": "Bet {enemy} didn't expect runaways to swing back that hard.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_03",
         "text": "Patch up quick before {enemy} can bring backup.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_04",
         "text": "Everyone still breathing?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_05",
-        "text": "Strip med kits, bolts, and rations off {enemy}.",
+        "text": "Check {enemy} for med kits and rations.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_06",
-        "text": "Nice work on {enemy}, thanks to you and me... *snort*",
+        "text": "We really wrecked {enemy}... thanks to you, and me of course. *snort*",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_07",
-        "text": "Eyes on the road, fighting noise draws company!",
+        "text": "Keep your eyes open, because all that racket draws company.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_08",
-        "text": "One less pack of bullies like {enemy} around.",
+        "text": "One less bunch of bastards like {enemy} to deal with.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_09",
-        "text": "Make sure none of {enemy} crawl off to tattle.",
+        "text": "Make sure nobody from {enemy} crawls off to fetch help.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_10",
-        "text": "Fast hit, nobody dead.",
+        "text": "Quick enough fight, and we're still standing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_11",
         "text": "Wipe your swords and check the med kits.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_moll_ab_o_12",
         "text": "Still upright?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       }
     ],
     "character.moll.afterbattle.reply": [
@@ -523,7 +577,7 @@
       },
       {
         "id": "uniq_moll_ab_r_02",
-        "text": "Just a scratch, Hidden Forest medics stitched worse.",
+        "text": "Just a scratch, and our medics in Hidden Forest have stitched up worse.",
         "stance": "Neutral",
         "when": {
           "wounded": true
@@ -533,7 +587,7 @@
       },
       {
         "id": "uniq_moll_ab_r_03",
-        "text": "Covering the trail while you strip {enemy}.",
+        "text": "I'll watch the road while you loot {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -577,7 +631,7 @@
       },
       {
         "id": "uniq_moll_ab_r_08",
-        "text": "Grim work, yeah, at least our side's whole...",
+        "text": "Messy work, yeah, but at least we're still kicking...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Survival",
@@ -603,21 +657,21 @@
       },
       {
         "id": "uniq_moll_pat_o_03",
-        "text": "Steady hands, you'd fit our village clinic.",
+        "text": "Steady hands... you'd do alright patching people up back in Flotsam Village.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_pat_o_04",
-        "text": "Snug on the bandage, don't lock my wrist.",
+        "text": "Wrap it snug, but don't lock my wrist.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_pat_o_05",
-        "text": "Check the treeline while tying this.",
+        "text": "Keep an eye out while you wrap that.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -631,14 +685,14 @@
       },
       {
         "id": "uniq_moll_pat_o_07",
-        "text": "Any scar beats Rebirth shackles.",
+        "text": "I'll take a few scars over Rebirth shackles any day.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_pat_o_08",
-        "text": "Easy on the med kits, supplies run thin...",
+        "text": "Easy on the med kits, because we don't have many left...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -661,7 +715,7 @@
     "character.moll.patching.reply": [
       {
         "id": "uniq_moll_pat_r_01",
-        "text": "Hold still, I've patched worse out of Rebirth.",
+        "text": "Hold still... I've patched up worse straight out of Rebirth.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -671,7 +725,7 @@
       },
       {
         "id": "uniq_moll_pat_r_02",
-        "text": "Fixing your plating, funny how Skeletons scare Phoenix.",
+        "text": "Fixing your plating... still cracks me up how much Skeletons terrify Phoenix.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -681,7 +735,7 @@
       },
       {
         "id": "uniq_moll_pat_r_03",
-        "text": "Stay awake, pressing that cut hard!",
+        "text": "Stay with me, because I have to press down hard on this.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -701,7 +755,7 @@
       },
       {
         "id": "uniq_moll_pat_r_05",
-        "text": "Breathe slow, you're fine.",
+        "text": "Just breathe slow... you'll be fine.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -738,7 +792,7 @@
       },
       {
         "id": "uniq_moll_pat_r_09",
-        "text": "Give yourself a breath before standing.",
+        "text": "Catch your breath before you get up.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -757,21 +811,21 @@
     "character.moll.grief.open": [
       {
         "id": "uniq_moll_grf_o_01",
-        "text": "Lost Naevia to Phoenix's war, now {dead} too...",
+        "text": "Lost too many good people already, and now {dead}'s gone too...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_grf_o_02",
-        "text": "{dead} fought so people wouldn't live on their knees.",
+        "text": "{dead} actually had my back out here... hard to find people like that.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_grf_o_03",
-        "text": "Out of dry jokes... feels wrong without {dead}.",
+        "text": "Not much left to say... feels wrong walking on without {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -785,14 +839,14 @@
       },
       {
         "id": "uniq_moll_grf_o_05",
-        "text": "Next paladin post we burn is for {dead}.",
+        "text": "Next paladin patrol we hit is for {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_moll_grf_o_06",
-        "text": "No chains where you're going, {dead}.",
+        "text": "At least {dead} went out free.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -801,21 +855,21 @@
     "character.moll.grief.reply": [
       {
         "id": "uniq_moll_grf_r_01",
-        "text": "Losing people like {dead} never dulls...",
+        "text": "Losing people like {dead} never gets any easier...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_grf_r_02",
-        "text": "Don't get killed out of anger, live for {dead}.",
+        "text": "Don't do anything stupid out of anger, because getting yourself killed won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_grf_r_03",
-        "text": "Stick close, can't lose you after {dead}.",
+        "text": "Just stick close, because I don't want to lose you too after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -845,22 +899,24 @@
     "character.moll.crime.open": [
       {
         "id": "uniq_moll_crm_o_01",
-        "text": "Popping cage locks? Best crime going, mind the crossbows!",
+        "text": "Popping cage locks? Best crime going, so just don't get caught.",
         "stance": "Bragging",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_moll_crm_o_02",
-        "text": "Clean jailbreak, get their shackles off and run.",
+        "text": "Clean breakout... now get moving before anyone notices.",
         "stance": "Reassuring",
         "when": {
-          "crime": "Jailbreak"
+          "crime": "Jailbreak",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -886,7 +942,7 @@
       },
       {
         "id": "uniq_moll_crm_o_05",
-        "text": "Don't drag my crew into {crime}.",
+        "text": "Keep my crew out of it if you get pinched for {crime}.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -896,28 +952,30 @@
       },
       {
         "id": "uniq_moll_crm_o_06",
-        "text": "Robbing poor market stalls makes us bandits.",
+        "text": "Robbing broke market stalls just makes us look like bandits.",
         "stance": "Grumbling",
         "when": {
           "crime": "Stealing",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
+        },
+        "specificity": 3,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_moll_crm_o_07",
+        "text": "Guards are yelling about {crime}, so it's time to vanish.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied",
+          "inTown": true
         },
         "specificity": 2,
         "domain": "Survival"
       },
       {
-        "id": "uniq_moll_crm_o_07",
-        "text": "Guards yelling about {crime}, time to vanish.",
-        "stance": "Wary",
-        "when": {
-          "factionRel": "allied"
-        },
-        "specificity": 1,
-        "domain": "Survival"
-      },
-      {
         "id": "uniq_moll_crm_o_08",
-        "text": "Seriously getting us pinched for {crime}?",
+        "text": "Are you seriously getting us pinched for {crime}?",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -929,17 +987,18 @@
     "character.moll.crime.reply": [
       {
         "id": "uniq_moll_crm_r_01",
-        "text": "Back alleys quick, {town}'s guards won't pin {crime} on me.",
+        "text": "Into the back alleys quick, because {town}'s guards aren't pinning {crime} on me.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_crm_r_02",
-        "text": "Hush about {crime}, act normal and walk.",
+        "text": "Shut up about {crime} and just act normal.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -959,33 +1018,41 @@
       },
       {
         "id": "uniq_moll_crm_r_04",
-        "text": "Flotsam doesn't bow to corrupt town guards over {crime}...",
-        "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Flotsam doesn't take lectures from crooked town guards over {crime}.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_moll_crm_r_05",
         "text": "Slip out the side gate.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_crm_r_06",
-        "text": "Ditch the guards first, lecture me later.",
+        "text": "Let's ditch the guards first, and you can lecture me later.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       }
     ],
     "character.moll.combat.taunt": [
       {
         "id": "uniq_moll_taunt_01",
-        "text": "Flotsam sends its regards!",
+        "text": "Courtesy of Flotsam!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -999,7 +1066,7 @@
       },
       {
         "id": "uniq_moll_taunt_03",
-        "text": "{enemy} telegraphed that a mile off!",
+        "text": "Thought {enemy} could actually fight!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1013,14 +1080,14 @@
       },
       {
         "id": "uniq_moll_taunt_05",
-        "text": "Too slow in that heavy plate!",
+        "text": "Way too slow, idiot!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_taunt_06",
-        "text": "{enemy} bled just like paladins!",
+        "text": "Thought {enemy} hit harder than that!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1071,7 +1138,7 @@
     "character.moll.combat.ally_down": [
       {
         "id": "uniq_moll_ad_01",
-        "text": "{subject}'s down! Keep 'em off {subject}!",
+        "text": "{subject}'s down! Keep 'em back!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1085,7 +1152,7 @@
       },
       {
         "id": "uniq_moll_ad_03",
-        "text": "{subject} lost a limb! Tie {subject} off fast!",
+        "text": "{subject} lost a limb! Stop the bleeding fast!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1096,7 +1163,7 @@
       },
       {
         "id": "uniq_moll_ad_04",
-        "text": "{subject} dropped! Cover {subject} for a repair kit!",
+        "text": "{subject}'s down! Someone get a repair kit over there!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1130,14 +1197,14 @@
       },
       {
         "id": "uniq_moll_ad_08",
-        "text": "Drag {subject} behind cover!",
+        "text": "Pull {subject} back out of the fight!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_moll_ad_09",
-        "text": "Press {subject}'s bleeding shut!",
+        "text": "Stop {subject}'s bleeding before it's too late!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1163,8 +1230,8 @@
       },
       {
         "id": "uniq_moll_int_g_02",
-        "text": "I'm Moll, Hidden Forest.",
-        "stance": "Bragging",
+        "text": "I'm Moll, out of Hidden Forest.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1177,14 +1244,14 @@
       },
       {
         "id": "uniq_moll_int_g_04",
-        "text": "Moll. Take my note if you're fighting paladins north.",
+        "text": "Moll. If you're heading south to fight paladins, we can talk.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_moll_int_g_05",
-        "text": "Call me Moll, zero patience for priests.",
+        "text": "I'm Moll, and I've got zero patience for priests.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1200,7 +1267,7 @@
     "character.moll.intro.reply": [
       {
         "id": "uniq_moll_int_r_01",
-        "text": "Steer clear of Seta and Valtena's patrols.",
+        "text": "Got it... just steer clear of Seta and Valtena's patrols.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -1214,14 +1281,14 @@
       },
       {
         "id": "uniq_moll_int_r_03",
-        "text": "Drop the Inquisitors before charging Blister Hill.",
+        "text": "Alright, I'm Moll... if you ever go after Blister Hill, drop the Inquisitors first.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_moll_int_r_04",
-        "text": "Hidden Forest shelters anyone fleeing Rebirth.",
+        "text": "I'm Moll... if you're running from Rebirth, Hidden Forest's got room.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1235,7 +1302,7 @@
       },
       {
         "id": "uniq_moll_int_r_06",
-        "text": "See you around.",
+        "text": "Alright, I'm Moll.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1244,51 +1311,57 @@
     "character.moll.any": [
       {
         "id": "uniq_moll_any_01",
-        "text": "Crack Stack and Okran's Shield, and Phoenix panics.",
+        "text": "Take out Stack and Okran's Shield, and Phoenix starts panicking.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_any_02",
         "text": "Cannibals north, paladins south... lovely spot.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_any_03",
         "text": "Phoenix curses me every Prayer Day and still misses us.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_any_04",
         "text": "White paladin chestplates shine a mile off.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_moll_any_05",
-        "text": "Someday women walk Okran's Pride unbothered...",
+        "text": "One day women'll walk right through Okran's Pride without getting bothered...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_moll_any_06",
-        "text": "Hit quick, skip the speeches.",
+        "text": "Hit fast and skip the big speeches.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.moll.mask_strain.compliance": [
       {
         "id": "uniq_moll_msc_01",
-        "text": "Fine, though barking sounds awfully Blister Hill...",
+        "text": "Fine, though barking orders like that sounds a lot like Blister Hill...",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1298,7 +1371,7 @@
       },
       {
         "id": "uniq_moll_msc_02",
-        "text": "Ease off, my crew runs on trust.",
+        "text": "Ease off, because nobody in Flotsam takes orders by getting yelled at.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1310,7 +1383,7 @@
     "character.moll.mask_strain.defiance": [
       {
         "id": "uniq_moll_msd_01",
-        "text": "I didn't build Flotsam to take orders from bullies!",
+        "text": "I didn't build Flotsam just to take orders from another loudmouth!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1355,7 +1428,7 @@
       },
       {
         "id": "uniq_moll_snp_02",
-        "text": "My bad barking back there... we good?",
+        "text": "Sorry for barking at you back there... we good?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1364,13 +1437,14 @@
     "character.moll.stress": [
       {
         "id": "uniq_moll_str_01",
-        "text": "Outnumbered in bad country, standard Flotsam shift...",
+        "text": "Running on fumes out here... just another stretch for Flotsam.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_moll_str_02",
@@ -1380,7 +1454,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

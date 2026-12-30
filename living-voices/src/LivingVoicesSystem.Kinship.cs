@@ -722,6 +722,14 @@ public sealed partial class LivingVoicesSystem
             }
         }
 
+        bool listenerIsHuman = listenerCold is not null
+            ? !baseCtx.ListenerIsRobot && !SquadRegistry.IsAnimal(listenerCold) && string.Equals(ResolveSpeciesOf(listenerCold).GroupId, "human", StringComparison.OrdinalIgnoreCase)
+            : !baseCtx.ListenerIsRobot;
+        bool listenerHasProsthetic = !baseCtx.ListenerIsRobot && HasReplacedLimb(listenerCold);
+        bool listenerIsFemale = listenerCold is not null
+            ? listenerCold.Appearance?.Female == true
+            : baseCtx.ListenerIsFemale;
+
         return baseCtx with
         {
             SpeakerIsLeader = spkIsLeader,
@@ -737,6 +745,9 @@ public sealed partial class LivingVoicesSystem
             RememberedKinIsFemale = rememberedKinFemale,
             LookupFemaleByName = IsKnownFemaleName,
             ListenerSex = listenerSex,
+            ListenerIsFemale = listenerIsFemale,
+            ListenerIsHuman = listenerIsHuman,
+            ListenerHasProsthetic = listenerHasProsthetic,
         };
     }
 

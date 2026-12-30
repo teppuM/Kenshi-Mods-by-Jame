@@ -52,21 +52,24 @@
         "text": "Okran's eye never blinks along the southern border.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_02",
         "text": "Scripture warns plainly where earthly greed leads weak men.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_03",
         "text": "Stack stands between horned Shek beasts and Okran's Pride.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_04",
@@ -76,41 +79,60 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_05",
-        "text": "Drink plain water indoors and recite your prayers.",
+        "text": "Drink plain water here and recite your prayers.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 5,
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_06",
         "text": "Beyond blessed farmland, Narko's shadow tests every brother.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 5,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_07",
         "text": "Heathen coin cannot buy an Inquisitor of Okran.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_08",
         "text": "Do you carry your copy of the Holy Flame?",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 4,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_09",
@@ -120,17 +142,19 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_10",
         "text": "Horned beasts south of Stack mistake restraint for weakness...",
-        "stance": "Accusing",
+        "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_11",
@@ -140,38 +164,47 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_12",
-        "text": "Night belongs to Narko's brood, double the paladin sentries.",
+        "text": "Night belongs to Narko's brood, so double the sentries.",
         "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_13",
-        "text": "Border dust tests endurance, walk through it.",
+        "text": "Border dust tests endurance, so walk through it.",
         "stance": "Neutral",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_o_14",
         "text": "Your conduct remains upright in the Light, {listener}.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "NotLow"
+          "warmth": "NotLow",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 5,
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.high_inquisitor_seta.tavern.reply": [
@@ -184,7 +217,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_02",
-        "text": "Curb your pride, Okran alone grants victory.",
+        "text": "Curb your pride, for Okran alone grants victory.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Honor",
@@ -194,7 +227,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_03",
-        "text": "Are these drunks observing proper conduct indoors?",
+        "text": "Keep proper order under this roof.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -214,29 +247,37 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_05",
-        "text": "Scan that scrub, horned raiders skulk low...",
+        "text": "Watch that scrub; horned raiders skulk low...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_06",
-        "text": "Coin rots; service to Phoenix endures.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Wealth fades, while service to the Phoenix endures.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_07",
-        "text": "Your faith stands tested.",
+        "text": "Your faith has stood firm.",
         "stance": "Reassuring",
         "when": {
-          "respect": "High"
+          "respect": "High",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 5,
         "domain": "Survival"
       },
       {
@@ -251,7 +292,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_tav_r_09",
-        "text": "Strict order across unblessed dirt...",
+        "text": "Keep strict order across this unblessed ground...",
         "stance": "Wary",
         "when": {
           "inSettlement": false
@@ -282,7 +323,7 @@
       {
         "id": "uniq_high_inquisitor_seta_tav_r_12",
         "text": "In Okran's name.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       }
@@ -293,93 +334,111 @@
         "text": "Do {town}'s gates keep proper order?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_02",
-        "text": "Buy plain rations in {town}, shun trinkets.",
+        "text": "Buy plain rations in {town} and shun trinkets.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_03",
-        "text": "Stay alert in {town}, {listener}, Flotsam spies hide everywhere...",
+        "text": "Stay alert in {town}, {listener}, for Flotsam spies hide everywhere...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_04",
         "text": "Okran's light guided us to {town}.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "subject": "RoadAndTown",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_05",
         "text": "Hard marches build Stack's discipline.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_06",
         "text": "Sentries posted before packs come off?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_07",
-        "text": "Western borderlands crawl with darkened beasts...",
+        "text": "The western borderlands crawl with darkened beasts...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_08",
         "text": "I take first sentry shift.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_09",
-        "text": "Darkness falls... light the prayer fire.",
+        "text": "Darkness falls... light the fire before Narko's creatures stir.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_10",
         "text": "Armor straps checked?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_11",
         "text": "Another league secured.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_o_12",
         "text": "We halt here?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       }
     ],
     "character.high_inquisitor_seta.road.reply": [
       {
         "id": "uniq_high_inquisitor_seta_rd_r_01",
-        "text": "Leading the column.",
+        "text": "I will lead the column.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -396,7 +455,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_rd_r_03",
-        "text": "Bear the pack without complaint, hardship purifies.",
+        "text": "Bear the pack without complaint, for hardship purifies.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -422,94 +481,136 @@
         "id": "uniq_high_inquisitor_seta_rd_r_06",
         "text": "Okran guides us.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       }
     ],
     "character.high_inquisitor_seta.afterbattle.open": [
       {
         "id": "uniq_high_inquisitor_seta_ab_o_01",
-        "text": "Retribution served, {enemy} fell before Okran's sword.",
+        "text": "Retribution is served; {enemy} fell before Okran's sword.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_02",
         "text": "Agents of Narko... {enemy} met swift purification.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_03",
-        "text": "Check our faithful men at once, leave nobody bleeding.",
+        "text": "Check our faithful men at once and leave nobody bleeding.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_04",
         "text": "We broke {enemy} for holy order, never for coin.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_05",
-        "text": "Survivors among {enemy} belong laboring in Rebirth.",
+        "text": "Any survivors among {enemy} belong in Rebirth.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_06",
         "text": "Steadfast work against {enemy}, {listener}.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_07",
-        "text": "Stay alert, surviving heretics from {enemy} strike dirty...",
+        "text": "Stay alert, for surviving heretics from {enemy} strike from behind...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_08",
         "text": "Stack holds the Shek frontier through resolve like that.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_09",
-        "text": "Take needful med kits off {enemy}, spurn greedy looting.",
+        "text": "Take only med kits from {enemy} and spurn greedy looting.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_10",
-        "text": "Wipe foul blood off your Paladin's Cross before sheathing.",
+        "text": "Wipe that foul blood off your weapon before we march.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_11",
         "text": "Holy Lord Phoenix's southern border stands firmer.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_o_12",
-        "text": "Offer brief thanks to Okran, then move.",
+        "text": "Offer brief thanks to Okran and move on.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       }
     ],
     "character.high_inquisitor_seta.afterbattle.reply": [
@@ -535,7 +636,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_r_03",
-        "text": "Standing sentry until paladins clear {enemy} off the field.",
+        "text": "Keep watch until we clear the field of {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -547,8 +648,14 @@
         "id": "uniq_high_inquisitor_seta_ab_r_04",
         "text": "Unyielding courage out there.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_ab_r_05",
@@ -582,24 +689,30 @@
     "character.high_inquisitor_seta.patching.open": [
       {
         "id": "uniq_high_inquisitor_seta_pat_o_01",
-        "text": "Bind it tightly, an Inquisitor does not flinch.",
+        "text": "Bind it tightly, for an Inquisitor does not flinch.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_02",
-        "text": "Plain bandages suffice, soft remedies dull the spirit.",
+        "text": "Plain bandages suffice, for soft remedies dull the spirit.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_03",
-        "text": "Thank you, dutiful care honors Okran.",
+        "text": "Thank you; dutiful care honors Okran.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_04",
@@ -610,7 +723,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_05",
-        "text": "Keep paladins facing the scrub while my armor's off, {listener}.",
+        "text": "Keep watch while my armor is off, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -619,8 +732,14 @@
         "id": "uniq_high_inquisitor_seta_pat_o_06",
         "text": "Tend wounded brothers next once this bleeding stops.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_07",
@@ -631,7 +750,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_o_08",
-        "text": "Waste zero med kits.",
+        "text": "Waste no med kits.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
@@ -654,12 +773,15 @@
     "character.high_inquisitor_seta.patching.reply": [
       {
         "id": "uniq_high_inquisitor_seta_pat_r_01",
-        "text": "Hold still, preserving faithful soldiers is duty.",
+        "text": "Hold still, for preserving faithful soldiers is my duty.",
         "stance": "Reassuring",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 4,
         "domain": "Honor"
       },
       {
@@ -674,7 +796,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_r_03",
-        "text": "Endure the sting with prayer, binding that cut!",
+        "text": "Endure the sting while I bind that cut.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -684,7 +806,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_pat_r_04",
-        "text": "Clamping that dark metal plating only till this fight ends...",
+        "text": "I am clamping this cursed plating only until our march ends...",
         "stance": "Grumbling",
         "when": {
           "listenerRobot": true
@@ -697,9 +819,12 @@
         "text": "Breathe steady in the Light.",
         "stance": "Reassuring",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 4,
         "domain": "Survival"
       },
       {
@@ -717,9 +842,12 @@
         "text": "No faithful soldier bleeds out under my command.",
         "stance": "Reassuring",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 4,
         "domain": "Honor"
       },
       {
@@ -737,9 +865,12 @@
         "text": "Steady your breath in prayer before standing.",
         "stance": "Reassuring",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 4,
         "domain": "Survival"
       },
       {
@@ -747,9 +878,12 @@
         "text": "Fit for holy service again?",
         "stance": "Reassuring",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
         },
-        "specificity": 1,
+        "specificity": 4,
         "domain": "Survival"
       }
     ],
@@ -777,7 +911,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_grf_o_04",
-        "text": "Hard trial losing {dead} along darkened borders...",
+        "text": "It is a hard trial losing {dead} on these darkened borders...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -786,8 +920,14 @@
         "id": "uniq_high_inquisitor_seta_grf_o_05",
         "text": "Until rebirth in the Light, we carry {dead}'s duty.",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 4,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_grf_o_06",
@@ -800,7 +940,7 @@
     "character.high_inquisitor_seta.grief.reply": [
       {
         "id": "uniq_high_inquisitor_seta_grf_r_01",
-        "text": "{dead} finished earthly duty cleanly, mourn with restraint.",
+        "text": "{dead} finished earthly duty cleanly, so mourn with restraint.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -814,10 +954,16 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_grf_r_03",
-        "text": "Stay close beside me, none else falls after {dead}.",
+        "text": "Stay close beside me so no one else falls after {dead}.",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 4,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_grf_r_04",
@@ -831,7 +977,7 @@
         "text": "Commit {dead} with proper scripture rites.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor"
       },
       {
         "id": "uniq_high_inquisitor_seta_grf_r_06",
@@ -875,7 +1021,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_o_04",
-        "text": "Drawing {town}'s guards over {crime} disgraces us.",
+        "text": "Bringing {town}'s guards down on us for {crime} disgraces us.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -886,7 +1032,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_o_05",
-        "text": "Halt, heretic! Seta passes sentence for {crime}!",
+        "text": "Halt, heretic! You will answer for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -906,17 +1052,18 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_o_07",
-        "text": "Horns sounding over {crime}, restore order.",
+        "text": "Guards are raising the alarm for {crime}; restore order.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_o_08",
-        "text": "Lawlessness over {crime} is Narko's snare...",
+        "text": "Stooping to {crime} is Narko's snare...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -928,17 +1075,18 @@
     "character.high_inquisitor_seta.crime.reply": [
       {
         "id": "uniq_high_inquisitor_seta_crm_r_01",
-        "text": "Withdraw from {town} in order before {crime} sparks bloodshed.",
+        "text": "Leave {town} in good order before they arrest us for {crime}.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_r_02",
-        "text": "Silence your protest over {crime}, Inquisition mandate outranks clerks.",
+        "text": "Stop lecturing me about {crime}, for the Inquisition outranks their petty laws.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -948,7 +1096,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_crm_r_03",
-        "text": "Stand aside! None question a High Inquisitor over {crime}!",
+        "text": "Stand aside! No one charges a High Inquisitor with {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -968,9 +1116,10 @@
         "text": "Walk calmly past the gatehouse.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -1001,7 +1150,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_taunt_03",
-        "text": "{enemy} stood condemned before High Inquisitor Seta!",
+        "text": "{enemy} will answer before the Inquisition!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1022,7 +1171,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_taunt_06",
-        "text": "{enemy} brought heresy against holy iron!",
+        "text": "{enemy} will burn for this heresy!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1036,7 +1185,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_taunt_08",
-        "text": "Not one step of holy soil yields!",
+        "text": "Not one step back on holy ground!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1073,7 +1222,7 @@
     "character.high_inquisitor_seta.combat.ally_down": [
       {
         "id": "uniq_high_inquisitor_seta_ad_01",
-        "text": "{subject} fell! Paladins, shield {subject}!",
+        "text": "Cover {subject}! Do not let them through!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1087,7 +1236,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_ad_03",
-        "text": "{subject} lost a limb! Staunch {subject}'s blood!",
+        "text": "{subject} lost a limb! Stop the bleeding at once!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1108,15 +1257,21 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_ad_05",
-        "text": "Leave no faithful soldier! Guard {subject}!",
+        "text": "Leave no faithful soldier behind! Guard {subject}!",
         "stance": "Accusing",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 4,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_ad_06",
         "text": "Med kits to {subject} at once!",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
@@ -1132,7 +1287,7 @@
       },
       {
         "id": "uniq_high_inquisitor_seta_ad_08",
-        "text": "Pull {subject} behind the paladins!",
+        "text": "Pull {subject} clear of the fighting!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1151,8 +1306,14 @@
         "id": "uniq_high_inquisitor_seta_ad_10",
         "text": "Endure in the Light, {subject}!",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 4,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       }
     ],
     "character.high_inquisitor_seta.intro.give": [
@@ -1167,15 +1328,27 @@
         "id": "uniq_high_inquisitor_seta_int_g_02",
         "text": "High Inquisitor Seta. Carry the Holy Flame and walk clean.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_g_03",
         "text": "Seta of the Inquisition. State your faith plainly.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_g_04",
@@ -1195,8 +1368,14 @@
         "id": "uniq_high_inquisitor_seta_int_g_06",
         "text": "Inquisitor Seta. Do you walk in Okran's light?",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       }
     ],
     "character.high_inquisitor_seta.intro.reply": [
@@ -1204,36 +1383,66 @@
         "id": "uniq_high_inquisitor_seta_int_r_01",
         "text": "Walk within the Light and spurn greed.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_r_02",
-        "text": "Respectful bearing noted.",
+        "text": "Your bearing is orderly enough.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_r_03",
         "text": "Keep your Holy Flame on your person always.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 4,
+        "domain": "Gain",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_r_04",
         "text": "Report any Flotsam apostates or Shek scouts to Stack.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 4,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_r_05",
-        "text": "Okran's light watch your steps.",
+        "text": "May Okran's light guide your steps.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       },
       {
         "id": "uniq_high_inquisitor_seta_int_r_06",
@@ -1246,45 +1455,51 @@
     "character.high_inquisitor_seta.any": [
       {
         "id": "uniq_high_inquisitor_seta_any_01",
-        "text": "Horned beasts south, apostates north... vigilance never sleeps.",
+        "text": "Horned beasts press from the south while Flotsam apostates skulk north...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_any_02",
         "text": "Coin corrupts; prayer and iron purify.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_any_03",
         "text": "Stack holds the gate so Okran's Pride harvests safely.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_any_04",
-        "text": "Watching the plains for Narko's agents...",
+        "text": "Keep your eyes open for Narko's agents...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_any_05",
-        "text": "Holy Lord Phoenix decrees; my sword executes.",
+        "text": "Holy Lord Phoenix gives the decree, and I carry it out.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_high_inquisitor_seta_any_06",
-        "text": "Scripture, discipline, purity.",
+        "text": "Keep to scripture and discipline; little else matters.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.high_inquisitor_seta.mask_strain.compliance": [
@@ -1350,39 +1565,47 @@
     "character.high_inquisitor_seta.memory.snapped_at_ally": [
       {
         "id": "uniq_high_inquisitor_seta_snp_01",
-        "text": "My rebuke came down overly harsh earlier.",
+        "text": "My rebuke was too harsh earlier.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_high_inquisitor_seta_snp_02",
-        "text": "Your conduct stood clean earlier. Walk steady.",
+        "text": "Your conduct was clean earlier. Keep to it.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 4,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        }
       }
     ],
     "character.high_inquisitor_seta.stress": [
       {
         "id": "uniq_high_inquisitor_seta_str_01",
-        "text": "Darkness presses close to test our faith...",
-        "stance": "Accusing",
+        "text": "Darkness presses close to test the faithful...",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_high_inquisitor_seta_str_02",
-        "text": "Put away fear, Okran's sword does not waver.",
+        "text": "Put away fear, for Okran's sword does not waver.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

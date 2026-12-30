@@ -5,14 +5,12 @@
     "Anti-Slaver",
     "Bark",
     "Empire",
-    "Guild",
     "I",
     "Kana",
     "Lady",
     "Noble",
     "North",
     "Port",
-    "Samurai",
     "Sho-Battai",
     "Slave",
     "Tinfist",
@@ -40,85 +38,97 @@
         "text": "Thank goodness for this mask... the unbathed smell dreadful up close.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_02",
         "text": "Bark and Sho-Battai would crumble without Port North's quarries.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_03",
-        "text": "Cloudy cup... wipe it twice.",
+        "text": "Dust on everything in here... doesn't anyone sweep?",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_lady_kana_tav_o_04",
-        "text": "Sluggish workers in {town}, five lashes cures laziness.",
+        "text": "Look how sluggish the workers in {town} are... a few lashes would fix that.",
         "stance": "Accusing",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_05",
-        "text": "Silk wasn't meant for weeds...",
+        "text": "Silk wasn't meant for trudging through the dirt...",
         "stance": "Grumbling",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_06",
-        "text": "Free board in my cages, what more could peasants want?",
+        "text": "Free board and shelter in my cages... what more could peasants ask for?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_07",
         "text": "Such slappable faces out here...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_08",
-        "text": "Keep guards between my table and the unwashed crowd, {listener}.",
+        "text": "Keep the unwashed back from me in here, {listener}.",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "indoors": true
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_09",
-        "text": "Without Slave Trader order, the northern coast starves.",
+        "text": "Without the Slave Traders, the northern coast would starve.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_10",
-        "text": "Sand scratches my mask lenses horribly... stand upwind.",
+        "text": "Sand gets right under this mask... dreadful weather.",
         "stance": "Grumbling",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_11",
@@ -128,7 +138,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_12",
@@ -139,14 +150,16 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_lady_kana_tav_o_13",
-        "text": "Tariff fines buy lovely perfume while keeping commoners polite.",
+        "text": "A few steep fines buy lovely perfume and keep the commoners polite.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_tav_o_14",
@@ -156,7 +169,8 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.lady_kana.tavern.reply": [
@@ -164,12 +178,16 @@
         "id": "uniq_lady_kana_tav_r_01",
         "text": "Finally, someone with a trace of breeding.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "warmth": "NotLow",
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "uniq_lady_kana_tav_r_02",
-        "text": "Contradicting a Guild Lady? Bold.",
+        "text": "Talking back to Lady Kana? How bold.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Gain",
@@ -179,7 +197,7 @@
       },
       {
         "id": "uniq_lady_kana_tav_r_03",
-        "text": "Keep that smelly crowd three tables back...",
+        "text": "Honestly, do we have to stand around in this stale air?",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -189,7 +207,7 @@
       },
       {
         "id": "uniq_lady_kana_tav_r_04",
-        "text": "Merchandise digs the pits, nobility governs. Simple.",
+        "text": "Slaves work the pits while nobility governs... it really is that simple.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Autonomy",
@@ -199,43 +217,51 @@
       },
       {
         "id": "uniq_lady_kana_tav_r_05",
-        "text": "Check those bushes before I step any closer.",
+        "text": "Check ahead before I step any further out here.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevStance": "Wary"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_tav_r_06",
-        "text": "Tinfist's brutes would starve half the Empire without my farms.",
+        "text": "Tinfist's idiots would starve half the Empire without Port North.",
         "stance": "Accusing",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "RoadAndTown,Supplies"
+        }
       },
       {
         "id": "uniq_lady_kana_tav_r_07",
-        "text": "Acceptable, long as my silk stays clean.",
+        "text": "Acceptable, as long as my silk stays clean.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_tav_r_08",
-        "text": "Watch for lockpicks... unruly stock loves prying cages.",
+        "text": "Keep your eyes open... runaway slaves turn vicious when cornered.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevSubject": "Danger"
+        }
       },
       {
         "id": "uniq_lady_kana_tav_r_09",
-        "text": "Hooded guards earn their rations keeping dust off my hem.",
+        "text": "My guards earn their keep by carrying the heavy packs, not me.",
         "stance": "Neutral",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Supplies,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -247,7 +273,7 @@
       },
       {
         "id": "uniq_lady_kana_tav_r_11",
-        "text": "Stay close around your Lady...",
+        "text": "Stay close to me, then...",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -257,7 +283,7 @@
       },
       {
         "id": "uniq_lady_kana_tav_r_12",
-        "text": "Quit muttering and watch my hem.",
+        "text": "Stop whining... you sound like one of the slaves.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
@@ -271,57 +297,77 @@
         "id": "uniq_lady_kana_rd_o_01",
         "text": "Announce Lady Kana at {town}'s gate so the rabble step back.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_lady_kana_rd_o_02",
         "text": "Half the stone holding {town} up came out of my pits.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_03",
         "text": "Check {town}'s alleys, {listener}... Anti-Slaver thugs hate refinement.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_lady_kana_rd_o_04",
         "text": "Does {town} have a single bathhouse fit for nobility?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_05",
-        "text": "Port North's manor was ten times cleaner than this trail...",
+        "text": "My quarters at Port North were ten times cleaner than this trail...",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_lady_kana_rd_o_06",
         "text": "Thank goodness for this mask.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_07",
-        "text": "Passed-out drifters fetch nice cats...",
+        "text": "Passed-out drifters always fetch a tidy sum...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_08",
         "text": "Are the guards watching?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_lady_kana_rd_o_09",
@@ -331,28 +377,32 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_10",
         "text": "Is our drinking water clean?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_lady_kana_rd_o_11",
         "text": "Trade runs on collars.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_rd_o_12",
-        "text": "Brush this sand off.",
+        "text": "Brush this dust off me.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.lady_kana.road.reply": [
@@ -365,7 +415,7 @@
       },
       {
         "id": "uniq_lady_kana_rd_r_02",
-        "text": "Eyes on that dune crest...",
+        "text": "Look sharp, then... I didn't come out here to get ambushed.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -375,7 +425,7 @@
       },
       {
         "id": "uniq_lady_kana_rd_r_03",
-        "text": "Handing heavy baggage to a Lady in silk? Really?",
+        "text": "Oh, do stop complaining... at least you aren't walking in silk.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Survival",
@@ -385,17 +435,23 @@
       },
       {
         "id": "uniq_lady_kana_rd_r_04",
-        "text": "Passable shade for five minutes.",
+        "text": "A brief rest, then... my feet are already sore.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "ShelterRest,RoadAndTown"
+        }
       },
       {
         "id": "uniq_lady_kana_rd_r_05",
-        "text": "Tell the guards when we're moving.",
+        "text": "Let me know when we're actually moving.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "uniq_lady_kana_rd_r_06",
@@ -408,93 +464,105 @@
     "character.lady_kana.afterbattle.open": [
       {
         "id": "uniq_lady_kana_ab_o_01",
-        "text": "Unbathed dogs! {enemy} dared swing filthy iron at Lady Kana!",
+        "text": "The nerve... {enemy} actually swung at Lady Kana.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_02",
         "text": "Collar anyone still breathing from {enemy} for the stone pits.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_03",
-        "text": "Mmmhahaha... a sharp wakizashi works wonders from silk sleeves.",
+        "text": "Mmmhahaha... a sharp wakizashi settles things so cleanly.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_04",
-        "text": "Did {enemy} tear my hem? Somebody check at once!",
+        "text": "Did {enemy} tear my robe? Somebody check at once.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_05",
         "text": "Adequate escort work against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_06",
-        "text": "Feral stragglers from {enemy} might still lunge...",
+        "text": "Watch for stragglers from {enemy}... they might still get back up.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_07",
-        "text": "Wipe that spatter off my mask visor, revolting.",
+        "text": "Wipe that blood off my mask... how revolting.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_08",
-        "text": "{enemy} just learned Guild nobility bites back.",
+        "text": "Looks like {enemy} just learned nobility bites back.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_09",
         "text": "Strip every coin off {enemy} to cover my inconvenience.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_10",
-        "text": "Patch the guards quick so my escort stays full.",
+        "text": "Patch everyone up quickly... I won't travel short of escorts.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_11",
         "text": "Animals like {enemy} prove why collars are charity.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_lady_kana_ab_o_12",
         "text": "Walk me upwind of these corpses...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.lady_kana.afterbattle.reply": [
       {
         "id": "uniq_lady_kana_ab_r_01",
-        "text": "Manners enforced cleanly.",
+        "text": "Hardly worth breaking a sweat over.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -504,7 +572,7 @@
       },
       {
         "id": "uniq_lady_kana_ab_r_02",
-        "text": "Letting {enemy} scratch me? Sloppy escorting!",
+        "text": "You let {enemy} scratch me? Sloppy work.",
         "stance": "Accusing",
         "when": {
           "wounded": true
@@ -514,7 +582,7 @@
       },
       {
         "id": "uniq_lady_kana_ab_r_03",
-        "text": "Keep eyes out while the guards strip {enemy}.",
+        "text": "Keep your eyes open while we strip {enemy}... I don't want another ambush.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -531,7 +599,7 @@
       },
       {
         "id": "uniq_lady_kana_ab_r_05",
-        "text": "{enemy} folded fast enough, mmmhahaha...",
+        "text": "Well, {enemy} went down easily enough... mmmhahaha.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -547,12 +615,15 @@
         "id": "uniq_lady_kana_ab_r_07",
         "text": "Delightful.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevStance": "Bragging,Reassuring,Neutral"
+        }
       },
       {
         "id": "uniq_lady_kana_ab_r_08",
-        "text": "Move us somewhere that smells nicer...",
+        "text": "Let's get somewhere that smells nicer...",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
@@ -561,7 +632,7 @@
     "character.lady_kana.patching.open": [
       {
         "id": "uniq_lady_kana_pat_o_01",
-        "text": "Ow! Gentle, clumsy oaf, that's noble skin you're pinching!",
+        "text": "Ow! Watch it, clumsy oaf... that's noble skin you're pinching!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -589,7 +660,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_o_05",
-        "text": "Guards facing outward while my sleeve's rolled up.",
+        "text": "Keep your eyes up while you wrap that... I won't be caught half-bandaged.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -610,7 +681,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_o_08",
-        "text": "Fix the heavy guards next, limping escorts bore me.",
+        "text": "Patch the others next... limping escorts bore me.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -633,7 +704,7 @@
     "character.lady_kana.patching.reply": [
       {
         "id": "uniq_lady_kana_pat_r_01",
-        "text": "Blood on my gloves... hold still, you're expensive to replace.",
+        "text": "Blood on my hands... hold still, because you're expensive to replace.",
         "stance": "Grumbling",
         "when": {
           "listenerRobot": false
@@ -663,7 +734,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_r_04",
-        "text": "Clamping your dented plate shut, pricey hardware shouldn't break.",
+        "text": "Hold still while I patch this metal... expensive things shouldn't fall apart like this.",
         "stance": "Neutral",
         "when": {
           "listenerRobot": true
@@ -673,7 +744,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_r_05",
-        "text": "Bandaged by a Guild Lady... lucky you.",
+        "text": "Bandaged by Lady Kana herself... lucky you.",
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
@@ -683,7 +754,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_r_06",
-        "text": "Bolted tight again. Back on guard.",
+        "text": "There, patched up again... now back on your feet.",
         "stance": "Neutral",
         "when": {
           "listenerRobot": true
@@ -693,7 +764,7 @@
       },
       {
         "id": "uniq_lady_kana_pat_r_07",
-        "text": "Quit squirming while I tie this bandage.",
+        "text": "Stop squirming while I wrap this.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
@@ -776,7 +847,7 @@
     "character.lady_kana.grief.reply": [
       {
         "id": "uniq_lady_kana_grf_r_01",
-        "text": "Compose yourself, blubbering insults {dead}.",
+        "text": "Compose yourself... moping won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -820,7 +891,7 @@
     "character.lady_kana.crime.open": [
       {
         "id": "uniq_lady_kana_crm_o_01",
-        "text": "Filthy pickpocket! Shackle those wrists!",
+        "text": "Filthy thief! Shackle them at once!",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing",
@@ -864,7 +935,7 @@
       },
       {
         "id": "uniq_lady_kana_crm_o_05",
-        "text": "Causing alarms in {town} over {crime} is so vulgar...",
+        "text": "Getting caught for {crime} right here in {town} is so vulgar...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -875,17 +946,18 @@
       },
       {
         "id": "uniq_lady_kana_crm_o_06",
-        "text": "Samurai, discipline that unbathed wretch for {crime}!",
+        "text": "Guards! Arrest that unbathed wretch for {crime}!",
         "stance": "Accusing",
         "when": {
+          "inTown": true,
           "factionRel": "neutral,hostile"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_crm_o_07",
-        "text": "Public fuss over {crime} drags my name through mud.",
+        "text": "If they catch you for {crime}, it drags my name through the mud.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -895,24 +967,26 @@
       },
       {
         "id": "uniq_lady_kana_crm_o_08",
-        "text": "Guards shouting over {crime}... walk us clear.",
+        "text": "The guards are already shouting about {crime}... walk away slowly.",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       }
     ],
     "character.lady_kana.crime.reply": [
       {
         "id": "uniq_lady_kana_crm_r_01",
-        "text": "Nobles don't scurry, walk stately past {town}'s guards despite {crime}.",
+        "text": "Nobles don't run... walk past {town}'s guards and act like {crime} is beneath you.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -937,19 +1011,24 @@
       },
       {
         "id": "uniq_lady_kana_crm_r_04",
-        "text": "Laws on {crime} are written for peasants, we'll bribe the captain later...",
+        "text": "Laws against {crime} are for peasants anyway, and we'll bribe the captain later...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_lady_kana_crm_r_05",
         "text": "Take the quiet side street.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -966,7 +1045,7 @@
     "character.lady_kana.combat.taunt": [
       {
         "id": "uniq_lady_kana_taunt_01",
-        "text": "Cut them down and shackle the breathers!",
+        "text": "Cut them down and shackle whoever's left!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -980,21 +1059,21 @@
       },
       {
         "id": "uniq_lady_kana_taunt_03",
-        "text": "{enemy} belonged in Port North's stone pits!",
+        "text": "Send {enemy} straight to Port North's stone pits!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_taunt_04",
-        "text": "Keep your rusty iron off my silk!",
+        "text": "Keep your filthy hands off my silk!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_taunt_05",
-        "text": "Samurai, in front of me right now!",
+        "text": "Guards, get in front of me right now!",
         "stance": "Wary",
         "when": {
           "wounded": true
@@ -1004,21 +1083,21 @@
       },
       {
         "id": "uniq_lady_kana_taunt_06",
-        "text": "{enemy} will haul quarry rocks in chains!",
+        "text": "Soon I'll put {enemy} in chains at the stone camp!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_lady_kana_taunt_07",
-        "text": "Invading my nostrils with your odor! Die!",
+        "text": "Get your dreadful stench away from me!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_taunt_08",
-        "text": "Tinfist can't save you here!",
+        "text": "No one's saving you from my cages!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
@@ -1032,21 +1111,21 @@
       },
       {
         "id": "uniq_lady_kana_taunt_10",
-        "text": "{enemy} bled all over clean sand!",
+        "text": "Disgusting... {enemy} just got blood all over the ground!",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_taunt_11",
-        "text": "Free board in my cages for survivors!",
+        "text": "Free board in my cages for whoever lives!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_lady_kana_taunt_12",
-        "text": "Know your place, wolfie!",
+        "text": "Know your place, unbathed wretch!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1055,7 +1134,7 @@
     "character.lady_kana.combat.ally_down": [
       {
         "id": "uniq_lady_kana_ad_01",
-        "text": "{subject} dropped, plug my guard gap!",
+        "text": "{subject}'s down... get in front of me!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1069,7 +1148,7 @@
       },
       {
         "id": "uniq_lady_kana_ad_03",
-        "text": "{subject} lost a limb, bandage that mess fast!",
+        "text": "{subject} lost a limb, so bandage that mess fast!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1080,7 +1159,7 @@
       },
       {
         "id": "uniq_lady_kana_ad_04",
-        "text": "Repair {subject} before our screen thins out!",
+        "text": "Patch {subject} back together before they reach me!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1097,7 +1176,7 @@
       },
       {
         "id": "uniq_lady_kana_ad_06",
-        "text": "Med kits on {subject}, keep them back!",
+        "text": "Get a med kit on {subject} and keep them back!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1107,14 +1186,14 @@
       },
       {
         "id": "uniq_lady_kana_ad_07",
-        "text": "Step near {subject} and meet my wakizashi!",
+        "text": "Touch {subject} and I'll cut you down myself!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_lady_kana_ad_08",
-        "text": "Drag {subject} behind the samurai!",
+        "text": "Pull {subject} back out of the way!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1187,7 +1266,7 @@
     "character.lady_kana.intro.reply": [
       {
         "id": "uniq_lady_kana_int_r_01",
-        "text": "Passable manners. Port North sells cheap stone if you're solvent.",
+        "text": "Decent manners... Port North has plenty to sell if you actually have cats.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -1231,45 +1310,51 @@
     "character.lady_kana.any": [
       {
         "id": "uniq_lady_kana_any_01",
-        "text": "Mask polished, wakizashi clean, Port North digging profit...",
+        "text": "My mask is polished and Port North is turning a profit... what more could I want?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_any_02",
-        "text": "Sho-Battai and Bark wouldn't last a month without my stone.",
+        "text": "Some people are born to work in cages, and some of us are born to rule them.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_any_03",
-        "text": "Sand gets into silk hems despite every precaution.",
+        "text": "Dust gets into silk no matter how careful you are.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_any_04",
         "text": "Mmmhahaha...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_any_05",
-        "text": "Sixfold gate fines keep commoners wonderfully polite.",
-        "stance": "Bragging",
+        "text": "Honestly, how does anyone walk around this wasteland without a bath?",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_lady_kana_any_06",
         "text": "Have you ever smelled anything worse than free drifters?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.lady_kana.mask_strain.compliance": [
@@ -1285,7 +1370,7 @@
       },
       {
         "id": "uniq_lady_kana_msc_02",
-        "text": "I tolerate bluntness only on rough roads.",
+        "text": "I only tolerate bluntness while we're short of better company.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Autonomy",
@@ -1298,7 +1383,7 @@
     "character.lady_kana.mask_strain.defiance": [
       {
         "id": "uniq_lady_kana_msd_01",
-        "text": "Lady Kana runs slave quarries, I don't take orders from unbathed filth!",
+        "text": "I run Port North, and I don't take orders from unbathed filth!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1308,7 +1393,7 @@
       },
       {
         "id": "uniq_lady_kana_msd_02",
-        "text": "Bark at a Guild Lady again and lose your tongue!",
+        "text": "Bark at Lady Kana again and you'll lose your tongue!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1355,23 +1440,25 @@
     "character.lady_kana.stress": [
       {
         "id": "uniq_lady_kana_str_01",
-        "text": "Heat, dust, feral rebels, and zero shade... keep them off my silk!",
-        "stance": "Wary",
+        "text": "I'm exhausted, filthy, and sick of this miserable trek... get me somewhere decent.",
+        "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_lady_kana_str_02",
-        "text": "Keep Guild nobility untouched, and Port North pays well.",
+        "text": "Keep me out of trouble, and Port North will make it worth your while.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

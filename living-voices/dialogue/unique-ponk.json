@@ -32,37 +32,41 @@
     "character.ponk.tavern.open": [
       {
         "id": "uniq_ponk_tav_o_01",
-        "text": "Screamer nags that I never leave my workbench...",
-        "stance": "Neutral",
+        "text": "Always somebody nagging me to leave the workbench...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_02",
         "text": "A conservation scientist has no room for trivial routine.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_03",
-        "text": "Give me a quiet workbench indoors over field marches.",
+        "text": "Give me a quiet workbench indoors over trudging down the road.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ponk_tav_o_04",
-        "text": "Look at the breathers in {town}, ugly creatures, aren't they?",
-        "stance": "Accusing",
+        "text": "Look at the breathers in {town}... ugly creatures, aren't they?",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_05",
@@ -72,31 +76,35 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_tav_o_06",
-        "text": "Headless Thralls work ten times cleaner with zero backtalk.",
+        "text": "At least headless Thralls do their jobs without the backtalk.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_07",
         "text": "Why do grunt work when thralls exist for it?",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_08",
-        "text": "No vice clamps in here, at least wind isn't scattering my notes.",
+        "text": "Hardly a proper workshop in here, though at least the wind isn't scattering my notes.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ponk_tav_o_09",
@@ -106,27 +114,30 @@
           "weather": "Burning"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_ponk_tav_o_10",
-        "text": "Acid rain ruins dry pins if you skip oiling.",
+        "text": "Acid rain doesn't bother me much, so long as I keep my joints oiled.",
         "stance": "Neutral",
         "when": {
           "weather": "Acid"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ponk_tav_o_11",
-        "text": "Clerks in {town} call us 'Voodoo Brothers', superstitious nonsense...",
-        "stance": "Bragging",
+        "text": "Clerks in {town} still call us 'Voodoo Brothers'... superstitious nonsense.",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_tav_o_12",
@@ -137,24 +148,27 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ponk_tav_o_13",
-        "text": "Screamer fusses over spilled fluids while I wire the Thralls.",
-        "stance": "Neutral",
+        "text": "Everyone fusses over spilled breather fluids while I'm left wiring the Thralls.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_tav_o_14",
-        "text": "You run an unexpectedly tidy march, {listener}.",
+        "text": "You're less sloppy than most I've worked with, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.ponk.tavern.reply": [
@@ -167,7 +181,7 @@
       },
       {
         "id": "uniq_ponk_tav_r_02",
-        "text": "Breathers call basic engineering 'voodoo' because they can't read.",
+        "text": "Hardly worth bragging over, though I suppose breathers are easily impressed.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -177,17 +191,18 @@
       },
       {
         "id": "uniq_ponk_tav_r_03",
-        "text": "Keep voices low indoors, old warrants draw pests.",
+        "text": "Keep your voice down in here, because old warrants draw pests.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_ponk_tav_r_04",
-        "text": "Clean workbench prep prevents half these field blunders.",
+        "text": "Honestly, half the problems out here come from sloppy planning.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -204,7 +219,7 @@
       },
       {
         "id": "uniq_ponk_tav_r_06",
-        "text": "Screamer exaggerates, thrall conversion cannot be rushed.",
+        "text": "Quit complaining... good work takes time and I'm not rushing it.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
@@ -214,7 +229,7 @@
       },
       {
         "id": "uniq_ponk_tav_r_07",
-        "text": "Clean logic, rare outside a lab.",
+        "text": "Clean logic... rare outside a lab.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -227,9 +242,11 @@
         "text": "Wipe sand out of your joints before it grinds the pins.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "listenerRobot": true,
+          "prevSubject": "SelfCondition,ShelterRest,Aftermath"
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -237,7 +254,10 @@
         "text": "Pack a spare repair kit.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_ponk_tav_r_10",
@@ -251,7 +271,7 @@
       },
       {
         "id": "uniq_ponk_tav_r_11",
-        "text": "Eyes down the trail, then?",
+        "text": "You go check it out, then?",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -261,7 +281,7 @@
       },
       {
         "id": "uniq_ponk_tav_r_12",
-        "text": "Is there usable salvage ahead, or just gravel?",
+        "text": "Does any of that actually turn up usable salvage?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -273,87 +293,99 @@
         "text": "Check {town}'s scrap stalls for hinges and ignore the locals.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_ponk_rd_o_02",
-        "text": "Both Heft and Blister Hill hold warrants, mind {town}'s clerks...",
+        "text": "Both Heft and Blister Hill hold warrants on me, so mind {town}'s clerks...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_03",
-        "text": "Listen to {town}'s gate winch squeal, zero lubrication.",
+        "text": "Listen to {town}'s gate winch squeal without a drop of oil on it.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_04",
         "text": "Reached {town} with zero popped rivets.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_05",
         "text": "Walking everywhere ourselves... what do we keep Thralls for?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_06",
         "text": "The Eye offers quieter salvage than breather roads.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_07",
-        "text": "Post lookouts first, surprises ruin maintenance.",
+        "text": "Someone keep an eye out first, because surprises ruin maintenance.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_ponk_rd_o_08",
-        "text": "My joints don't tire, my patience certainly does...",
+        "text": "My joints don't tire, but my patience certainly does...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ponk_rd_o_09",
         "text": "Stopping for the night? At least the glare's gone.",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ponk_rd_o_10",
-        "text": "Inspect your Holed Sabre and repair kits.",
+        "text": "Better check our repair kits before anything snaps.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_ponk_rd_o_11",
-        "text": "Another stretch done without a popped rivet?",
+        "text": "Are we finally done trudging for now?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ponk_rd_o_12",
         "text": "Level ground. That'll do.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.ponk.road.reply": [
@@ -366,7 +398,7 @@
       },
       {
         "id": "uniq_ponk_rd_r_02",
-        "text": "Watching the dark quietly.",
+        "text": "Fine, I'll keep an eye on the approach.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -376,7 +408,7 @@
       },
       {
         "id": "uniq_ponk_rd_r_03",
-        "text": "Thralls haul crates, my pack carries precision tools.",
+        "text": "Thralls haul crates while I carry the precision tools.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Gain",
@@ -386,7 +418,7 @@
       },
       {
         "id": "uniq_ponk_rd_r_04",
-        "text": "Dry footing for quick maintenance.",
+        "text": "At least there's room to check my joints.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -396,11 +428,14 @@
         "text": "Have you tallied the packs yet?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_ponk_rd_r_06",
-        "text": "Proceeding.",
+        "text": "Moving along, then.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -409,93 +444,105 @@
     "character.ponk.afterbattle.open": [
       {
         "id": "uniq_ponk_ab_o_01",
-        "text": "My Holed Sabre pared {enemy} down cleanly.",
+        "text": "My Holed Sabre made short work of {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_02",
-        "text": "Even headless Thralls keep tidier spacing than {enemy}.",
+        "text": "Even headless Thralls have better sense than {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_03",
-        "text": "Check the organics, breathers expire from tiny punctures...",
+        "text": "Check the organics, because breathers expire from the tiniest punctures...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_04",
         "text": "Twenty thousand cats on my head and {enemy} barely scuffed me.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_05",
-        "text": "Screamer hates spilled fluids, I just see scrap on {enemy}.",
+        "text": "Disgusting mess of fluids, though {enemy} left plenty of scrap.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_06",
         "text": "Efficient work against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_07",
-        "text": "Stay alert during repairs, stragglers behind {enemy} linger.",
+        "text": "Keep an eye out during repairs in case {enemy} left stragglers.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_08",
         "text": "Did {enemy} bring any heavy models worth converting?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_09",
         "text": "Strip repair kits and iron off {enemy}.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_10",
         "text": "Make sure none of {enemy} are twitching near my ankles.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_11",
         "text": "Routine disposal.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ponk_ab_o_12",
-        "text": "Wipe the sabre slots before rust starts.",
+        "text": "Need to wipe my sabre before the mess rusts it.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.ponk.afterbattle.reply": [
       {
         "id": "uniq_ponk_ab_r_01",
-        "text": "Predictable when precision meets rabble.",
+        "text": "Predictable enough against rabble like that.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
@@ -525,14 +572,14 @@
       },
       {
         "id": "uniq_ponk_ab_r_04",
-        "text": "Economical strikes back there.",
+        "text": "Tidy enough work back there.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_05",
-        "text": "{enemy} had zero grasp of leverage.",
+        "text": "{enemy} fought like panicked farmhands.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -562,7 +609,7 @@
     "character.ponk.patching.open": [
       {
         "id": "uniq_ponk_pat_o_01",
-        "text": "Hold that spanner level, {listener}, don't strip the threads.",
+        "text": "Hold that spanner level, {listener}, and don't strip the threads.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
@@ -571,8 +618,11 @@
         "id": "uniq_ponk_pat_o_02",
         "text": "Field damage always happens miles from a workbench...",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_ponk_pat_o_03",
@@ -590,14 +640,14 @@
       },
       {
         "id": "uniq_ponk_pat_o_05",
-        "text": "Check the road while my chestplate's unbolted.",
+        "text": "Keep an eye out while my chestplate's unbolted.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_06",
-        "text": "Save med kits for breathers, use the repair kit.",
+        "text": "Save the med kits for breathers and use the repair kit.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -634,8 +684,8 @@
     "character.ponk.patching.reply": [
       {
         "id": "uniq_ponk_pat_r_01",
-        "text": "Hold still, messy organic leaking...",
-        "stance": "Reassuring",
+        "text": "Hold still... breathers leak everywhere when they're cut.",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -645,7 +695,7 @@
       {
         "id": "uniq_ponk_pat_r_02",
         "text": "Truing up your dented chestplate.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "listenerRobot": true
         },
@@ -694,14 +744,14 @@
       },
       {
         "id": "uniq_ponk_pat_r_07",
-        "text": "Losing associates mid-trip is tedious, hold still.",
+        "text": "Losing associates mid-trip is tedious, so hold still.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_08",
-        "text": "Bandage tied without slack.",
+        "text": "There, that bandage ought to hold.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -734,14 +784,14 @@
       },
       {
         "id": "uniq_ponk_grf_o_02",
-        "text": "Breathers end so abruptly... losing {dead} is grim.",
+        "text": "Everything wears down eventually... still, losing {dead} is a waste.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_03",
-        "text": "The march is noticeably duller without {dead}...",
+        "text": "Things are noticeably duller without {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -762,7 +812,7 @@
       },
       {
         "id": "uniq_ponk_grf_o_06",
-        "text": "Quiet respect for {dead}.",
+        "text": "A genuine waste, losing {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -785,21 +835,21 @@
       },
       {
         "id": "uniq_ponk_grf_r_03",
-        "text": "Mind your spacing, losing {dead} cost enough.",
+        "text": "Stop getting careless, because losing {dead} already cost enough.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_r_04",
-        "text": "Methodical payback settles {dead}'s account.",
+        "text": "If we're paying someone back for {dead}, we do it properly.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_ponk_grf_r_05",
-        "text": "Put {dead} underground away from scavengers.",
+        "text": "No sense leaving {dead} out for scavengers to pick over.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -848,7 +898,7 @@
       },
       {
         "id": "uniq_ponk_crm_o_04",
-        "text": "Alarms in {town} over {crime} wake old bounties.",
+        "text": "Getting caught for {crime} in {town} will bring up my old bounties.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -859,7 +909,7 @@
       },
       {
         "id": "uniq_ponk_crm_o_05",
-        "text": "Keep amateurish noise over {crime} clear of my tools.",
+        "text": "If you're going to get caught for {crime}, do it away from my tools.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -869,7 +919,7 @@
       },
       {
         "id": "uniq_ponk_crm_o_06",
-        "text": "Quiet extortion pays ten times better than getting hunted for {crime}...",
+        "text": "A clean con pays ten times better than getting hunted for {crime}...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -879,34 +929,37 @@
       },
       {
         "id": "uniq_ponk_crm_o_07",
-        "text": "Guards shouting over {crime}, take the alley.",
+        "text": "If the guards start shouting about {crime}, slip down the alley.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_08",
-        "text": "Why draw heat over {crime} where we buy parts?",
+        "text": "Why cause trouble with {crime} right where we buy our parts?",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.ponk.crime.reply": [
       {
         "id": "uniq_ponk_crm_r_01",
-        "text": "Walk calmly out of {town}, sprinting after {crime} flags guards.",
+        "text": "Walk calmly out of {town}, because running after {crime} only draws the guards.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -921,7 +974,7 @@
       },
       {
         "id": "uniq_ponk_crm_r_03",
-        "text": "Yell about {crime} and wake up converted into a Thrall.",
+        "text": "Keep yelling about {crime} and you'll end up in my cages.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -933,27 +986,32 @@
         "id": "uniq_ponk_crm_r_04",
         "text": "Breather clerks call everything {crime}...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_ponk_crm_r_05",
         "text": "Slip behind the next wall.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_r_06",
-        "text": "Voices down till we pass the gate.",
+        "text": "Keep it down till we pass the gate.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       }
     ],
@@ -974,7 +1032,7 @@
       },
       {
         "id": "uniq_ponk_taunt_03",
-        "text": "{enemy} just volunteered for thrall conversion!",
+        "text": "{enemy} just volunteered as lab specimens!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Autonomy"
@@ -983,8 +1041,11 @@
         "id": "uniq_ponk_taunt_04",
         "text": "Ugly breathers everywhere!",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_ponk_taunt_05",
@@ -995,14 +1056,14 @@
       },
       {
         "id": "uniq_ponk_taunt_06",
-        "text": "{enemy} showed zero grasp of leverage!",
+        "text": "Look how sloppy {enemy} fights!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_07",
-        "text": "Tower of Abuse methods!",
+        "text": "You're wasting my time!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1016,7 +1077,7 @@
       },
       {
         "id": "uniq_ponk_taunt_09",
-        "text": "{enemy} misjudged my sabre reach!",
+        "text": "{enemy} walked right into my sabre!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1030,7 +1091,7 @@
       },
       {
         "id": "uniq_ponk_taunt_11",
-        "text": "No mercy!",
+        "text": "How tedious!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1046,7 +1107,7 @@
     "character.ponk.combat.ally_down": [
       {
         "id": "uniq_ponk_ad_01",
-        "text": "{subject} dropped! Keep them off {subject}!",
+        "text": "{subject}'s down! Keep them off!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1071,7 +1132,7 @@
       },
       {
         "id": "uniq_ponk_ad_04",
-        "text": "{subject} buckled! Wrenches on {subject}!",
+        "text": "{subject}'s down! Get a repair kit over here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1098,7 +1159,7 @@
       },
       {
         "id": "uniq_ponk_ad_07",
-        "text": "Strike {subject} again and get dismantled!",
+        "text": "Touch {subject} again and I'll take you apart!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1112,7 +1173,7 @@
       },
       {
         "id": "uniq_ponk_ad_09",
-        "text": "Close {subject}'s bleeding at once!",
+        "text": "Stop {subject}'s bleeding before it makes a mess!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1138,14 +1199,14 @@
       },
       {
         "id": "uniq_ponk_int_g_02",
-        "text": "I'm Ponk, rare salvage lured me away from my workbench.",
+        "text": "I'm Ponk, and only rare salvage gets me away from my workbench.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_int_g_03",
-        "text": "Ponk. Loud brutes swing blades; I wire the Thralls.",
+        "text": "Ponk. Let the brutes swing weapons while I wire the Thralls.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1159,7 +1220,7 @@
       },
       {
         "id": "uniq_ponk_int_g_05",
-        "text": "Ponk of the Tower of Abuse. State your business?",
+        "text": "Ponk of the Tower of Abuse. What do you want?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1177,12 +1238,15 @@
         "id": "uniq_ponk_int_r_01",
         "text": "Avoid Venge at midday unless you enjoy burning.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_ponk_int_r_02",
-        "text": "Passable wits on you.",
+        "text": "Not completely dim, then.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1197,7 +1261,7 @@
       {
         "id": "uniq_ponk_int_r_04",
         "text": "Spot any intact heavy models out there, {listener}?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1210,7 +1274,7 @@
       },
       {
         "id": "uniq_ponk_int_r_06",
-        "text": "Don't trip alarms.",
+        "text": "Just stay out of my way.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1219,51 +1283,57 @@
     "character.ponk.any": [
       {
         "id": "uniq_ponk_any_01",
-        "text": "Worked out cleaner thrall neck-seals mid-walk... I miss my workbench.",
+        "text": "Just thought of a cleaner neck-seal for the Thralls... I need my workbench.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ponk_any_02",
-        "text": "Screamer hates breather fluids yet leaves me all the wiring.",
-        "stance": "Neutral",
+        "text": "Funny how everyone hates breather fluids yet leaves me all the wiring.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_any_03",
-        "text": "A Holed Sabre balances cleaner than heavy axes.",
+        "text": "A Holed Sabre balances cleaner than those clumsy heavy weapons.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_ponk_any_04",
-        "text": "Trivial routine everywhere out here...",
-        "stance": "Wary",
+        "text": "Nothing but trivial routine everywhere I turn...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_any_05",
         "text": "'Voodoo Brothers'... breathers invent dull nicknames.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_ponk_any_06",
         "text": "Sand in the ankle pins again.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.ponk.mask_strain.compliance": [
       {
         "id": "uniq_ponk_msc_01",
-        "text": "Thralls obey blindly; I calculate.",
+        "text": "Thralls obey blindly, whereas I actually think.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Truth",
@@ -1295,7 +1365,7 @@
       },
       {
         "id": "uniq_ponk_msd_02",
-        "text": "Headless Thralls take barking, not the one who built them.",
+        "text": "Bark at the headless Thralls, not the one who built them.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1323,14 +1393,14 @@
     "character.ponk.memory.snapped_at_ally": [
       {
         "id": "uniq_ponk_snp_01",
-        "text": "Snapped earlier, I hate interruptions mid-thought.",
+        "text": "I snapped earlier because I can't stand interruptions mid-thought.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_ponk_snp_02",
-        "text": "Overly sharp back there, forget it.",
+        "text": "Too sharp back there... forget it.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1339,13 +1409,14 @@
     "character.ponk.stress": [
       {
         "id": "uniq_ponk_str_01",
-        "text": "Crowded odds just demand cleaner sabre spacing.",
-        "stance": "Neutral",
+        "text": "Too many loose ends and not a quiet corner to think...",
+        "stance": "Grumbling",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ponk_str_02",
@@ -1355,7 +1426,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

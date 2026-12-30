@@ -7,7 +7,8 @@
       {
         "id": "x18_lfs_sto_01",
         "text": "Packs lashed and ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_sto_02",
@@ -15,15 +16,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_sto_03",
-        "text": "Sector's quiet on my end.",
+        "text": "Quiet on my end.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_sto_04",
@@ -31,14 +34,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.from_sub.drywit": [
       {
         "id": "x18_lfs_dry_01",
-        "text": "Straps tight, bolts dry, nobody crying yet.",
-        "stance": "Neutral"
+        "text": "Packs tight, straps dry, nobody crying yet.",
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_dry_02",
@@ -46,7 +51,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_dry_03",
@@ -54,7 +60,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_dry_04",
@@ -62,14 +69,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.from_sub.prickly": [
       {
         "id": "x18_lfs_prk_01",
         "text": "Bag's strapped, which way?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_prk_02",
@@ -77,7 +86,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_prk_03",
@@ -85,7 +95,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_prk_04",
@@ -94,14 +105,16 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.warmhearted": [
       {
         "id": "x18_lfs_wrm_01",
         "text": "Passed water round to everyone, ready when you are.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_wrm_02",
@@ -109,7 +122,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_wrm_03",
@@ -117,7 +131,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_wrm_04",
@@ -126,14 +141,20 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.guarded": [
       {
         "id": "x18_lfs_grd_01",
         "text": "Checked the gullies nearby, no fresh tracks.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lfs_grd_02",
@@ -141,7 +162,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_grd_03",
@@ -149,22 +171,26 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_grd_04",
         "text": "Too many eyes in {town}'s alleys, staying close.",
         "stance": "Wary",
         "when": {
-          "inTown": true
-        }
+          "inTown": true,
+          "indoors": false
+        },
+        "subject": "Danger"
       }
     ],
     "leader.from_sub.rattled": [
       {
         "id": "x18_lfs_rat_01",
         "text": "Checked my straps three times, ready whenever...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_rat_02",
@@ -172,7 +198,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_rat_03",
@@ -180,7 +207,8 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_rat_04",
@@ -189,14 +217,16 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.blunt": [
       {
         "id": "x18_lfs_bln_01",
         "text": "Kit's sorted.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_bln_02",
@@ -204,7 +234,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_bln_03",
@@ -212,7 +243,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_bln_04",
@@ -221,14 +253,16 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.brash": [
       {
         "id": "x18_lfs_brs_01",
         "text": "Strapped up and ready to roll!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_brs_02",
@@ -236,7 +270,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_brs_03",
@@ -244,7 +279,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_brs_04",
@@ -253,14 +289,16 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.earnest": [
       {
         "id": "x18_lfs_ern_01",
-        "text": "Camp beds tied and med kits counted, ready?",
-        "stance": "Reassuring"
+        "text": "Packs tied and med kits counted, ready?",
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_ern_02",
@@ -268,7 +306,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_ern_03",
@@ -276,7 +315,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_ern_04",
@@ -284,14 +324,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.from_sub.fatalist": [
       {
         "id": "x18_lfs_fat_01",
         "text": "Beak things haven't caught us yet...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_fat_02",
@@ -299,15 +341,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_fat_03",
-        "text": "Quiet on my patch of dirt.",
+        "text": "Quiet on my side.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_fat_04",
@@ -316,14 +360,16 @@
         "when": {
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "leader.from_sub.smooth": [
       {
         "id": "x18_lfs_smt_01",
         "text": "Packs balanced, your call, boss.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_smt_02",
@@ -331,7 +377,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_smt_03",
@@ -339,7 +386,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_smt_04",
@@ -347,14 +395,19 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.from_sub.eccentric": [
       {
         "id": "x18_lfs_ecc_01",
         "text": "Wind's calm and packs sit right, ready?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lfs_ecc_02",
@@ -362,7 +415,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfs_ecc_03",
@@ -370,65 +424,73 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_ecc_04",
-        "text": "{town}'s lanterns look steady, which way next?",
+        "text": "{town}'s gates look quiet, which way next?",
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.from_sub.clipped": [
       {
         "id": "x18_lfs_clp_01",
-        "text": "Gear's packed.",
+        "text": "Understood.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_02",
-        "text": "All still over here.",
+        "text": "Heard you.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_03",
-        "text": "Kit's checked.",
+        "text": "Noted.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_04",
-        "text": "Perimeter's empty.",
+        "text": "Won't happen again.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_05",
-        "text": "Packs strapped.",
+        "text": "Handling it.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_06",
-        "text": "Approaches look clear.",
+        "text": "Keeping my head down.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_07",
@@ -436,43 +498,49 @@
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_08",
-        "text": "Quiet up ahead.",
+        "text": "Keeping quiet.",
         "stance": "Wary",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x18_lfs_clp_09",
-        "text": "Supplies counted.",
+        "text": "Fixing it now.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfs_clp_10",
-        "text": "Side's clear.",
-        "stance": "Wary",
+        "text": "Nothing to add.",
+        "stance": "Neutral",
         "when": {
           "maskStrain": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.from_sub.reply.stoic": [
       {
         "id": "x18_lfr_sto_01",
         "text": "Keeping my side steady.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_sto_02",
         "text": "Understood, boss.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_sto_03",
@@ -480,27 +548,32 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_sto_04",
         "text": "Appreciated, boss.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.drywit": [
       {
         "id": "x18_lfr_dry_01",
         "text": "Beats finding out the hard way...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_dry_02",
         "text": "Hate ruining a lucky streak.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_dry_03",
@@ -508,27 +581,35 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_dry_04",
         "text": "Careful, praise like that might spoil us...",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.prickly": [
       {
         "id": "x18_lfr_prk_01",
         "text": "My end's covered.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_prk_02",
         "text": "Beats standing around in dust.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lfr_prk_03",
@@ -536,27 +617,32 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_prk_04",
         "text": "... Good knowing someone noticed.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.warmhearted": [
       {
         "id": "x18_lfr_wrm_01",
         "text": "I'll check on the tired ones too.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "SelfCondition"
       },
       {
         "id": "x18_lfr_wrm_02",
         "text": "Count on me.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfr_wrm_03",
@@ -564,27 +650,32 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_wrm_04",
         "text": "Appreciate that, really.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.guarded": [
       {
         "id": "x18_lfr_grd_01",
-        "text": "Eyes on the rocks above us.",
-        "stance": "Wary"
+        "text": "Eyes on the exits.",
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_grd_02",
         "text": "Leaves less chance of a tail.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_grd_03",
@@ -592,27 +683,35 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_grd_04",
         "text": "Keeping eyes open anyway...",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.from_sub.reply.rattled": [
       {
         "id": "x18_lfr_rat_01",
         "text": "Staying right where you can see me...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_rat_02",
         "text": "Hated the look of those rocks anyway...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lfr_rat_03",
@@ -620,27 +719,31 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_rat_04",
         "text": "Think we're doing alright?",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.blunt": [
       {
         "id": "x18_lfr_bln_01",
         "text": "Got it.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_bln_02",
         "text": "Set on my end.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_bln_03",
@@ -648,7 +751,8 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_bln_04",
@@ -656,19 +760,25 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.brash": [
       {
         "id": "x18_lfr_brs_01",
         "text": "You got it, boss!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfr_brs_02",
         "text": "Nobody's outrunning us today!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lfr_brs_03",
@@ -676,7 +786,8 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_brs_04",
@@ -684,19 +795,22 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.from_sub.reply.earnest": [
       {
         "id": "x18_lfr_ern_01",
         "text": "Checking the packs right now.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfr_ern_02",
         "text": "Need an extra hand anywhere?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfr_ern_03",
@@ -704,27 +818,32 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_ern_04",
-        "text": "Means a lot hearing that from you!",
+        "text": "Means a lot hearing that from you.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Bragging"
-        }
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise"
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.fatalist": [
       {
         "id": "x18_lfr_fat_01",
         "text": "Beats walking blind into trouble...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lfr_fat_02",
         "text": "Bonedogs haven't chewed us yet.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_fat_03",
@@ -732,7 +851,8 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lfr_fat_04",
@@ -740,19 +860,22 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.smooth": [
       {
         "id": "x18_lfr_smt_01",
         "text": "Keeping things quiet over here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lfr_smt_02",
         "text": "Sharp read, as usual.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfr_smt_03",
@@ -760,7 +883,8 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_smt_04",
@@ -768,19 +892,26 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.reply.eccentric": [
       {
         "id": "x18_lfr_ecc_01",
         "text": "Right behind your tracks.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_ecc_02",
         "text": "Clean call, saves us wading through loose gravel...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lfr_ecc_03",
@@ -788,7 +919,8 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfr_ecc_04",
@@ -796,7 +928,8 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Bragging"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.stoic": [
@@ -806,12 +939,14 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_sto_02",
         "text": "That'll hold. Let us take point awhile.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_sto_03",
@@ -819,7 +954,8 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.drywit": [
@@ -829,12 +965,14 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_dry_02",
         "text": "Patched. Remember you pay us to catch hits?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_dry_03",
@@ -842,7 +980,8 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.from_sub.patch.prickly": [
@@ -852,20 +991,23 @@
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_prk_02",
-        "text": "Wrapped tight. Give it a minute before swinging.",
-        "stance": "Neutral"
+        "text": "Patched tight. Give it a minute before swinging.",
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lfp_prk_03",
-        "text": "Sit still and catch your breath, we've got the perimeter.",
+        "text": "Sit still and catch your breath, we've got this covered.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.warmhearted": [
@@ -875,17 +1017,20 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_wrm_02",
         "text": "Let the rest of us take point while you rest.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "ShelterRest"
       },
       {
         "id": "x18_lfp_wrm_03",
         "text": "All patched up. Test your balance slow.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.guarded": [
@@ -895,17 +1040,20 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x18_lfp_grd_02",
         "text": "Patched tight. We're covering the front.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_grd_03",
         "text": "All sides covered. Take a minute, boss.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "leader.from_sub.patch.rattled": [
@@ -915,20 +1063,20 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x18_lfp_rat_02",
         "text": "All strapped up! Stay behind us a minute, please?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_rat_03",
         "text": "That's holding! Feel alright to stand?",
         "stance": "Reassuring",
-        "when": {
-          "robot": false
-        }
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.blunt": [
@@ -938,12 +1086,14 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_bln_02",
         "text": "Patched. Let us take front.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_bln_03",
@@ -951,7 +1101,8 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.brash": [
@@ -961,20 +1112,20 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_brs_02",
         "text": "Patched up! Point at whoever landed that cheap shot!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_brs_03",
-        "text": "Up already! That's why we follow you!",
+        "text": "Already itching to get back up! That's why we follow you!",
         "stance": "Reassuring",
-        "when": {
-          "listenerRobot": false
-        }
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.earnest": [
@@ -984,37 +1135,43 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_ern_02",
         "text": "All patched, boss. Let us take the front next push.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_ern_03",
         "text": "Checked it twice so nothing pulls loose.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.fatalist": [
       {
         "id": "x18_lfp_fat_01",
-        "text": "Stopped the bleeding... dirt doesn't get our boss today.",
+        "text": "Stopped the bleeding... not losing our boss today.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x18_lfp_fat_02",
         "text": "Patched together. Without you, this crew scatters fast...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_fat_03",
         "text": "Nasty hit, holds for now...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       }
     ],
     "leader.from_sub.patch.smooth": [
@@ -1024,32 +1181,37 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_smt_02",
-        "text": "All patched. Let someone else take the next swing?",
-        "stance": "Reassuring"
+        "text": "All patched. Let someone else take the next hit?",
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_lfp_smt_03",
         "text": "Neat job, nobody watching would even notice.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       }
     ],
     "leader.from_sub.patch.eccentric": [
       {
         "id": "x18_lfp_ecc_01",
-        "text": "Tied the bandage snug, no more leaking on the sand.",
+        "text": "Tied the bandage snug, no more leaking everywhere.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x18_lfp_ecc_02",
         "text": "Patched tight. Give it half a minute before charging off.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lfp_ecc_03",
@@ -1057,29 +1219,38 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.to_sub.stoic": [
       {
         "id": "x18_lts_sto_01",
         "text": "Everyone checked their kits?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_sto_02",
         "text": "Easy pace over this loose gravel.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_sto_03",
         "text": "Bolts dry and weapons clean?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lts_sto_04",
         "text": "Any gear wearing thin before we move?",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lts_sto_05",
@@ -1087,48 +1258,59 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_sto_06",
-        "text": "Quit lagging on shift changes...",
+        "text": "Quit lagging when it's your turn...",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_sto_07",
         "text": "Clean your weapons and count supplies.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.drywit": [
       {
         "id": "x18_lts_dry_01",
         "text": "Packs strapped and eyes open, nobody's rescuing us...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lts_dry_02",
         "text": "Let's cross this gully with all our limbs attached, yeah?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_dry_03",
         "text": "Pace yourselves, collapsing mid-trail looks embarrassing...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "indoors": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_dry_04",
         "text": "Mention broken straps now, not mid-ambush...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lts_dry_05",
@@ -1136,15 +1318,18 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_dry_06",
         "text": "Read the road markers, wandering lost isn't the plan.",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
-        }
+          "warmth": "Low",
+          "indoors": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_dry_07",
@@ -1152,29 +1337,37 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.to_sub.prickly": [
       {
         "id": "x18_lts_prk_01",
         "text": "Tie down anything rattling.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_prk_02",
         "text": "Weapons loose and heads out of the clouds.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x18_lts_prk_03",
         "text": "Nobody folded back there, keep it up.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise",
+        "when": {
+          "topic": "AfterBattle"
+        }
       },
       {
         "id": "x18_lts_prk_04",
         "text": "Low on meds or oil? Say so now.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lts_prk_05",
@@ -1182,40 +1375,53 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_prk_06",
-        "text": "Why's that spacing so sloppy? Fix it.",
-        "stance": "Grumbling",
+        "text": "Quit slacking off on your end. Fix it.",
+        "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_prk_07",
         "text": "Weapons checked before more show up?",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.warmhearted": [
       {
         "id": "x18_lts_wrm_01",
         "text": "Swap heavy bags around so nobody gets ground down.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_wrm_02",
         "text": "Proud of how you all held up back there.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise",
+        "when": {
+          "topic": "AfterBattle"
+        }
       },
       {
         "id": "x18_lts_wrm_03",
         "text": "Walk in pairs through thick brush, alright?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_wrm_04",
@@ -1224,7 +1430,8 @@
         "when": {
           "indoors": false,
           "night": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x18_lts_wrm_05",
@@ -1232,7 +1439,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_wrm_06",
@@ -1240,7 +1448,8 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_wrm_07",
@@ -1248,29 +1457,46 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.to_sub.guarded": [
       {
         "id": "x18_lts_grd_01",
-        "text": "Wait here till scouts check that dry wash.",
-        "stance": "Wary"
+        "text": "Wait here till somebody checks that wash.",
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_grd_02",
         "text": "Check behind those ruins before dropping bags.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_grd_03",
         "text": "Always spot a way out before unpacking.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_grd_04",
         "text": "Good nerves through that pass, stay sharp.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_grd_05",
@@ -1278,7 +1504,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_grd_06",
@@ -1286,7 +1513,8 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_grd_07",
@@ -1294,7 +1522,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.to_sub.rattled": [
@@ -1304,22 +1533,36 @@
         "stance": "Wary",
         "when": {
           "indoors": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_rat_02",
         "text": "Everyone still here after that climb?",
-        "stance": "Reassuring"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_rat_03",
         "text": "Check crossbows now before that dust cloud gets closer...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_rat_04",
         "text": "Made it across, stick close like that...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_rat_05",
@@ -1327,35 +1570,46 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_rat_06",
-        "text": "Don't walk past the scouts or we'll get boxed in!",
+        "text": "Don't wander out ahead or we'll get boxed in!",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
-        }
+          "warmth": "Low",
+          "indoors": false,
+          "inTown": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_rat_07",
-        "text": "Anyone lying hurt in the brush?!",
+        "text": "Anyone lying hurt back there?!",
         "stance": "Wary",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.blunt": [
       {
         "id": "x18_lts_bln_01",
         "text": "Check straps and water.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_bln_02",
         "text": "Bad ground ahead, close up.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_bln_03",
@@ -1364,12 +1618,14 @@
         "when": {
           "indoors": false,
           "night": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_bln_04",
         "text": "Call low supplies early.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lts_bln_05",
@@ -1377,7 +1633,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_bln_06",
@@ -1385,37 +1642,46 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_bln_07",
         "text": "Patch up and reload.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.brash": [
       {
         "id": "x18_lts_brs_01",
         "text": "Tighten packs and heads up! Let's move!",
-        "stance": "Bragging"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_brs_02",
         "text": "Dust off! Rough ground's nothing to this crew!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_brs_03",
         "text": "Weapons ready! Anything jumps us gets flattened!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lts_brs_04",
         "text": "Shout if a bag's too heavy, nobody gets left behind!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_brs_05",
@@ -1423,7 +1689,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_brs_06",
@@ -1431,7 +1698,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_brs_07",
@@ -1439,29 +1707,40 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.earnest": [
       {
         "id": "x18_lts_ern_01",
         "text": "Check on who's beside you before we walk.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_ern_02",
         "text": "Made it across clean 'cause nobody cut corners.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_ern_03",
         "text": "Pass signals back clear when wind picks up.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_ern_04",
         "text": "Something wrong, tell me plain.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_ern_05",
@@ -1469,15 +1748,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_ern_06",
         "text": "You let your side slip back there. Step it up.",
-        "stance": "Wary",
+        "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_ern_07",
@@ -1485,29 +1766,41 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.to_sub.fatalist": [
       {
         "id": "x18_lts_fat_01",
-        "text": "Lash everything twice. Desert steals loose gear.",
-        "stance": "Neutral"
+        "text": "Lash everything twice. Road steals loose gear.",
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_fat_02",
         "text": "Ugly miles done, uglier ones ahead... keep walking.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_fat_03",
         "text": "Go easy on spare med kits. Long way to shops.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Supplies",
+        "when": {
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_fat_04",
         "text": "Don't bunch up on open flats. Panic kills crews.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_fat_05",
@@ -1515,7 +1808,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_fat_06",
@@ -1523,7 +1817,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_fat_07",
@@ -1531,29 +1826,37 @@
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.to_sub.smooth": [
       {
         "id": "x18_lts_smt_01",
         "text": "Balance the packs now, saves headaches later.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_smt_02",
         "text": "Handled that rough stretch clean, everyone.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_smt_03",
         "text": "Let's be the ones spotting surprises first, yeah?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_smt_04",
         "text": "Tell me before supplies run low, not after.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lts_smt_05",
@@ -1561,15 +1864,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_smt_06",
         "text": "Sloppy back there. Don't make me ask twice.",
-        "stance": "Wary",
+        "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_smt_07",
@@ -1577,19 +1882,29 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "leader.to_sub.eccentric": [
       {
         "id": "x18_lts_ecc_01",
         "text": "Wind's scraping hard... tie rattling pans down.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lts_ecc_02",
         "text": "Rough rocks tried shaking our bags apart, held anyway.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lts_ecc_03",
@@ -1597,12 +1912,14 @@
         "stance": "Wary",
         "when": {
           "indoors": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_ecc_04",
         "text": "Oil your weapons while we're stopped.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lts_ecc_05",
@@ -1610,7 +1927,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lts_ecc_06",
@@ -1618,7 +1936,8 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lts_ecc_07",
@@ -1626,7 +1945,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.peer.stoic": [
@@ -1636,22 +1956,29 @@
         "stance": "Neutral",
         "when": {
           "indoors": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_sto_02",
         "text": "Pool spare med kits and bolts so neither group runs dry?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_sto_03",
         "text": "Two calm heads up front keep people steady.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_sto_04",
         "text": "I'll send fresh people forward next climb.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lpr_sto_05",
@@ -1659,7 +1986,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_sto_06",
@@ -1667,7 +1995,8 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_sto_07",
@@ -1675,19 +2004,22 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.peer.drywit": [
       {
         "id": "x18_lpr_dry_01",
         "text": "Best part of co-leading? Map lies, I only take half the blame.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_dry_02",
         "text": "You take the whiners on the left, I'll take the right?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_dry_03",
@@ -1695,12 +2027,14 @@
         "stance": "Neutral",
         "when": {
           "night": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_dry_04",
         "text": "Funny how fast two bosses agree once bandits show up...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_dry_05",
@@ -1708,7 +2042,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_dry_06",
@@ -1716,7 +2051,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_dry_07",
@@ -1724,29 +2060,34 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "leader.peer.prickly": [
       {
         "id": "x18_lpr_prk_01",
         "text": "Pick the route now so we aren't arguing mid-fight.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_prk_02",
         "text": "My half's ready. Keep pace.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_prk_03",
         "text": "Skip speeches between bosses, just call trouble fast.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_prk_04",
         "text": "Thought splitting charge would be a headache... works fine.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_prk_05",
@@ -1754,15 +2095,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_prk_06",
-        "text": "Don't countermand my people again. We're equals.",
+        "text": "Don't override my orders again. We're equals.",
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_prk_07",
@@ -1770,45 +2113,54 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.peer.warmhearted": [
       {
         "id": "x18_lpr_wrm_01",
         "text": "How's your half doing on water and meds?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x18_lpr_wrm_02",
         "text": "Take five minutes yourself. Bosses burn out too.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "ShelterRest"
       },
       {
         "id": "x18_lpr_wrm_03",
         "text": "Swap tired haulers between both groups when we stop?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_wrm_04",
         "text": "Crew walks calmer seeing us agree on the map.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_wrm_05",
-        "text": "Glad I'm not carrying responsibility for everyone solo.",
+        "text": "Glad I'm not running this whole crew solo.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_wrm_06",
-        "text": "Between equals, marching worn-out people in glare is reckless.",
+        "text": "Between equals, marching worn-out people in this glare is reckless.",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
-        }
+          "warmth": "Low",
+          "indoors": false,
+          "night": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_wrm_07",
@@ -1816,29 +2168,42 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "ShelterRest"
       }
     ],
     "leader.peer.guarded": [
       {
         "id": "x18_lpr_grd_01",
-        "text": "Pick two fallback signals before we enter narrow rocks.",
-        "stance": "Wary"
+        "text": "Pick a fallback spot before we hit those narrow rocks.",
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lpr_grd_02",
         "text": "Your scouts check high rocks, mine check the gully.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lpr_grd_03",
         "text": "Compare supply counts quiet before telling the crew.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_grd_04",
-        "text": "Two sets of eyes checking choke points beats rushing blind.",
-        "stance": "Reassuring"
+        "text": "Two sets of eyes on tight ground beats rushing blind.",
+        "stance": "Reassuring",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_grd_05",
@@ -1846,15 +2211,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_grd_06",
-        "text": "Turning mid-trail without telling me splits our cover. Don't.",
+        "text": "Turning off the road without telling me leaves us wide open. Don't.",
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_grd_07",
@@ -1862,29 +2229,37 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.peer.rattled": [
       {
         "id": "x18_lpr_rat_01",
         "text": "Double-check my map reading, will you?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_rat_02",
         "text": "Dust gets thick, keep both groups within shouting range.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lpr_rat_03",
         "text": "Keep two fighters back in case something hits the rear?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_rat_04",
         "text": "Talking routes over with an equal keeps my head cool...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_rat_05",
@@ -1892,15 +2267,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_rat_06",
-        "text": "Quit waving me off! I get an equal vote, and that's a trap!",
-        "stance": "Wary",
+        "text": "Quit waving me off! I get an equal say, and that route's a trap!",
+        "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_rat_07",
@@ -1908,29 +2285,34 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.peer.blunt": [
       {
         "id": "x18_lpr_bln_01",
         "text": "Pick the shortest water route and move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_bln_02",
         "text": "Your half takes point first, mine next. Fair?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_bln_03",
         "text": "Split heavy crates even.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_bln_04",
         "text": "Two plain talkers in charge saves time.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_bln_05",
@@ -1938,7 +2320,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_bln_06",
@@ -1946,7 +2329,8 @@
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_bln_07",
@@ -1954,29 +2338,38 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.peer.brash": [
       {
         "id": "x18_lpr_brs_01",
         "text": "Ten cats says my half reaches those boulders first!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lpr_brs_02",
         "text": "You smash front, I'll swing round 'em! Easy!",
-        "stance": "Reassuring"
+        "stance": "Bragging",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_brs_03",
         "text": "Two tough crews together... bandits should pay us toll!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Danger"
       },
       {
         "id": "x18_lpr_brs_04",
         "text": "Swap point next stretch so both halves get a crack!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_brs_05",
@@ -1984,7 +2377,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_brs_06",
@@ -1992,7 +2386,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_brs_07",
@@ -2000,29 +2395,34 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "leader.peer.earnest": [
       {
         "id": "x18_lpr_ern_01",
-        "text": "Walk the camp together so everyone sees us agreed?",
-        "stance": "Reassuring"
+        "text": "Walk through the crew together so everyone sees us agreed?",
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ern_02",
         "text": "Need extra meds or hands on your side, just say.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ern_03",
         "text": "Talking tough routes through stops dumb mistakes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ern_04",
         "text": "Co-leading works when nobody's too proud for the safe road.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_ern_05",
@@ -2030,7 +2430,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_ern_06",
@@ -2038,7 +2439,8 @@
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_ern_07",
@@ -2046,29 +2448,37 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.peer.fatalist": [
       {
         "id": "x18_lpr_fat_01",
         "text": "Two bosses, same ugly desert... which pass wastes less water?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lpr_fat_02",
         "text": "Pool supply lists. Going dry separately helps nobody.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_fat_03",
         "text": "Nice working with somebody who knows plans mostly fall apart...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_fat_04",
         "text": "Agree where we run for it now, while heads are cool.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_fat_05",
@@ -2076,7 +2486,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_fat_06",
@@ -2084,7 +2495,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_fat_07",
@@ -2092,29 +2504,38 @@
         "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "leader.peer.smooth": [
       {
         "id": "x18_lpr_smt_01",
         "text": "Compare map notes? Two sharp reads beat guessing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_smt_02",
         "text": "You set pace on the flats, I'll take the rocks.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false,
+          "inTown": false
+        }
       },
       {
         "id": "x18_lpr_smt_03",
         "text": "Co-leading only fails when egos get loud. We're fine.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_smt_04",
         "text": "Keep hand signals subtle so outsiders can't read us.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_smt_05",
@@ -2122,53 +2543,64 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_smt_06",
         "text": "Improvising without telling me threw both groups off. Ask first.",
-        "stance": "Wary",
+        "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_smt_07",
-        "text": "You take shopkeeps in {town}, I'll check the traders.",
+        "text": "You check the shops in {town}, I'll hit the bar for rumors.",
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "leader.peer.eccentric": [
       {
         "id": "x18_lpr_ecc_01",
-        "text": "Match pace with me and nobody trips in the dark.",
-        "stance": "Neutral"
+        "text": "Match pace with me and nobody twists an ankle.",
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ecc_02",
         "text": "Put your map next to mine... two crooked drawings make one trail.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ecc_03",
         "text": "Left half, right half, moving clean.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x18_lpr_ecc_04",
         "text": "Wind turns ugly, whistle twice so both halves turn together.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "x18_lpr_ecc_05",
-        "text": "Hard finding another boss on the same wavelength out here.",
+        "text": "Hard finding another boss who reads the road the same way.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x18_lpr_ecc_06",
@@ -2176,7 +2608,8 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x18_lpr_ecc_07",
@@ -2184,24 +2617,28 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "kin.ally_down.stoic": [
       {
         "id": "x18_kad_sto_01",
         "text": "{subject}'s down. Get around them now.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_sto_02",
         "text": "Get off {subject}.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_sto_03",
         "text": "Cover me, pulling {subject} out.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_sto_04",
@@ -2209,24 +2646,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.drywit": [
       {
         "id": "x18_kad_dry_01",
         "text": "Hands off {subject}, idiot.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_dry_02",
         "text": "{subject} went down... clear a path, grabbing 'em.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_dry_03",
         "text": "Swing near {subject} again and lose that arm.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_dry_04",
@@ -2234,24 +2675,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.prickly": [
       {
         "id": "x18_kad_prk_01",
         "text": "Step away from {subject} or get cut down!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_prk_02",
         "text": "{subject}'s in the dirt, cover them!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_prk_03",
         "text": "Don't quit on me, {subject}...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_prk_04",
@@ -2259,24 +2704,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.warmhearted": [
       {
         "id": "x18_kad_wrm_01",
         "text": "Nobody takes {subject} while I'm standing!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_wrm_02",
         "text": "{subject}'s hurt, get over here!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_wrm_03",
         "text": "Back off {subject}, hauling them clear.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_wrm_04",
@@ -2284,24 +2733,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.guarded": [
       {
         "id": "x18_kad_grd_01",
         "text": "{subject}'s down. Block that gap.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_grd_02",
         "text": "Keep clear of {subject}. Hauling 'em back.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_grd_03",
         "text": "Hold here while I drag {subject} behind cover.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_grd_04",
@@ -2309,24 +2762,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.rattled": [
       {
         "id": "x18_kad_rat_01",
         "text": "They dropped {subject}! Get back from them!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_rat_02",
         "text": "{subject} fell! Somebody cover me while I grab 'em!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_rat_03",
         "text": "Keep your hands off {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_rat_04",
@@ -2334,24 +2791,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.blunt": [
       {
         "id": "x18_kad_bln_01",
         "text": "Step back from {subject}.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_bln_02",
         "text": "{subject} fell. Cover me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_bln_03",
         "text": "Stand over {subject}. Nobody gets past.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_bln_04",
@@ -2359,24 +2820,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.brash": [
       {
         "id": "x18_kad_brs_01",
         "text": "Dropping {subject} just cost you your life!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_brs_02",
         "text": "Outta my way, grabbing {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_brs_03",
         "text": "Touch {subject} on the ground and you don't walk off!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_brs_04",
@@ -2384,24 +2849,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.earnest": [
       {
         "id": "x18_kad_ern_01",
         "text": "{subject} went down! Keep them back!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ern_02",
         "text": "Hang on, {subject}, coming through!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ern_03",
         "text": "Go through me before you touch {subject}.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ern_04",
@@ -2409,24 +2878,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.fatalist": [
       {
         "id": "x18_kad_fat_01",
-        "text": "{subject}'s down... dirt doesn't get mine today.",
-        "stance": "Wary"
+        "text": "{subject}'s down... not losing mine today.",
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_fat_02",
         "text": "Back off {subject} or die right there.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_fat_03",
         "text": "Cover me, dragging {subject} clear.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_fat_04",
@@ -2434,24 +2907,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.smooth": [
       {
         "id": "x18_kad_smt_01",
         "text": "Step off {subject} right now.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_smt_02",
         "text": "{subject}'s down, cover my left while I lift 'em.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_smt_03",
         "text": "Hit {subject} on the ground and I won't leave much to bury.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_smt_04",
@@ -2459,24 +2936,28 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.ally_down.eccentric": [
       {
         "id": "x18_kad_ecc_01",
         "text": "Hands off {subject}, scavengers!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ecc_02",
-        "text": "{subject} went down, get between 'em!",
-        "stance": "Wary"
+        "text": "{subject} went down, block 'em off!",
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ecc_03",
         "text": "Back away while I haul {subject} clear.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Kinship"
       },
       {
         "id": "x18_kad_ecc_04",
@@ -2484,159 +2965,184 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "vendetta.taunt.stoic": [
       {
         "id": "x18_vdt_sto_01",
         "text": "Haven't forgotten what {enemy} did to mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_sto_02",
         "text": "Long road hunting {enemy}. Ends here.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_sto_03",
         "text": "Nobody from {enemy} walks off after hurting my kin!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_sto_04",
-        "text": "You touched my family first. Stand and take it!",
-        "stance": "Accusing"
+        "text": "You hurt one of mine first. Stand and take it!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.drywit": [
       {
         "id": "x18_vdt_dry_01",
-        "text": "Bad day wearing {enemy} rags near me!",
-        "stance": "Accusing"
+        "text": "Bad day to show up with {enemy} near me!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_dry_02",
         "text": "Unlucky run for {enemy}, bumping into us!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_dry_03",
-        "text": "Saved this swing since {enemy} hurt my kin!",
-        "stance": "Accusing"
+        "text": "Been saving this swing since {enemy} hurt mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_dry_04",
-        "text": "Hurt my family and thought nobody kept count?!",
-        "stance": "Accusing"
+        "text": "You hurt mine and thought nobody kept count?!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.prickly": [
       {
         "id": "x18_vdt_prk_01",
         "text": "Been waiting to take this out on {enemy}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_prk_02",
         "text": "{enemy} cut mine first, my turn!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_prk_03",
-        "text": "No quarter for {enemy} after what you pulled!",
-        "stance": "Accusing"
+        "text": "No mercy for {enemy} after what you pulled!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_prk_04",
-        "text": "Touch my family, die in the dirt!",
-        "stance": "Accusing"
+        "text": "Touch mine, die in the dirt!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.warmhearted": [
       {
         "id": "x18_vdt_wrm_01",
         "text": "Never forgiving what {enemy} did to mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_wrm_02",
-        "text": "{enemy} hurt my family, ending this here!",
-        "stance": "Accusing"
+        "text": "{enemy} hurt my people, ending this here!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_wrm_03",
-        "text": "This one's for the kin {enemy} took!",
-        "stance": "Accusing"
+        "text": "This one's for what {enemy} did to mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_wrm_04",
-        "text": "Thought decent folk wouldn't swing back?!",
-        "stance": "Accusing"
+        "text": "Thought I wouldn't swing back for mine?!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.guarded": [
       {
         "id": "x18_vdt_grd_01",
         "text": "Tracked {enemy} ever since you hurt mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_grd_02",
         "text": "Numbers won't save {enemy} now!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_grd_03",
         "text": "Clean shot at {enemy} at last!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_grd_04",
         "text": "Nowhere to run after what you did to mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.rattled": [
       {
         "id": "x18_vdt_rat_01",
-        "text": "Stopped being scared the hour {enemy} hurt my kin!",
-        "stance": "Accusing"
+        "text": "Stopped being scared the day {enemy} hurt mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_rat_02",
-        "text": "Paying {enemy} back every scar!",
+        "text": "Paying {enemy} back for what they did!",
         "stance": "Accusing",
-        "when": {
-          "robot": false
-        }
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_rat_03",
         "text": "{enemy} hurt mine, I'm not backing up!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_rat_04",
         "text": "Not running! Not from the bastards who hurt mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.blunt": [
       {
         "id": "x18_vdt_bln_01",
         "text": "{enemy} hurt my kin. Down.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_bln_02",
-        "text": "Know those rags from {enemy}. Payback.",
-        "stance": "Accusing"
+        "text": "You're with {enemy}. Payback.",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_bln_03",
         "text": "Nothing left for {enemy} here.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_bln_04",
@@ -2644,63 +3150,74 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.brash": [
       {
         "id": "x18_vdt_brs_01",
-        "text": "Been itching to tear {enemy} apart for my family!",
-        "stance": "Accusing"
+        "text": "Been itching to tear {enemy} apart for mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_brs_02",
-        "text": "{enemy} picked the wrong family to cross!",
-        "stance": "Accusing"
+        "text": "{enemy} picked the wrong people to cross!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_brs_03",
-        "text": "See what {enemy} gets for touching my people?!",
-        "stance": "Accusing"
+        "text": "Time to show {enemy} what happens when you touch my people!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_brs_04",
         "text": "Ten of you down won't cover half what you owe!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.earnest": [
       {
         "id": "x18_vdt_ern_01",
         "text": "Promised I'd make {enemy} answer for my kin!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ern_02",
-        "text": "{enemy} doesn't touch another family!",
-        "stance": "Accusing"
+        "text": "{enemy} won't hurt anyone else like that!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ern_03",
-        "text": "Answering {enemy} right here for mine!",
-        "stance": "Accusing"
+        "text": "Making {enemy} answer right here for mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ern_04",
-        "text": "You hurt my family! Stand and answer!",
-        "stance": "Accusing"
+        "text": "You hurt one of mine! You aren't walking away!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.fatalist": [
       {
         "id": "x18_vdt_fat_01",
         "text": "{enemy} dug this grave when they touched mine!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_fat_02",
         "text": "Didn't forget what {enemy} did. Down you go!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_fat_03",
@@ -2708,186 +3225,219 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_fat_04",
-        "text": "Take back what you dealt my kin!",
-        "stance": "Accusing"
+        "text": "Giving back what you did to mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.smooth": [
       {
         "id": "x18_vdt_smt_01",
         "text": "{enemy} thought quiet meant forgiving? Bad bet!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_smt_02",
-        "text": "Returning the favor {enemy} paid my family!",
-        "stance": "Accusing"
+        "text": "Returning the favor {enemy} owed mine!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_smt_03",
         "text": "No talk with {enemy}, this one's personal!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_smt_04",
-        "text": "Regards from the family you crossed!",
-        "stance": "Accusing"
+        "text": "Regards from the ones you crossed!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.taunt.eccentric": [
       {
         "id": "x18_vdt_ecc_01",
         "text": "{enemy} hurt my kin, time to collect!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ecc_02",
         "text": "Been hunting {enemy} down every dusty track!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ecc_03",
-        "text": "Unlucky crossroad for {enemy}!",
-        "stance": "Accusing"
+        "text": "Wrong road for {enemy} today!",
+        "stance": "Accusing",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vdt_ecc_04",
         "text": "Woke up an old grudge today!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.stoic": [
       {
         "id": "x18_vda_sto_01",
-        "text": "{enemy} found out what hurting ours buys...",
-        "stance": "Neutral"
+        "text": "{enemy} found out what hurting ours costs...",
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_sto_02",
         "text": "Long wait paying {enemy} back... grip's steady now.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_sto_03",
         "text": "{enemy} took too much from mine to walk off...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_sto_04",
         "text": "Doesn't bring anything back... still couldn't leave it.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.drywit": [
       {
         "id": "x18_vda_dry_01",
-        "text": "Think {enemy} expected us keeping receipts?",
-        "stance": "Neutral"
+        "text": "Think {enemy} figured we'd forget?",
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_dry_02",
-        "text": "One family grudge settled with {enemy}...",
-        "stance": "Somber"
+        "text": "One old grudge settled with {enemy}...",
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_dry_03",
         "text": "{enemy} made it personal, we just finished it...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_dry_04",
         "text": "Hate carrying grudges, honestly... glad that one's done.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.prickly": [
       {
         "id": "x18_vda_prk_01",
         "text": "{enemy} figured nobody'd swing back, huh?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_prk_02",
         "text": "Gave {enemy} what they earned...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_prk_03",
         "text": "Anyone crawling off can tell {enemy} we bite back.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_prk_04",
         "text": "Head feels clearer with that paid back.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.warmhearted": [
       {
         "id": "x18_vda_wrm_01",
         "text": "Hated carrying that anger... {enemy} left no choice.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_wrm_02",
         "text": "Thanks for backing me against {enemy}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_wrm_03",
         "text": "That bunch from {enemy} won't hurt anybody else's kin.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_wrm_04",
-        "text": "Hands are finally stopping shaking...",
+        "text": "Hands finally stopped shaking...",
         "stance": "Somber",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.guarded": [
       {
         "id": "x18_vda_grd_01",
         "text": "{enemy} paid for it... check if more heard the noise.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_grd_02",
         "text": "Tracked {enemy} a long way for that.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_grd_03",
         "text": "Paid {enemy} back. Let's move before backup shows.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_grd_04",
         "text": "Never forget who hurt yours, and don't rush the shot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.rattled": [
       {
         "id": "x18_vda_rat_01",
         "text": "Thought I'd freeze, facing {enemy} burned the fear right off...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_rat_02",
         "text": "Every time we see {enemy}, I remember... quieter now.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_rat_03",
         "text": "Stood up to {enemy} and walked away...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_rat_04",
@@ -2895,139 +3445,167 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.blunt": [
       {
         "id": "x18_vda_bln_01",
         "text": "{enemy} hurt ours. Paid 'em back.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_bln_02",
         "text": "Done with {enemy} here. Move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_bln_03",
         "text": "Taught {enemy} a plain lesson.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_bln_04",
         "text": "Kept my word. Wipe your weapons.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.brash": [
       {
         "id": "x18_vda_brs_01",
         "text": "See how fast {enemy} dropped when we swung back?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_brs_02",
         "text": "Paid {enemy} back double!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_brs_03",
-        "text": "{enemy} better think twice near my family now!",
-        "stance": "Bragging"
+        "text": "{enemy} better think twice near my people now!",
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_brs_04",
         "text": "Put everything behind those swings!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.earnest": [
       {
         "id": "x18_vda_ern_01",
         "text": "Couldn't let what {enemy} did to mine just slide.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ern_02",
         "text": "Thanks for standing with me against {enemy}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ern_03",
         "text": "{enemy} answered for it... glad we saw it through.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ern_04",
-        "text": "My family deserved an answer.",
-        "stance": "Reassuring"
+        "text": "Had to make them answer for what they did.",
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.fatalist": [
       {
         "id": "x18_vda_fat_01",
         "text": "{enemy} dealt misery, got misery back. Oldest rule here.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_fat_02",
         "text": "Dead bodies don't fix much... {enemy} won't gloat, though.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_fat_03",
-        "text": "Put {enemy} down for mine. One less ghost.",
-        "stance": "Neutral"
+        "text": "Put {enemy} down for mine. One less debt.",
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_fat_04",
         "text": "At least bonedogs chew the right bastards today...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath",
+        "when": {
+          "indoors": false
+        }
       }
     ],
     "vendetta.afterbattle.smooth": [
       {
         "id": "x18_vda_smt_01",
-        "text": "{enemy} found out what crossing my family costs.",
-        "stance": "Neutral"
+        "text": "{enemy} found out what crossing my people costs.",
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_smt_02",
         "text": "Settled accounts with {enemy}. Clean enough.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_smt_03",
         "text": "Ugly work, {enemy} didn't leave a polite option...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_smt_04",
         "text": "Old business closed. Appreciate the backup.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       }
     ],
     "vendetta.afterbattle.eccentric": [
       {
         "id": "x18_vda_ecc_01",
         "text": "Paid {enemy} back in full.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ecc_02",
         "text": "Bad air since {enemy} hurt mine... feels still now.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ecc_03",
-        "text": "Cleared {enemy} off our family's track.",
-        "stance": "Neutral"
+        "text": "Cleared {enemy} off our track.",
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x18_vda_ecc_04",
         "text": "Quiet again... let's keep walking.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       }
     ]
   }

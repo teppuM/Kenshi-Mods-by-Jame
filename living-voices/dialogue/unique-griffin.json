@@ -30,27 +30,30 @@
         "text": "Alcohol is legal back home, just frowned upon...",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_02",
         "text": "... It just gets weirder and weirder on the outside.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_03",
-        "text": "Loud taverns take getting used to, though a dry roof helps.",
+        "text": "Rough shelter compared to the barracks, though a dry roof helps.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_griffin_tav_o_04",
@@ -60,7 +63,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_05",
@@ -70,32 +74,36 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_06",
         "text": "The teachings of Okran run deeper than the rogue paladins who serve him.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_07",
         "text": "Should we check our straps and med kits while it's quiet?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_griffin_tav_o_08",
-        "text": "Dark country out here, best keep the fire low...",
+        "text": "Dark country out here, best keep our voices down...",
         "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_griffin_tav_o_09",
@@ -105,41 +113,47 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_10",
-        "text": "Can we find rock cover out of this acid rain?",
+        "text": "Can we get under cover out of this acid rain?",
         "stance": "Wary",
         "when": {
-          "weather": "Acid"
+          "weather": "Acid",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_11",
-        "text": "Ruling people through fear isn't light.",
-        "stance": "Reassuring",
+        "text": "Ruling people through fear isn't Okran's light.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_12",
-        "text": "Gambling and hashish right in {town}... sounds delightful.",
+        "text": "Too much drinking and loud talk in {town} for my taste.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_13",
-        "text": "I'd prefer not to talk of my past.",
-        "stance": "Neutral",
+        "text": "Folks out here ask too many questions about a man's past...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_tav_o_14",
@@ -149,7 +163,8 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.griffin.tavern.reply": [
@@ -165,10 +180,10 @@
       },
       {
         "id": "uniq_griffin_tav_r_02",
-        "text": "Skip me on the rum, I prefer a clear head.",
+        "text": "Med kits and plain rations first. Travel light.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "prevSubject": "Supplies"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -193,9 +208,10 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false,
+          "night": true,
           "prevStance": "Wary"
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -213,17 +229,21 @@
         "text": "Need five minutes to rest?",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Grumbling"
+          "prevStance": "Grumbling",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_griffin_tav_r_08",
-        "text": "You have my word I'll guard this squad.",
+        "text": "Keep close. I'll watch the rear.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevSubject": "Danger"
+        }
       },
       {
         "id": "uniq_griffin_tav_r_09",
@@ -258,7 +278,7 @@
       {
         "id": "uniq_griffin_tav_r_12",
         "text": "... Is it always like this outside the border?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -266,52 +286,59 @@
     "character.griffin.road.open": [
       {
         "id": "uniq_griffin_rd_o_01",
-        "text": "Walls of {town} ahead. Stay close past the gates.",
+        "text": "{town} ahead. Stay close once we're inside.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_02",
         "text": "Shall we buy supplies in {town} and avoid the bars?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_griffin_rd_o_03",
         "text": "Stay alert entering {town}, ex-Sentinels aren't welcome everywhere...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_04",
         "text": "Thank Okran we reached {town} in one piece.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_05",
         "text": "Everyone still whole after that march?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_06",
         "text": "Old Sentinel habit, checking the road behind us...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_07",
-        "text": "Want me taking first lookout, {listener}?",
-        "stance": "Reassuring",
+        "text": "Want me keeping an eye out while we're here, {listener}?",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_griffin_rd_o_08",
@@ -321,35 +348,43 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_09",
         "text": "How many med kits do we have left?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_griffin_rd_o_10",
         "text": "Open roads test a man harder than Stack barracks ever did.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_rd_o_11",
-        "text": "Check those gullies for bonedogs.",
+        "text": "Keep an eye out. Bandits and bonedogs linger outside town.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_griffin_rd_o_12",
         "text": "Drink some water while it's calm.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "ShelterRest",
+        "when": {
+          "listenerRobot": false
+        }
       }
     ],
     "character.griffin.road.reply": [
@@ -372,19 +407,23 @@
       },
       {
         "id": "uniq_griffin_rd_r_03",
-        "text": "I'll take first lookout.",
+        "text": "I'll watch the rear.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevSubject": "Danger"
+        }
       },
       {
         "id": "uniq_griffin_rd_r_04",
         "text": "Rest a moment.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Grumbling,Somber"
+          "prevStance": "Grumbling,Somber",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -411,84 +450,96 @@
         "text": "We're clear of {enemy}, everyone still breathing?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_02",
         "text": "Spared by Okran.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_03",
         "text": "Anyone hurt bad?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_04",
         "text": "{enemy} left us no choice.",
-        "stance": "Accusing",
+        "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_05",
         "text": "You stood firm against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       },
       {
         "id": "uniq_griffin_ab_o_06",
-        "text": "Stay alert while we bandage up in case {enemy} might return...",
+        "text": "Stay alert while we patch up. {enemy} might come back.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_07",
         "text": "Thought {enemy} had us for a moment...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_08",
-        "text": "Make sure none of the downed ones reach for a weapon.",
-        "stance": "Neutral",
+        "text": "Make sure none of the downed ones get back up.",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_09",
         "text": "No shame in defending lives out here.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_10",
         "text": "Careful stepping past {enemy}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_11",
         "text": "Okran steadied my hand back there...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_griffin_ab_o_12",
         "text": "Let's get these cuts bandaged.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       }
     ],
     "character.griffin.afterbattle.reply": [
@@ -541,9 +592,10 @@
         "text": "Need a med kit?",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Grumbling,Somber"
+          "prevStance": "Grumbling,Somber",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -581,7 +633,7 @@
       },
       {
         "id": "uniq_griffin_pat_o_03",
-        "text": "Better my armor took it than someone unarmored.",
+        "text": "Better I took that hit than someone else.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -597,8 +649,11 @@
         "id": "uniq_griffin_pat_o_05",
         "text": "Okran bless you.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_griffin_pat_o_06",
@@ -616,7 +671,7 @@
       },
       {
         "id": "uniq_griffin_pat_o_08",
-        "text": "Keep one eye on the road while you wrap this, {listener}.",
+        "text": "Keep an eye out while you wrap this, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -630,10 +685,13 @@
       },
       {
         "id": "uniq_griffin_pat_o_10",
-        "text": "Appreciate it.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "text": "Cold metal and light... No, carry on. I won't let my fear get me.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": true
+        }
       }
     ],
     "character.griffin.patching.reply": [
@@ -660,7 +718,7 @@
       {
         "id": "uniq_griffin_pat_r_03",
         "text": "This might sting a bit.",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "listenerRobot": false
         },
@@ -669,7 +727,7 @@
       },
       {
         "id": "uniq_griffin_pat_r_04",
-        "text": "Clamping that plate shut, I won't let old fears stop me...",
+        "text": "Clamping this plate shut. Steady... I won't let my fear get in the way.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -763,7 +821,7 @@
       },
       {
         "id": "uniq_griffin_grf_o_05",
-        "text": "We protect who's left for {dead}.",
+        "text": "We keep the rest of us alive. Do right by {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -843,7 +901,7 @@
       },
       {
         "id": "uniq_griffin_crm_o_03",
-        "text": "Hold it right there! Answer for {crime}!",
+        "text": "Hold it! You're not getting away with {crime}.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -897,9 +955,10 @@
         "text": "Did the guards just raise an alarm over {crime}?",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -916,18 +975,19 @@
       },
       {
         "id": "uniq_griffin_crm_r_02",
-        "text": "Step clear of {town}'s street before blood spills over {crime}.",
+        "text": "Let's clear out of {town} before somebody gets hurt over {crime}.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_griffin_crm_r_03",
-        "text": "Stand back, I don't want to hurt guards over {crime}.",
-        "stance": "Accusing",
+        "text": "Stand back, I don't want to hurt anyone over {crime}.",
+        "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile"
         },
@@ -939,15 +999,16 @@
         "text": "Walk steady past the gate...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_griffin_crm_r_05",
         "text": "Okran forgive me for {crime}...",
-        "stance": "Wary",
+        "stance": "Somber",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1157,7 +1218,7 @@
       },
       {
         "id": "uniq_griffin_int_g_04",
-        "text": "Once a Sentinel, now walking wider roads... I'm Griffin.",
+        "text": "Left my old post behind to see what's out here. I'm Griffin.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
@@ -1180,10 +1241,13 @@
     "character.griffin.intro.reply": [
       {
         "id": "uniq_griffin_int_r_01",
-        "text": "Well met. Okran light your path.",
+        "text": "Good to meet you. Okran light your path.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_griffin_int_r_02",
@@ -1208,7 +1272,7 @@
       },
       {
         "id": "uniq_griffin_int_r_05",
-        "text": "Are the roads ahead clear?",
+        "text": "Good to meet you. Hope the roads ahead stay quiet.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1227,42 +1291,51 @@
         "text": "The outside world is nothing like the priests described...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_any_02",
-        "text": "Straps tight, eyes open.",
-        "stance": "Neutral",
+        "text": "Check your straps and keep your eyes open.",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_griffin_any_03",
-        "text": "What really happened in the First Extinction...?",
+        "text": "Makes you wonder what the priests left out about the old ruins...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_any_04",
-        "text": "Quiet stretch, watch for bonedogs.",
+        "text": "Too quiet along this road. Watch for bonedogs.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_griffin_any_05",
         "text": "Plain water and honest company are enough.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_griffin_any_06",
         "text": "Okran's light isn't trapped behind border walls.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.griffin.mask_strain.compliance": [
@@ -1354,8 +1427,8 @@
       },
       {
         "id": "uniq_griffin_str_02",
-        "text": "Stay behind my sword...",
-        "stance": "Reassuring",
+        "text": "Keep close. Don't let your guard down...",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {

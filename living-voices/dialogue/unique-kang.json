@@ -26,30 +26,33 @@
     "character.kang.tavern.open": [
       {
         "id": "uniq_kang_tav_o_01",
-        "text": "Sitting on benches makes my arm stiff. Find us a fight.",
+        "text": "Sitting around indoors makes my arm stiff. Find us a fight.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_kang_tav_o_02",
         "text": "Keeping soft outsiders alive beats sitting idle in Squin.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_tav_o_03",
-        "text": "Drink up and check your gear, soft bellies die quick out there.",
+        "text": "Check your gear before we step back outside, because soft fighters die quick out there.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_kang_tav_o_04",
@@ -59,38 +62,43 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_tav_o_05",
-        "text": "Smells like an ambush out here, stay behind me.",
+        "text": "Smells like an ambush out here, so stay behind me.",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_tav_o_06",
-        "text": "Put me in front when trouble starts, that's what you paid for.",
+        "text": "Put me in front when trouble starts. That's what you paid for.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_tav_o_07",
         "text": "Flatskins drop quick without a Shek taking the hits.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_kang_tav_o_08",
-        "text": "Sharpening my edge again...",
+        "text": "Sharpening my weapon again...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_kang_tav_o_09",
@@ -101,17 +109,19 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_tav_o_10",
-        "text": "Eat your share, dead employers don't pay.",
+        "text": "Need real food soon, because an empty stomach makes a sloppy fighter.",
         "stance": "Grumbling",
         "when": {
           "hungry": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_kang_tav_o_11",
@@ -121,31 +131,36 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_tav_o_12",
         "text": "Decent weight on this weapon.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_kang_tav_o_13",
         "text": "Dust storm's thick enough to hide bandits...",
         "stance": "Wary",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Honor"
+        "specificity": 2,
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_tav_o_14",
-        "text": "Still standing, {listener}? Nobody touches my captain while I draw breath.",
+        "text": "Still holding up, {listener}? Stick behind me if trouble starts.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.kang.tavern.reply": [
@@ -162,24 +177,23 @@
       {
         "id": "uniq_kang_tav_r_02",
         "text": "Long as you don't run when weapons come out.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_kang_tav_r_03",
-        "text": "Don't expect me to stroke your ego over drinks.",
+        "text": "Don't expect me to stroke your ego.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true,
-          "prevStance": "Bragging,Neutral"
+          "prevStance": "Bragging"
         },
-        "specificity": 2,
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_kang_tav_r_04",
-        "text": "Stay two steps behind my shoulder and you'll live.",
+        "text": "Stay behind me and you'll live.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -196,7 +210,7 @@
       },
       {
         "id": "uniq_kang_tav_r_06",
-        "text": "Hm hm hm, let's see you prove that on a real target.",
+        "text": "Hm hm hm... let's see you prove that on a real target.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Bragging"
@@ -217,7 +231,7 @@
       },
       {
         "id": "uniq_kang_tav_r_08",
-        "text": "Quit brooding, you're still alive.",
+        "text": "Quit brooding. You're still alive.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -227,7 +241,7 @@
       },
       {
         "id": "uniq_kang_tav_r_09",
-        "text": "Hmph, you've toughened up since Squin.",
+        "text": "Hmph... you've toughened up since we started.",
         "stance": "Reassuring",
         "when": {
           "respect": "High",
@@ -238,12 +252,13 @@
       },
       {
         "id": "uniq_kang_tav_r_10",
-        "text": "If raiders heard us talking, good, saves hunting 'em.",
+        "text": "If raiders heard us talking, good. Saves hunting 'em.",
         "stance": "Bragging",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -258,7 +273,7 @@
         "text": "Nobody gets past me when things turn ugly.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Neutral"
+          "prevStance": "Wary,Somber"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -270,87 +285,108 @@
         "text": "There's {town}. Buy meds and dried meat first.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_kang_rd_o_02",
         "text": "Brought you into {town} in one piece, didn't I?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_rd_o_03",
         "text": "Keep an eye on {town}'s gate crowd, {listener}...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_rd_o_04",
         "text": "Too quiet walking to {town}, not even one decent scrap.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_rd_o_05",
         "text": "Long march and nobody collapsed. Good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_rd_o_06",
         "text": "Drop the packs and check the rocks first.",
-        "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_kang_rd_o_07",
-        "text": "Easy roads make lazy fighters, want to spar?",
+        "text": "Easy roads make lazy fighters. Want to spar?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_kang_rd_o_08",
         "text": "Wake me only if there's blood to spill.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_kang_rd_o_09",
-        "text": "Pitch black ahead, let Kang walk in front...",
+        "text": "Pitch black ahead... let me walk in front.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_rd_o_10",
         "text": "Even fragile legs toughen up after a walk like that.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_kang_rd_o_11",
         "text": "Check the gullies before sitting down.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Truth"
+        "specificity": 1,
+        "domain": "Truth",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_kang_rd_o_12",
         "text": "Don't wander off alone and make my job harder.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.kang.road.reply": [
@@ -373,7 +409,7 @@
       },
       {
         "id": "uniq_kang_rd_r_03",
-        "text": "Quit whining about dust, your legs still work.",
+        "text": "Quit whining. Your legs still work.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Grumbling,Accusing"
@@ -386,7 +422,7 @@
         "text": "My legs feel fine.",
         "stance": "Bragging",
         "when": {
-          "prevStance": "Bragging,Reassuring"
+          "prevStance": "Grumbling"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -415,90 +451,102 @@
         "text": "Now that was worth the cats!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_02",
         "text": "{enemy} hit like starving pups.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_03",
         "text": "Everyone still breathing? Good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_04",
         "text": "{enemy} thought you walked unguarded.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_05",
         "text": "Good fight. Barely broke a sweat.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_06",
-        "text": "Held your ground against {enemy}, {listener}, not so fragile after all.",
+        "text": "Held your ground against {enemy}, {listener}. Not so fragile after all.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_kang_ab_o_07",
-        "text": "Patch up quick before more of {enemy} smell blood.",
+        "text": "Patch up quick before more from {enemy} show up.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_08",
         "text": "Took the heaviest hits from {enemy} so you didn't have to.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_09",
         "text": "Wipe that blood off your weapon before it rusts.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_10",
         "text": "Keep fighting like we did against {enemy} and you'll earn a name.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_kang_ab_o_11",
-        "text": "Check the bodies, cowards love stabbing ankles...",
+        "text": "Check the bodies, because cowards love stabbing ankles...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_kang_ab_o_12",
-        "text": "Nobody died behind Kang.",
+        "text": "Nobody died behind me.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.kang.afterbattle.reply": [
       {
         "id": "uniq_kang_ab_r_01",
-        "text": "Hot blood and everybody standing.",
+        "text": "Good fight, and everybody's still standing.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
@@ -516,7 +564,7 @@
       },
       {
         "id": "uniq_kang_ab_r_03",
-        "text": "Covering you while you loot {enemy}.",
+        "text": "Covering you while you grab what {enemy} dropped.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -526,7 +574,7 @@
       },
       {
         "id": "uniq_kang_ab_r_04",
-        "text": "Swung without blinking out there.",
+        "text": "You swung without blinking out there.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Neutral"
@@ -546,7 +594,7 @@
       },
       {
         "id": "uniq_kang_ab_r_06",
-        "text": "Save the barking, your spine's still inside you.",
+        "text": "Save the barking. You're still in one piece.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Accusing,Grumbling"
@@ -572,7 +620,7 @@
     "character.kang.patching.open": [
       {
         "id": "uniq_kang_pat_o_01",
-        "text": "Tie it quick, I've had worse.",
+        "text": "Tie it quick. I've had worse.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -593,8 +641,8 @@
       },
       {
         "id": "uniq_kang_pat_o_04",
-        "text": "Do not coddle me, a warrior wears their scars.",
-        "stance": "Bragging",
+        "text": "Do not coddle me. A warrior wears their scars.",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -614,7 +662,7 @@
       },
       {
         "id": "uniq_kang_pat_o_07",
-        "text": "Takes more than that to put Kang down.",
+        "text": "Takes more than that to put me down.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -644,7 +692,7 @@
     "character.kang.patching.reply": [
       {
         "id": "uniq_kang_pat_r_01",
-        "text": "Hold still! Nobody bleeds out behind Kang!",
+        "text": "Hold still. Nobody bleeds out behind me.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -664,8 +712,8 @@
       },
       {
         "id": "uniq_kang_pat_r_03",
-        "text": "Pulling this bandage tight, don't whine.",
-        "stance": "Reassuring",
+        "text": "Pulling this bandage tight, so don't whine.",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -684,7 +732,7 @@
       },
       {
         "id": "uniq_kang_pat_r_05",
-        "text": "Stay awake, keeping soft hides breathing is my job.",
+        "text": "Stay awake, because keeping soft hides breathing is my job.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -694,7 +742,7 @@
       },
       {
         "id": "uniq_kang_pat_r_06",
-        "text": "Oil leak's sealed, pick your weapon up.",
+        "text": "Oil leak's sealed, so pick your weapon up.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -730,11 +778,8 @@
         "id": "uniq_kang_pat_r_10",
         "text": "Stand up when you're ready.",
         "stance": "Neutral",
-        "specificity": 1,
-        "domain": "Survival",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.kang.grief.open": [
@@ -761,7 +806,7 @@
       },
       {
         "id": "uniq_kang_grf_o_04",
-        "text": "Flatskin or Shek, {dead} fought like kin.",
+        "text": "Outsider or Shek, {dead} fought like kin.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -775,7 +820,7 @@
       },
       {
         "id": "uniq_kang_grf_o_06",
-        "text": "Walk strong on the other side, {dead}.",
+        "text": "Kch... {dead} stood their ground to the end.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -791,14 +836,14 @@
       },
       {
         "id": "uniq_kang_grf_r_02",
-        "text": "Save that anger for the next fight. For {dead}.",
+        "text": "Save your strength for the next fight. For {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_kang_grf_r_03",
-        "text": "Stay behind me, nobody else drops after {dead}.",
+        "text": "Stay behind me so nobody else drops after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -812,14 +857,14 @@
       },
       {
         "id": "uniq_kang_grf_r_05",
-        "text": "Let's get moving, standing over {dead} won't fix it...",
+        "text": "Let's get moving, because brooding over {dead} won't fix anything...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_kang_grf_r_06",
-        "text": "Kral remembers brave dead like {dead}.",
+        "text": "Kral remembers fighters like {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -828,7 +873,7 @@
     "character.kang.crime.open": [
       {
         "id": "uniq_kang_crm_o_01",
-        "text": "Digging in pockets? Coward's work.",
+        "text": "Stealing behind backs? Coward's work.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -848,7 +893,7 @@
       },
       {
         "id": "uniq_kang_crm_o_03",
-        "text": "Getting caught for {crime} in {town} means fighting the whole street.",
+        "text": "Getting caught for {crime} around {town} means fighting the whole street.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -859,7 +904,7 @@
       },
       {
         "id": "uniq_kang_crm_o_04",
-        "text": "Drop it! Answer for {crime} before I crack your skull!",
+        "text": "Hold it! Answer for {crime} before I crack your skull!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -869,7 +914,7 @@
       },
       {
         "id": "uniq_kang_crm_o_05",
-        "text": "Sneaking around for {crime} wastes good fighting daylight...",
+        "text": "Getting dragged into {crime} wastes our time...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -880,7 +925,7 @@
       {
         "id": "uniq_kang_crm_o_06",
         "text": "Smashing cages open? Get ready for the guards.",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
           "crime": "FreeingPrisoners"
         },
@@ -892,9 +937,10 @@
         "text": "Guards are yelling about {crime}...",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -911,7 +957,7 @@
     "character.kang.crime.reply": [
       {
         "id": "uniq_kang_crm_r_01",
-        "text": "Hmph, if guards charge over {crime}, stay behind me.",
+        "text": "Hmph... if guards charge over {crime}, stay behind me.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -921,7 +967,7 @@
       },
       {
         "id": "uniq_kang_crm_r_02",
-        "text": "Quit nagging me about {crime}, keep walking...",
+        "text": "Quit nagging me about {crime} and keep walking...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -934,9 +980,10 @@
         "text": "Are we walking out or fighting the guards over {crime}?",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -952,7 +999,7 @@
       {
         "id": "uniq_kang_crm_r_05",
         "text": "Bounty hunters just mean more skulls to crack.",
-        "stance": "Grumbling",
+        "stance": "Bragging",
         "when": {
           "factionRel": "allied"
         },
@@ -963,8 +1010,11 @@
         "id": "uniq_kang_crm_r_06",
         "text": "Keep your weapon loose in case they follow me...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.kang.combat.taunt": [
@@ -977,14 +1027,14 @@
       },
       {
         "id": "uniq_kang_taunt_02",
-        "text": "Fight Kang!",
+        "text": "Fight me!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_kang_taunt_03",
-        "text": "{enemy} brought weak hands!",
+        "text": "{enemy} sent weaklings!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
@@ -1070,7 +1120,7 @@
       },
       {
         "id": "uniq_kang_ad_03",
-        "text": "{subject} lost a limb, bandage that now!",
+        "text": "{subject} lost a limb! Bandage that now!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1081,7 +1131,7 @@
       },
       {
         "id": "uniq_kang_ad_04",
-        "text": "{subject} went down, get tools on 'em!",
+        "text": "{subject} went down! Get a repair kit on 'em!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1116,13 +1166,13 @@
       {
         "id": "uniq_kang_ad_08",
         "text": "Drag {subject} behind me!",
-        "stance": "Bragging",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_kang_ad_09",
-        "text": "{subject}'s bleeding out, hurry up!",
+        "text": "{subject}'s bleeding out! Hurry up!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1132,7 +1182,7 @@
       },
       {
         "id": "uniq_kang_ad_10",
-        "text": "Hang on, {subject}, Kang's here!",
+        "text": "Hang on, {subject}! I'm right here!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1199,7 +1249,7 @@
       },
       {
         "id": "uniq_kang_int_r_03",
-        "text": "Call Kang when weapons come out.",
+        "text": "Name's Kang. Call me when weapons come out.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1213,8 +1263,8 @@
       },
       {
         "id": "uniq_kang_int_r_05",
-        "text": "Hmph, Kang.",
-        "stance": "Reassuring",
+        "text": "Hmph. Kang.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
@@ -1229,45 +1279,51 @@
     "character.kang.any": [
       {
         "id": "uniq_kang_any_01",
-        "text": "Keeping fragile fools alive is harder than fighting...",
-        "stance": "Bragging",
+        "text": "Keeping soft fighters alive is harder than fighting...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       },
       {
         "id": "uniq_kang_any_02",
-        "text": "Weapon's clean, where's the next fight?",
+        "text": "Weapon's clean. Where's the next fight?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_any_03",
-        "text": "Quiet roads make me restless...",
+        "text": "Too much standing around makes me restless...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_kang_any_04",
         "text": "I'm your warrior, not your servant.",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "uniq_kang_any_05",
         "text": "Anything out there dumb enough to charge us?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_any_06",
-        "text": "Foolishness gets people buried out here.",
+        "text": "Careless people get buried quick out here.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       }
     ],
     "character.kang.mask_strain.compliance": [
@@ -1283,8 +1339,8 @@
       },
       {
         "id": "uniq_kang_msc_02",
-        "text": "Heard you the first time, quit barking...",
-        "stance": "Neutral",
+        "text": "Heard you the first time, so quit barking...",
+        "stance": "Grumbling",
         "when": {
           "maskStrain": true
         },
@@ -1305,7 +1361,7 @@
       },
       {
         "id": "uniq_kang_msd_02",
-        "text": "I change for no one, talk like that again and test me!",
+        "text": "I change for no one. Talk like that again and test me!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1326,10 +1382,7 @@
         "id": "uniq_kang_sil_02",
         "text": "...",
         "stance": "Grumbling",
-        "when": {
-          "robot": false
-        },
-        "specificity": 1,
+        "specificity": 0,
         "domain": "Autonomy"
       }
     ],
@@ -1343,7 +1396,7 @@
       },
       {
         "id": "uniq_kang_snp_02",
-        "text": "No insult meant back there, you've got spine.",
+        "text": "No insult meant back there. You've got spine.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -1352,23 +1405,25 @@
     "character.kang.stress": [
       {
         "id": "uniq_kang_str_01",
-        "text": "Ugly odds are why you hired Kang!",
+        "text": "Rough scrapes are why you hired me.",
         "stance": "Bragging",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_kang_str_02",
-        "text": "Get behind me, I'll crack the first one!",
+        "text": "Stay behind me if trouble starts, and I'll take the first hit.",
         "stance": "Reassuring",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       }
     ]
   }

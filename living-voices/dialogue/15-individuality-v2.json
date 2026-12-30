@@ -103,7 +103,7 @@
       },
       {
         "id": "ms_cmp_08",
-        "text": "Hope our luck holds...",
+        "text": "Heard you. Just stay sharp.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
@@ -213,7 +213,7 @@
       },
       {
         "id": "ms_cmp_18",
-        "text": "Big talk for a rough {lex:road}...",
+        "text": "Big talk, alright. Going along with it before my ears ring.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Truth",
@@ -224,7 +224,7 @@
       },
       {
         "id": "ms_cmp_19",
-        "text": "Hmph... keeping discipline.",
+        "text": "Hmph. Discipline. For now.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Honor",
@@ -257,7 +257,7 @@
       },
       {
         "id": "ms_cmp_22",
-        "text": "Sure, {lex:boss}, just watch your step.",
+        "text": "Sure, boss, just watch your step.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
@@ -268,7 +268,7 @@
       },
       {
         "id": "ms_cmp_23",
-        "text": "This one stays quiet...",
+        "text": "Fine... I'll stay quiet.",
         "stance": "Somber",
         "specificity": 2,
         "domain": "Autonomy",
@@ -303,7 +303,7 @@
       },
       {
         "id": "ms_cmp_26",
-        "text": "Want me to polish your {lex:armor} too?",
+        "text": "Want me to polish your sword too?",
         "stance": "Neutral",
         "specificity": 3,
         "domain": "Autonomy",
@@ -371,7 +371,7 @@
       },
       {
         "id": "ms_cmp_32",
-        "text": "Nursing this {lex:wound} and getting lectured too...",
+        "text": "Half-patched as it is, and getting lectured too...",
         "stance": "Grumbling",
         "specificity": 2,
         "domain": "Survival",
@@ -568,7 +568,7 @@
       },
       {
         "id": "ms_def_14",
-        "text": "Quit yelling, you're making {lex:trouble} worse!",
+        "text": "Quit yelling, you're only making things worse!",
         "stance": "Accusing",
         "specificity": 2,
         "domain": "Survival",
@@ -667,7 +667,7 @@
       },
       {
         "id": "ms_def_23",
-        "text": "Not enough {lex:coin} in Heft for this.",
+        "text": "Not enough cats in Heft for this.",
         "stance": "Accusing",
         "specificity": 2,
         "domain": "Gain",
@@ -735,7 +735,7 @@
       },
       {
         "id": "ms_def_29",
-        "text": "Talk to me like dirt again, dare you.",
+        "text": "Talk to me like dirt again. I dare you.",
         "stance": "Accusing",
         "specificity": 2,
         "domain": "Honor",
@@ -1032,14 +1032,16 @@
         "text": "Sorry for snapping earlier... my fault.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_02",
         "text": "Out of line barking at you back there.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_03",
@@ -1049,7 +1051,8 @@
         "domain": "Loyalty",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_04",
@@ -1059,7 +1062,8 @@
         "domain": "Truth",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_05",
@@ -1069,18 +1073,20 @@
         "domain": "Honor",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_06",
-        "text": "Walked too far together for cheap snapping.",
+        "text": "Walked too far together to snap at each other.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "voice": "Stoic",
           "warmth": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_07",
@@ -1090,7 +1096,8 @@
         "domain": "Truth",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_08",
@@ -1100,7 +1107,8 @@
         "domain": "Loyalty",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_09",
@@ -1110,7 +1118,8 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_10",
@@ -1120,7 +1129,8 @@
         "domain": "Truth",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_11",
@@ -1130,7 +1140,8 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_12",
@@ -1140,8 +1151,10 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Warmhearted",
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_13",
@@ -1151,7 +1164,8 @@
         "domain": "Truth",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_14",
@@ -1161,7 +1175,8 @@
         "domain": "Survival",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_15",
@@ -1171,7 +1186,8 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_16",
@@ -1182,7 +1198,8 @@
         "when": {
           "voice": "Rattled",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_17",
@@ -1192,17 +1209,19 @@
         "domain": "Honor",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_18",
-        "text": "My bad barking earlier.",
+        "text": "Shouldn't have barked earlier. My bad.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_19",
@@ -1212,18 +1231,20 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_20",
-        "text": "Head was still ringing after the fight, {listener}. My bad.",
+        "text": "Head was spinning earlier, {listener}. My bad.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "voice": "Brash",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_21",
@@ -1233,17 +1254,19 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_22",
-        "text": "Shouldn't take rough roads out on {lex:a:comrade}. Sorry.",
+        "text": "Shouldn't take a rough stretch out on you. Sorry.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_23",
@@ -1253,7 +1276,8 @@
         "domain": "Loyalty",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_24",
@@ -1263,7 +1287,8 @@
         "domain": "Truth",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_25",
@@ -1273,7 +1298,8 @@
         "domain": "Honor",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_26",
@@ -1284,8 +1310,10 @@
         "when": {
           "voice": "Smooth",
           "robot": false,
-          "inTown": true
-        }
+          "inTown": true,
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_27",
@@ -1294,8 +1322,10 @@
         "specificity": 1,
         "domain": "Truth",
         "when": {
-          "voice": "Eccentric"
-        }
+          "voice": "Eccentric",
+          "robot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_28",
@@ -1306,7 +1336,8 @@
         "when": {
           "voice": "Eccentric",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_29",
@@ -1316,7 +1347,8 @@
         "domain": "Honor",
         "when": {
           "culture": "Shek"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_30",
@@ -1327,7 +1359,8 @@
         "when": {
           "culture": "HolyNation",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_31",
@@ -1338,17 +1371,19 @@
         "when": {
           "hungry": true,
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "mem_snap_32",
-        "text": "This {lex:wound} had me biting everyone's head off. Sorry.",
+        "text": "Being banged up had me biting everyone's head off. Sorry.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "wounded": true
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "stress.aggressive": [
@@ -1359,8 +1394,10 @@
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_02",
@@ -1370,17 +1407,20 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "str_agg_03",
-        "text": "Smells like {lex:trouble} ahead. Good.",
+        "text": "Smells like trouble ahead. Good.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "robot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_04",
@@ -1391,7 +1431,8 @@
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_05",
@@ -1401,8 +1442,10 @@
         "domain": "Survival",
         "when": {
           "underStress": true,
-          "robot": true
-        }
+          "robot": true,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_06",
@@ -1412,7 +1455,8 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_07",
@@ -1422,11 +1466,12 @@
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_08",
-        "text": "Straps cutting in and zero {lex:rations} left... somebody's paying for it.",
+        "text": "Straps cutting in and no food left... somebody's paying for it.",
         "stance": "Grumbling",
         "specificity": 3,
         "domain": "Survival",
@@ -1434,18 +1479,20 @@
           "underStress": true,
           "hungry": true,
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_agg_09",
-        "text": "This {lex:wound} just puts me in a fouler mood.",
-        "stance": "Bragging",
+        "text": "Hurting just puts me in a fouler mood.",
+        "stance": "Grumbling",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "underStress": true,
           "wounded": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_agg_10",
@@ -1457,7 +1504,8 @@
           "underStress": true,
           "inSettlement": false,
           "weather": "Dust,Acid,Rain"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_agg_11",
@@ -1468,7 +1516,8 @@
         "when": {
           "underStress": true,
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_12",
@@ -1479,7 +1528,8 @@
         "when": {
           "underStress": true,
           "boldness": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_13",
@@ -1490,7 +1540,8 @@
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_agg_14",
@@ -1500,19 +1551,22 @@
         "domain": "Honor",
         "when": {
           "underStress": true,
-          "robot": true
-        }
+          "robot": true,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_15",
         "text": "Hmph. Let them come!",
-        "stance": "Grumbling",
+        "stance": "Bragging",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "underStress": true,
           "culture": "Shek"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_16",
@@ -1523,22 +1577,24 @@
         "when": {
           "underStress": true,
           "culture": "HolyNation"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_17",
         "text": "Cornered swampers bite mean. Let 'em learn.",
-        "stance": "Grumbling",
+        "stance": "Bragging",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "culture": "Swamp"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_18",
-        "text": "Not going hungry again while other people carry {lex:coin}.",
+        "text": "Not going hungry again while other people carry coin.",
         "stance": "Grumbling",
         "specificity": 3,
         "domain": "Gain",
@@ -1546,29 +1602,33 @@
           "underStress": true,
           "culture": "UnitedCities",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_agg_19",
-        "text": "Quit whispering and point at who needs dropping.",
-        "stance": "Grumbling",
+        "text": "Just point at whoever needs dropping.",
+        "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_20",
-        "text": "What else you got, wasteland?! Throw another {lex:beast}!",
+        "text": "Go on then, throw another {lex:beast} at us!",
         "stance": "Bragging",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "underStress": true,
-          "voice": "Brash"
-        }
+          "voice": "Brash",
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_21",
@@ -1579,29 +1639,32 @@
         "when": {
           "underStress": true,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "str_agg_22",
-        "text": "Save that temper for whatever jumps us, {listener}.",
+        "text": "Keep your head cool for whatever jumps us, {listener}.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_23",
         "text": "Nothing clears a foul mood quite like a short fight...",
-        "stance": "Grumbling",
+        "stance": "Neutral",
         "specificity": 2,
         "domain": "Truth",
         "when": {
           "underStress": true,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_24",
@@ -1611,7 +1674,8 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_25",
@@ -1622,36 +1686,40 @@
         "when": {
           "underStress": true,
           "exSlave": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_agg_26",
-        "text": "Pick up the pace! Standing around draws {lex:trouble}!",
-        "stance": "Grumbling",
+        "text": "Let's move. Sitting around draws trouble.",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "stress.withdrawn": [
       {
         "id": "str_wth_01",
-        "text": "Save the chatter, {listener}.",
+        "text": "Not up for chatter right now, {listener}.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_02",
         "text": "Give me five minutes of quiet, alright?",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_03",
@@ -1660,8 +1728,10 @@
         "specificity": 1,
         "domain": "Truth",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "inSettlement": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_wth_04",
@@ -1671,8 +1741,10 @@
         "domain": "Survival",
         "when": {
           "underStress": true,
-          "robot": false
-        }
+          "robot": false,
+          "inSettlement": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_wth_05",
@@ -1682,8 +1754,10 @@
         "domain": "Survival",
         "when": {
           "underStress": true,
-          "robot": true
-        }
+          "robot": true,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_06",
@@ -1693,7 +1767,8 @@
         "domain": "Truth",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_07",
@@ -1704,7 +1779,8 @@
         "when": {
           "underStress": true,
           "inSettlement": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_08",
@@ -1715,11 +1791,12 @@
         "when": {
           "underStress": true,
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_wth_09",
-        "text": "Empty stomach hurts less if you shut up about it.",
+        "text": "Empty stomach hurts less when you keep your mouth shut.",
         "stance": "Somber",
         "specificity": 3,
         "domain": "Survival",
@@ -1727,7 +1804,8 @@
           "underStress": true,
           "hungry": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_10",
@@ -1738,7 +1816,8 @@
         "when": {
           "underStress": true,
           "wounded": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_11",
@@ -1750,7 +1829,8 @@
           "underStress": true,
           "inSettlement": false,
           "weather": "Dust,Acid,Rain"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_wth_12",
@@ -1761,7 +1841,8 @@
         "when": {
           "underStress": true,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_13",
@@ -1772,7 +1853,8 @@
         "when": {
           "underStress": true,
           "voice": "Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_wth_14",
@@ -1783,7 +1865,8 @@
         "when": {
           "underStress": true,
           "voice": "Fatalist"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_15",
@@ -1794,7 +1877,8 @@
         "when": {
           "underStress": true,
           "voice": "Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_16",
@@ -1805,7 +1889,8 @@
         "when": {
           "underStress": true,
           "voice": "Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_17",
@@ -1816,17 +1901,20 @@
         "when": {
           "underStress": true,
           "voice": "DryWit"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_18",
-        "text": "Just trying to make it to {lex:a:camp}...",
+        "text": "Just trying to make it to camp...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "inSettlement": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_wth_19",
@@ -1836,8 +1924,10 @@
         "domain": "Survival",
         "when": {
           "underStress": true,
-          "exSlave": true
-        }
+          "exSlave": true,
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_20",
@@ -1848,7 +1938,8 @@
         "when": {
           "underStress": true,
           "culture": "Hive"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_21",
@@ -1859,29 +1950,32 @@
         "when": {
           "underStress": true,
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_22",
-        "text": "Silence. Save it for the fight.",
+        "text": "Silence. Save your breath for the fight.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "underStress": true,
           "culture": "Shek"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_23",
-        "text": "Quiet prayer beats fretful chatter.",
+        "text": "Quiet prayer beats useless chatter.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Honor",
         "when": {
           "underStress": true,
           "culture": "HolyNation"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_wth_24",
@@ -1891,7 +1985,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_25",
@@ -1900,15 +1995,18 @@
         "specificity": 1,
         "domain": "Truth",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_wth_26",
         "text": "Need some quiet. Still got your back.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "SelfCondition"
       }
     ],
     "stress.appeasing": [
@@ -1920,7 +2018,8 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_02",
@@ -1930,18 +2029,21 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_app_03",
-        "text": "Split my {lex:water} with me?",
+        "text": "Want to split my water?",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_app_04",
@@ -1951,7 +2053,8 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_05",
@@ -1962,27 +2065,30 @@
         "when": {
           "underStress": true,
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_06",
-        "text": "Nobody's fault back there, just a rough {lex:road}.",
+        "text": "Nobody's fault back there, just a rough stretch.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_07",
-        "text": "Want me taking first shift at {lex:a:camp}?",
+        "text": "Want me taking first watch next time we stop?",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_app_08",
@@ -1993,7 +2099,8 @@
         "when": {
           "underStress": true,
           "inSettlement": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_09",
@@ -2004,30 +2111,34 @@
         "when": {
           "underStress": true,
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_10",
-        "text": "Snapping won't help that {lex:wound}.",
+        "text": "No sense snapping at each other while I'm still banged up.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
           "wounded": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_app_11",
-        "text": "Let's split the last {lex:rations} even, alright?",
+        "text": "Let's split the last of the food even, alright?",
         "stance": "Reassuring",
         "specificity": 3,
         "domain": "Honor",
         "when": {
           "underStress": true,
           "hungry": true,
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_app_12",
@@ -2037,7 +2148,8 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_13",
@@ -2048,7 +2160,8 @@
         "when": {
           "underStress": true,
           "voice": "Earnest"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_14",
@@ -2059,52 +2172,58 @@
         "when": {
           "underStress": true,
           "voice": "Warmhearted",
-          "robot": false
-        }
+          "robot": false,
+          "inSettlement": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_app_15",
         "text": "Don't fight over small stuff, please?",
-        "stance": "Wary",
+        "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_16",
-        "text": "Keep a cool head around {lex:trouble}?",
+        "text": "Let's keep cool heads if trouble hits, alright?",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_17",
-        "text": "Save the heat for enemies, back your {lex:comrade}.",
+        "text": "Save the heat for enemies. Back your squad.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_18",
-        "text": "I'll fix the {lex:armor} later if everyone quits yelling.",
-        "stance": "Neutral",
+        "text": "I'll patch the gear later if everyone quits yelling.",
+        "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "underStress": true,
           "voice": "Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_19",
@@ -2114,8 +2233,10 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true,
-          "culture": "Hive"
-        }
+          "culture": "Hive",
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_20",
@@ -2127,7 +2248,8 @@
           "underStress": true,
           "culture": "HolyNation",
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_app_21",
@@ -2138,7 +2260,8 @@
         "when": {
           "underStress": true,
           "exSlave": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_app_22",
@@ -2148,17 +2271,21 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_23",
-        "text": "Tend that {lex:injury} first.",
+        "text": "Get that cut wrapped first, alright?",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "listenerWounded": true,
+          "listenerRobot": false
+        },
+        "subject": "TargetWounded"
       },
       {
         "id": "str_app_24",
@@ -2168,11 +2295,12 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_25",
-        "text": "Nobody ordered {lex:a:storm}, just keep walking.",
+        "text": "Nobody asked for this weather, just keep walking.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Truth",
@@ -2180,14 +2308,16 @@
           "underStress": true,
           "inSettlement": false,
           "weather": "Dust,Acid,Rain"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_app_26",
-        "text": "Need me covering extra shift later?",
+        "text": "Want me taking the extra watch later?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "ShelterRest"
       }
     ],
     "stress.deflective": [
@@ -2200,7 +2330,8 @@
         "when": {
           "robot": false,
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_02",
@@ -2209,8 +2340,10 @@
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "inSettlement": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_03",
@@ -2220,27 +2353,30 @@
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "str_def_04",
-        "text": "{lex:trouble} picked a very broke crew to bother...",
-        "stance": "Bragging",
+        "text": "Bandits sure picked a broke crew to bother...",
+        "stance": "Reassuring",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_05",
-        "text": "Any {lex:bandit} looting my {lex:pack} gets disappointment.",
-        "stance": "Neutral",
+        "text": "Any {lex:bandit} looting my {lex:pack} is in for a letdown.",
+        "stance": "Reassuring",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_06",
@@ -2250,8 +2386,10 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true,
-          "robot": true
-        }
+          "robot": true,
+          "inSettlement": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_07",
@@ -2262,17 +2400,19 @@
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_08",
-        "text": "Bet {lex:a:noble} pays fortunes for misery this real.",
+        "text": "At least nobody's charging us rent for this misery.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_09",
@@ -2284,7 +2424,8 @@
           "underStress": true,
           "wounded": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_def_10",
@@ -2296,7 +2437,8 @@
           "underStress": true,
           "wounded": true,
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_def_11",
@@ -2308,7 +2450,8 @@
           "underStress": true,
           "hungry": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_def_12",
@@ -2320,18 +2463,20 @@
           "underStress": true,
           "inSettlement": false,
           "weather": "Dust"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_13",
         "text": "{town}'s guards glaring again? Must be our charm.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 2,
         "domain": "Autonomy",
         "when": {
           "underStress": true,
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_14",
@@ -2342,7 +2487,8 @@
         "when": {
           "underStress": true,
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_15",
@@ -2353,7 +2499,8 @@
         "when": {
           "underStress": true,
           "voice": "Smooth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_16",
@@ -2363,8 +2510,10 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true,
-          "voice": "Eccentric"
-        }
+          "voice": "Eccentric",
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "str_def_17",
@@ -2374,8 +2523,10 @@
         "domain": "Autonomy",
         "when": {
           "underStress": true,
-          "voice": "Fatalist"
-        }
+          "voice": "Fatalist",
+          "inSettlement": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_18",
@@ -2386,11 +2537,12 @@
         "when": {
           "underStress": true,
           "voice": "Brash"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "str_def_19",
-        "text": "Laughing wastes less {lex:water} than screaming...",
+        "text": "Laughing wastes less water than screaming...",
         "stance": "Reassuring",
         "specificity": 3,
         "domain": "Survival",
@@ -2398,18 +2550,20 @@
           "underStress": true,
           "voice": "Rattled",
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "str_def_20",
-        "text": "Knee-deep in swamp mud? Praise the weather.",
+        "text": "Still beats being knee-deep in swamp mud, I suppose.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "underStress": true,
           "culture": "Swamp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_21",
@@ -2420,7 +2574,8 @@
         "when": {
           "underStress": true,
           "exSlave": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "str_def_22",
@@ -2429,8 +2584,10 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "underStress": true
-        }
+          "underStress": true,
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "str_def_23",
@@ -2441,7 +2598,8 @@
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "str_def_24",
@@ -2451,25 +2609,28 @@
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "str_def_25",
-        "text": "Wait till {lex:a:slaver} sees our grocery bill...",
-        "stance": "Bragging",
+        "text": "Wait till {lex:a:slaver} sees how much we eat...",
+        "stance": "Reassuring",
         "specificity": 2,
         "domain": "Autonomy",
         "when": {
           "underStress": true,
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "str_def_26",
         "text": "Smile a bit, creeps bandits out.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       }
     ],
     "scar.active.starvation_scarred": [
@@ -2478,7 +2639,8 @@
         "text": "Still check the ration bag twice without thinking...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_stv_02",
@@ -2487,15 +2649,18 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_03",
-        "text": "Keep spare {lex:rations} tucked at the bottom of my {lex:pack}.",
+        "text": "Keep spare rations tucked at the bottom of my {lex:pack}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_04",
@@ -2506,14 +2671,19 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "scar_act_stv_05",
         "text": "Count food before miles, {listener}. Hunger sneaks up fast.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "scar_act_stv_06",
@@ -2522,25 +2692,29 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "hungry": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_stv_07",
-        "text": "Don't trade spare {lex:rations} for {lex:coin}. Can't chew cats.",
+        "text": "Don't trade spare rations for coin. Can't chew cats.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_08",
-        "text": "Check downed packs for {lex:rations} first, weapons second.",
+        "text": "Check downed packs for food first, weapons second.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_09",
@@ -2550,24 +2724,27 @@
         "domain": "Autonomy",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_stv_10",
-        "text": "Hate hearing stomachs growl round {lex:a:camp}...",
+        "text": "Hate hearing stomachs growl round camp...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_11",
-        "text": "Some fat {lex:noble} locks the granary and calls starving a crime.",
+        "text": "Some fat lord locks the granary and calls starving a crime.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_12",
@@ -2577,7 +2754,8 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_stv_13",
@@ -2587,26 +2765,29 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "scar.weathered.starvation_scarred": [
       {
         "id": "scar_wth_stv_01",
-        "text": "Quit hiding dry crusts in my pockets... still measure {lex:rations}, though.",
+        "text": "Quit hiding dry crusts in my pockets... still count our rations, though.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_02",
         "text": "Once you've starved for real, lean rations don't scare you.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_03",
@@ -2615,15 +2796,18 @@
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_04",
         "text": "Nobody walks out with an empty bag while I'm packing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_05",
@@ -2633,7 +2817,8 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_06",
@@ -2642,55 +2827,63 @@
         "specificity": 1,
         "domain": "Honor",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_07",
-        "text": "Spend {lex:coin} on supplies first. Plain habit.",
+        "text": "Spend cats on supplies first. Plain habit.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_08",
         "text": "Lean stretches don't rattle me with crew splitting fair.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_stv_09",
         "text": "Know how far a bag stretches without panicking over it.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_stv_10",
-        "text": "Keep {lex:a:camp} stocked and nobody has to ration crumbs.",
+        "text": "Keep the packs stocked and nobody has to ration crumbs.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "scar.active.betrayal_hardened": [
       {
         "id": "scar_act_bet_01",
-        "text": "Save the speeches. Every backstabber starts out friendly.",
+        "text": "Never trust smooth talk. Every backstabber starts out friendly.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_02",
         "text": "Keep my {lex:pack} strapped to my arm at camp. Learned the hard way.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_03",
@@ -2700,7 +2893,8 @@
         "domain": "Truth",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_04",
@@ -2710,31 +2904,38 @@
         "domain": "Truth",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_05",
         "text": "Mind not walking right behind me yet, {listener}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction",
+        "when": {
+          "warmth": "NotHigh"
+        }
       },
       {
         "id": "scar_act_bet_06",
         "text": "Watch people's hands, not what they promise.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_07",
-        "text": "Got sold out for cheap {lex:coin} once. Once was enough.",
+        "text": "Got sold out for cheap cats once. Once was enough.",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_08",
@@ -2744,7 +2945,8 @@
         "domain": "Survival",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_bet_09",
@@ -2754,7 +2956,8 @@
         "domain": "Truth",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_10",
@@ -2764,28 +2967,35 @@
         "domain": "Survival",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bet_11",
         "text": "Don't ask me to take anything on blind faith.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "scar_act_bet_12",
         "text": "Always check the exits first. Habit.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "scar_act_bet_13",
         "text": "Find out who's real when {lex:trouble} hits, not before.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       }
     ],
     "scar.weathered.betrayal_hardened": [
@@ -2794,14 +3004,16 @@
         "text": "Judge people by long roads, not fast talk.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bet_02",
-        "text": "One snake doesn't make every {lex:comrade} bad.",
+        "text": "One snake doesn't make the whole crew bad.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_bet_03",
@@ -2811,28 +3023,32 @@
         "domain": "Loyalty",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_bet_04",
         "text": "Kept the caution, dropped the grudge.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bet_05",
         "text": "Getting burned once teaches you how liars talk.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "scar_wth_bet_06",
-        "text": "Stand down awhile, I've got the shift.",
+        "text": "Take a break awhile, I'll stay up.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "ShelterRest"
       },
       {
         "id": "scar_wth_bet_07",
@@ -2842,7 +3058,8 @@
         "domain": "Loyalty",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_bet_08",
@@ -2852,21 +3069,24 @@
         "domain": "Truth",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_bet_09",
-        "text": "Keep my own word plain.",
+        "text": "I say what I mean and keep my word. Simple.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bet_10",
         "text": "Watch strangers twice, back your crew.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       }
     ],
     "scar.active.battle_tested": [
@@ -2877,22 +3097,26 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "scar_act_bat_02",
         "text": "Bar kids brag loud when they've never seen a real fight.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_bat_03",
-        "text": "Did you check your {lex:armor} buckles?",
+        "text": "Did you check your gear straps?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bat_04",
@@ -2902,7 +3126,8 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_bat_05",
@@ -2911,70 +3136,83 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "scar_act_bat_06",
-        "text": "Chasing solo kills gets crews wiped.",
+        "text": "Running off alone gets squads killed.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bat_07",
-        "text": "Every dent in this {lex:armor} taught me to duck.",
+        "text": "Every dent in my gear taught me to duck.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bat_08",
-        "text": "Quiet room feels weird after real {lex:trouble}...",
+        "text": "Quiet room feels weird after a real fight...",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "scar_act_bat_09",
         "text": "Check a stranger's reach before talking.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bat_10",
         "text": "Barely walked out of that one...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "topic": "AfterBattle"
+        }
       },
       {
         "id": "scar_act_bat_11",
-        "text": "Wipe blood off your weapon or it pits.",
+        "text": "Keep your weapon clean or the edge pits.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_bat_12",
-        "text": "Bad fights show quick which {lex:comrade} holds.",
+        "text": "Bad fights show quick who sticks around.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "scar_act_bat_13",
         "text": "Med kits at the top of your {lex:pack}, right?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "scar.weathered.battle_tested": [
@@ -2986,28 +3224,35 @@
         "domain": "Honor",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "scar_wth_bat_02",
         "text": "Fighting's just ugly work now.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bat_03",
         "text": "Loosen your grip, {listener}, you'll cramp your arm.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "scar_wth_bat_04",
-        "text": "Skip cheap bar brawls, save your strength for real {lex:trouble}.",
+        "text": "Skip cheap bar brawls, save your strength for real trouble.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "scar_wth_bat_05",
@@ -3017,7 +3262,8 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_wth_bat_06",
@@ -3027,35 +3273,46 @@
         "domain": "Truth",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_wth_bat_07",
         "text": "Done chasing glory, just want us walking home.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bat_08",
         "text": "Some fights bring in {lex:coin}, others feed beak things.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_bat_09",
         "text": "No wasted swings.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath",
+        "when": {
+          "topic": "AfterBattle"
+        }
       },
       {
         "id": "scar_wth_bat_10",
         "text": "Keep your footing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "scar.active.mercy_touched": [
@@ -3064,14 +3321,16 @@
         "text": "Still weird waking up patched instead of stripped bare...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_mrc_02",
         "text": "Out here, somebody helping for free throws you off.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_mrc_03",
@@ -3081,83 +3340,94 @@
         "domain": "Loyalty",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_mrc_04",
-        "text": "Someone spent a rare repair kit on me without asking for {lex:coin}.",
+        "text": "Someone spent a good repair kit on me without asking for cats.",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_mrc_05",
         "text": "Owing your life messes up solo habits fast, {listener}.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Praise"
       },
       {
         "id": "scar_act_mrc_06",
-        "text": "Hard staying bitter after {lex:a:comrade} drags you out alive.",
+        "text": "Hard staying bitter after a squadmate drags you out alive.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       },
       {
         "id": "scar_act_mrc_07",
         "text": "Carry extra med kits now. Passing an old favor along.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_mrc_08",
         "text": "Thought mercy got idiots killed... turns out it saved my hide.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_mrc_09",
         "text": "Look at downed drifters different once you've been one.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_mrc_10",
-        "text": "Don't thank me. Somebody covered for me once too.",
+        "text": "I patch folks up because somebody covered for me once too.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "scar_act_mrc_11",
         "text": "Still half-expect a bill when someone helps for free...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_act_mrc_12",
         "text": "Not letting {lex:a:slaver} collar downed people while I'm standing.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "scar_act_mrc_13",
-        "text": "Walking on borrowed breath. Might as well earn it.",
+        "text": "Should've died back there. Might as well make the extra time count.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "scar.weathered.mercy_touched": [
@@ -3166,59 +3436,67 @@
         "text": "Not turning into scavengers just because everything else did.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_02",
-        "text": "Weapon for raiders, spare med kit for everybody else.",
+        "text": "I swing at raiders and keep a spare med kit for everybody else.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_03",
         "text": "Getting spared didn't make me gullible, {listener}.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_04",
-        "text": "Know when to swing hard and when to patch that {lex:wound}.",
+        "text": "Know when to swing hard and when to pull out a med kit.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_05",
         "text": "Rotten country, sure. Doesn't mean we have to rot too.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_06",
-        "text": "Pay back old favors by keeping every {lex:comrade} upright.",
+        "text": "Pay back old favors by keeping the squad upright.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_mrc_07",
-        "text": "Decent people in good {lex:armor} last longer than lone thugs.",
+        "text": "Decent people watching each other's backs last longer than lone thugs.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_mrc_08",
-        "text": "Even across brutal centuries, a clean kindness sticks with you.",
+        "text": "Seen centuries of cruelty. Makes one decent turn hard to forget.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "scar_wth_mrc_09",
@@ -3228,23 +3506,26 @@
         "domain": "Honor",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "scar_wth_mrc_10",
         "text": "Cruelty isn't tough. Every cheap {lex:bandit} manages cruelty.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       }
     ],
     "scar.active.limb_lost": [
       {
         "id": "scar_act_lmb_01",
-        "text": "Still try bracing on {lex:a:limb} that isn't there...",
+        "text": "Still try leaning on a limb that isn't there...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_02",
@@ -3254,53 +3535,63 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_03",
-        "text": "Missing {lex:a:limb} still throws my swing off.",
+        "text": "Missing a limb still throws my swing off.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "missingLimb": true
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_04",
-        "text": "Relearning your footing minus {lex:a:limb} humbles you quick.",
+        "text": "Relearning your balance down a limb humbles you quick.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition",
+        "when": {
+          "missingLimb": true
+        }
       },
       {
         "id": "scar_act_lmb_05",
         "text": "Quit hovering over me! I'm not made of glass!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "scar_act_lmb_06",
-        "text": "Prosthetic socket's rubbing raw after this {lex:road}...",
+        "text": "Prosthetic socket's rubbing raw after all these miles...",
         "stance": "Grumbling",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "prosthetic": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_07",
-        "text": "Salvaged {lex:limb} still lags half a beat.",
+        "text": "Salvaged limb still lags half a beat.",
         "stance": "Grumbling",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "prosthetic": true,
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_08",
@@ -3310,24 +3601,27 @@
         "domain": "Autonomy",
         "when": {
           "missingLimb": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_09",
-        "text": "Bastard who took my {lex:limb} forgot to finish the job.",
+        "text": "Bastard who took my limb forgot to finish the job.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_10",
-        "text": "Check prosthetic pins before we stop at {lex:a:camp}.",
+        "text": "Need to tighten these prosthetic pins next time we stop.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_11",
@@ -3337,7 +3631,8 @@
         "domain": "Autonomy",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "scar_act_lmb_12",
@@ -3347,14 +3642,16 @@
         "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_act_lmb_13",
-        "text": "One look at that missing {lex:limb} keeps you from getting cocky.",
+        "text": "Losing a limb cures you of getting cocky real fast.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       }
     ],
     "scar.weathered.limb_lost": [
@@ -3363,14 +3660,16 @@
         "text": "Adjusted my stance ages ago. Swing's cleaner now.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_02",
-        "text": "Missing {lex:a:limb} stopped bothering me once I kept winning.",
+        "text": "Losing a limb stopped bothering me once I kept winning.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_03",
@@ -3381,32 +3680,39 @@
         "when": {
           "prosthetic": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_04",
-        "text": "Replacement {lex:limb} runs smooth as original parts.",
+        "text": "Replacement limb runs smooth as original parts.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "prosthetic": true,
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_05",
-        "text": "Paid {lex:a:limb} to the dirt and kept walking.",
+        "text": "Lost a limb out here and kept walking anyway.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_06",
-        "text": "Bandits see {lex:a:limb} missing and get sloppy. Suits me.",
+        "text": "Bandits see a limb missing and get sloppy. Suits me.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger",
+        "when": {
+          "missingLimb": true
+        }
       },
       {
         "id": "scar_wth_lmb_07",
@@ -3416,31 +3722,35 @@
         "domain": "Survival",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_08",
         "text": "Don't need four matching limbs to drop a raider.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "scar_wth_lmb_09",
         "text": "Phantom ache's mostly gone now.",
         "stance": "Reassuring",
         "specificity": 1,
-        "domain": "Loyalty",
+        "domain": "Survival",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "scar_wth_lmb_10",
-        "text": "Lost {lex:a:limb}, kept my freedom. Fair trade.",
+        "text": "Lost a limb, kept my freedom. Fair trade.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

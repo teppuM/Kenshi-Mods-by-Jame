@@ -116,6 +116,8 @@ public static class SpokenLanguage
                 "enemy" => Enemy(ctx.EnemyName, form),
                 "dead" => ctx.DeadName,
                 "crime" => s_crimes.GetValueOrDefault(ctx.Crime.ToString()) ?? ctx.CrimeWord,
+                "origin" => ctx.Frame.OriginName ?? "",
+                "target" => ctx.Frame.TargetName ?? "",
                 "speaker" => Named(speaker, "speaker"),
                 "subject" => Named(subject, "subject"),
                 "listener" => Named(listener, "listener"),
@@ -209,7 +211,9 @@ public static class SpokenLanguage
     static readonly string[] s_germanDemJoins = ["von", "bei", "zu", "in", "an"];
     static readonly string[] s_germanDerJoins = ["zu"];
 
-    /// <summary>Resolves the words written in two forms, <c>{me:his|her}</c>, <c>{you:}</c>, <c>{subject:}</c> and <c>{dead:}</c>.</summary>
+    /// <summary>Resolves the words written in two forms, <c>{me:his|her}</c>, <c>{you:}</c>, <c>{subject:}</c>, <c>{dead:}</c>, <c>{origin:}</c>, and <c>{target:}</c>.</summary>
+    internal static string ApplySexForms(string text, in DialogueContext ctx) => BySex(text, ctx);
+
     static string BySex(string text, in DialogueContext ctx)
     {
         if (!text.Contains('|')) return text;
@@ -230,6 +234,8 @@ public static class SpokenLanguage
                 "you" => ctx.ListenerIsFemale,
                 "subject" => ctx.SubjectIsFemale,
                 "dead" => ctx.DeadIsFemale,
+                "origin" => ctx.Frame.OriginIsFemale,
+                "target" => ctx.Frame.TargetIsFemale,
                 _ => null,
             };
             if (female is { } her)
@@ -317,7 +323,9 @@ public static class SpokenLanguage
         || (hunter.Length > 0 && shown.StartsWith("{hunter}", StringComparison.Ordinal))
         || (rival.Length > 0 && shown.StartsWith("{rival}", StringComparison.Ordinal))
         || shown.StartsWith("{dead}", StringComparison.Ordinal)
-        || shown.StartsWith("{town}", StringComparison.Ordinal);
+        || shown.StartsWith("{town}", StringComparison.Ordinal)
+        || shown.StartsWith("{origin}", StringComparison.Ordinal)
+        || shown.StartsWith("{target}", StringComparison.Ordinal);
 
     /// <summary>
     /// Puts an address term onto a filled line: in front of a warning ("Fool, ..."), else before the closing mark. A line that ends any other way, or

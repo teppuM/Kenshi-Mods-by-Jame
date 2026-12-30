@@ -42,21 +42,24 @@
         "text": "Noise. Save your breath for the fight.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_02",
-        "text": "I took Admag from Shager so Kral's people wouldn't bleed out extinct.",
+        "text": "I took Admag from Shager so Kral's people wouldn't bleed themselves dry.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_03",
         "text": "Bayan handles the gum flapping. I handle war.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_04",
@@ -66,17 +69,19 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_05",
-        "text": "Drunken bragging under a low roof... irksome.",
+        "text": "Sitting idle under a low roof... irksome.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_06",
@@ -86,28 +91,32 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_07",
-        "text": "Long halls make soft heirs. Seto needs hard campaigns, not cushioned stone.",
-        "stance": "Reassuring",
+        "text": "Admag's walls make soft heirs, and Seto needs real fights.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_08",
-        "text": "Is the Phoenix mutt still hiding behind paladin mobs?",
-        "stance": "Accusing",
+        "text": "Is the Phoenix still hiding behind his paladins?",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_09",
         "text": "Every warrior wasted on blind pride costs us a generation.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_10",
@@ -118,7 +127,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_11",
@@ -128,27 +138,31 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_12",
-        "text": "Thick dust, stay close off my shoulder.",
+        "text": "Thick dust out here, so stay close.",
         "stance": "Wary",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_13",
-        "text": "To the Battle Born, I speak as kin, {listener}.",
+        "text": "You've proven yourself Battle Born, {listener}.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_o_14",
@@ -158,7 +172,8 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.esata_the_stone_golem.tavern.reply": [
@@ -174,7 +189,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_r_02",
-        "text": "Irksome. Save long complaints for clerks, not my hall.",
+        "text": "Irksome. Save the long complaints for Bayan.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Grumbling"
@@ -185,9 +200,12 @@
       {
         "id": "uniq_esata_the_stone_golem_tav_r_03",
         "text": "Can your sword back those words?",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging,Accusing"
+        }
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_r_04",
@@ -212,7 +230,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_r_06",
-        "text": "Zealots love careless targets, eyes on the rocks.",
+        "text": "Okranites love careless targets, so keep your eyes open.",
         "stance": "Wary",
         "when": {
           "inSettlement": false,
@@ -236,9 +254,10 @@
         "text": "Worthy of Battle Born kin.",
         "stance": "Reassuring",
         "when": {
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Honor"
       },
       {
@@ -253,12 +272,12 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_tav_r_10",
-        "text": "Neither Okranite dogs nor slavers get mercy from me.",
-        "stance": "Accusing",
+        "text": "If it's Okranites or slavers, they get no mercy from me.",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
-          "prevStance": "Wary,Accusing"
+          "prevStance": "Wary"
         }
       },
       {
@@ -282,90 +301,105 @@
     "character.esata_the_stone_golem.road.open": [
       {
         "id": "uniq_esata_the_stone_golem_rd_o_01",
-        "text": "{town} ahead, walk tall.",
+        "text": "{town} is ahead, so walk tall.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_02",
         "text": "Every gate has a weak spot, even {town}'s...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_03",
         "text": "Okranites prowling near {town}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_04",
         "text": "No brawling over cheap insults in {town}.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_05",
         "text": "Not one straggler on this march.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_06",
-        "text": "Post lookouts before anyone unbuckles heavy iron.",
+        "text": "Post lookouts before anyone sets their weapons down.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_07",
         "text": "Admag's hall grew too quiet...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_08",
         "text": "I'll take first lookout myself.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_09",
-        "text": "Listen to the dark before sitting.",
+        "text": "Listen to the dark before you sit down.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_10",
         "text": "Have we counted dried meat and med kits?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_11",
-        "text": "Good high rock here, let challengers climb it.",
+        "text": "Good high rock here, so let challengers climb for it.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_o_12",
         "text": "Stop here.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.esata_the_stone_golem.road.reply": [
@@ -398,7 +432,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_r_04",
-        "text": "Firm ground.",
+        "text": "Good enough.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Neutral,Reassuring,Bragging"
@@ -410,13 +444,16 @@
         "id": "uniq_esata_the_stone_golem_rd_r_05",
         "text": "Heavy packs don't slow me down.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies"
+        }
       },
       {
         "id": "uniq_esata_the_stone_golem_rd_r_06",
         "text": "Move.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       }
@@ -427,90 +464,102 @@
         "text": "{enemy} folded the moment we hit back.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_02",
         "text": "Hardly a warm-up against {enemy}...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_03",
-        "text": "Victory with our fighters standing alive.",
+        "text": "Victory, and our fighters are still standing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_04",
-        "text": "Dead victors hold nothing, tend the wounded.",
+        "text": "Dead victors hold nothing, so tend the wounded.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_05",
         "text": "Did {enemy} really think they could drop the Stone Golem?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_06",
-        "text": "Clean, heavy swings against {enemy}, {listener}.",
+        "text": "You held your ground against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_07",
-        "text": "Stragglers from {enemy} love cowardly stabs...",
+        "text": "Check the stragglers from {enemy} before they get back up...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_08",
-        "text": "I scorn slaughtering civilians, though {enemy} came armed.",
+        "text": "I scorn slaughtering civilians, but {enemy} chose this fight.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_09",
-        "text": "{enemy} fell without costing us Shek lives.",
+        "text": "{enemy} fell without bleeding us dry.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_10",
-        "text": "Strip usable weapons off {enemy} and move on.",
+        "text": "Take what's useful off {enemy} and move on.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_11",
         "text": "Even the Five Invincibles couldn't fault that fight.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_o_12",
         "text": "Wipe your weapons clean.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       }
     ],
     "character.esata_the_stone_golem.afterbattle.reply": [
       {
         "id": "uniq_esata_the_stone_golem_ab_r_01",
-        "text": "Won in blood and kept by surviving it.",
+        "text": "A win only counts if we walk away from it.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Neutral"
@@ -531,7 +580,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_r_03",
-        "text": "Watching the pass while you search {enemy}.",
+        "text": "I'll guard your back while you check {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -558,7 +607,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_ab_r_06",
-        "text": "Fight's won, get those wounds bound.",
+        "text": "The fight's won, so patch up and save the noise.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing,Grumbling"
@@ -591,7 +640,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_o_02",
-        "text": "Taken worse cuts in Admag's duel pits...",
+        "text": "Taken worse cuts fighting the Okranites...",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -612,14 +661,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_o_05",
-        "text": "Keep lookouts up while you bind this...",
+        "text": "Keep your ears open while you bind this...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_o_06",
-        "text": "See to the younger fighters bleeding worse next, {listener}.",
+        "text": "See to anyone bleeding worse once you're done here, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -633,14 +682,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_o_08",
-        "text": "Every med kit crate is counted. Bind it clean and waste nothing.",
+        "text": "Bind it clean and don't waste the med kits.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_o_09",
-        "text": "Hand me my plank.",
+        "text": "Hand me my weapon.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -648,7 +697,7 @@
       {
         "id": "uniq_esata_the_stone_golem_pat_o_10",
         "text": "Done?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -656,7 +705,7 @@
     "character.esata_the_stone_golem.patching.reply": [
       {
         "id": "uniq_esata_the_stone_golem_pat_r_01",
-        "text": "Hold still, we don't throw proven warriors away anymore.",
+        "text": "Hold still, because we don't throw proven warriors away anymore.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -696,7 +745,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_r_05",
-        "text": "Breathe slow, the Stone Golem guards her kin.",
+        "text": "Breathe slow and let me finish wrapping this.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -706,7 +755,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_r_06",
-        "text": "Seam's clamped tight, test it.",
+        "text": "Seam's clamped tight, so test it.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -736,7 +785,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_pat_r_09",
-        "text": "Find your footing before hoisting heavy iron.",
+        "text": "Find your footing before you pick up your weapon.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -787,7 +836,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_grf_o_06",
-        "text": "Sleep well, {dead}.",
+        "text": "Honor to you, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -796,7 +845,7 @@
     "character.esata_the_stone_golem.grief.reply": [
       {
         "id": "uniq_esata_the_stone_golem_grf_r_01",
-        "text": "Mourn {dead} with cold resolve.",
+        "text": "Honor {dead} and keep moving.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -810,21 +859,21 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_grf_r_03",
-        "text": "Not spending another life after {dead}.",
+        "text": "We aren't losing anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_esata_the_stone_golem_grf_r_04",
-        "text": "Make what comes next worth {dead}.",
+        "text": "Don't let {dead} have died for nothing.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_esata_the_stone_golem_grf_r_05",
-        "text": "Leave {dead} with full warrior honor.",
+        "text": "{dead} earned a warrior's honor.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -840,7 +889,7 @@
     "character.esata_the_stone_golem.crime.open": [
       {
         "id": "uniq_esata_the_stone_golem_crm_o_01",
-        "text": "Disgust. Shek take prizes in battle, not pockets.",
+        "text": "Disgust. Shek take prizes in battle, not from pockets.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -892,21 +941,23 @@
       {
         "id": "uniq_esata_the_stone_golem_crm_o_06",
         "text": "Breaking cages open? Mind the crossbows...",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_esata_the_stone_golem_crm_o_07",
-        "text": "Alarms going off over {crime}.",
+        "text": "Guards are shouting over {crime}.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -923,12 +974,13 @@
     "character.esata_the_stone_golem.crime.reply": [
       {
         "id": "uniq_esata_the_stone_golem_crm_r_01",
-        "text": "Let {town}'s clerks bark about {crime}, we walk out front-on.",
+        "text": "Let the guards in {town} bark about {crime} while we walk right out.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -936,14 +988,15 @@
         "text": "Save the lecture on {crime} and check the guards.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_crm_r_03",
-        "text": "Outsider clerks think they'll cage the Stone Golem for {crime}?",
+        "text": "Outsiders think they can cage the Stone Golem for {crime}?",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -953,19 +1006,23 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_crm_r_04",
-        "text": "Call it {crime} to my face again and draw your weapon.",
-        "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Accuse me of {crime} again and draw your weapon.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
       },
       {
         "id": "uniq_esata_the_stone_golem_crm_r_05",
-        "text": "Walk tall past the gate, panic is for cowards.",
+        "text": "Walk tall past the gate, because panic is for cowards.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -996,14 +1053,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_taunt_03",
-        "text": "{enemy} shattered like dry clay!",
+        "text": "{enemy} came here to die!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_taunt_04",
-        "text": "Meet my plank!",
+        "text": "Meet my axe!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1017,14 +1074,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_taunt_06",
-        "text": "{enemy} brought weak arms against Admag!",
+        "text": "{enemy} sent cowards against Admag!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_taunt_07",
-        "text": "Fight front-on or run like dogs!",
+        "text": "Fight me head-on or run like dogs!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Honor"
@@ -1038,7 +1095,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_taunt_09",
-        "text": "Got spine attacking me?!",
+        "text": "Think you have the spine to face me?!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Honor"
@@ -1075,14 +1132,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_ad_02",
-        "text": "Face the Stone Golem before touching {subject}!",
+        "text": "Face the Stone Golem before you touch {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_esata_the_stone_golem_ad_03",
-        "text": "{subject} lost a limb, bandage {subject} fast!",
+        "text": "{subject} lost a limb, so get bandages on quick!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1093,7 +1150,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_ad_04",
-        "text": "Repair kit on {subject}, move!",
+        "text": "Get a repair kit on {subject} right now!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1103,14 +1160,14 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_ad_05",
-        "text": "Over {subject}, nobody dies unguarded!",
+        "text": "Stand over {subject} and keep them back!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_esata_the_stone_golem_ad_06",
-        "text": "Bandages on {subject}, I'll hold them off!",
+        "text": "Get bandages on {subject} while I hold them off!",
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
@@ -1160,7 +1217,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_int_g_02",
-        "text": "Prove yourself in battle, not gum flapping.",
+        "text": "Prove yourself in battle, not with gum flapping.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1181,7 +1238,7 @@
       },
       {
         "id": "uniq_esata_the_stone_golem_int_g_05",
-        "text": "Spine earns my respect, cowards earn nothing.",
+        "text": "Only spine earns my respect.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1197,21 +1254,21 @@
     "character.esata_the_stone_golem.intro.reply": [
       {
         "id": "uniq_esata_the_stone_golem_int_r_01",
-        "text": "Let your weapon outshine your mouth.",
+        "text": "Let your weapon do the talking.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_int_r_02",
-        "text": "Steady eyes on you, {listener}...",
+        "text": "You have steady eyes, {listener}...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_esata_the_stone_golem_int_r_03",
-        "text": "Walk strong out there.",
+        "text": "Keep your weapon ready.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1241,45 +1298,51 @@
     "character.esata_the_stone_golem.any": [
       {
         "id": "uniq_esata_the_stone_golem_any_01",
-        "text": "Admag's throne gets stifling...",
+        "text": "Admag's hall gets stifling...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_any_02",
-        "text": "Less gum flapping, longer life for Kral's people.",
+        "text": "Talking never kept Kral's people alive.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_any_03",
-        "text": "Bayan checks the grain bins while I check the border.",
+        "text": "Bayan worries over food stores while I hold the border.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_any_04",
         "text": "Phoenix's green river valley will be ours when we're ready.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_any_05",
         "text": "Hrm...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_any_06",
         "text": "Discipline holds a kingdom longer than fury ever did.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.mask_strain.compliance": [
@@ -1410,28 +1473,30 @@
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_str_02",
-        "text": "Hard odds separate Battle Born kin from bar braggarts.",
+        "text": "Hard odds separate Battle Born from empty boasters.",
         "stance": "Bragging",
         "when": {
-          "underStress": true,
-          "indoors": true
+          "underStress": true
         },
-        "specificity": 2,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_str_03",
-        "text": "Shoulder to shoulder.",
+        "text": "Stay close and keep your head clear.",
         "stance": "Reassuring",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_str_04",
@@ -1441,7 +1506,8 @@
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.active.starvation_scarred": [
@@ -1450,30 +1516,34 @@
         "text": "Starvation hollows fighters out fast...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_esata_the_stone_golem_sas_02",
         "text": "Hungry warriors swing weak and die cheap.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.esata_the_stone_golem.scar.weathered.starvation_scarred": [
       {
         "id": "uniq_esata_the_stone_golem_sws_01",
-        "text": "Swallowed my pride trading for grain so Shek kids would grow strong.",
+        "text": "I swallowed my pride and opened trade so our people wouldn't starve.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_esata_the_stone_golem_sws_02",
         "text": "Fed fighters win long wars.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.esata_the_stone_golem.scar.active.betrayal_hardened": [
@@ -1482,74 +1552,83 @@
         "text": "Hotheads like Flying Bull call patience treason...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_sab_02",
         "text": "Promises are wind until blood tests them.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.weathered.betrayal_hardened": [
       {
         "id": "uniq_esata_the_stone_golem_swb_01",
         "text": "Outlasted challengers and rebels alike.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_swb_02",
         "text": "Deeds prove kin, never talk.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.active.battle_tested": [
       {
         "id": "uniq_esata_the_stone_golem_sat_01",
-        "text": "Get everyone bandaged so we keep our veterans.",
+        "text": "Don't let a sloppy wound cost us a veteran.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_esata_the_stone_golem_sat_02",
-        "text": "Fresh blood on my plank...",
+        "text": "Still scraping dried blood off my axe...",
         "stance": "Neutral",
         "when": {
           "robot": false
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.weathered.battle_tested": [
       {
         "id": "uniq_esata_the_stone_golem_swt_01",
-        "text": "Invincible first, challenger to Shager after.",
+        "text": "I stepped in for Bayan and cut Shager down myself.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_swt_02",
         "text": "Hit once with full force.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.active.mercy_touched": [
       {
         "id": "uniq_esata_the_stone_golem_sam_01",
-        "text": "Old custom sneered at binding the fallen... old custom was stupid.",
+        "text": "The old ways sneered at binding the fallen... and nearly killed us off.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_sam_02",
@@ -1559,45 +1638,50 @@
           "robot": false
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.weathered.mercy_touched": [
       {
         "id": "uniq_esata_the_stone_golem_swm_01",
-        "text": "Patching wounded warriors builds armies, leaving them builds graves.",
+        "text": "Patching our wounded keeps an army alive instead of filling graves.",
         "stance": "Reassuring",
         "when": {
           "robot": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_esata_the_stone_golem_swm_02",
         "text": "Guarding fallen kin is how we survive.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.esata_the_stone_golem.scar.active.limb_lost": [
       {
         "id": "uniq_esata_the_stone_golem_sal_01",
-        "text": "Losing a limb in battle isn't shame, quitting after is.",
-        "stance": "Accusing",
+        "text": "Losing a limb in battle isn't shame, but quitting after is.",
+        "stance": "Neutral",
         "when": {
           "robot": false
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_esata_the_stone_golem_sal_02",
         "text": "Balance feels strange on this swing...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.esata_the_stone_golem.scar.weathered.limb_lost": [
@@ -1610,14 +1694,16 @@
           "robot": false
         },
         "specificity": 2,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_esata_the_stone_golem_swl_02",
         "text": "Chipped stone is still stone.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

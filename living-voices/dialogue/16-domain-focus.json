@@ -17,13 +17,14 @@
     "battle.stoic.open": [
       {
         "id": "dom_bat_sto_01",
-        "text": "Patch that {lex:injury} first.",
+        "text": "Patch up first, then we move.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "value": "Survival"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_sto_02",
@@ -33,7 +34,8 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_sto_03",
@@ -43,7 +45,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.stoic.open": [
@@ -56,7 +59,8 @@
         "when": {
           "value": "Survival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_sto_02",
@@ -66,17 +70,19 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_sto_03",
-        "text": "In and out of {town}, no local {lex:boss} hooks.",
+        "text": "In and out of {town}. Don't owe anyone here a favor.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.stoic.open": [
@@ -84,22 +90,25 @@
         "id": "dom_tav_sto_01",
         "text": "Sell off our {lex:scrap} first.",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain",
         "when": {
-          "value": "Gain"
-        }
+          "value": "Gain",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_tav_sto_02",
-        "text": "Dry floor for once, check your gear and settle in...",
+        "text": "Dry floor for once. Check your gear and settle in.",
         "stance": "Neutral",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "value": "Survival",
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "dom_tav_sto_03",
@@ -110,39 +119,43 @@
         "when": {
           "value": "Honor",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.drywit.open": [
       {
         "id": "dom_bat_dry_01",
-        "text": "Did they drop any {lex:coin}, at least?",
+        "text": "Have any cats on 'em, at least?",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_dry_02",
-        "text": "Ugly fight, zero plan, and every {lex:comrade} lived...",
+        "text": "Ugly fight, zero plan, and somehow nobody died...",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_dry_03",
-        "text": "Guess {enemy} thought we looked like an easy payday...",
+        "text": "Guess {enemy} thought we looked like easy pickings...",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.drywit.open": [
@@ -154,7 +167,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_dry_02",
@@ -164,7 +178,8 @@
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_dry_03",
@@ -174,13 +189,14 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.drywit.open": [
       {
         "id": "dom_tav_dry_01",
-        "text": "Pour {lex:a:drink}, we're somehow still breathing...",
+        "text": "Could use {lex:a:drink}. Somehow we're still breathing...",
         "stance": "Reassuring",
         "specificity": 3,
         "domain": "Survival",
@@ -189,7 +205,8 @@
           "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "dom_tav_dry_02",
@@ -199,7 +216,8 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_dry_03",
@@ -209,19 +227,21 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.prickly.open": [
       {
         "id": "dom_bat_prk_01",
-        "text": "{enemy} better have some {lex:coin} on 'em after that.",
+        "text": "{enemy} better have some cats on 'em after that.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_prk_02",
@@ -230,18 +250,21 @@
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
-          "value": "Autonomy"
-        }
+          "value": "Autonomy",
+          "exSlave": true
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_prk_03",
-        "text": "Don't get misty, I gave my word I'd back you.",
+        "text": "Don't make a thing of it. Said I'd back you, so I did.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.prickly.open": [
@@ -253,17 +276,19 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_prk_02",
-        "text": "Don't buy {town}'s polite act.",
+        "text": "Don't trust a word folks say in {town}.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_prk_03",
@@ -274,19 +299,21 @@
         "when": {
           "value": "Survival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "tavern.prickly.open": [
       {
         "id": "dom_tav_prk_01",
-        "text": "Annoying as you lot are, nobody messes with my crew.",
+        "text": "Pain in the ass as you lot are, nobody messes with this squad.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "dom_tav_prk_02",
@@ -297,18 +324,20 @@
         "when": {
           "value": "Truth",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_prk_03",
-        "text": "Count your {lex:coin} twice around these shopkeeps.",
+        "text": "Count your cats twice around the shopkeeps here.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Gain",
         "when": {
           "value": "Gain",
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "battle.warmhearted.open": [
@@ -320,7 +349,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_wrm_02",
@@ -329,51 +359,58 @@
         "specificity": 1,
         "domain": "Survival",
         "when": {
-          "value": "Survival"
-        }
+          "value": "Survival",
+          "robot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_wrm_03",
-        "text": "We defended ourselves, no need for cruelty.",
+        "text": "Fight's over. Leave 'em and let's go.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.warmhearted.open": [
       {
         "id": "dom_rd_wrm_01",
-        "text": "Everyone made it to {town}? Let's find {lex:a:bed}.",
+        "text": "Everyone made it to {town}? Let's find some beds.",
         "stance": "Reassuring",
         "specificity": 2,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty",
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "dom_rd_wrm_02",
         "text": "Sell the {lex:scrap} in {town} for better kit.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_wrm_03",
-        "text": "Rest in {town} as long as we like, nobody's rushing us...",
+        "text": "We can rest in {town} as long as we like. Nobody's rushing us.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy",
         "when": {
-          "value": "Autonomy"
-        }
+          "value": "Autonomy",
+          "robot": false
+        },
+        "subject": "ShelterRest"
       }
     ],
     "tavern.warmhearted.open": [
@@ -386,28 +423,32 @@
         "when": {
           "value": "Loyalty",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_tav_wrm_02",
-        "text": "Give me plain talk over {town}'s polite lies any day.",
-        "stance": "Reassuring",
+        "text": "Give me plain talk over {town}'s rumors any day.",
+        "stance": "Neutral",
         "specificity": 2,
         "domain": "Truth",
         "when": {
           "value": "Truth",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_wrm_03",
-        "text": "Still glad we keep our word out here...",
+        "text": "Feels better leaving town without burning anyone behind us.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Honor",
         "when": {
-          "value": "Honor"
-        }
+          "value": "Honor",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.guarded.open": [
@@ -419,49 +460,54 @@
         "domain": "Survival",
         "when": {
           "value": "Survival"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_grd_02",
-        "text": "Check the tracks around {enemy} before you relax.",
+        "text": "Check the ground for more tracks before you relax. Might be more of {enemy} close by.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_grd_03",
-        "text": "Grab the {lex:coin} and move.",
+        "text": "Grab the cats and move.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.guarded.open": [
       {
         "id": "dom_rd_grd_01",
-        "text": "Spot the side gates in {town} before we unpack.",
+        "text": "Spot the way out of {town} before we unpack.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "value": "Survival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_grd_02",
-        "text": "Don't tell {town}'s gate guards where we're headed...",
+        "text": "Don't tell anyone in {town} where we're headed...",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_grd_03",
@@ -471,40 +517,46 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.guarded.open": [
       {
         "id": "dom_tav_grd_01",
-        "text": "Watch their hands, not the friendly grin...",
+        "text": "Watch folks' hands around here, not the friendly grin...",
         "stance": "Wary",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth",
         "when": {
-          "value": "Truth"
-        }
+          "value": "Truth",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_grd_02",
-        "text": "Never promise what you won't back.",
+        "text": "Don't make deals in town we don't mean to keep.",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Honor",
         "when": {
-          "value": "Honor"
-        }
+          "value": "Honor",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_grd_03",
-        "text": "Keep your {lex:coin} out of sight in {town}.",
+        "text": "Keep your cats out of sight in {town}.",
         "stance": "Wary",
         "specificity": 2,
         "domain": "Gain",
         "when": {
           "value": "Gain",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.rattled.open": [
@@ -517,40 +569,44 @@
         "when": {
           "value": "Survival",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_rat_02",
-        "text": "Didn't run! Stayed right here till {enemy} dropped!",
-        "stance": "Reassuring",
+        "text": "Didn't run... stayed right here till the last of {enemy} dropped!",
+        "stance": "Bragging",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_rat_03",
-        "text": "Scared stiff, sure, still beats {lex:a:slaver}'s cage...",
+        "text": "Still shaking... beats a slaver's cage, though.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.rattled.open": [
       {
         "id": "dom_rd_rat_01",
-        "text": "Made it to {town}, let's buy med kits first!",
-        "stance": "Reassuring",
+        "text": "Made it to {town}... can we grab med kits first?",
+        "stance": "Wary",
         "specificity": 2,
         "domain": "Survival",
         "when": {
           "value": "Survival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_rat_02",
@@ -560,7 +616,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_rat_03",
@@ -570,19 +627,21 @@
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "tavern.rattled.open": [
       {
         "id": "dom_tav_rat_01",
-        "text": "Scared or not, don't ditch crew.",
+        "text": "Even if things go bad out there, we don't leave anyone behind, right...?",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "dom_tav_rat_02",
@@ -592,7 +651,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_rat_03",
@@ -602,19 +662,21 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "ShelterRest"
       }
     ],
     "battle.blunt.open": [
       {
         "id": "dom_bat_blt_01",
-        "text": "Strip {enemy} for {lex:coin} and move.",
+        "text": "See what {enemy} dropped for cats and move.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_blt_02",
@@ -624,17 +686,20 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_blt_03",
-        "text": "Med kits first. Dead folks don't spend {lex:coin}.",
+        "text": "Med kits first. Dead folks don't spend cats.",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "value": "Survival"
-        }
+          "value": "Survival",
+          "robot": false
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.blunt.open": [
@@ -646,17 +711,19 @@
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_blt_02",
-        "text": "Guards in {town} protect rich folk, not us.",
+        "text": "Guards in {town} don't care about drifters like us.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_blt_03",
@@ -666,7 +733,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.blunt.open": [
@@ -678,28 +746,32 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_blt_02",
         "text": "Check med kits and {lex:rations}.",
         "stance": "Neutral",
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival",
         "when": {
           "value": "Survival",
-          "robot": false
-        }
+          "robot": false,
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_tav_blt_03",
-        "text": "Say it plain or shut up.",
+        "text": "You got something to say, say it plain.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "battle.brash.open": [
@@ -711,17 +783,19 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_brs_02",
-        "text": "Check their pockets, first grab gets the best {lex:scrap}!",
+        "text": "Check their pockets. First grab gets the best gear!",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_brs_03",
@@ -731,51 +805,56 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.brash.open": [
       {
         "id": "dom_rd_brs_01",
-        "text": "Heads up walking into {town}, we earned our keep!",
-        "stance": "Reassuring",
+        "text": "Walk straight into {town}. We've got nothing to hide!",
+        "stance": "Bragging",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_brs_02",
-        "text": "Any guard in {town} touches my crew, they answer to me!",
-        "stance": "Reassuring",
+        "text": "Any guard in {town} messes with us, they answer to me!",
+        "stance": "Bragging",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_brs_03",
-        "text": "Time to turn this {lex:scrap} into {lex:coin} in {town}!",
+        "text": "Time to turn this {lex:scrap} into cats in {town}!",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "tavern.brash.open": [
       {
         "id": "dom_tav_brs_01",
-        "text": "No lord, no {lex:boss}, no leash. Best way to live.",
+        "text": "No lord, no boss, no leash. Best way to live.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_brs_02",
@@ -786,11 +865,12 @@
         "when": {
           "value": "Truth",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_brs_03",
-        "text": "Solid roof and {lex:a:drink}, can't beat it!",
+        "text": "Solid roof overhead. Now we just need {lex:a:drink}!",
         "stance": "Reassuring",
         "specificity": 3,
         "domain": "Survival",
@@ -799,7 +879,8 @@
           "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "ShelterRest"
       }
     ],
     "battle.earnest.open": [
@@ -811,7 +892,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_ern_02",
@@ -821,17 +903,19 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_ern_03",
-        "text": "Let's patch every {lex:injury} before we walk on.",
+        "text": "Let's get everyone patched up before we move on.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "value": "Survival"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.earnest.open": [
@@ -843,7 +927,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_ern_02",
@@ -853,7 +938,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_ern_03",
@@ -863,39 +949,45 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.earnest.open": [
       {
         "id": "dom_tav_ern_01",
-        "text": "Clean {lex:coin} spends better than stolen junk...",
-        "stance": "Reassuring",
+        "text": "Earned cats beat stolen junk any day.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_ern_02",
-        "text": "Save {lex:coin} for {lex:armor}.",
-        "stance": "Reassuring",
-        "specificity": 1,
+        "text": "We should save our cats for better armor while we're here.",
+        "stance": "Neutral",
+        "specificity": 2,
         "domain": "Gain",
         "when": {
-          "value": "Gain"
-        }
+          "value": "Gain",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_tav_ern_03",
-        "text": "Worth asking locals how bad the next {lex:road} gets?",
+        "text": "Worth asking locals how bad the road out of town gets?",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth",
         "when": {
-          "value": "Truth"
-        }
+          "value": "Truth",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.fatalist.open": [
@@ -907,7 +999,8 @@
         "domain": "Survival",
         "when": {
           "value": "Survival"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_fat_02",
@@ -917,7 +1010,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_fat_03",
@@ -927,7 +1021,8 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.fatalist.open": [
@@ -940,17 +1035,19 @@
         "when": {
           "value": "Survival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_fat_02",
-        "text": "Lords rot, {lex:coin} still talks in {town}...",
+        "text": "Lords rot, coin still talks in {town}...",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_fat_03",
@@ -960,7 +1057,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.fatalist.open": [
@@ -972,7 +1070,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_fat_02",
@@ -982,7 +1081,8 @@
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_fat_03",
@@ -992,19 +1092,21 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.smooth.open": [
       {
         "id": "dom_bat_smo_01",
-        "text": "Messy work... check them for {lex:coin}.",
+        "text": "Messy work... check them for cats.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_smo_02",
@@ -1014,17 +1116,19 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_smo_03",
-        "text": "No {lex:boss} taking half our cut.",
-        "stance": "Reassuring",
+        "text": "Best part? No boss taking half our cut.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.smooth.open": [
@@ -1036,7 +1140,8 @@
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_smo_02",
@@ -1046,7 +1151,8 @@
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_rd_smo_03",
@@ -1056,7 +1162,8 @@
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.smooth.open": [
@@ -1064,17 +1171,17 @@
         "id": "dom_tav_smo_01",
         "text": "Break a deal once out here and word travels fast...",
         "stance": "Neutral",
-        "specificity": 2,
+        "specificity": 1,
         "domain": "Honor",
         "when": {
-          "value": "Honor",
-          "indoors": true
-        }
+          "value": "Honor"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_smo_02",
-        "text": "Buy meds before {lex:a:drink}.",
-        "stance": "Reassuring",
+        "text": "Buy meds before you buy a drink.",
+        "stance": "Neutral",
         "specificity": 3,
         "domain": "Survival",
         "when": {
@@ -1082,7 +1189,8 @@
           "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_tav_smo_03",
@@ -1092,71 +1200,79 @@
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "battle.eccentric.open": [
       {
         "id": "dom_bat_ecc_01",
-        "text": "Check the pockets on {enemy}! Weirdest fights drop the best junk.",
+        "text": "See what {enemy} carried! Weirdest fights always drop the best junk.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_ecc_02",
-        "text": "Look at the boot marks, {enemy} panicked halfway through...",
+        "text": "Look at the tracks. {enemy} panicked halfway through...",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "value": "Truth"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "dom_bat_ecc_03",
-        "text": "Not bad for a gang of stray weirdos.",
+        "text": "Not bad for a bunch of broke drifters.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "value": "Loyalty"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "road.eccentric.open": [
       {
         "id": "dom_rd_ecc_01",
-        "text": "Trade quick in {town} before {lex:a:boss} gets nosy.",
+        "text": "Trade quick in {town} before the local guards get nosy.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "value": "Autonomy"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_ecc_02",
         "text": "{town} at last... med kits first, bad ideas later?",
-        "stance": "Reassuring",
-        "specificity": 1,
+        "stance": "Neutral",
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "value": "Survival"
-        }
+          "value": "Survival",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "dom_rd_ecc_03",
-        "text": "Folks in {town} stare, sure, at least we pay our tabs.",
-        "stance": "Reassuring",
+        "text": "Folks in {town} stare, sure. At least we pay our tabs.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "tavern.eccentric.open": [
@@ -1169,7 +1285,8 @@
         "when": {
           "value": "Truth",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_ecc_02",
@@ -1179,17 +1296,19 @@
         "domain": "Gain",
         "when": {
           "value": "Gain"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "dom_tav_ecc_03",
-        "text": "Never cheated crew yet.",
-        "stance": "Reassuring",
+        "text": "Never shorted the crew on a split, and I'm not starting now.",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "value": "Honor"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ]
   }

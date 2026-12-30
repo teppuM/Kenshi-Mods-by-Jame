@@ -56,8 +56,6 @@
     "okran_valley": [
       "Okran's Pride",
       "18876-rebirth.mod",
-      "Okran's Gulf",
-      "18006-rebirth.mod",
       "Okran's Valley",
       "43922-rebirth.mod"
     ]
@@ -77,7 +75,8 @@
           "robot": false,
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_02",
@@ -86,16 +85,18 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_03",
-        "text": "Your sense of self-preservation lately is concerning...",
+        "text": "You've got nerve now, maybe a bit too much...",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_04",
@@ -104,8 +105,10 @@
         "when": {
           "robot": false,
           "boldness": "High",
-          "pride": "NotLow"
-        }
+          "pride": "NotLow",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_bold_05",
@@ -114,23 +117,28 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_06",
         "text": "How'd you stop panicking out here?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
-          "boldness": "Low"
-        }
+          "boldness": "Low",
+          "listenerRobot": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_07",
-        "text": "Guess the fear burned right out of you...",
+        "text": "Guess nothing spooks you anymore...",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotHigh"
-        }
+          "personalWarmth": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_08",
@@ -138,25 +146,28 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_09",
-        "text": "Stepped right into that charge. Not bad.",
+        "text": "You don't even flinch at a charge anymore. Not bad.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_10",
         "text": "Hah, look at {listener} wading straight in now!",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_11",
@@ -165,16 +176,19 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_12",
-        "text": "Hardly recognize the jumpy drifter we hired...",
+        "text": "Hardly recognize the jumpy rookie you used to be...",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow",
-          "pride": "NotLow"
-        }
+          "pride": "NotLow",
+          "listenerRobot": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_13",
@@ -182,12 +196,14 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_14",
-        "text": "Took twenty scraps, though you found your nerve.",
-        "stance": "Reassuring"
+        "text": "Took twenty scraps, but you found your nerve.",
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_15",
@@ -195,7 +211,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_bold_16",
@@ -203,17 +220,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "memory.hardened": [
       {
         "id": "mem_hard_01",
-        "text": "This country filed the soft edges right off you...",
+        "text": "This place sure made you meaner...",
         "stance": "Somber",
         "when": {
-          "personalWarmth": "NotHigh"
-        }
+          "personalWarmth": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_02",
@@ -222,27 +242,31 @@
         "when": {
           "robot": false,
           "personalWarmth": "NotLow",
-          "pride": "NotHigh"
-        }
+          "pride": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_03",
-        "text": "Getting downright cold lately...",
+        "text": "You're getting downright cold lately...",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_04",
-        "text": "Hard eyes keep you alive longer anyway.",
+        "text": "Staying cold keeps you alive longer anyway.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_05",
@@ -250,7 +274,8 @@
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_06",
@@ -259,23 +284,26 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_07",
-        "text": "Long walks out here left you pretty grim...",
+        "text": "Too many bad miles out here left you pretty grim...",
         "stance": "Somber",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_08",
-        "text": "Less polite talk.",
+        "text": "You stopped bothering with polite talk.",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_09",
@@ -284,12 +312,14 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_hard_10",
         "text": "You talk less and hit meaner lately, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_11",
@@ -298,33 +328,42 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_12",
         "text": "Don't go dead-eyed on us out here...",
         "stance": "Wary",
         "when": {
-          "warmth": "High"
-        }
+          "warmth": "High",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_13",
-        "text": "Grew a thick shell.",
-        "stance": "Neutral"
+        "text": "Nothing gets under your skin anymore.",
+        "stance": "Neutral",
+        "subject": "Friction",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "mem_hard_14",
-        "text": "Heard how flat you sounded back there...",
-        "stance": "Somber"
+        "text": "You've been sounding real flat lately...",
+        "stance": "Somber",
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_15",
-        "text": "Even good metal snaps if tempered too brittle.",
+        "text": "You've gotten cold. Seen plenty go that way before.",
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_hard_16",
@@ -332,7 +371,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "memory.warmed_up": [
@@ -343,7 +383,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_02",
@@ -352,7 +393,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_03",
@@ -361,34 +403,38 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_04",
-        "text": "Took a long walk before you trusted us.",
+        "text": "Took a lot of miles before you trusted us.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_05",
         "text": "Saw you split your rations without grumbling...",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
           "cadence": "Low",
-          "personalWarmth": "NotHigh"
-        }
+          "personalWarmth": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_06",
-        "text": "Used to be scared of talking to you, {listener}!",
+        "text": "Used to be scared of talking to you, {listener}.",
         "stance": "Reassuring",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_07",
@@ -396,46 +442,53 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_08",
-        "text": "Loosened up?",
+        "text": "You've loosened up lately. Nice change.",
         "stance": "Reassuring",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_09",
-        "text": "Look out for us now.",
+        "text": "You actually look out for us now.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_10",
-        "text": "Dropped the scowl.",
+        "text": "You finally dropped the scowl.",
         "stance": "Reassuring",
         "when": {
           "cadence": "Low",
-          "personalWarmth": "NotHigh"
-        }
+          "personalWarmth": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_11",
-        "text": "Hah, caught you looking after the new ones!",
-        "stance": "Bragging",
+        "text": "Hah, caught you actually looking out for people!",
+        "stance": "Reassuring",
         "when": {
           "boldness": "High",
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_12",
         "text": "Don't meet many drifters getting nicer out here...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_13",
@@ -443,36 +496,41 @@
         "stance": "Reassuring",
         "when": {
           "trust": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_14",
         "text": "Glad you decided we weren't half bad.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_15",
-        "text": "Even old machines travel easier with trusted company.",
+        "text": "You've gotten easier to travel with. Even I noticed.",
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_warm_16",
         "text": "Nice not getting barked at by you anymore.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       }
     ],
     "memory.humbled": [
       {
         "id": "mem_humb_01",
-        "text": "Dropped the big talk, kept the work.",
+        "text": "You dropped the big talk and stuck to the work.",
         "stance": "Reassuring",
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_02",
@@ -481,7 +539,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_03",
@@ -490,7 +549,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_04",
@@ -498,7 +558,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_05",
@@ -507,38 +568,43 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_06",
-        "text": "So glad you stopped picking fights with every passing squad!",
+        "text": "Glad you stopped picking fights with every passing squad...",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_07",
         "text": "Done bragging, {listener}?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_08",
-        "text": "Dialing the ego back actually made you a better fighter!",
+        "text": "Dropping the ego actually made you a better fighter.",
         "stance": "Reassuring",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_09",
         "text": "Getting knocked flat teaches faster than sparring.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_10",
@@ -546,40 +612,50 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "mem_humb_11",
-        "text": "Done chasing solo glory?",
-        "stance": "Reassuring"
+        "text": "Done trying to play hero?",
+        "stance": "Neutral",
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_12",
         "text": "A bad beating either breaks idiots or smartens 'em up.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_13",
         "text": "Checking med kits before talking big now?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Friction",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "mem_humb_14",
         "text": "Staying humble keeps your limbs attached.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_15",
-        "text": "A few heavy dents taught you some caution.",
+        "text": "A few hard knocks taught you some caution.",
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "mem_humb_16",
         "text": "People respect you more since you quit demanding it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Praise"
       }
     ],
     "situation.biome.fog_islands": [
@@ -590,47 +666,53 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_02",
         "text": "Hear that screeching down in the fog...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_03",
-        "text": "Can't see five paces, and Deadhive swarming every hill...",
+        "text": "Can't see five paces, and fogmen are swarming every hill...",
         "stance": "Wary",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_04",
-        "text": "Don't chase lone shapes into the mist! That's how poles fill up!",
+        "text": "Don't chase lone shapes into the mist. That's how you end up on a pole.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_05",
         "text": "Come out of the fog and fight, you creeping bastards!",
-        "stance": "Grumbling",
+        "stance": "Bragging",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_06",
-        "text": "Stick to high ground, nobody's getting dragged to a Deathyard.",
+        "text": "Stick to the high ground. Nobody's getting dragged to a deathyard.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_07",
@@ -638,7 +720,8 @@
         "stance": "Somber",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_fog_08",
@@ -646,7 +729,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_09",
@@ -654,17 +738,20 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_10",
         "text": "See Mongrel's lanterns yet?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_fog_11",
         "text": "Hit one fogman and forty more come running to the shriek.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_12",
@@ -673,17 +760,20 @@
         "when": {
           "robot": false,
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_fog_13",
-        "text": "Nobody straggles here!",
-        "stance": "Wary"
+        "text": "Nobody straggles here.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_14",
-        "text": "Deadhive princes prowl those low craters for fresh limbs.",
-        "stance": "Wary"
+        "text": "Fog princes hang around the low craters looking for stragglers.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_15",
@@ -692,7 +782,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_fog_16",
@@ -700,24 +791,28 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotLow",
-          "pride": "NotLow"
-        }
+          "pride": "NotLow",
+          "robot": false
+        },
+        "subject": "Danger"
       }
     ],
     "situation.biome.vain": [
       {
         "id": "bio_vain_01",
-        "text": "Red rain, red mud, and beak things under the trees.",
+        "text": "Red mud and beak things under the trees.",
         "stance": "Wary",
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_02",
-        "text": "Long necks close distance terrifyingly fast!",
-        "stance": "Wary"
+        "text": "Beak things close ground way too fast.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_03",
@@ -726,25 +821,28 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_04",
-        "text": "Run for the Hiver villages if gutters spot us!",
+        "text": "Head for a Hive village if gutters spot us.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_05",
-        "text": "Red mud's caking my boots worse than the Swamp!",
+        "text": "Red mud's caking my feet worse than the Swamp!",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_06",
@@ -752,7 +850,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_07",
@@ -760,17 +859,19 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_08",
-        "text": "Let a gutter poke its neck down! Good hides and meat!",
+        "text": "Let a gutter wander over! Good hides and meat!",
         "stance": "Bragging",
         "when": {
           "robot": false,
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_09",
@@ -779,46 +880,52 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_10",
-        "text": "Vain's water burns, careful.",
+        "text": "Vain's water burns. Stay out of it.",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_11",
         "text": "Ever wonder why Hiver caravans sprint through Vain?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_12",
-        "text": "Keep the wounded in the middle... blood smell carries here.",
+        "text": "If anyone gets cut, wrap it quick... blood smell carries here.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_13",
-        "text": "Did something huge just rustle behind those pods?!",
+        "text": "Swear something huge is always hiding behind these pods...",
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vain_14",
-        "text": "Beak thing eggs pay huge cats, if you live to sell 'em.",
+        "text": "Beak thing eggs fetch good cats, if you live to sell 'em.",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_15",
@@ -826,12 +933,14 @@
         "stance": "Grumbling",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vain_16",
-        "text": "Can't see far through these trees. Listen for heavy strides.",
-        "stance": "Wary"
+        "text": "Can't see far through these trees. Listen for heavy footsteps.",
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.gut": [
@@ -842,17 +951,19 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_02",
-        "text": "Solid beak thing country. Run smart or bleed out.",
+        "text": "Solid beak thing country. Keep moving or bleed out.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_03",
@@ -860,15 +971,17 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_04",
-        "text": "Four white necks over one hill! Stay down!",
+        "text": "Never know how many nests are over the next hill...",
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_05",
@@ -876,23 +989,26 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_06",
-        "text": "Fat cats in gutter eggs out here for anyone quick enough!",
-        "stance": "Bragging",
+        "text": "Good cats in gutter eggs out here if you're fast enough.",
+        "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_07",
-        "text": "One person drops on blue sand and beaks come for miles.",
+        "text": "One person drops on this blue sand and beak things come running from miles off.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_08",
@@ -900,7 +1016,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_09",
@@ -909,16 +1026,18 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_10",
-        "text": "Stay bunched up, solo runners don't cross Gut alive.",
-        "stance": "Reassuring",
+        "text": "Stay together. Solo runners don't cross Gut alive.",
+        "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_11",
@@ -927,31 +1046,36 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_12",
         "text": "Steer clear of white nests.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_13",
         "text": "Iron trees won't hide you from a neck that tall.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_14",
-        "text": "Look how fast they move over those blue hills...",
-        "stance": "Wary"
+        "text": "Hate how fast beak things move over open sand...",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_gut_15",
-        "text": "Crossing Gut on foot is worth bragging about!",
+        "text": "Walking straight through Gut is worth bragging about!",
         "stance": "Bragging",
         "when": {
           "boldness": "High",
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_gut_16",
@@ -960,7 +1084,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.biome.cannibal_plains": [
@@ -971,15 +1096,17 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_02",
-        "text": "Cannibal poles ahead. Nobody gets dragged off.",
+        "text": "Cannibal country. Nobody gets dragged off.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_03",
@@ -989,25 +1116,28 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_04",
-        "text": "Don't let 'em surround us! I'm not going in a meat cage!",
+        "text": "Just don't let 'em surround us... I'm not ending up in a meat cage.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_05",
-        "text": "Let painted lunatics charge open dirt!",
+        "text": "Let those painted lunatics charge us in the open!",
         "stance": "Bragging",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_07",
@@ -1015,53 +1145,60 @@
         "stance": "Somber",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_08",
-        "text": "They don't want cats...",
+        "text": "Cannibals don't want your cats...",
         "stance": "Wary",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_09",
-        "text": "Smell that cannibal smoke?",
+        "text": "Smell cookfires up here and it's never good news...",
         "stance": "Wary",
         "when": {
           "robot": false,
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_10",
-        "text": "Guard our wounded! Snatchers grab downed people mid-fight!",
+        "text": "If anyone drops up here, grab 'em fast before a cannibal does.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_11",
         "text": "Dead villages everywhere...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_can_12",
-        "text": "They swing wild. Drop 'em.",
+        "text": "Cannibals swing wild. Drop 'em quick.",
         "stance": "Neutral",
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_13",
         "text": "Steer clear of painted camps unless we're busting cages.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_can_14",
@@ -1070,7 +1207,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_can_15",
@@ -1078,12 +1216,14 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_can_16",
-        "text": "Stick together! Stragglers vanish fast out here!",
-        "stance": "Wary"
+        "text": "Stick together. Stragglers vanish fast out here.",
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.deadlands": [
@@ -1093,7 +1233,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_02",
@@ -1101,7 +1242,8 @@
         "stance": "Somber",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_03",
@@ -1111,24 +1253,29 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_04",
         "text": "Acid does nothing to me. Get the rest of you under cover.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_05",
-        "text": "It's burning right through my hood! Keep moving!",
+        "text": "This rain's eating right through our clothes... keep moving.",
         "stance": "Wary",
         "when": {
           "robot": false,
-          "boldness": "Low"
-        }
+          "boldness": "Low",
+          "weather": "Acid"
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_06",
@@ -1136,7 +1283,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_07",
@@ -1144,15 +1292,17 @@
         "stance": "Somber",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_08",
-        "text": "Careful inside ruined workshops, Security Spiders take limbs off!",
+        "text": "Watch yourself inside ruined workshops. Security Spiders take limbs clean off.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_09",
@@ -1162,12 +1312,14 @@
           "robot": false,
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_10",
         "text": "Where's Black Desert City?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_11",
@@ -1175,7 +1327,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_12",
@@ -1183,25 +1336,28 @@
         "stance": "Somber",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_13",
-        "text": "AI cores pay huge cats if Iron Spiders don't shred us first!",
+        "text": "AI cores fetch a fortune if Iron Spiders don't shred us first!",
         "stance": "Bragging",
         "when": {
           "boldness": "High",
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_14",
         "text": "Hear thunder rattling off all that dead iron...?",
         "stance": "Neutral",
         "when": {
-          "robot": false,
-          "cadence": "NotLow"
-        }
+          "cadence": "NotLow",
+          "weather": "Acid,Rain"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_dead_15",
@@ -1211,12 +1367,14 @@
           "robot": false,
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_dead_16",
         "text": "Don't dawdle in the open out here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.swamp": [
@@ -1227,15 +1385,17 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_02",
-        "text": "Mud sucks at your boots and roots trip every retreat...",
+        "text": "Mud sucks at your feet and roots trip every retreat...",
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_03",
@@ -1243,7 +1403,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_04",
@@ -1252,15 +1413,17 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_05",
-        "text": "Did something red just move under that water?!",
+        "text": "Swear every dark puddle down here's hiding a blood spider...",
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_06",
@@ -1269,7 +1432,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_07",
@@ -1278,16 +1442,18 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_08",
-        "text": "Dark at noon under here...",
+        "text": "Even at noon it's dark under here...",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_09",
@@ -1296,15 +1462,17 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_10",
         "text": "Heavy armor sinks in mud.",
-        "stance": "Somber",
+        "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_11",
@@ -1312,27 +1480,32 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_swp_12",
         "text": "Swim fast across deep channels before spiders smell you.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_13",
-        "text": "Blood spiders hit way harder than anything that small ought to!",
-        "stance": "Wary"
+        "text": "Blood spiders hit way harder than anything that small ought to.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_15",
-        "text": "Lantern light ahead... village, or an ambush?",
-        "stance": "Wary"
+        "text": "Out here you never know if a lantern means a village or an ambush...",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_swp_16",
-        "text": "Keep crossbows dry and eyes on the water.",
-        "stance": "Wary"
+        "text": "Keep your weapon handy and eyes on the water.",
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.venge": [
@@ -1343,15 +1516,17 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_02",
-        "text": "Check the sky before crossing flats! Those beams roast armor!",
+        "text": "Watch the sky before crossing the flats. Those beams roast armor.",
         "stance": "Wary",
         "when": {
           "hours": "5-23"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_03",
@@ -1359,16 +1534,19 @@
         "stance": "Reassuring",
         "when": {
           "hours": "23-5"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vng_04",
-        "text": "Even Skeleton plating chars under Venge's sky beams.",
+        "text": "Those sky beams won't melt me, though the rest of you better keep moving.",
         "stance": "Wary",
         "when": {
           "robot": true,
-          "hours": "5-23"
-        }
+          "hours": "5-23",
+          "listenerRobot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_05",
@@ -1378,21 +1556,24 @@
           "cadence": "NotLow",
           "pride": "NotLow",
           "hours": "5-23"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_06",
-        "text": "Run for rock shade or wait for night! The sky's burning!",
+        "text": "Find a ruin or wait for night! The sky's burning!",
         "stance": "Wary",
         "when": {
           "boldness": "Low",
           "hours": "5-23"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_07",
         "text": "Headless thralls wander these white flats...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_08",
@@ -1400,15 +1581,17 @@
         "stance": "Somber",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vng_09",
-        "text": "Sand melted straight into glass under our boots.",
+        "text": "Sand melted straight into glass under our feet.",
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vng_10",
@@ -1417,7 +1600,8 @@
         "when": {
           "cadence": "NotLow",
           "hours": "23-5"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vng_11",
@@ -1426,15 +1610,17 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_12",
-        "text": "Got burn meds left?",
+        "text": "Got enough med kits left for burns?",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bio_vng_13",
@@ -1442,7 +1628,8 @@
         "stance": "Wary",
         "when": {
           "hours": "5-23"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_14",
@@ -1450,7 +1637,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_vng_15",
@@ -1460,12 +1648,14 @@
           "personalWarmth": "NotLow",
           "pride": "NotHigh",
           "hours": "23-5"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_vng_16",
-        "text": "Stay out of open bowls.",
-        "stance": "Wary"
+        "text": "Stay off the open flats.",
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.great_desert": [
@@ -1476,7 +1666,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_03",
@@ -1485,7 +1676,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_04",
@@ -1494,7 +1686,8 @@
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_05",
@@ -1503,16 +1696,19 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_des_08",
         "text": "Can see for miles out here!",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "boldness": "High",
-          "personalWarmth": "NotLow"
-        }
+          "personalWarmth": "NotLow",
+          "night": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_des_09",
@@ -1520,7 +1716,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_10",
@@ -1528,7 +1725,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_des_11",
@@ -1537,7 +1735,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_12",
@@ -1545,12 +1744,14 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_13",
         "text": "Rebel farmers and slavers scrap constantly between cities.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_des_14",
@@ -1558,7 +1759,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_des_15",
@@ -1567,7 +1769,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_des_16",
@@ -1576,7 +1779,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.biome.ashlands": [
@@ -1586,7 +1790,8 @@
         "stance": "Somber",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_02",
@@ -1594,7 +1799,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_03",
@@ -1602,7 +1808,8 @@
         "stance": "Somber",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_04",
@@ -1611,7 +1818,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_05",
@@ -1620,7 +1828,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_06",
@@ -1629,7 +1838,8 @@
         "when": {
           "boldness": "High",
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_07",
@@ -1637,7 +1847,8 @@
         "stance": "Somber",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_08",
@@ -1646,7 +1857,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_09",
@@ -1655,7 +1867,8 @@
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_10",
@@ -1663,23 +1876,28 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
-          "pride": "NotHigh"
-        }
+          "pride": "NotHigh",
+          "robot": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_11",
         "text": "Cleanser Units and old legions roam out here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_12",
         "text": "Ash coats everything grey inside ten steps.",
-        "stance": "Wary"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_13",
         "text": "Cat-Lon's country...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_14",
@@ -1687,7 +1905,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_ash_15",
@@ -1695,12 +1914,14 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_ash_16",
         "text": "Don't fall behind here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.biome.okran_valley": [
@@ -1711,7 +1932,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_02",
@@ -1719,7 +1941,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_03",
@@ -1728,15 +1951,17 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_04",
-        "text": "Hide prosthetic limbs or give paladins a wide berth!",
+        "text": "Better give paladins a wide berth with this metal limb.",
         "stance": "Wary",
         "when": {
           "prosthetic": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_05",
@@ -1745,7 +1970,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_06",
@@ -1755,7 +1981,8 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_07",
@@ -1764,7 +1991,8 @@
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_08",
@@ -1773,12 +2001,14 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_09",
-        "text": "River raptors everywhere along these banks.",
-        "stance": "Neutral"
+        "text": "River raptors all over this valley.",
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_10",
@@ -1786,7 +2016,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_11",
@@ -1795,24 +2026,27 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_12",
-        "text": "Easy walking on grass, ugly laws behind it.",
-        "stance": "Wary",
+        "text": "Nice walking on grass for once, shame about the laws here.",
+        "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_13",
-        "text": "Keep Shek, Hivers, and Skeletons well clear of checkpoints here.",
+        "text": "If paladins don't like the look of any of us, give their patrols a wide berth.",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_14",
@@ -1821,7 +2055,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bio_okr_15",
@@ -1830,12 +2065,14 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bio_okr_16",
         "text": "Stay off the shrine roads.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ],
     "situation.wealth.broke": [
@@ -1846,7 +2083,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_02",
@@ -1855,7 +2093,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_03",
@@ -1864,7 +2103,8 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_04",
@@ -1873,16 +2113,18 @@
         "when": {
           "robot": false,
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_05",
-        "text": "Not ten cats left between us...",
+        "text": "Barely enough cats left between us to matter...",
         "stance": "Wary",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_06",
@@ -1891,7 +2133,8 @@
         "when": {
           "robot": true,
           "boldness": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_07",
@@ -1900,7 +2143,8 @@
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_08",
@@ -1909,7 +2153,8 @@
         "when": {
           "robot": false,
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_09",
@@ -1918,25 +2163,28 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_10",
-        "text": "Crossbow bolts cost cats we haven't got.",
+        "text": "Good gear costs cats we haven't got.",
         "stance": "Wary",
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_11",
-        "text": "Sick of using notched junk because we're skint!",
+        "text": "Sick of being flat skint!",
         "stance": "Grumbling",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_12",
@@ -1945,16 +2193,18 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_13",
-        "text": "No point browsing stalls in {town} with three cats.",
+        "text": "No point shopping in {town} with pockets this thin.",
         "stance": "Grumbling",
         "when": {
           "inTown": true,
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_brk_14",
@@ -1962,17 +2212,20 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_15",
         "text": "Sell every club we loot.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_16",
         "text": "Skip Empire gates while skint.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_17",
@@ -1981,7 +2234,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_brk_18",
@@ -1989,7 +2243,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.wealth.getting_by": [
@@ -2000,7 +2255,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_02",
@@ -2010,7 +2266,8 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_03",
@@ -2019,16 +2276,18 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_04",
-        "text": "Nice buying supplies without counting individual cats.",
+        "text": "Nice buying supplies without counting every single cat.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_05",
@@ -2037,7 +2296,8 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_06",
@@ -2045,15 +2305,17 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_07",
-        "text": "Don't blow our spare cats on bar junk.",
+        "text": "Don't blow our spare cats on junk.",
         "stance": "Grumbling",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_08",
@@ -2061,7 +2323,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_09",
@@ -2071,7 +2334,8 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_10",
@@ -2079,15 +2343,17 @@
         "stance": "Reassuring",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_11",
-        "text": "Decent coin in the pouch.",
+        "text": "Got some decent cats saved up.",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_12",
@@ -2096,7 +2362,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_13",
@@ -2105,7 +2372,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_14",
@@ -2114,15 +2382,17 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_15",
-        "text": "Feels good walking {town}'s market able to buy things.",
+        "text": "Feels good walking into {town} with cats to spend.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_16",
@@ -2130,17 +2400,20 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_17",
-        "text": "Gear's holding together now that we afford upkeep.",
-        "stance": "Reassuring"
+        "text": "Nice finally being able to keep our packs stocked.",
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "wlt_mid_18",
-        "text": "Slow and steady cats.",
-        "stance": "Reassuring"
+        "text": "Cats are coming in steady, at least.",
+        "stance": "Reassuring",
+        "subject": "Supplies"
       }
     ],
     "situation.wealth.loaded": [
@@ -2151,7 +2424,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_02",
@@ -2160,7 +2434,8 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_03",
@@ -2170,7 +2445,8 @@
           "robot": false,
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_04",
@@ -2181,15 +2457,17 @@
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_05",
-        "text": "Coin strings jingle loud... every thief around hears it.",
+        "text": "Purses this heavy draw thieves soon as we hit town...",
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_06",
@@ -2197,7 +2475,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_07",
@@ -2205,7 +2484,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_08",
@@ -2214,7 +2494,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_09",
@@ -2222,7 +2503,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_10",
@@ -2231,7 +2513,8 @@
         "when": {
           "robot": false,
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_11",
@@ -2240,7 +2523,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_12",
@@ -2249,16 +2533,18 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_13",
-        "text": "Half the mercs in {town} are staring at our gear!",
-        "stance": "Bragging",
+        "text": "Half the folk in {town} are eyeing our gear.",
+        "stance": "Neutral",
         "when": {
           "inTown": true,
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_14",
@@ -2266,7 +2552,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_15",
@@ -2274,26 +2561,30 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_16",
-        "text": "Masterwork weapons feel wasted on starving bandits...",
+        "text": "Expensive weapons feel wasted on starving bandits...",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "wlt_rch_17",
         "text": "Where to next, big spenders?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wlt_rch_18",
         "text": "Long way up from rags.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       }
     ],
     "situation.carrying.ally": [
@@ -2305,17 +2596,19 @@
           "robot": false,
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_02",
-        "text": "Carrying 'em steady. Find us a bed!",
+        "text": "Carrying 'em steady. Find us a bed.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "car_aly_03",
@@ -2323,26 +2616,29 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_04",
-        "text": "Heavy armor makes 'em weigh a ton! Keep bandits off me!",
+        "text": "Full gear makes 'em weigh a ton! Keep bandits off me!",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_05",
-        "text": "Got 'em slung safe, let's clear out!",
+        "text": "Got 'em slung safe. Let's clear out.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_06",
@@ -2351,7 +2647,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_07",
@@ -2360,15 +2657,17 @@
         "when": {
           "robot": false,
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_08",
-        "text": "Nobody gets left behind! I've got 'em!",
-        "stance": "Bragging",
+        "text": "Not leaving 'em here. I've got 'em.",
+        "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_09",
@@ -2376,23 +2675,26 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_10",
-        "text": "Not leaving our own lying in the sand.",
+        "text": "Not leaving our own lying in the dirt.",
         "stance": "Reassuring",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_11",
-        "text": "Can't swing straight carrying a teammate, cover my side.",
+        "text": "Can't swing straight carrying somebody. Cover my side.",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_12",
@@ -2401,15 +2703,17 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "car_aly_13",
-        "text": "Still breathing on my shoulder...",
+        "text": "Still in one piece up here...",
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_aly_14",
@@ -2417,27 +2721,32 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_15",
-        "text": "Cover my right!",
-        "stance": "Wary"
+        "text": "Watch my right while I've got 'em.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "car_aly_16",
         "text": "Not dropping a squadmate.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_17",
         "text": "Someone take my pack?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_aly_18",
         "text": "Almost clear with 'em.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.carrying.captive": [
@@ -2448,32 +2757,36 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_02",
-        "text": "Riding my shoulder beats bleeding out in the sand for 'em.",
+        "text": "Riding my shoulder beats bleeding out in the dirt for 'em.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_03",
-        "text": "Squirm once more and I drop you on your head!",
+        "text": "Squirm once more and I'm dropping 'em on their head!",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_04",
         "text": "Hard turning fast with a prisoner on my shoulder.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "car_cap_05",
@@ -2481,7 +2794,8 @@
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_06",
@@ -2491,7 +2805,8 @@
           "inTown": true,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_07",
@@ -2500,7 +2815,8 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_08",
@@ -2509,7 +2825,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_09",
@@ -2518,7 +2835,8 @@
         "when": {
           "robot": false,
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_10",
@@ -2526,29 +2844,33 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_11",
-        "text": "Extra prisoner load barely slows me down.",
+        "text": "Carrying a prisoner barely slows me down.",
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_12",
-        "text": "Keep town guards looking the other way unless this prisoner's wanted!",
+        "text": "Keep town guards looking the other way unless this prisoner's wanted.",
         "stance": "Wary",
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_13",
         "text": "Slow going with a captive.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_14",
@@ -2556,7 +2878,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_15",
@@ -2565,7 +2888,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_cap_16",
@@ -2574,68 +2898,76 @@
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_cap_17",
         "text": "Check behind us in case their squad's trailing.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "car_cap_18",
         "text": "Prisoner's out cold. Keep walking.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.carrying.bounty": [
       {
         "id": "car_bnt_01",
-        "text": "Live bounty secured. Straight to the police cages.",
+        "text": "Got our bounty. Straight to the police cages.",
         "stance": "Neutral",
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_02",
-        "text": "Ten thousand cats slung right over my shoulder...",
+        "text": "Nice pile of cats slung right over my shoulder...",
         "stance": "Bragging",
         "when": {
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "car_bnt_03",
-        "text": "Squirm all you like, your ugly face pays our tabs!",
+        "text": "Let 'em squirm all they like, that ugly mug pays our tabs!",
         "stance": "Bragging",
         "when": {
           "robot": false,
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_bnt_04",
-        "text": "Don't let this bounty bleed out before we get paid!",
+        "text": "Don't let this bounty bleed out before we get paid.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_05",
-        "text": "Hauling {town}'s wanted outlaw straight to the cages.",
+        "text": "Hauling a live bounty straight through {town}.",
         "stance": "Reassuring",
         "when": {
           "inTown": true,
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_06",
@@ -2643,43 +2975,48 @@
         "stance": "Wary",
         "when": {
           "boldness": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_07",
-        "text": "Keep bandages on the bounty, dead ones pay half or nothing.",
+        "text": "Keep bandages on 'em. Dead bounties pay half, if anything.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_08",
-        "text": "Poster drew 'em uglier, cats spend the same.",
+        "text": "Poster drew 'em uglier, though the cats spend the same.",
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_bnt_09",
-        "text": "Getting paid honest cats to lock up a bandit... nice change.",
+        "text": "Getting paid honest cats to turn in a bounty... nice change.",
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow",
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "car_bnt_10",
-        "text": "Heavy bounty, steady stride. Let us collect.",
+        "text": "Heavy load, though steady enough. Let us go collect.",
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_11",
@@ -2687,7 +3024,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_12",
@@ -2696,15 +3034,17 @@
         "when": {
           "cadence": "Low",
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_13",
-        "text": "Easiest cats around, dropping outlaws in {town}'s jail.",
+        "text": "Easiest cats around, turning in a bounty here in {town}.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "car_bnt_14",
@@ -2713,7 +3053,8 @@
         "when": {
           "cadence": "NotLow",
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "car_bnt_15",
@@ -2721,29 +3062,33 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_16",
-        "text": "Kick all you want, outlaw, just reminds me you're worth cats!",
+        "text": "Let 'em kick all they want, just reminds me they're worth cats!",
         "stance": "Bragging",
         "when": {
           "boldness": "High",
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_17",
-        "text": "Sergeant's cages far?",
+        "text": "Police station far?",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "car_bnt_18",
         "text": "Cover me to the jail.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ]
   }

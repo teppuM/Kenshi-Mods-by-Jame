@@ -11,7 +11,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_02",
@@ -20,7 +21,8 @@
         "trait": "thrifty",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_03",
@@ -29,7 +31,8 @@
         "trait": "thrifty",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_04",
@@ -39,7 +42,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_thrifty_05",
@@ -49,7 +53,8 @@
         "when": {
           "topic": "PatchingUp,AfterBattle",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_06",
@@ -58,7 +63,8 @@
         "trait": "thrifty",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_thrifty_07",
@@ -68,7 +74,8 @@
         "when": {
           "topic": "PatchingUp,AfterBattle",
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_08",
@@ -78,7 +85,8 @@
         "when": {
           "voice": "Prickly,Blunt,Stoic",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_09",
@@ -88,7 +96,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_thrifty_10",
@@ -98,7 +107,8 @@
         "when": {
           "voice": "DryWit,Guarded,Stoic",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_11",
@@ -107,7 +117,8 @@
         "trait": "thrifty",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_12",
@@ -118,8 +129,10 @@
           "robot": false,
           "indoors": true,
           "topic": "TavernChatter",
-          "inTown": true
-        }
+          "inTown": true,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_thrifty_13",
@@ -128,7 +141,8 @@
         "trait": "thrifty",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.greedy": [
@@ -140,7 +154,8 @@
         "when": {
           "topic": "TavernChatter,AfterBattle",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_02",
@@ -150,7 +165,8 @@
         "when": {
           "topic": "TavernChatter,AfterBattle",
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_03",
@@ -159,7 +175,8 @@
         "trait": "greedy",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_04",
@@ -168,7 +185,8 @@
         "trait": "greedy",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_greedy_05",
@@ -178,7 +196,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_06",
@@ -187,7 +206,8 @@
         "trait": "greedy",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_07",
@@ -196,18 +216,20 @@
         "trait": "greedy",
         "when": {
           "voice": "Brash,Prickly",
-          "topic": "AfterBattle,RoadArrival"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_08",
-        "text": "Getting wanted for {crime} without fat cats waiting? Idiotic!",
+        "text": "Getting wanted for {crime} with no payout? Idiot.",
         "stance": "Accusing",
         "trait": "greedy",
         "when": {
           "topic": "CrimeReaction",
           "voice": "DryWit,Prickly,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_greedy_09",
@@ -216,8 +238,10 @@
         "trait": "greedy",
         "when": {
           "topic": "PatchingUp",
-          "voice": "Prickly,DryWit"
-        }
+          "voice": "Prickly,DryWit",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_10",
@@ -227,7 +251,8 @@
         "when": {
           "voice": "Guarded,Prickly,Blunt",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_11",
@@ -236,7 +261,8 @@
         "trait": "greedy",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_12",
@@ -246,7 +272,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_greedy_13",
@@ -255,7 +282,8 @@
         "trait": "greedy",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.loyal": [
@@ -266,7 +294,8 @@
         "trait": "loyal",
         "when": {
           "topic": "TavernChatter,AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_02",
@@ -276,7 +305,8 @@
         "when": {
           "topic": "TavernChatter,AfterBattle,RoadArrival",
           "warmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_03",
@@ -285,7 +315,8 @@
         "trait": "loyal",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_04",
@@ -295,7 +326,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_05",
@@ -304,7 +336,8 @@
         "trait": "loyal",
         "when": {
           "topic": "TavernChatter,AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_06",
@@ -313,7 +346,8 @@
         "trait": "loyal",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_07",
@@ -322,7 +356,8 @@
         "trait": "loyal",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_loyal_08",
@@ -333,7 +368,8 @@
           "topic": "CrimeReaction",
           "factionRel": "allied",
           "voice": "Prickly,Blunt,Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_loyal_09",
@@ -342,7 +378,8 @@
         "trait": "loyal",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_loyal_10",
@@ -352,7 +389,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_11",
@@ -362,7 +400,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loyal_12",
@@ -371,8 +410,9 @@
         "trait": "loyal",
         "when": {
           "voice": "Stoic,Brash,Blunt",
-          "topic": "AfterBattle,PatchingUp"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_loyal_13",
@@ -381,7 +421,8 @@
         "trait": "loyal",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.fickle": [
@@ -392,7 +433,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_02",
@@ -401,7 +443,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_fickle_03",
@@ -411,7 +454,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_04",
@@ -420,7 +464,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_05",
@@ -429,7 +474,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_06",
@@ -438,7 +484,8 @@
         "trait": "fickle",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_fickle_07",
@@ -448,7 +495,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_fickle_08",
@@ -458,7 +506,8 @@
         "when": {
           "topic": "PatchingUp",
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_fickle_09",
@@ -468,7 +517,8 @@
         "when": {
           "voice": "DryWit,Guarded",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_fickle_10",
@@ -477,7 +527,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_11",
@@ -486,7 +537,8 @@
         "trait": "fickle",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fickle_12",
@@ -496,8 +548,9 @@
         "when": {
           "mood": "Buoyant",
           "voice": "Brash,DryWit",
-          "topic": "AfterBattle,TavernChatter"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_fickle_13",
@@ -506,7 +559,8 @@
         "trait": "fickle",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "trait.spendthrift": [
@@ -519,7 +573,8 @@
           "robot": false,
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_spendthrift_02",
@@ -528,7 +583,8 @@
         "trait": "spendthrift",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_03",
@@ -537,9 +593,10 @@
         "trait": "spendthrift",
         "when": {
           "robot": false,
-          "inSettlement": true,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_04",
@@ -549,7 +606,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_05",
@@ -558,7 +616,8 @@
         "trait": "spendthrift",
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_06",
@@ -567,7 +626,8 @@
         "trait": "spendthrift",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_07",
@@ -577,18 +637,20 @@
         "when": {
           "topic": "PatchingUp,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_08",
-        "text": "Buy the good repair kits in {town}! Worth every cat!",
+        "text": "Buy the good repair kits in {town}. Worth every cat.",
         "stance": "Reassuring",
         "trait": "spendthrift",
         "when": {
           "robot": true,
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_09",
@@ -598,7 +660,8 @@
         "when": {
           "voice": "Brash,DryWit",
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_10",
@@ -608,7 +671,8 @@
         "when": {
           "voice": "DryWit,Stoic,Blunt",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_11",
@@ -618,7 +682,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_12",
@@ -629,7 +694,8 @@
           "voice": "Warmhearted",
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_spendthrift_13",
@@ -638,7 +704,8 @@
         "trait": "spendthrift",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.jack_of_all_trades": [
@@ -650,16 +717,18 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_jack_of_all_trades_02",
-        "text": "Know a bit of everything.",
+        "text": "Not an expert at any of it, but I can usually keep things working.",
         "stance": "Reassuring",
         "trait": "jack_of_all_trades",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_03",
@@ -670,7 +739,8 @@
           "robot": false,
           "inSettlement": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_04",
@@ -680,7 +750,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_05",
@@ -690,7 +761,8 @@
         "when": {
           "voice": "Stoic,Guarded,Prickly,Blunt",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_06",
@@ -699,7 +771,8 @@
         "trait": "jack_of_all_trades",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_07",
@@ -708,16 +781,19 @@
         "trait": "jack_of_all_trades",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_jack_of_all_trades_08",
         "text": "Pull that wrap one turn tighter.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "trait": "jack_of_all_trades",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_jack_of_all_trades_09",
@@ -728,7 +804,8 @@
           "voice": "DryWit",
           "topic": "TavernChatter,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_jack_of_all_trades_10",
@@ -737,7 +814,8 @@
         "trait": "jack_of_all_trades",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_11",
@@ -748,7 +826,8 @@
           "inTown": true,
           "topic": "RoadArrival,TavernChatter",
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_jack_of_all_trades_12",
@@ -758,7 +837,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_jack_of_all_trades_13",
@@ -767,7 +847,8 @@
         "trait": "jack_of_all_trades",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.workhorse": [
@@ -779,7 +860,8 @@
         "when": {
           "night": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_workhorse_02",
@@ -789,7 +871,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_workhorse_03",
@@ -799,7 +882,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_workhorse_04",
@@ -808,7 +892,8 @@
         "trait": "workhorse",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_workhorse_05",
@@ -818,7 +903,8 @@
         "when": {
           "voice": "Prickly,Blunt,Stoic",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_workhorse_06",
@@ -827,7 +913,8 @@
         "trait": "workhorse",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_workhorse_07",
@@ -836,7 +923,8 @@
         "trait": "workhorse",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_workhorse_08",
@@ -844,8 +932,10 @@
         "stance": "Neutral",
         "trait": "workhorse",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_workhorse_09",
@@ -855,7 +945,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_workhorse_10",
@@ -865,7 +956,8 @@
         "when": {
           "voice": "Stoic,Blunt",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_workhorse_11",
@@ -875,7 +967,8 @@
         "when": {
           "voice": "Warmhearted,Stoic,Brash",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_workhorse_12",
@@ -885,17 +978,21 @@
         "when": {
           "voice": "Prickly,Blunt",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_workhorse_13",
         "text": "Quit chatting and grab a crate.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "trait": "workhorse",
         "when": {
           "cadence": "Low",
-          "robot": false
-        }
+          "robot": false,
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        },
+        "subject": "Friction"
       }
     ],
     "trait.idler": [
@@ -906,7 +1003,8 @@
         "trait": "idler",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_idler_02",
@@ -915,7 +1013,8 @@
         "trait": "idler",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_idler_03",
@@ -925,7 +1024,8 @@
         "when": {
           "voice": "DryWit,Prickly,Blunt",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_idler_04",
@@ -935,18 +1035,19 @@
         "when": {
           "voice": "DryWit,Brash",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_idler_05",
-        "text": "Empty bench in {town}? Calling dibs.",
+        "text": "First empty bench we pass in {town}, calling dibs.",
         "stance": "Neutral",
         "trait": "idler",
         "when": {
           "inTown": true,
-          "indoors": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_idler_06",
@@ -955,7 +1056,8 @@
         "trait": "idler",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_idler_07",
@@ -964,7 +1066,8 @@
         "trait": "idler",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_idler_08",
@@ -974,7 +1077,8 @@
         "when": {
           "topic": "PatchingUp",
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_idler_09",
@@ -984,7 +1088,8 @@
         "when": {
           "topic": "PatchingUp",
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_idler_10",
@@ -994,7 +1099,8 @@
         "when": {
           "voice": "DryWit,Prickly",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_idler_11",
@@ -1004,7 +1110,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_idler_12",
@@ -1013,7 +1120,8 @@
         "trait": "idler",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_idler_13",
@@ -1023,7 +1131,8 @@
         "when": {
           "pride": "NotLow",
           "robot": false
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "trait.hardy": [
@@ -1035,7 +1144,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_hardy_02",
@@ -1045,7 +1155,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_hardy_03",
@@ -1055,7 +1166,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_hardy_04",
@@ -1065,7 +1177,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_hardy_05",
@@ -1075,7 +1188,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_hardy_06",
@@ -1085,7 +1199,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_hardy_07",
@@ -1096,7 +1211,8 @@
           "robot": false,
           "voice": "Brash,Stoic,Blunt,Prickly",
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_hardy_08",
@@ -1106,7 +1222,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_hardy_09",
@@ -1117,11 +1234,12 @@
           "robot": false,
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_hardy_10",
-        "text": "Tougher hide than half the leather in this shop!",
+        "text": "Tougher hide than half the leather sold in town.",
         "stance": "Bragging",
         "trait": "hardy",
         "when": {
@@ -1129,7 +1247,8 @@
           "inTown": true,
           "voice": "Brash,DryWit,Prickly",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_hardy_11",
@@ -1140,7 +1259,8 @@
           "robot": false,
           "voice": "Stoic,Blunt,Guarded",
           "topic": "AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_hardy_12",
@@ -1151,16 +1271,18 @@
           "robot": false,
           "voice": "Rattled,Warmhearted",
           "topic": "AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_hardy_13",
-        "text": "Walked off worse beatings than anything round here.",
+        "text": "I've walked off worse than anything round here.",
         "stance": "Bragging",
         "trait": "hardy",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "trait.heavy_sleeper": [
@@ -1173,7 +1295,8 @@
           "robot": false,
           "morning": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_heavy_sleeper_02",
@@ -1183,7 +1306,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_heavy_sleeper_03",
@@ -1195,7 +1319,8 @@
           "inTown": true,
           "indoors": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_heavy_sleeper_04",
@@ -1206,17 +1331,19 @@
           "robot": false,
           "night": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_heavy_sleeper_05",
         "text": "Wake me in eight hours...",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "trait": "heavy_sleeper",
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_heavy_sleeper_06",
@@ -1226,7 +1353,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_heavy_sleeper_07",
@@ -1238,7 +1366,8 @@
           "morning": true,
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_heavy_sleeper_08",
@@ -1250,7 +1379,8 @@
           "morning": true,
           "voice": "DryWit,Blunt,Prickly",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_heavy_sleeper_09",
@@ -1260,7 +1390,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_heavy_sleeper_10",
@@ -1270,7 +1401,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_heavy_sleeper_11",
@@ -1281,7 +1413,8 @@
           "robot": false,
           "morning": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_heavy_sleeper_12",
@@ -1292,7 +1425,8 @@
           "robot": false,
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_heavy_sleeper_13",
@@ -1300,8 +1434,11 @@
         "stance": "Grumbling",
         "trait": "heavy_sleeper",
         "when": {
-          "personalWarmth": "Low"
-        }
+          "personalWarmth": "Low",
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "ShelterRest"
       }
     ],
     "trait.well_liked": [
@@ -1312,7 +1449,8 @@
         "trait": "well_liked",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_02",
@@ -1321,7 +1459,8 @@
         "trait": "well_liked",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_03",
@@ -1331,7 +1470,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_04",
@@ -1340,7 +1480,8 @@
         "trait": "well_liked",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_05",
@@ -1350,7 +1491,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "warmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_06",
@@ -1359,7 +1501,8 @@
         "trait": "well_liked",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_07",
@@ -1369,7 +1512,8 @@
         "when": {
           "topic": "AfterBattle",
           "warmth": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "tr_well_liked_08",
@@ -1378,7 +1522,8 @@
         "trait": "well_liked",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_09",
@@ -1388,7 +1533,8 @@
         "when": {
           "voice": "Stoic,DryWit,Warmhearted",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_well_liked_10",
@@ -1398,7 +1544,8 @@
         "when": {
           "voice": "Blunt,Stoic",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_11",
@@ -1408,7 +1555,8 @@
         "when": {
           "voice": "Brash,Warmhearted",
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_12",
@@ -1419,7 +1567,8 @@
           "inTown": true,
           "voice": "DryWit,Warmhearted",
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_well_liked_13",
@@ -1428,7 +1577,8 @@
         "trait": "well_liked",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.troublemaker": [
@@ -1439,7 +1589,8 @@
         "trait": "troublemaker",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_troublemaker_02",
@@ -1449,7 +1600,8 @@
         "when": {
           "warmth": "NotHigh",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_troublemaker_03",
@@ -1460,7 +1612,8 @@
           "inTown": true,
           "topic": "TavernChatter,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_troublemaker_04",
@@ -1468,8 +1621,10 @@
         "stance": "Grumbling",
         "trait": "troublemaker",
         "when": {
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_troublemaker_05",
@@ -1479,7 +1634,8 @@
         "when": {
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_troublemaker_06",
@@ -1488,7 +1644,8 @@
         "trait": "troublemaker",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_troublemaker_07",
@@ -1498,7 +1655,8 @@
         "when": {
           "inTown": true,
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_troublemaker_08",
@@ -1508,7 +1666,8 @@
         "when": {
           "voice": "DryWit,Prickly",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_troublemaker_09",
@@ -1518,7 +1677,8 @@
         "when": {
           "voice": "Brash,Prickly",
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_troublemaker_10",
@@ -1529,7 +1689,8 @@
           "inTown": true,
           "voice": "DryWit,Brash,Prickly",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_troublemaker_11",
@@ -1537,8 +1698,10 @@
         "stance": "Bragging",
         "trait": "troublemaker",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_troublemaker_12",
@@ -1548,7 +1711,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_troublemaker_13",
@@ -1556,8 +1720,10 @@
         "stance": "Grumbling",
         "trait": "troublemaker",
         "when": {
-          "boldness": "High"
-        }
+          "boldness": "High",
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "Friction"
       }
     ],
     "trait.recruiter": [
@@ -1568,7 +1734,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_02",
@@ -1577,7 +1744,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_03",
@@ -1587,7 +1755,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_04",
@@ -1596,7 +1765,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_recruiter_05",
@@ -1605,7 +1775,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_06",
@@ -1614,7 +1785,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_recruiter_07",
@@ -1623,7 +1795,8 @@
         "trait": "recruiter",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_recruiter_08",
@@ -1633,17 +1806,19 @@
         "when": {
           "inTown": true,
           "topic": "PatchingUp,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_09",
-        "text": "Glad we hired you on, {listener}.",
+        "text": "Glad you're walking with us, {listener}.",
         "stance": "Reassuring",
         "trait": "recruiter",
         "when": {
           "warmth": "NotLow",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_10",
@@ -1653,7 +1828,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_recruiter_11",
@@ -1665,7 +1841,8 @@
           "voice": "Blunt,Stoic,Guarded",
           "topic": "RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_12",
@@ -1676,7 +1853,8 @@
           "inTown": true,
           "voice": "Blunt,Stoic,Brash",
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_recruiter_13",
@@ -1686,7 +1864,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.light_fingered": [
@@ -1698,7 +1877,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_02",
@@ -1708,7 +1888,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_03",
@@ -1718,7 +1899,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_04",
@@ -1727,7 +1909,8 @@
         "trait": "light_fingered",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_05",
@@ -1736,7 +1919,8 @@
         "trait": "light_fingered",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_light_fingered_06",
@@ -1745,7 +1929,8 @@
         "trait": "light_fingered",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_light_fingered_07",
@@ -1754,8 +1939,10 @@
         "trait": "light_fingered",
         "when": {
           "indoors": true,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_08",
@@ -1764,8 +1951,10 @@
         "trait": "light_fingered",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
-        }
+          "factionRel": "allied",
+          "night": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_light_fingered_09",
@@ -1775,7 +1964,8 @@
         "when": {
           "topic": "AfterBattle",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_light_fingered_10",
@@ -1784,7 +1974,8 @@
         "trait": "light_fingered",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_light_fingered_11",
@@ -1795,7 +1986,8 @@
           "inTown": true,
           "voice": "DryWit,Prickly,Brash",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_light_fingered_12",
@@ -1806,7 +1998,8 @@
           "inTown": true,
           "night": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_light_fingered_13",
@@ -1815,8 +2008,10 @@
         "trait": "light_fingered",
         "when": {
           "inTown": true,
-          "pride": "NotLow"
-        }
+          "pride": "NotLow",
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.corrupt": [
@@ -1828,7 +2023,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_02",
@@ -1838,7 +2034,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_corrupt_03",
@@ -1848,7 +2045,8 @@
         "when": {
           "voice": "DryWit,Prickly,Guarded",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_corrupt_04",
@@ -1857,7 +2055,8 @@
         "trait": "corrupt",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_corrupt_05",
@@ -1867,7 +2066,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_06",
@@ -1876,7 +2076,8 @@
         "trait": "corrupt",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_corrupt_07",
@@ -1887,7 +2088,8 @@
           "topic": "CrimeReaction",
           "crime": "Stealing,Trespassing,Burglary",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_corrupt_08",
@@ -1896,8 +2098,10 @@
         "trait": "corrupt",
         "when": {
           "indoors": true,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_09",
@@ -1906,27 +2110,30 @@
         "trait": "corrupt",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_10",
-        "text": "Strip {enemy} clean, dead bandits don't file complaints.",
+        "text": "Strip {enemy} clean. Dead bodies don't file complaints.",
         "stance": "Neutral",
         "trait": "corrupt",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_11",
-        "text": "Sloppy work with {crime} eats straight into our bribe money!",
+        "text": "Getting caught for {crime} eats straight into our bribe money!",
         "stance": "Accusing",
         "trait": "corrupt",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied",
           "crime": "Stealing,Trespassing,Burglary"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_corrupt_12",
@@ -1936,7 +2143,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_corrupt_13",
@@ -1946,7 +2154,8 @@
         "when": {
           "inTown": true,
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.upright": [
@@ -1957,7 +2166,8 @@
         "trait": "upright",
         "when": {
           "topic": "TavernChatter,RoadArrival,CrimeReaction"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_02",
@@ -1966,7 +2176,8 @@
         "trait": "upright",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_03",
@@ -1975,7 +2186,8 @@
         "trait": "upright",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_upright_04",
@@ -1985,16 +2197,18 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_upright_05",
-        "text": "Act right even alone.",
+        "text": "Do things clean even when nobody's watching.",
         "stance": "Neutral",
         "trait": "upright",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_06",
@@ -2003,7 +2217,8 @@
         "trait": "upright",
         "when": {
           "topic": "TavernChatter,CrimeReaction"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_upright_07",
@@ -2012,7 +2227,8 @@
         "trait": "upright",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_upright_08",
@@ -2022,7 +2238,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_upright_09",
@@ -2031,7 +2248,8 @@
         "trait": "upright",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_10",
@@ -2041,7 +2259,8 @@
         "when": {
           "voice": "Stoic,Guarded,Prickly,Blunt",
           "topic": "TavernChatter,CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_upright_11",
@@ -2051,7 +2270,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_12",
@@ -2060,7 +2280,8 @@
         "trait": "upright",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_upright_13",
@@ -2069,7 +2290,8 @@
         "trait": "upright",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.gossip": [
@@ -2081,7 +2303,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_02",
@@ -2092,7 +2315,8 @@
           "indoors": true,
           "topic": "TavernChatter",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_03",
@@ -2102,7 +2326,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_04",
@@ -2111,7 +2336,8 @@
         "trait": "gossip",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_05",
@@ -2120,7 +2346,8 @@
         "trait": "gossip",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_06",
@@ -2130,7 +2357,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_07",
@@ -2138,8 +2366,10 @@
         "stance": "Accusing",
         "trait": "gossip",
         "when": {
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "inTown": true
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_gossip_08",
@@ -2149,7 +2379,8 @@
         "when": {
           "voice": "Brash,DryWit,Warmhearted",
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_gossip_09",
@@ -2159,16 +2390,18 @@
         "when": {
           "voice": "DryWit,Guarded,Stoic",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_10",
-        "text": "Funny how fast whispers travel round a camp...",
+        "text": "Funny how fast whispers get around...",
         "stance": "Neutral",
         "trait": "gossip",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gossip_11",
@@ -2178,7 +2411,8 @@
         "when": {
           "topic": "PatchingUp",
           "voice": "DryWit,Warmhearted"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_gossip_12",
@@ -2189,7 +2423,8 @@
           "inTown": true,
           "voice": "Guarded,Stoic,Rattled",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_gossip_13",
@@ -2199,7 +2434,8 @@
         "when": {
           "inTown": true,
           "cadence": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.snitch": [
@@ -2210,7 +2446,8 @@
         "trait": "snitch",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_snitch_02",
@@ -2219,7 +2456,8 @@
         "trait": "snitch",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_snitch_03",
@@ -2228,7 +2466,8 @@
         "trait": "snitch",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_snitch_04",
@@ -2238,7 +2477,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_snitch_05",
@@ -2247,7 +2487,8 @@
         "trait": "snitch",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_snitch_06",
@@ -2257,7 +2498,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_snitch_07",
@@ -2267,7 +2509,8 @@
         "when": {
           "voice": "Blunt,Prickly,DryWit,Guarded",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_snitch_08",
@@ -2277,7 +2520,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_snitch_09",
@@ -2287,7 +2531,8 @@
         "when": {
           "voice": "Rattled",
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_snitch_10",
@@ -2296,7 +2541,8 @@
         "trait": "snitch",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_snitch_11",
@@ -2306,7 +2552,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_snitch_12",
@@ -2315,7 +2562,8 @@
         "trait": "snitch",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_snitch_13",
@@ -2324,7 +2572,8 @@
         "trait": "snitch",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.paranoid": [
@@ -2338,7 +2587,8 @@
           "topic": "TavernChatter",
           "inTown": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_paranoid_02",
@@ -2348,7 +2598,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_paranoid_03",
@@ -2358,7 +2609,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_paranoid_04",
@@ -2368,8 +2620,10 @@
         "when": {
           "robot": false,
           "indoors": true,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_paranoid_05",
@@ -2379,7 +2633,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_paranoid_06",
@@ -2387,8 +2642,10 @@
         "stance": "Wary",
         "trait": "paranoid",
         "when": {
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_paranoid_07",
@@ -2397,7 +2654,8 @@
         "trait": "paranoid",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_paranoid_08",
@@ -2406,7 +2664,8 @@
         "trait": "paranoid",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_paranoid_09",
@@ -2417,7 +2676,8 @@
           "topic": "CrimeReaction",
           "robot": false,
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_paranoid_10",
@@ -2427,7 +2687,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_paranoid_11",
@@ -2435,8 +2696,10 @@
         "stance": "Wary",
         "trait": "paranoid",
         "when": {
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_paranoid_12",
@@ -2445,7 +2708,8 @@
         "trait": "paranoid",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_paranoid_13",
@@ -2453,8 +2717,11 @@
         "stance": "Wary",
         "trait": "paranoid",
         "when": {
-          "personalWarmth": "NotHigh"
-        }
+          "personalWarmth": "NotHigh",
+          "inSettlement": false,
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "Danger"
       }
     ],
     "trait.shrewd": [
@@ -2465,7 +2732,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_shrewd_02",
@@ -2474,7 +2742,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_03",
@@ -2484,7 +2753,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_04",
@@ -2493,7 +2763,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_shrewd_05",
@@ -2502,7 +2773,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_shrewd_06",
@@ -2512,7 +2784,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_07",
@@ -2521,7 +2794,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_shrewd_08",
@@ -2529,8 +2803,10 @@
         "stance": "Accusing",
         "trait": "shrewd",
         "when": {
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "crime": "Stealing,Burglary"
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_shrewd_09",
@@ -2539,7 +2815,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_shrewd_10",
@@ -2547,8 +2824,10 @@
         "stance": "Neutral",
         "trait": "shrewd",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_11",
@@ -2558,7 +2837,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_12",
@@ -2567,7 +2847,8 @@
         "trait": "shrewd",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_shrewd_13",
@@ -2576,7 +2857,8 @@
         "trait": "shrewd",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.soft_hearted": [
@@ -2588,7 +2870,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_soft_hearted_02",
@@ -2598,7 +2881,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,PatchingUp"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_soft_hearted_03",
@@ -2607,7 +2891,8 @@
         "trait": "soft_hearted",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_soft_hearted_04",
@@ -2618,7 +2903,8 @@
           "robot": false,
           "voice": "Warmhearted,Stoic,Rattled",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_soft_hearted_05",
@@ -2627,7 +2913,8 @@
         "trait": "soft_hearted",
         "when": {
           "topic": "TavernChatter,AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_soft_hearted_06",
@@ -2636,16 +2923,19 @@
         "trait": "soft_hearted",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_soft_hearted_07",
         "text": "Easy on that wrap, don't yank it.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "trait": "soft_hearted",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_soft_hearted_08",
@@ -2654,17 +2944,20 @@
         "trait": "soft_hearted",
         "when": {
           "voice": "Prickly,Blunt,Brash",
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_soft_hearted_09",
-        "text": "Hey, stop! Getting ugly with {crime} here isn't right!",
+        "text": "Hey, stop! Risking {crime} here isn't right!",
         "stance": "Accusing",
         "trait": "soft_hearted",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_soft_hearted_10",
@@ -2674,7 +2967,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_soft_hearted_11",
@@ -2686,7 +2980,8 @@
           "robot": false,
           "voice": "Warmhearted,Stoic",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_soft_hearted_12",
@@ -2695,8 +2990,10 @@
         "trait": "soft_hearted",
         "when": {
           "topic": "PatchingUp",
-          "warmth": "NotLow"
-        }
+          "warmth": "NotLow",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_soft_hearted_13",
@@ -2706,7 +3003,8 @@
         "when": {
           "personalWarmth": "High",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.silver_tongue": [
@@ -2718,7 +3016,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_silver_tongue_02",
@@ -2727,7 +3026,8 @@
         "trait": "silver_tongue",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_silver_tongue_03",
@@ -2737,7 +3037,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_silver_tongue_04",
@@ -2747,7 +3048,8 @@
         "when": {
           "voice": "DryWit,Brash,Warmhearted",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_silver_tongue_05",
@@ -2756,17 +3058,20 @@
         "trait": "silver_tongue",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_silver_tongue_06",
-        "text": "Two polite questions at a bar buys every safe route nearby.",
+        "text": "Two polite questions at a bar buy every safe route nearby.",
         "stance": "Reassuring",
         "trait": "silver_tongue",
         "when": {
           "indoors": true,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_silver_tongue_07",
@@ -2775,17 +3080,19 @@
         "trait": "silver_tongue",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_silver_tongue_08",
-        "text": "Shut up and let me talk the guards past {crime}.",
+        "text": "Shut up and let me talk our way out of {crime}.",
         "stance": "Wary",
         "trait": "silver_tongue",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_silver_tongue_09",
@@ -2793,8 +3100,10 @@
         "stance": "Reassuring",
         "trait": "silver_tongue",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_silver_tongue_10",
@@ -2804,7 +3113,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_silver_tongue_11",
@@ -2813,7 +3123,8 @@
         "trait": "silver_tongue",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_silver_tongue_12",
@@ -2824,7 +3135,8 @@
           "inTown": true,
           "voice": "Brash,DryWit",
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_silver_tongue_13",
@@ -2833,7 +3145,8 @@
         "trait": "silver_tongue",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.strict": [
@@ -2844,7 +3157,8 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_strict_02",
@@ -2853,17 +3167,19 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_strict_03",
-        "text": "Did I ask for debate?",
-        "stance": "Neutral",
+        "text": "Save the chatter and keep moving.",
+        "stance": "Grumbling",
         "trait": "strict",
         "when": {
           "voice": "Stoic,Blunt,Guarded,Prickly",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_strict_04",
@@ -2872,7 +3188,8 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "tr_strict_05",
@@ -2881,7 +3198,8 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_strict_06",
@@ -2891,7 +3209,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_strict_07",
@@ -2900,7 +3219,8 @@
         "trait": "strict",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_strict_08",
@@ -2909,7 +3229,8 @@
         "trait": "strict",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_strict_09",
@@ -2917,8 +3238,10 @@
         "stance": "Neutral",
         "trait": "strict",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_strict_10",
@@ -2928,7 +3251,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_strict_11",
@@ -2937,7 +3261,8 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_strict_12",
@@ -2946,16 +3271,19 @@
         "trait": "strict",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_strict_13",
         "text": "Sort those messy packs out.",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "trait": "strict",
         "when": {
-          "pride": "High"
-        }
+          "pride": "High",
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "Friction"
       }
     ],
     "trait.zealous": [
@@ -2966,7 +3294,8 @@
         "trait": "zealous",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_zealous_02",
@@ -2975,27 +3304,31 @@
         "trait": "zealous",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_03",
-        "text": "Quit swinging half-hearted! Put your back into it!",
-        "stance": "Neutral",
+        "text": "Quit swinging half-hearted out there. Put your back into it.",
+        "stance": "Grumbling",
         "trait": "zealous",
         "when": {
-          "voice": "Brash,Prickly,Stoic,Blunt",
-          "topic": "TavernChatter,AfterBattle",
+          "voice": "Brash,Blunt",
+          "topic": "AfterBattle",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_zealous_04",
-        "text": "No hesitating out here! Keep pushing!",
-        "stance": "Neutral",
+        "text": "No hesitating out here. Keep pushing.",
+        "stance": "Reassuring",
         "trait": "zealous",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "AfterBattle,RoadArrival",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_05",
@@ -3004,7 +3337,8 @@
         "trait": "zealous",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_zealous_06",
@@ -3013,7 +3347,8 @@
         "trait": "zealous",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_07",
@@ -3022,7 +3357,8 @@
         "trait": "zealous",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_zealous_08",
@@ -3032,7 +3368,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_zealous_09",
@@ -3042,7 +3379,8 @@
         "when": {
           "robot": true,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_zealous_10",
@@ -3052,7 +3390,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_11",
@@ -3062,7 +3401,8 @@
         "when": {
           "voice": "Prickly,Blunt,Brash",
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_12",
@@ -3071,16 +3411,19 @@
         "trait": "zealous",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_zealous_13",
-        "text": "Commit with everything you've got!",
-        "stance": "Accusing",
+        "text": "Half measures get people killed. Commit or step back.",
+        "stance": "Grumbling",
         "trait": "zealous",
         "when": {
-          "boldness": "High"
-        }
+          "boldness": "High",
+          "topic": "TavernChatter,AfterBattle"
+        },
+        "subject": "Danger"
       }
     ],
     "trait.organized": [
@@ -3092,7 +3435,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,PatchingUp,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_02",
@@ -3101,7 +3445,8 @@
         "trait": "organized",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_03",
@@ -3110,7 +3455,8 @@
         "trait": "organized",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_04",
@@ -3119,7 +3465,8 @@
         "trait": "organized",
         "when": {
           "topic": "TavernChatter,AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_05",
@@ -3128,7 +3475,8 @@
         "trait": "organized",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_organized_06",
@@ -3137,7 +3485,8 @@
         "trait": "organized",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_07",
@@ -3146,7 +3495,8 @@
         "trait": "organized",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_08",
@@ -3156,7 +3506,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_09",
@@ -3166,7 +3517,8 @@
         "when": {
           "robot": true,
           "topic": "PatchingUp,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_10",
@@ -3176,7 +3528,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_organized_11",
@@ -3186,7 +3539,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_organized_12",
@@ -3196,7 +3550,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_organized_13",
@@ -3205,7 +3560,8 @@
         "trait": "organized",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.stalwart": [
@@ -3215,8 +3571,9 @@
         "stance": "Reassuring",
         "trait": "stalwart",
         "when": {
-          "topic": "TavernChatter,AfterBattle,RoadArrival"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_stalwart_02",
@@ -3225,7 +3582,8 @@
         "trait": "stalwart",
         "when": {
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_stalwart_03",
@@ -3234,7 +3592,8 @@
         "trait": "stalwart",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_stalwart_04",
@@ -3244,27 +3603,30 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_stalwart_05",
-        "text": "Nothing's moving me.",
+        "text": "Whatever hits us next, I'm not running.",
         "stance": "Reassuring",
         "trait": "stalwart",
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_stalwart_06",
-        "text": "Planted right here.",
+        "text": "I can hold the front if trouble comes.",
         "stance": "Reassuring",
         "trait": "stalwart",
         "when": {
           "robot": true,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_stalwart_07",
@@ -3273,7 +3635,8 @@
         "trait": "stalwart",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_stalwart_08",
@@ -3282,8 +3645,10 @@
         "trait": "stalwart",
         "when": {
           "robot": false,
-          "topic": "AfterBattle"
-        }
+          "topic": "AfterBattle",
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_stalwart_09",
@@ -3292,7 +3657,8 @@
         "trait": "stalwart",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_stalwart_10",
@@ -3302,7 +3668,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_stalwart_11",
@@ -3312,7 +3679,8 @@
         "when": {
           "voice": "Blunt,Stoic,Guarded",
           "topic": "AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_stalwart_12",
@@ -3321,7 +3689,8 @@
         "trait": "stalwart",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_stalwart_13",
@@ -3329,8 +3698,10 @@
         "stance": "Reassuring",
         "trait": "stalwart",
         "when": {
-          "boldness": "High"
-        }
+          "boldness": "High",
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       }
     ],
     "trait.cautious": [
@@ -3342,7 +3713,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cautious_02",
@@ -3351,7 +3723,8 @@
         "trait": "cautious",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_cautious_03",
@@ -3361,7 +3734,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cautious_04",
@@ -3370,7 +3744,8 @@
         "trait": "cautious",
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_cautious_05",
@@ -3380,7 +3755,8 @@
         "when": {
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cautious_06",
@@ -3389,7 +3765,8 @@
         "trait": "cautious",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cautious_07",
@@ -3398,7 +3775,8 @@
         "trait": "cautious",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_cautious_08",
@@ -3408,7 +3786,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cautious_09",
@@ -3418,7 +3797,8 @@
         "when": {
           "robot": true,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_cautious_10",
@@ -3428,7 +3808,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_cautious_11",
@@ -3438,7 +3819,8 @@
         "when": {
           "night": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cautious_12",
@@ -3448,7 +3830,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cautious_13",
@@ -3456,8 +3839,11 @@
         "stance": "Wary",
         "trait": "cautious",
         "when": {
-          "boldness": "NotHigh"
-        }
+          "boldness": "NotHigh",
+          "inSettlement": false,
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.sharp_eyed": [
@@ -3469,7 +3855,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_02",
@@ -3479,7 +3866,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_sharp_eyed_03",
@@ -3489,7 +3877,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_04",
@@ -3499,7 +3888,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_05",
@@ -3508,7 +3898,8 @@
         "trait": "sharp_eyed",
         "when": {
           "topic": "TavernChatter,RoadArrival,AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_sharp_eyed_06",
@@ -3518,7 +3909,8 @@
         "when": {
           "voice": "Brash,DryWit,Prickly,Guarded",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_07",
@@ -3527,7 +3919,8 @@
         "trait": "sharp_eyed",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_sharp_eyed_08",
@@ -3535,8 +3928,10 @@
         "stance": "Wary",
         "trait": "sharp_eyed",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_sharp_eyed_09",
@@ -3547,7 +3942,8 @@
           "topic": "CrimeReaction",
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_sharp_eyed_10",
@@ -3557,7 +3953,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_sharp_eyed_11",
@@ -3567,7 +3964,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_12",
@@ -3577,7 +3975,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_sharp_eyed_13",
@@ -3585,8 +3984,11 @@
         "stance": "Wary",
         "trait": "sharp_eyed",
         "when": {
-          "cadence": "Low"
-        }
+          "cadence": "Low",
+          "inSettlement": false,
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.gullible": [
@@ -3598,7 +4000,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_gullible_02",
@@ -3608,7 +4011,8 @@
         "when": {
           "voice": "Warmhearted,Rattled,Stoic",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gullible_03",
@@ -3617,16 +4021,18 @@
         "trait": "gullible",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gullible_04",
-        "text": "Wait... were you joking just now, {listener}?",
+        "text": "Wait... was that trader back there joking, {listener}?",
         "stance": "Neutral",
         "trait": "gullible",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gullible_05",
@@ -3636,7 +4042,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_gullible_06",
@@ -3645,17 +4052,20 @@
         "trait": "gullible",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_gullible_07",
         "text": "Wait, that counted as {crime}?! Why are the guards staring?",
-        "stance": "Accusing",
+        "stance": "Wary",
         "trait": "gullible",
         "when": {
           "topic": "CrimeReaction",
-          "crime": "Trespassing,Burglary"
-        }
+          "crime": "Trespassing,Burglary",
+          "inTown": true
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_gullible_08",
@@ -3665,7 +4075,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "tr_gullible_09",
@@ -3676,7 +4087,8 @@
           "robot": true,
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_gullible_10",
@@ -3685,7 +4097,8 @@
         "trait": "gullible",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gullible_11",
@@ -3695,7 +4108,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_gullible_12",
@@ -3704,7 +4118,8 @@
         "trait": "gullible",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_gullible_13",
@@ -3713,7 +4128,8 @@
         "trait": "gullible",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.loner": [
@@ -3725,7 +4141,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_02",
@@ -3734,7 +4151,8 @@
         "trait": "loner",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_03",
@@ -3743,7 +4161,8 @@
         "trait": "loner",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_loner_04",
@@ -3752,7 +4171,8 @@
         "trait": "loner",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_05",
@@ -3761,7 +4181,8 @@
         "trait": "loner",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_loner_06",
@@ -3771,7 +4192,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_07",
@@ -3780,7 +4202,8 @@
         "trait": "loner",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_loner_08",
@@ -3788,8 +4211,10 @@
         "stance": "Grumbling",
         "trait": "loner",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_loner_09",
@@ -3798,7 +4223,8 @@
         "trait": "loner",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_loner_10",
@@ -3808,7 +4234,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_11",
@@ -3818,7 +4245,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_12",
@@ -3829,7 +4257,8 @@
           "voice": "Blunt,Prickly,Guarded",
           "warmth": "Low",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_loner_13",
@@ -3839,7 +4268,8 @@
         "when": {
           "personalWarmth": "Low",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.fast_friend": [
@@ -3851,17 +4281,19 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "warmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_02",
-        "text": "Grab a seat! What road brought you out here?",
+        "text": "Take five minutes. What road brought you out this way?",
         "stance": "Reassuring",
         "trait": "fast_friend",
         "when": {
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_03",
@@ -3871,7 +4303,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "tr_fast_friend_04",
@@ -3881,7 +4314,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_fast_friend_05",
@@ -3890,7 +4324,8 @@
         "trait": "fast_friend",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_06",
@@ -3899,7 +4334,8 @@
         "trait": "fast_friend",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_fast_friend_07",
@@ -3908,7 +4344,8 @@
         "trait": "fast_friend",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_08",
@@ -3918,7 +4355,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_09",
@@ -3928,17 +4366,19 @@
         "when": {
           "voice": "Brash,Warmhearted,DryWit",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_10",
-        "text": "Even an old Skeleton warms up quick to decent company.",
+        "text": "Decent company is rare enough out here. Glad I ran into you lot.",
         "stance": "Reassuring",
         "trait": "fast_friend",
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_11",
@@ -3949,7 +4389,8 @@
           "inTown": true,
           "warmth": "NotLow",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_12",
@@ -3958,7 +4399,8 @@
         "trait": "fast_friend",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_fast_friend_13",
@@ -3967,7 +4409,8 @@
         "trait": "fast_friend",
         "when": {
           "personalWarmth": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.cliquish": [
@@ -3978,7 +4421,8 @@
         "trait": "cliquish",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_02",
@@ -3987,7 +4431,8 @@
         "trait": "cliquish",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_03",
@@ -3996,7 +4441,8 @@
         "trait": "cliquish",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_04",
@@ -4005,18 +4451,20 @@
         "trait": "cliquish",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_05",
-        "text": "Sit at our own table, don't mingle with {town}'s locals.",
+        "text": "Stick with our own in {town}, no sense mingling with locals.",
         "stance": "Wary",
         "trait": "cliquish",
         "when": {
           "inTown": true,
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_06",
@@ -4026,7 +4474,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_07",
@@ -4036,8 +4485,10 @@
         "when": {
           "warmth": "Low",
           "robot": false,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_cliquish_08",
@@ -4047,7 +4498,8 @@
         "when": {
           "warmth": "Low",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_09",
@@ -4057,7 +4509,8 @@
         "when": {
           "warmth": "High",
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_cliquish_10",
@@ -4065,18 +4518,21 @@
         "stance": "Neutral",
         "trait": "cliquish",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cliquish_11",
-        "text": "Catch heat for {crime} and don't expect us bailing you out, new blood!",
+        "text": "Catch heat for {crime} and don't expect us bailing you out!",
         "stance": "Accusing",
         "trait": "cliquish",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_cliquish_12",
@@ -4086,7 +4542,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cliquish_13",
@@ -4096,7 +4553,8 @@
         "when": {
           "personalWarmth": "Low",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.grudge_holder": [
@@ -4107,7 +4565,8 @@
         "trait": "grudge_holder",
         "when": {
           "topic": "TavernChatter,AfterBattle,CrimeReaction"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_grudge_holder_02",
@@ -4116,7 +4575,8 @@
         "trait": "grudge_holder",
         "when": {
           "topic": "TavernChatter,CrimeReaction"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_grudge_holder_03",
@@ -4125,7 +4585,8 @@
         "trait": "grudge_holder",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_grudge_holder_04",
@@ -4135,7 +4596,8 @@
         "when": {
           "warmth": "Low",
           "topic": "TavernChatter,CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_grudge_holder_05",
@@ -4144,7 +4606,8 @@
         "trait": "grudge_holder",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_grudge_holder_06",
@@ -4153,7 +4616,8 @@
         "trait": "grudge_holder",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_grudge_holder_07",
@@ -4163,7 +4627,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_grudge_holder_08",
@@ -4173,7 +4638,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_grudge_holder_09",
@@ -4183,7 +4649,8 @@
         "when": {
           "robot": true,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_grudge_holder_10",
@@ -4193,7 +4660,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_grudge_holder_11",
@@ -4203,7 +4671,8 @@
         "when": {
           "voice": "Stoic,Guarded,Blunt",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_grudge_holder_12",
@@ -4213,7 +4682,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_grudge_holder_13",
@@ -4222,7 +4692,8 @@
         "trait": "grudge_holder",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.forgiving": [
@@ -4234,7 +4705,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_02",
@@ -4243,7 +4715,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "TavernChatter,PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_03",
@@ -4252,7 +4725,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_04",
@@ -4261,7 +4735,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_05",
@@ -4270,7 +4745,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_06",
@@ -4279,7 +4755,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_forgiving_07",
@@ -4290,7 +4767,8 @@
           "topic": "CrimeReaction",
           "factionRel": "allied",
           "crime": "Stealing,Trespassing,Burglary"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_forgiving_08",
@@ -4299,7 +4777,8 @@
         "trait": "forgiving",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_09",
@@ -4309,7 +4788,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_10",
@@ -4319,7 +4799,8 @@
         "when": {
           "voice": "Prickly,Blunt,Brash",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_11",
@@ -4329,7 +4810,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_forgiving_12",
@@ -4340,7 +4822,8 @@
           "robot": false,
           "voice": "DryWit,Stoic",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_forgiving_13",
@@ -4349,7 +4832,8 @@
         "trait": "forgiving",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.peacemaker": [
@@ -4360,7 +4844,8 @@
         "trait": "peacemaker",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_02",
@@ -4369,25 +4854,28 @@
         "trait": "peacemaker",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_03",
-        "text": "Lower your voices... both of you make sense when you quit shouting.",
+        "text": "Keep your voices down. No sense turning a bad mood into a brawl.",
         "stance": "Reassuring",
         "trait": "peacemaker",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_peacemaker_04",
-        "text": "Knock off the bickering.",
+        "text": "Let's keep the bickering down till we're off this road.",
         "stance": "Reassuring",
         "trait": "peacemaker",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_05",
@@ -4396,7 +4884,8 @@
         "trait": "peacemaker",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_06",
@@ -4406,7 +4895,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_peacemaker_07",
@@ -4415,28 +4905,31 @@
         "trait": "peacemaker",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_peacemaker_08",
         "text": "Put weapons down! Nobody needs to bleed over {crime}!",
-        "stance": "Accusing",
+        "stance": "Wary",
         "trait": "peacemaker",
         "when": {
           "robot": false,
           "topic": "CrimeReaction",
           "crime": "Stealing,Trespassing,Burglary"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_peacemaker_09",
         "text": "Easy! Nobody needs to die over {crime}!",
-        "stance": "Accusing",
+        "stance": "Wary",
         "trait": "peacemaker",
         "when": {
           "topic": "CrimeReaction",
           "crime": "Stealing,Trespassing,Burglary"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_peacemaker_10",
@@ -4446,7 +4939,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_11",
@@ -4456,7 +4950,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_peacemaker_12",
@@ -4466,7 +4961,8 @@
         "when": {
           "voice": "Stoic,Blunt,Prickly,Guarded",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_peacemaker_13",
@@ -4475,7 +4971,8 @@
         "trait": "peacemaker",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.deferential": [
@@ -4487,7 +4984,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "respect": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_02",
@@ -4496,7 +4994,8 @@
         "trait": "deferential",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_03",
@@ -4505,16 +5004,18 @@
         "trait": "deferential",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "tr_deferential_04",
-        "text": "Don't have to ask twice.",
+        "text": "Just say the word when you want to move.",
         "stance": "Reassuring",
         "trait": "deferential",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_05",
@@ -4524,7 +5025,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "respect": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_06",
@@ -4533,7 +5035,8 @@
         "trait": "deferential",
         "when": {
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_07",
@@ -4543,7 +5046,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_08",
@@ -4552,19 +5056,22 @@
         "trait": "deferential",
         "when": {
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "tr_deferential_09",
-        "text": "Boss, guards are looking! Don't let {crime} get you pinched!",
-        "stance": "Accusing",
+        "text": "Boss, guards are looking! Don't get pinched for {crime}!",
+        "stance": "Wary",
         "trait": "deferential",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied",
           "respect": "High",
-          "crime": "Stealing,Trespassing,Burglary"
-        }
+          "crime": "Stealing,Trespassing,Burglary",
+          "rankDelta": "superior"
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_deferential_10",
@@ -4574,7 +5081,8 @@
         "when": {
           "voice": "Stoic,Blunt,Guarded",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_11",
@@ -4585,7 +5093,8 @@
           "voice": "Brash,Warmhearted",
           "rankDelta": "superior",
           "topic": "AfterBattle,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_12",
@@ -4596,7 +5105,8 @@
           "robot": false,
           "voice": "Rattled,Warmhearted",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_deferential_13",
@@ -4605,7 +5115,8 @@
         "trait": "deferential",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "trait.cynical": [
@@ -4616,7 +5127,8 @@
         "trait": "cynical",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cynical_02",
@@ -4625,7 +5137,8 @@
         "trait": "cynical",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cynical_03",
@@ -4635,7 +5148,8 @@
         "when": {
           "topic": "TavernChatter,RoadArrival",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cynical_04",
@@ -4644,7 +5158,8 @@
         "trait": "cynical",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_cynical_05",
@@ -4654,7 +5169,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "tr_cynical_06",
@@ -4664,7 +5180,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_cynical_07",
@@ -4673,7 +5190,8 @@
         "trait": "cynical",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_cynical_08",
@@ -4684,7 +5202,8 @@
           "inTown": true,
           "topic": "CrimeReaction",
           "crime": "Stealing,Trespassing,Burglary"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_cynical_09",
@@ -4694,7 +5213,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_cynical_10",
@@ -4703,7 +5223,8 @@
         "trait": "cynical",
         "when": {
           "topic": "PatchingUp,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cynical_11",
@@ -4713,7 +5234,8 @@
         "when": {
           "trust": "High",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cynical_12",
@@ -4722,16 +5244,18 @@
         "trait": "cynical",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_cynical_13",
-        "text": "Big promises usually mean somebody wants your rations.",
+        "text": "Big promises usually mean somebody wants your pack.",
         "stance": "Neutral",
         "trait": "cynical",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "trait.protective": [
@@ -4742,7 +5266,8 @@
         "trait": "protective",
         "when": {
           "topic": "TavernChatter,AfterBattle,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_protective_02",
@@ -4750,9 +5275,10 @@
         "stance": "Wary",
         "trait": "protective",
         "when": {
-          "topic": "TavernChatter,AfterBattle,CrimeReaction",
+          "topic": "AfterBattle,CrimeReaction",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_protective_03",
@@ -4762,7 +5288,8 @@
         "when": {
           "warmth": "NotLow",
           "topic": "TavernChatter,RoadArrival,PatchingUp"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_protective_04",
@@ -4772,16 +5299,18 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_protective_05",
-        "text": "Check your wounds behind me, I'll block anyone rushing us.",
+        "text": "Patch up behind me. I'll watch the road.",
         "stance": "Reassuring",
         "trait": "protective",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_protective_06",
@@ -4790,7 +5319,8 @@
         "trait": "protective",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_protective_07",
@@ -4800,7 +5330,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_protective_08",
@@ -4810,7 +5341,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "tr_protective_09",
@@ -4820,7 +5352,8 @@
         "when": {
           "wounded": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "tr_protective_10",
@@ -4830,7 +5363,8 @@
         "when": {
           "robot": true,
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_protective_11",
@@ -4840,7 +5374,8 @@
         "when": {
           "warmth": "High",
           "topic": "AfterBattle,PatchingUp"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "tr_protective_12",
@@ -4851,7 +5386,8 @@
           "inTown": true,
           "robot": false,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "tr_protective_13",
@@ -4859,8 +5395,11 @@
         "stance": "Wary",
         "trait": "protective",
         "when": {
-          "boldness": "High"
-        }
+          "boldness": "High",
+          "factionRel": "neutral,hostile",
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        },
+        "subject": "Danger"
       }
     ]
   }

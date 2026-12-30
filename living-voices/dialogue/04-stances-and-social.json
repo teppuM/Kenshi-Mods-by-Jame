@@ -18,7 +18,7 @@
         "text": "Save your breath.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -41,7 +41,9 @@
         "text": "Take five minutes if you're worn thin.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "listenerRobot": false,
+          "prevSubject": "SelfCondition,RoadAndTown,ShelterRest"
         }
       },
       {
@@ -59,7 +61,7 @@
       },
       {
         "id": "st_grum_sto_10",
-        "text": "Why waste energy grinding over what cannot be helped?",
+        "text": "Why waste energy dwelling on what cannot be helped?",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -71,7 +73,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevSubject": "Supplies,RoadAndTown,SelfCondition"
         }
       }
     ],
@@ -108,11 +111,12 @@
       },
       {
         "id": "st_grum_dry_07",
-        "text": "Gripe away, cheaper than smashing bar stools.",
+        "text": "Gripe away, cheaper than picking a fight in here.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         }
       },
       {
@@ -209,7 +213,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevSubject": "Supplies,RoadAndTown,SelfCondition"
         }
       }
     ],
@@ -227,14 +232,20 @@
       {
         "id": "st_grum_war_03",
         "text": "Take five minutes soon as we stop.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false,
+          "inSettlement": false,
+          "prevSubject": "SelfCondition,RoadAndTown,ShelterRest"
+        }
       },
       {
         "id": "st_grum_war_04",
         "text": "Let me take part of that pack.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Supplies,RoadAndTown,SelfCondition"
         }
       },
       {
@@ -247,13 +258,19 @@
         "text": "Drink some water when we stop.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "listenerRobot": false,
+          "prevSubject": "SelfCondition,RoadAndTown,ShelterRest"
         }
       },
       {
         "id": "st_grum_war_07",
         "text": "I'll take first shift later so you can rest.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false,
+          "prevSubject": "ShelterRest,SelfCondition,RoadAndTown"
+        }
       },
       {
         "id": "st_grum_war_08",
@@ -280,7 +297,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low",
-          "robot": false
+          "robot": false,
+          "listenerRobot": false
         }
       }
     ],
@@ -288,14 +306,18 @@
       {
         "id": "st_grum_gua_01",
         "text": "Keep the complaining quiet, voices carry out here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "st_grum_gua_02",
         "text": "Eyes up, distracted people walk straight into ambushes.",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "inSettlement": false
         }
       },
       {
@@ -309,7 +331,10 @@
       {
         "id": "st_grum_gua_04",
         "text": "Save the griping till we're behind a locked gate.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "st_grum_gua_05",
@@ -337,14 +362,20 @@
       {
         "id": "st_grum_gua_09",
         "text": "Don't broadcast to strangers that we're worn out.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "roomGuarded": true,
+          "prevSubject": "SelfCondition,Aftermath,ShelterRest"
+        }
       },
       {
         "id": "st_grum_gua_10",
         "text": "Bite it back till we're off the road.",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "inSettlement": false,
+          "listenerRobot": false
         }
       },
       {
@@ -371,7 +402,10 @@
       {
         "id": "st_grum_rat_03",
         "text": "Can we just hurry through before something spots us?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "st_grum_rat_04",
@@ -384,7 +418,10 @@
       {
         "id": "st_grum_rat_05",
         "text": "Keep it down before something hears us arguing!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "st_grum_rat_06",
@@ -396,13 +433,18 @@
         "text": "Don't snap at me, I didn't pick this route!",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "inSettlement": false,
+          "prevSubject": "RoadAndTown,Danger"
         }
       },
       {
         "id": "st_grum_rat_08",
         "text": "I just want four walls around us again...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "st_grum_rat_09",
@@ -490,7 +532,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevSubject": "Supplies,RoadAndTown,SelfCondition"
         }
       }
     ],
@@ -520,7 +563,9 @@
         "text": "Come on, bit of dust won't kill you!",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": false,
+          "prevSubject": "RoadAndTown,SelfCondition"
         }
       },
       {
@@ -534,7 +579,10 @@
       {
         "id": "st_grum_bra_07",
         "text": "Soft roads ruin your swing anyway!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown"
+        }
       },
       {
         "id": "st_grum_bra_08",
@@ -546,8 +594,8 @@
         "text": "Next good brawl'll wake you right up!",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
-          "topic": "TavernChatter,RoadArrival"
+          "topic": "TavernChatter,RoadArrival",
+          "listenerRobot": false
         }
       },
       {
@@ -580,7 +628,10 @@
       {
         "id": "st_reas_sto_03",
         "text": "Stick together and we manage.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown,Praise"
+        }
       },
       {
         "id": "st_reas_sto_04",
@@ -598,7 +649,10 @@
       {
         "id": "st_reas_sto_06",
         "text": "Calm hands fight cleaner.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_sto_07",
@@ -620,15 +674,21 @@
       },
       {
         "id": "st_reas_sto_10",
-        "text": "No sense borrowing worry early.",
-        "stance": "Reassuring"
+        "text": "No sense borrowing trouble ahead of time.",
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       }
     ],
     "stance.reassuring.drywit": [
       {
         "id": "st_reas_dry_01",
-        "text": "Look at you, trying to lift morale in a dump like this...",
-        "stance": "Reassuring"
+        "text": "Look at you, trying to cheer everybody up in a dump like this...",
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown,SelfCondition"
+        }
       },
       {
         "id": "st_reas_dry_02",
@@ -658,13 +718,17 @@
         "text": "Nice speech... let's see if our luck agrees.",
         "stance": "Neutral",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,Aftermath,RoadAndTown"
         }
       },
       {
         "id": "st_reas_dry_07",
         "text": "Beats blind panic any day.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath"
+        }
       },
       {
         "id": "st_reas_dry_08",
@@ -674,7 +738,10 @@
       {
         "id": "st_reas_dry_09",
         "text": "True enough. Panicking takes too much effort.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,Aftermath"
+        }
       },
       {
         "id": "st_reas_dry_10",
@@ -698,8 +765,12 @@
       },
       {
         "id": "st_reas_pri_02",
-        "text": "Save the pep talk till we're actually clear.",
-        "stance": "Wary"
+        "text": "Save the speech till we're actually clear.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false,
+          "prevSubject": "Danger,Aftermath,RoadAndTown"
+        }
       },
       {
         "id": "st_reas_pri_03",
@@ -712,12 +783,18 @@
       {
         "id": "st_reas_pri_04",
         "text": "Don't jinx a quiet stretch.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
       },
       {
         "id": "st_reas_pri_05",
         "text": "Nice words don't stop crossbow bolts.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown"
+        }
       },
       {
         "id": "st_reas_pri_06",
@@ -729,7 +806,8 @@
         "text": "Spare me the bright side and watch your back.",
         "stance": "Grumbling",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,Aftermath,RoadAndTown,SelfCondition"
         }
       },
       {
@@ -747,7 +825,8 @@
         "text": "Alright, alright, I'll quit complaining for five minutes.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "RoadAndTown,ShelterRest,SelfCondition"
         }
       }
     ],
@@ -782,12 +861,13 @@
         "text": "Can always count on you to steady things.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger,Aftermath,RoadAndTown,SelfCondition"
         }
       },
       {
         "id": "st_reas_war_07",
-        "text": "Appreciate the calm word, rough history or not.",
+        "text": "Fair enough. Even if we don't always get along.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
@@ -796,7 +876,10 @@
       {
         "id": "st_reas_war_08",
         "text": "Look after each other and we'll be fine.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown,Praise"
+        }
       },
       {
         "id": "st_reas_war_09",
@@ -809,7 +892,10 @@
       {
         "id": "st_reas_war_10",
         "text": "Still plenty of fight left in us.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       }
     ],
     "stance.reassuring.guarded": [
@@ -846,7 +932,8 @@
         "text": "Save the relief till a solid gate shuts behind us.",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "inSettlement": false
         }
       },
       {
@@ -856,7 +943,7 @@
       },
       {
         "id": "st_reas_gua_08",
-        "text": "Weapon stays loose all the same...",
+        "text": "Weapon stays ready all the same...",
         "stance": "Wary"
       },
       {
@@ -891,20 +978,24 @@
       },
       {
         "id": "st_reas_rat_04",
-        "text": "Always know how to talk me down...",
+        "text": "Always know how to calm me down...",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger,Aftermath,SelfCondition"
         }
       },
       {
         "id": "st_reas_rat_05",
         "text": "You aren't just saying that to calm me down, right?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown,SelfCondition"
+        }
       },
       {
         "id": "st_reas_rat_06",
-        "text": "Shoulders just dropped three inches... thanks.",
+        "text": "Phew... alright, feeling a bit better now.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -918,12 +1009,19 @@
       {
         "id": "st_reas_rat_08",
         "text": "Hope this place heard you and leaves us alone...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown,Aftermath"
+        }
       },
       {
         "id": "st_reas_rat_09",
         "text": "Trying to quit jumping at shadows...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,Aftermath,RoadAndTown"
+        }
       },
       {
         "id": "st_reas_rat_10",
@@ -996,7 +1094,10 @@
       {
         "id": "st_reas_bra_01",
         "text": "Damn straight! Nothing stops us!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_bra_02",
@@ -1006,7 +1107,10 @@
       {
         "id": "st_reas_bra_03",
         "text": "Run with us and we walk away grinning!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_bra_04",
@@ -1019,12 +1123,18 @@
       {
         "id": "st_reas_bra_05",
         "text": "Hit hard and don't blink!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_bra_06",
         "text": "Haven't met the gang tough enough to drop us!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_bra_07",
@@ -1039,18 +1149,25 @@
         "text": "Hold onto that nerve when the fighting starts!",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger,Aftermath,Praise"
         }
       },
       {
         "id": "st_reas_bra_09",
         "text": "Let the bandits worry about running into us!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       },
       {
         "id": "st_reas_bra_10",
         "text": "Save me the front spot next scrap!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,Aftermath,Praise"
+        }
       }
     ],
     "stance.bragging.stoic": [
@@ -1100,7 +1217,7 @@
         "text": "Save your breath for fighting.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -1320,7 +1437,10 @@
       {
         "id": "st_brag_war_09",
         "text": "Nothing wrong feeling proud after surviving that.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Aftermath,Danger"
+        }
       },
       {
         "id": "st_brag_war_10",
@@ -1423,13 +1543,17 @@
         "text": "Keep your voice down before something hungry hears!",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "inSettlement": false
         }
       },
       {
         "id": "st_brag_rat_04",
         "text": "Shh, what if guards hear you?!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "st_brag_rat_05",
@@ -1473,7 +1597,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Aftermath,Praise"
         }
       }
     ],
@@ -1594,7 +1719,8 @@
         "text": "Loser buys first round in town!",
         "stance": "Bragging",
         "when": {
-          "robot": false
+          "robot": false,
+          "inTown": false
         }
       },
       {
@@ -1621,7 +1747,10 @@
       {
         "id": "st_wary_sto_01",
         "text": "Heard you. Checking my side.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_sto_02",
@@ -1631,7 +1760,10 @@
       {
         "id": "st_wary_sto_03",
         "text": "Weapon's ready.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_sto_04",
@@ -1654,7 +1786,8 @@
         "text": "Good eye. Stay close.",
         "stance": "Wary",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger"
         }
       },
       {
@@ -1662,7 +1795,8 @@
         "text": "Heard you. Mind your own side.",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -1673,12 +1807,19 @@
       {
         "id": "st_wary_sto_09",
         "text": "Don't linger in the open.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "indoors": false
+        }
       },
       {
         "id": "st_wary_sto_10",
         "text": "Hard ambushing people who pay attention.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       }
     ],
     "stance.wary.drywit": [
@@ -1705,15 +1846,19 @@
       },
       {
         "id": "st_wary_dry_04",
-        "text": "Fair enough, keeping my weapon loose.",
-        "stance": "Neutral"
+        "text": "Fair enough, keeping my weapon handy.",
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_dry_05",
-        "text": "Always comforting when you go quiet like that...",
+        "text": "Always comforting when you start eyeing the corners...",
         "stance": "Wary",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -1721,7 +1866,9 @@
         "text": "Unclench slightly or you'll pull a muscle before the ambush.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "prevSubject": "Danger,RoadAndTown",
+          "listenerRobot": false,
+          "inSettlement": false
         }
       },
       {
@@ -1730,7 +1877,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -1740,8 +1888,13 @@
       },
       {
         "id": "st_wary_dry_09",
-        "text": "Jumpy road? Must be a normal afternoon...",
-        "stance": "Wary"
+        "text": "Jumpy road? Must be a normal day out here...",
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "inSettlement": false,
+          "night": false
+        }
       },
       {
         "id": "st_wary_dry_10",
@@ -1758,24 +1911,36 @@
       {
         "id": "st_wary_pri_02",
         "text": "Something jumps out, we hit it. Simple.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_pri_03",
         "text": "Yeah, I saw it already.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_pri_04",
         "text": "My weapon's out, quit hissing at me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_pri_05",
         "text": "Good catch. Hate surprises.",
         "stance": "Wary",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger"
         }
       },
       {
@@ -1792,13 +1957,17 @@
         "text": "Cover your own side and quit nagging.",
         "stance": "Grumbling",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
         "id": "st_wary_pri_08",
         "text": "Something's always lurking out here...",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_pri_09",
@@ -1808,14 +1977,20 @@
       {
         "id": "st_wary_pri_10",
         "text": "Let 'em try something.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,Friction"
+        }
       }
     ],
     "stance.wary.warmhearted": [
       {
         "id": "st_wary_war_01",
         "text": "Good catch. Move in closer.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger"
+        }
       },
       {
         "id": "st_wary_war_02",
@@ -1846,25 +2021,36 @@
       {
         "id": "st_wary_war_06",
         "text": "Better careful twice than ambushed once.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_war_07",
-        "text": "Pull the wounded into the middle just in case.",
-        "stance": "Wary"
+        "text": "Keep the squad tight just in case.",
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,Aftermath"
+        }
       },
       {
         "id": "st_wary_war_08",
         "text": "Got it... watching over here.",
         "stance": "Wary",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
         "id": "st_wary_war_09",
         "text": "Nobody wanders off till it's clear.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "indoors": false,
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_war_10",
@@ -1876,12 +2062,18 @@
       {
         "id": "st_wary_gua_01",
         "text": "Already on it.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_gua_02",
         "text": "Good spot. Check behind us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_gua_03",
@@ -1896,7 +2088,8 @@
         "text": "Hands near weapons, voices low.",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -1907,12 +2100,19 @@
       {
         "id": "st_wary_gua_06",
         "text": "Get off open ground.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_gua_07",
         "text": "Crossbows loaded? Something feels off...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_gua_08",
@@ -1925,24 +2125,38 @@
       {
         "id": "st_wary_gua_09",
         "text": "When a road feels wrong, it usually is...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_gua_10",
         "text": "Shout the second anything moves.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger"
+        }
       }
     ],
     "stance.wary.rattled": [
       {
         "id": "st_wary_rat_01",
         "text": "Now you've got me jumpy too!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_rat_02",
         "text": "Wait up, don't leave a gap between us!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false,
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_rat_03",
@@ -1952,7 +2166,11 @@
       {
         "id": "st_wary_rat_04",
         "text": "Did you hear something move, or just see it...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_rat_05",
@@ -1967,30 +2185,44 @@
         "text": "Don't whisper warnings like that, my heart stopped!",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger"
         }
       },
       {
         "id": "st_wary_rat_07",
         "text": "Weapon's out... tell me when we're clear?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_rat_08",
         "text": "Walk faster without looking like we're running...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "indoors": false
+        }
       },
       {
         "id": "st_wary_rat_09",
         "text": "Hate how often you're right about ambushes...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_rat_10",
         "text": "Nobody step outside the lantern light!",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "indoors": false,
+          "prevSubject": "Danger,RoadAndTown"
         }
       }
     ],
@@ -1998,24 +2230,35 @@
       {
         "id": "st_wary_blu_01",
         "text": "See where it moved?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_blu_02",
         "text": "Checking my side.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_blu_03",
-        "text": "Weapon's loose.",
-        "stance": "Wary"
+        "text": "Weapon's ready.",
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_blu_04",
         "text": "Good spot.",
         "stance": "Wary",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Danger"
         }
       },
       {
@@ -2026,12 +2269,18 @@
       {
         "id": "st_wary_blu_06",
         "text": "Stay quiet and keep walking.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "st_wary_blu_07",
         "text": "Got the back covered. Eyes ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_blu_08",
@@ -2053,25 +2302,35 @@
       {
         "id": "st_wary_bra_01",
         "text": "Relax! Anything jumping us regrets it!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_bra_02",
         "text": "Let 'em come, saves looking for 'em!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_bra_03",
         "text": "Arm's loose if anybody wants a go!",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
         "id": "st_wary_bra_04",
         "text": "Ready whenever they are!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "st_wary_bra_05",
@@ -2086,7 +2345,8 @@
         "text": "Quit twitching at every noise.",
         "stance": "Grumbling",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -2094,13 +2354,18 @@
         "text": "Alright, hand's on my sword. Who wants some?",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
         "id": "st_wary_bra_08",
         "text": "Ambushers always pick the wrong crew!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "inSettlement": false
+        }
       },
       {
         "id": "st_wary_bra_09",
@@ -2110,7 +2375,11 @@
       {
         "id": "st_wary_bra_10",
         "text": "Swinging the second anything moves!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger",
+          "inSettlement": false
+        }
       }
     ],
     "stance.accusing.stoic": [
@@ -2137,7 +2406,7 @@
       },
       {
         "id": "st_acc_sto_04",
-        "text": "Prove it was {crime}, or get out of my way.",
+        "text": "Prove I did it, or get out of my way.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2146,7 +2415,7 @@
       },
       {
         "id": "st_acc_sto_05",
-        "text": "Had to be done. Keep quiet about {crime} till we're clear.",
+        "text": "Had to be done. Keep quiet till we're clear.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2155,7 +2424,7 @@
       },
       {
         "id": "st_acc_sto_06",
-        "text": "Call it {crime} if you like.",
+        "text": "Call it whatever you like.",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction"
@@ -2163,7 +2432,7 @@
       },
       {
         "id": "st_acc_sto_07",
-        "text": "Keep your voice down about {crime}.",
+        "text": "Keep your voice down.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2202,7 +2471,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true,
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "indoors": false
         }
       },
       {
@@ -2217,8 +2487,8 @@
         "text": "Somebody woke up itching for a fight...",
         "stance": "Neutral",
         "when": {
-          "robot": false,
-          "topic": "TavernChatter,AfterBattle,RoadArrival"
+          "topic": "TavernChatter,AfterBattle,RoadArrival",
+          "listenerRobot": false
         }
       },
       {
@@ -2226,7 +2496,7 @@
         "text": "Breathe before you pop a vein.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -2247,19 +2517,21 @@
       },
       {
         "id": "st_acc_dry_05",
-        "text": "Shouting about {crime} in public... bold strategy.",
+        "text": "Shouting in public... smart move.",
         "stance": "Neutral",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "inTown": true
         }
       },
       {
         "id": "st_acc_dry_06",
-        "text": "Yell louder about {crime}, why don't you? Think a guard missed us.",
+        "text": "Yell louder, why don't you? Think a guard missed us.",
         "stance": "Grumbling",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -2333,7 +2605,7 @@
       },
       {
         "id": "st_acc_pri_04",
-        "text": "Shut up about {crime} before I shut you up!",
+        "text": "Shut your mouth before I shut it for you!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
@@ -2342,11 +2614,12 @@
       },
       {
         "id": "st_acc_pri_05",
-        "text": "Quit whining about {crime} and check for guards!",
+        "text": "Quit whining and check for guards!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -2360,24 +2633,26 @@
       },
       {
         "id": "st_acc_pri_07",
-        "text": "Keep yelling about {crime} and every guard in reach comes running!",
+        "text": "Keep yelling and every guard in reach comes running!",
         "stance": "Accusing",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "inTown": true
         }
       },
       {
         "id": "st_acc_pri_08",
-        "text": "Blab about {crime} and see what happens!",
+        "text": "Blab to the guards and see what happens!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
-          "robot": false
+          "robot": false,
+          "inTown": true
         }
       },
       {
         "id": "st_acc_pri_09",
-        "text": "Go on, snitch about {crime}, see what it gets you!",
+        "text": "Go on, snitch, see what it gets you!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction"
@@ -2427,7 +2702,7 @@
       },
       {
         "id": "st_acc_war_03",
-        "text": "Wait, listen... nobody meant to cause a mess with {crime}!",
+        "text": "Wait, listen... nobody meant for this to turn ugly!",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction"
@@ -2435,7 +2710,7 @@
       },
       {
         "id": "st_acc_war_04",
-        "text": "Keep it down, we'll sort {crime} out once we're clear!",
+        "text": "Keep it down, we'll sort this out once we're clear!",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2514,17 +2789,22 @@
         "text": "Shh, half the street's looking.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "indoors": false
         }
       },
       {
         "id": "st_acc_gua_02",
         "text": "Don't air squad business in front of strangers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied",
+          "roomGuarded": true
+        }
       },
       {
         "id": "st_acc_gua_03",
-        "text": "Not another word about {crime} here. Walk.",
+        "text": "Not another word here. Walk.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2542,7 +2822,7 @@
       },
       {
         "id": "st_acc_gua_05",
-        "text": "Prove it was {crime} or step aside.",
+        "text": "Prove I did it, or step aside.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2551,11 +2831,12 @@
       },
       {
         "id": "st_acc_gua_06",
-        "text": "Talking loud about {crime} gets us both arrested.",
+        "text": "Talking loud gets us both arrested.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -2613,11 +2894,12 @@
       },
       {
         "id": "st_acc_rat_03",
-        "text": "Shh! Yelling about {crime} brings every guard around!",
+        "text": "Shh! Keep yelling and you'll bring every guard around!",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -2626,12 +2908,13 @@
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         }
       },
       {
         "id": "st_acc_rat_05",
-        "text": "I panicked, alright?! Didn't mean to get spotted for {crime}!",
+        "text": "I panicked, alright?! Didn't mean to get caught!",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2660,7 +2943,8 @@
         "text": "Can we get out of sight before guards come running?!",
         "stance": "Wary",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "inTown": true
         }
       },
       {
@@ -2722,7 +3006,7 @@
       },
       {
         "id": "st_acc_blu_05",
-        "text": "Shut up about {crime} and walk.",
+        "text": "Shut up and walk.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2744,7 +3028,8 @@
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "neutral,hostile",
-          "robot": false
+          "robot": false,
+          "listenerRobot": false
         }
       },
       {
@@ -2795,7 +3080,7 @@
         "text": "Relax, nobody died, did they?",
         "stance": "Reassuring",
         "when": {
-          "topic": "TavernChatter,AfterBattle,RoadArrival",
+          "topic": "TavernChatter,RoadArrival",
           "factionRel": "allied"
         }
       },
@@ -2805,7 +3090,7 @@
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction",
-          "crime": "Stealing"
+          "crime": "Theft,CropTheft,UniformTheft,Looting"
         }
       },
       {
@@ -2814,12 +3099,13 @@
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         }
       },
       {
         "id": "st_acc_bra_05",
-        "text": "Quit barking about {crime}, and move!",
+        "text": "Quit barking and move!",
         "stance": "Grumbling",
         "when": {
           "topic": "CrimeReaction",
@@ -2832,12 +3118,13 @@
         "stance": "Bragging",
         "when": {
           "topic": "CrimeReaction",
-          "inTown": true
+          "inTown": true,
+          "indoors": false
         }
       },
       {
         "id": "st_acc_bra_07",
-        "text": "Try cuffing me for {crime} and lose a hand!",
+        "text": "Try shackling me for {crime} and lose a hand!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
@@ -2935,12 +3222,18 @@
       {
         "id": "st_som_sto_10",
         "text": "Check your gear when you're ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Aftermath,Danger,Supplies,RoadAndTown"
+        }
       },
       {
         "id": "st_som_sto_11",
         "text": "Look after who's still here.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship"
+        }
       },
       {
         "id": "st_som_sto_12",
@@ -2980,7 +3273,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "robot": false
+          "robot": false,
+          "prevSubject": "Aftermath,Kinship,Friction"
         }
       },
       {
@@ -3059,7 +3353,10 @@
       {
         "id": "st_som_blu_08",
         "text": "Look after who's left.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship"
+        }
       },
       {
         "id": "st_som_blu_09",
@@ -3162,12 +3459,18 @@
       {
         "id": "st_som_dry_02",
         "text": "Too many ghosts on this continent...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Danger,Kinship,RoadAndTown"
+        }
       },
       {
         "id": "st_som_dry_03",
         "text": "Gets awfully quiet when old memories come up, huh?",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship,Friction"
+        }
       },
       {
         "id": "st_som_dry_04",
@@ -3187,7 +3490,8 @@
         "text": "Spill a drop for old ghosts and walk on...",
         "stance": "Somber",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Aftermath,Kinship"
         }
       },
       {
@@ -3195,7 +3499,7 @@
         "text": "Remember it, just do not let it rust you shut.",
         "stance": "Somber",
         "when": {
-          "robot": true
+          "listenerRobot": true
         }
       },
       {
@@ -3206,7 +3510,10 @@
       {
         "id": "st_som_dry_09",
         "text": "Bleak thoughts for a bleak road...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "st_som_dry_10",
@@ -3235,13 +3542,17 @@
         "text": "Rough memory... keep your eyes up anyway.",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "Aftermath,Kinship,Friction"
         }
       },
       {
         "id": "st_som_gua_03",
         "text": "Don't drift off while walking.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "st_som_gua_04",
@@ -3272,12 +3583,19 @@
       {
         "id": "st_som_gua_08",
         "text": "Look after who we've still got.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship"
+        }
       },
       {
         "id": "st_som_gua_09",
         "text": "Ugly history... keep checking ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false,
+          "prevSubject": "Aftermath,Kinship,RoadAndTown"
+        }
       },
       {
         "id": "st_som_gua_10",
@@ -3287,7 +3605,11 @@
       {
         "id": "st_som_gua_11",
         "text": "Don't let old grief blind you on the road.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship",
+          "indoors": false
+        }
       },
       {
         "id": "st_som_gua_12",
@@ -3321,7 +3643,9 @@
         "text": "Don't wander off. Not losing another one.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": false,
+          "prevSubject": "Aftermath,Kinship"
         }
       },
       {
@@ -3329,7 +3653,7 @@
         "text": "Swallow it and keep moving.",
         "stance": "Somber",
         "when": {
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -3350,17 +3674,26 @@
       {
         "id": "st_som_pri_10",
         "text": "Leave the dead alone and mind the living.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "prevSubject": "Aftermath,Kinship"
+        }
       },
       {
         "id": "st_som_pri_11",
         "text": "Put some miles behind it.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "st_som_pri_12",
-        "text": "Don't go numb mid-walk.",
-        "stance": "Wary"
+        "text": "Don't zone out on the road.",
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       }
     ],
     "stance.somber.rattled": [
@@ -3412,7 +3745,7 @@
       },
       {
         "id": "st_som_rat_09",
-        "text": "Just keep the rest of us alive, alright?",
+        "text": "Just keep us alive, alright?",
         "stance": "Reassuring"
       },
       {
@@ -3487,14 +3820,16 @@
       {
         "id": "intro_give_sto_09",
         "text": "They call me {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_sto_10",
         "text": "Name's {speaker}. Quiet road so far...",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
         }
       },
       {
@@ -3551,11 +3886,11 @@
       {
         "id": "intro_give_sto_r_07",
         "text": "People call me {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_sto_r_08",
-        "text": "{speaker}, {listener}.",
+        "text": "Name's {speaker}, {listener}.",
         "stance": "Neutral"
       },
       {
@@ -3566,7 +3901,7 @@
       {
         "id": "intro_give_sto_r_10",
         "text": "... {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_sto_r_11",
@@ -3583,7 +3918,10 @@
       {
         "id": "intro_give_dry_01",
         "text": "Since nobody's stabbing anybody yet, I'm {speaker}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
       },
       {
         "id": "intro_give_dry_02",
@@ -3719,7 +4057,7 @@
       {
         "id": "intro_give_war_01",
         "text": "Don't think we've met yet. I'm {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_02",
@@ -3729,7 +4067,7 @@
       {
         "id": "intro_give_war_03",
         "text": "Hey, I'm {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_04",
@@ -3749,7 +4087,7 @@
       {
         "id": "intro_give_war_07",
         "text": "People round here call me {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_08",
@@ -3759,7 +4097,10 @@
       {
         "id": "intro_give_war_09",
         "text": "{speaker}. Plenty of room if you're resting.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "intro_give_war_10",
@@ -3777,7 +4118,7 @@
       {
         "id": "intro_give_war_12",
         "text": "I'm {speaker}. Heading the same way?",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       }
     ],
     "intro.reply.warmhearted": [
@@ -3789,7 +4130,7 @@
       {
         "id": "intro_give_war_r_02",
         "text": "Call me {speaker}. Heading far?",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_r_03",
@@ -3814,12 +4155,15 @@
       {
         "id": "intro_give_war_r_07",
         "text": "{speaker} here. Got enough water for the road?",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "intro_give_war_r_08",
         "text": "Just call me {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_r_09",
@@ -3829,17 +4173,17 @@
       {
         "id": "intro_give_war_r_10",
         "text": "I'm {speaker}. Good meeting you.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_war_r_11",
-        "text": "{speaker}. Welcome round our fire anytime.",
+        "text": "{speaker}. Always room if you want company on the road.",
         "stance": "Reassuring"
       },
       {
         "id": "intro_give_war_r_12",
         "text": "I'm {speaker}. Take care.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       }
     ],
     "intro.give.brash": [
@@ -3851,12 +4195,12 @@
       {
         "id": "intro_give_bra_02",
         "text": "Name's {speaker}! Heading into trouble or out of it?",
-        "stance": "Bragging"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_bra_03",
         "text": "Call me {speaker}!",
-        "stance": "Bragging"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_bra_04",
@@ -3940,7 +4284,7 @@
       {
         "id": "intro_give_bra_r_05",
         "text": "I'm {speaker}, {listener}!",
-        "stance": "Bragging"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_bra_r_06",
@@ -3950,7 +4294,10 @@
       {
         "id": "intro_give_bra_r_07",
         "text": "They call me {speaker}. Don't get eaten out there!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "intro_give_bra_r_08",
@@ -3978,7 +4325,10 @@
       {
         "id": "intro_give_bra_r_12",
         "text": "{speaker}! Try not eating our dust!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "indoors": false
+        }
       }
     ],
     "intro.give.blunt": [
@@ -4127,7 +4477,10 @@
       {
         "id": "intro_give_rat_04",
         "text": "{speaker}! Weapons are away, nobody's fighting!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
       },
       {
         "id": "intro_give_rat_05",
@@ -4187,7 +4540,7 @@
       {
         "id": "intro_give_rat_r_03",
         "text": "Uh... call me {speaker}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_rat_r_04",
@@ -4197,12 +4550,12 @@
       {
         "id": "intro_give_rat_r_05",
         "text": "{speaker} here. Safe road.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_rat_r_06",
         "text": "I'm {speaker}. Normal people still exist out here...?",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_rat_r_07",
@@ -4230,12 +4583,15 @@
       {
         "id": "intro_give_rat_r_11",
         "text": "Name's {speaker}... careful down that road!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "intro_give_rat_r_12",
         "text": "{speaker}. Good luck, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Neutral"
       }
     ],
     "intro.give.guarded": [
@@ -4312,7 +4668,7 @@
       {
         "id": "intro_give_gua_r_02",
         "text": "Call me {speaker}.",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "intro_give_gua_r_03",
@@ -4368,7 +4724,10 @@
       {
         "id": "intro_give_gua_r_12",
         "text": "Call me {speaker}. Careful up ahead, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       }
     ],
     "intro.give.prickly": [
@@ -4425,7 +4784,8 @@
         "text": "Name's {speaker}. Back up and nobody bleeds.",
         "stance": "Wary",
         "when": {
-          "robot": false
+          "robot": false,
+          "listenerRobot": false
         }
       },
       {
@@ -4804,7 +5164,10 @@
       {
         "id": "intro_hold_dry_04",
         "text": "Giving strangers my name rarely lowers my bounty...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
       },
       {
         "id": "intro_hold_dry_05",
@@ -4813,7 +5176,7 @@
       },
       {
         "id": "intro_hold_dry_06",
-        "text": "Only give my name if neither of us dies twice.",
+        "text": "Ask again once we've walked a few miles.",
         "stance": "Wary"
       },
       {
@@ -4823,7 +5186,7 @@
       },
       {
         "id": "intro_hold_dry_08",
-        "text": "Less names traded means less witnesses later.",
+        "text": "Fewer names traded means fewer witnesses later.",
         "stance": "Wary"
       },
       {
@@ -4886,12 +5249,18 @@
       {
         "id": "intro_hold_rat_08",
         "text": "Nobody smart gives real names on this road...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "intro_hold_rat_09",
         "text": "Keep to your side of the road, alright?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "intro_hold_rat_10",
@@ -4995,22 +5364,26 @@
       {
         "id": "rk_ts_harsh_01",
         "text": "Eyes on the dirt and haul, slave.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_02",
         "text": "What're you staring at? Move that load.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_03",
         "text": "Out of the way and get working.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_04",
         "text": "Keep your head down and haul.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_05",
@@ -5019,47 +5392,56 @@
         "when": {
           "robot": false,
           "listenerRobot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_06",
-        "text": "Paid to work, not stand round.",
-        "stance": "Accusing"
+        "text": "Bought you to work, not stand round.",
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_07",
         "text": "Move those chains before a club helps you.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_08",
         "text": "Get away from our packs, slave.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_09",
         "text": "Lag behind again and regret it.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_ts_harsh_10",
         "text": "Shut it unless somebody speaks to you.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_11",
         "text": "Quit dragging your shackles.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_12",
         "text": "Want another crack from a club? Move!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_13",
         "text": "Stay clear of free people.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_ts_harsh_14",
@@ -5067,7 +5449,8 @@
         "stance": "Grumbling",
         "when": {
           "indoors": false
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "rank.to_slave.kind": [
@@ -5088,7 +5471,8 @@
         "when": {
           "robot": false,
           "listenerRobot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "rk_ts_kind_04",
@@ -5098,17 +5482,23 @@
       {
         "id": "rk_ts_kind_05",
         "text": "Pace yourself, don't collapse under 'em.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "ShelterRest",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "rk_ts_kind_06",
         "text": "Road's still out there once those locks come off.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_ts_kind_07",
         "text": "First dark night you get a shot at that lock, take it...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "ShelterRest"
       },
       {
         "id": "rk_ts_kind_08",
@@ -5116,7 +5506,8 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "rk_ts_kind_09",
@@ -5143,7 +5534,7 @@
       {
         "id": "rk_fs_def_01",
         "text": "Head's down, just working...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "robot": false
         }
@@ -5151,66 +5542,71 @@
       {
         "id": "rk_fs_def_02",
         "text": "No trouble from me.",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "rk_fs_def_03",
         "text": "Walking fast as leg irons let me...",
-        "stance": "Wary"
+        "stance": "Neutral",
+        "subject": "SelfCondition"
       },
       {
         "id": "rk_fs_def_04",
         "text": "Not complaining, swear.",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "rk_fs_def_05",
         "text": "Stepping out of your way.",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "rk_fs_def_06",
         "text": "Just doing the job...",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "rk_fs_def_07",
         "text": "Working steady, please don't swing...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_def_08",
         "text": "Moving, swear! Chain snagged a rock!",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "indoors": false
         }
       },
       {
         "id": "rk_fs_def_09",
         "text": "Carrying my load, leave the club down...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_def_10",
         "text": "Staying quiet over here.",
-        "stance": "Wary"
+        "stance": "Neutral"
       },
       {
         "id": "rk_fs_def_11",
         "text": "Hauling steady. No reason to hit me.",
-        "stance": "Wary"
+        "stance": "Neutral",
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_def_12",
         "text": "Getting out of your path.",
-        "stance": "Wary"
+        "stance": "Neutral"
       }
     ],
     "rank.from_slave.defiant": [
@@ -5220,7 +5616,8 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_02",
@@ -5228,7 +5625,8 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_03",
@@ -5236,25 +5634,29 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_04",
         "text": "One picked lock and let's hear you talk big.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_05",
         "text": "Counting every cheap shot you land, slaver...",
-        "stance": "Grumbling",
+        "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_06",
         "text": "Collar hasn't broken me yet.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_07",
@@ -5262,7 +5664,8 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_08",
@@ -5270,12 +5673,14 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_09",
         "text": "Beat me flat, I'm still walking out free.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_10",
@@ -5283,7 +5688,8 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_11",
@@ -5291,12 +5697,14 @@
         "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_fs_dfy_12",
         "text": "Cages don't hold forever.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "subject": "Friction"
       }
     ],
     "rank.to_superior": [
@@ -5306,38 +5714,44 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_02",
         "text": "Ready whenever you call it.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "voice": "Stoic,Warmhearted,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_03",
         "text": "Point where you want us.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_04",
         "text": "Packs are strapped. Where to next?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "rk_sup_05",
         "text": "Waiting on your signal.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_06",
         "text": "Everyone's ready over here.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_07",
@@ -5345,7 +5759,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_08",
@@ -5353,7 +5768,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_09",
@@ -5361,8 +5777,10 @@
         "stance": "Wary",
         "when": {
           "voice": "Prickly,Guarded",
-          "trust": "Low"
-        }
+          "trust": "Low",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_10",
@@ -5370,7 +5788,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_11",
@@ -5386,7 +5805,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "rk_sup_13",
@@ -5395,7 +5815,8 @@
         "when": {
           "voice": "Prickly",
           "trust": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sup_14",
@@ -5403,7 +5824,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "rank.to_subordinate": [
@@ -5413,15 +5835,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_02",
-        "text": "Holding up alright out here.",
+        "text": "You're holding up alright out here.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "rk_sub_03",
@@ -5429,30 +5853,34 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_04",
-        "text": "Stay sharp back there!",
+        "text": "Stay sharp back there.",
         "stance": "Neutral",
         "when": {
           "voice": "Brash,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "rk_sub_05",
         "text": "Got enough food and bandages before we move?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "voice": "Warmhearted",
           "robot": false,
           "listenerRobot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "rk_sub_06",
         "text": "Pull your share and you'll do fine here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_07",
@@ -5460,23 +5888,27 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_08",
         "text": "Quit daydreaming just because the road looks empty.",
         "stance": "Grumbling",
         "when": {
-          "voice": "Prickly,Brash"
-        }
+          "voice": "Prickly,Brash",
+          "inSettlement": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "rk_sub_09",
-        "text": "Try not dying... training new hires is a pain.",
+        "text": "Try not dying... breaking in new recruits is a pain.",
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_10",
@@ -5484,7 +5916,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "rk_sub_11",
@@ -5492,7 +5925,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "rk_sub_12",
@@ -5500,7 +5934,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "rk_sub_13",
@@ -5508,7 +5943,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rk_sub_14",
@@ -5517,127 +5953,161 @@
         "when": {
           "voice": "Blunt",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.stoic": [
       {
         "id": "rm_gua_sto_01",
         "text": "Too many strangers in earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_02",
         "text": "Save crew business till we're alone.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_03",
         "text": "Watch your tongue round this crowd.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false,
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_04",
         "text": "Wait till the crowd thins out.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_sto_05",
         "text": "Plain small talk for now, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_06",
         "text": "Too many strangers here to talk straight, yeah?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_07",
         "text": "No routes or headcounts right now.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_08",
         "text": "Loose talk reaches the wrong ears fast.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_09",
         "text": "Keep your voice down and your pack buckled.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_10",
         "text": "We aren't alone here...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_11",
         "text": "Careful what you say near outsiders.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_sto_12",
         "text": "Real plans wait till later.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.drywit": [
       {
         "id": "rm_gua_dry_01",
         "text": "Lovely weather, and we're definitely hauling zero loot...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_02",
         "text": "Save the interesting talk till we haven't got extra ears.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_03",
         "text": "Half the room's leaning in... quick, sound boring.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": true,
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_dry_04",
         "text": "Let's discuss rocks while our audience listens...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_05",
         "text": "Careful, {listener}, free gossip sells quick here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_06",
         "text": "Smile polite and don't breathe a word about our route.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_07",
         "text": "Try looking broke and dull... snoops ten steps off.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_08",
         "text": "Unless we want followers outside, keep it vague.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "rm_gua_dry_09",
         "text": "Maybe don't mention our cats right now?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_10",
         "text": "Lot of ears leaning our way...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_11",
@@ -5645,19 +6115,22 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_dry_12",
         "text": "Small talk till our fan club wanders off...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.prickly": [
       {
         "id": "rm_gua_pri_01",
         "text": "Keep it down, nosy bastards everywhere.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_02",
@@ -5665,237 +6138,297 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_03",
         "text": "Shut it till we're out of earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_04",
         "text": "Why talk business with strangers standing right there?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_05",
         "text": "Half this town eavesdrops for a living.",
         "stance": "Grumbling",
         "when": {
-          "inSettlement": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_06",
         "text": "Drifters hovering way too close behind you, {listener}...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_07",
         "text": "Check that creep lingering five steps back.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_08",
         "text": "Not talking plans round lurkers.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_09",
         "text": "Bite your tongue till these people clear off.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_10",
         "text": "Say nothing useful round scavengers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_11",
         "text": "Too many eavesdroppers.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_pri_12",
         "text": "Outsiders don't need to hear our business.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.warmhearted": [
       {
         "id": "rm_gua_war_01",
         "text": "Save squad talk till we've got quiet space.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_02",
         "text": "Keep it light for now, {listener}, strangers nearby...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_03",
         "text": "Let's talk plans once we're out of this crowd.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_war_04",
         "text": "Stay close and keep plans quiet.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_05",
         "text": "Skip names and routes while people are standing near.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_06",
         "text": "Harmless small talk for a minute, yeah?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_07",
         "text": "Not everybody nearby means well... speak low.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_08",
         "text": "Sort the real details once we're alone.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_09",
         "text": "Don't mention how many cats we've got...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_10",
         "text": "Private stuff waits till later.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_11",
         "text": "Stand close and keep your voice down.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_war_12",
         "text": "Voices carry across a crowd like this.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       }
     ],
     "room.guarded.guarded": [
       {
         "id": "rm_gua_gua_01",
         "text": "Half the bystanders here are listening in...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_gua_02",
         "text": "Voice low. Strangers in earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_03",
         "text": "No routes, no names, no numbers right now.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_04",
         "text": "See that drifter hovering behind us...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_05",
         "text": "Overheard routes get squads ambushed.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_06",
         "text": "Drifter behind you is listening, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_07",
         "text": "Never say anything real near strangers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_08",
         "text": "Don't mention what's in the packs.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_09",
         "text": "Too many strangers inside twenty paces.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_10",
-        "text": "Snitches sell bar talk to bandits.",
-        "stance": "Wary"
+        "text": "Snitches sell overheard talk to bandits.",
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_gua_11",
         "text": "Route talk waits for empty dirt.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_gua_12",
         "text": "Keep your eyes open and your mouth shut.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.rattled": [
       {
         "id": "rm_gua_rat_01",
         "text": "Shh! Think somebody behind us is listening...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_02",
         "text": "Please don't say which road we're taking out loud!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_03",
         "text": "Why does that stranger keep looking over at us...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_04",
         "text": "Don't like the stares in here, talk later?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": true,
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_rat_05",
         "text": "Don't mention cats out loud!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_06",
         "text": "Shady people standing right there, {listener}...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_07",
         "text": "Swear that guy's trying to hear us...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_08",
         "text": "Act broke till they walk past...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_09",
         "text": "Not a whisper about bounties or loot here!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_10",
@@ -5903,124 +6436,157 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_11",
         "text": "Way too crowded in here to talk straight!",
         "stance": "Wary",
         "when": {
-          "indoors": true
-        }
+          "indoors": true,
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_rat_12",
         "text": "Keep it down before we draw eyes...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.blunt": [
       {
         "id": "rm_gua_blu_01",
         "text": "Too many ears around.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_02",
         "text": "Talk later. Crowd's listening.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_blu_03",
         "text": "Voice down.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_04",
         "text": "No plans in public.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_05",
         "text": "Wait till we're alone.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_06",
         "text": "Hear them behind us? Shut it.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_07",
         "text": "Later, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_08",
         "text": "Loose talk draws thieves.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_09",
         "text": "Keep it quiet near outsiders.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_10",
         "text": "Don't drop names or routes here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_11",
         "text": "Shut it till they walk past.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_blu_12",
         "text": "Business waits.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.brash": [
       {
         "id": "rm_gua_bra_01",
         "text": "Too many snoops around for real talk.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_02",
         "text": "Keep quiet unless we want thieves trailing our loot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_03",
         "text": "Hold the details, {listener}, shifty crowd.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_bra_04",
         "text": "Let these nosy bastards guess where we're going.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_05",
         "text": "Not giving free tips to eavesdroppers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_06",
         "text": "Brag about nothing, keep the real haul quiet.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_07",
         "text": "Real jobs wait till we're out of earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_08",
         "text": "Half this crowd looks like snitches, huh?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_bra_09",
@@ -6028,51 +6594,66 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_10",
         "text": "Keep our next move to ourselves.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_bra_11",
         "text": "Drop route talk till we lose this crowd.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "rm_gua_bra_12",
         "text": "Keep 'em guessing.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.guarded.any": [
       {
         "id": "rm_gua_any_01",
         "text": "Keep your voice low round strangers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_gua_any_02",
         "text": "Save crew talk till nobody's listening.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "room.formal": [
       {
         "id": "rm_frm_01",
         "text": "Mind your manners here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_02",
         "text": "Keep it civil right now.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_03",
         "text": "Save the rough jokes till we're back outside.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "rm_frm_04",
@@ -6080,7 +6661,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_05",
@@ -6088,7 +6670,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_06",
@@ -6096,7 +6679,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Prickly,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "rm_frm_07",
@@ -6104,7 +6688,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_08",
@@ -6112,7 +6697,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_09",
@@ -6120,32 +6706,41 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_10",
         "text": "Hold the bar jokes till we step out.",
         "stance": "Neutral",
         "when": {
-          "voice": "DryWit,Brash"
-        }
+          "voice": "DryWit,Brash",
+          "indoors": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_11",
         "text": "Act sharp round people worth respecting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "rm_frm_12",
         "text": "Don't make idiots of us in here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": true
+        }
       }
     ],
     "faction.allied": [
       {
         "id": "fac_ally_01",
         "text": "Nice standing round people on our side.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_02",
@@ -6153,12 +6748,14 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_03",
         "text": "Built decent standing with these people, don't wreck it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_04",
@@ -6166,7 +6763,8 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_05",
@@ -6175,15 +6773,18 @@
         "when": {
           "voice": "Stoic,Blunt",
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "fac_ally_06",
         "text": "Armed guards nearby who don't want us dead... weird feeling.",
         "stance": "Reassuring",
         "when": {
-          "voice": "DryWit"
-        }
+          "voice": "DryWit",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_07",
@@ -6192,7 +6793,8 @@
         "when": {
           "voice": "Prickly,Guarded",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_08",
@@ -6200,7 +6802,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_09",
@@ -6209,15 +6812,18 @@
         "when": {
           "voice": "Rattled",
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_10",
         "text": "Decent allies know good fighters when we walk in!",
         "stance": "Reassuring",
         "when": {
-          "voice": "Brash"
-        }
+          "voice": "Brash",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "fac_ally_11",
@@ -6225,7 +6831,8 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "fac_ally_12",
@@ -6233,29 +6840,37 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "faction.hostile": [
       {
         "id": "fac_host_01",
         "text": "Enemy turf... don't linger.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "fac_host_02",
         "text": "They want us caged or dead here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "fac_host_03",
         "text": "Dirty looks everywhere... don't give guards an excuse.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "fac_host_04",
-        "text": "Hostile ground. Keep weapons loose.",
-        "stance": "Wary"
+        "text": "Hostile ground. Keep weapons handy.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "fac_host_05",
@@ -6263,7 +6878,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_06",
@@ -6271,7 +6887,8 @@
         "stance": "Wary",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_07",
@@ -6279,8 +6896,10 @@
         "stance": "Wary",
         "when": {
           "voice": "Prickly,Guarded",
-          "robot": false
-        }
+          "robot": false,
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_08",
@@ -6288,24 +6907,30 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled",
-          "robot": false
-        }
+          "robot": false,
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_09",
         "text": "Keep off the main roads, these banners hate us!",
         "stance": "Wary",
         "when": {
-          "voice": "Rattled,Warmhearted"
-        }
+          "voice": "Rattled,Warmhearted",
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_10",
         "text": "Let their guards try stopping us!",
         "stance": "Wary",
         "when": {
-          "voice": "Brash"
-        }
+          "voice": "Brash",
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_11",
@@ -6313,12 +6938,14 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "fac_host_12",
         "text": "Get across quick before reinforcements spot us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       }
     ]
   }

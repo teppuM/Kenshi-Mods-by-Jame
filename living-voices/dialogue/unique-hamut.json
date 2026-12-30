@@ -28,26 +28,29 @@
       {
         "id": "uniq_hamut_tav_o_01",
         "text": "My boots are full of sand again...",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hamut_tav_o_02",
-        "text": "Quiet country out here, though catch-gangs still roam the roads.",
+        "text": "Quiet country out here, though manhunters still roam the roads.",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_tav_o_03",
         "text": "Sitting in Shark drinking never fixed a damn thing.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_tav_o_04",
@@ -57,7 +60,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_tav_o_05",
@@ -67,38 +71,43 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_hamut_tav_o_06",
         "text": "They call slave camps lawful trade... makes me sick.",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_tav_o_07",
         "text": "How're our med kits holding up, {listener}?",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hamut_tav_o_08",
         "text": "Got any dried meat left in the packs?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hamut_tav_o_09",
-        "text": "Decent grog here, and no Traders Guild loudmouths.",
+        "text": "Quiet enough in here, and no Traders Guild loudmouths.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_hamut_tav_o_10",
@@ -108,14 +117,19 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_tav_o_11",
         "text": "Some nights I still expect to wake up and see Lena there...",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "SelfCondition",
+        "when": {
+          "warmth": "High"
+        }
       },
       {
         "id": "uniq_hamut_tav_o_12",
@@ -126,7 +140,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_tav_o_13",
@@ -136,21 +151,26 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_tav_o_14",
         "text": "Long road, good company though.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "Praise",
+        "when": {
+          "warmth": "NotLow"
+        }
       }
     ],
     "character.hamut.tavern.reply": [
       {
         "id": "uniq_hamut_tav_r_01",
-        "text": "Just say the word.",
-        "stance": "Reassuring",
+        "text": "Can't argue with that.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
@@ -159,7 +179,7 @@
         "text": "You okay over there?",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Somber,Grumbling"
         },
         "specificity": 1,
         "domain": "Loyalty"
@@ -169,15 +189,16 @@
         "text": "Keep your voice down in here...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_04",
-        "text": "Think they're dumb enough to try us?",
-        "stance": "Bragging",
+        "text": "Don't get cocky. That's how people end up in cages.",
+        "stance": "Wary",
         "when": {
           "inSettlement": false,
           "prevStance": "Bragging"
@@ -190,26 +211,31 @@
         "text": "Complaining won't shorten the miles.",
         "stance": "Grumbling",
         "when": {
+          "inSettlement": false,
           "prevStance": "Grumbling"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth"
       },
       {
         "id": "uniq_hamut_tav_r_06",
         "text": "Anger makes you sloppy. Learned that the hard way.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Accusing"
+        }
       },
       {
         "id": "uniq_hamut_tav_r_07",
         "text": "You look out for people. That counts.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "NotLow"
+          "warmth": "NotLow",
+          "prevSubject": "Praise"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -236,8 +262,12 @@
         "id": "uniq_hamut_tav_r_10",
         "text": "Count me in whenever things get rough.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "prevSubject": "Danger",
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_hamut_tav_r_11",
@@ -251,8 +281,8 @@
       },
       {
         "id": "uniq_hamut_tav_r_12",
-        "text": "We'll see it through.",
-        "stance": "Reassuring",
+        "text": "Yeah... could be worse.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       }
@@ -263,56 +293,68 @@
         "text": "Check if Slave Traders run shops in {town} before we settle in.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_rd_o_02",
         "text": "Stick together through {town}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_rd_o_03",
         "text": "Made it to {town} in one piece.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_rd_o_04",
         "text": "Are those manhunters hanging around {town}'s gate?",
-        "stance": "Accusing",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_rd_o_05",
         "text": "Everyone in back still keeping up?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_rd_o_06",
         "text": "Look around before we drop the packs.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_rd_o_07",
         "text": "Hard dirt beats Shark's rotten boardwalks.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_rd_o_08",
         "text": "Rest your legs, {listener}, I'll take first lookout.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false,
+          "warmth": "NotLow"
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_rd_o_09",
@@ -322,28 +364,35 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_rd_o_10",
         "text": "Need five minutes off my feet...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_hamut_rd_o_11",
         "text": "How're we looking on water and meds?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_hamut_rd_o_12",
         "text": "Road ahead look clear to you?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inTown": false
+        }
       }
     ],
     "character.hamut.road.reply": [
@@ -359,7 +408,7 @@
         "text": "Spot anything behind us?",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Accusing"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -368,15 +417,18 @@
         "id": "uniq_hamut_rd_r_03",
         "text": "Hand me a bag if someone's worn out.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_hamut_rd_r_04",
         "text": "Sore feet still beat shackles.",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Grumbling,Somber"
+          "prevStance": "Grumbling"
         },
         "specificity": 1,
         "domain": "Autonomy"
@@ -405,84 +457,99 @@
         "text": "{enemy} went down. Everyone alright?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_02",
         "text": "If {enemy} carried shackles, smash every pair.",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_03",
         "text": "Still standing?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_04",
         "text": "{enemy} picked on the wrong drifters.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_05",
         "text": "'Bout time that's over...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_06",
-        "text": "Anyone cut bad after {enemy}?",
+        "text": "Anyone hurt bad fighting {enemy}?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_07",
-        "text": "One less gang like {enemy} working this road.",
+        "text": "That'll keep {enemy} off our backs for a bit.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_08",
         "text": "Check {enemy} for meds and let's move on.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_09",
-        "text": "Keep an eye out while we bandage, scavengers follow {enemy}...",
+        "text": "Keep your eyes up while we patch up. {enemy} might have more nearby.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_10",
         "text": "Bullies fold quick when somebody hits back.",
-        "stance": "Accusing",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_hamut_ab_o_11",
         "text": "Solid work out there, {listener}.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "Aftermath",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_hamut_ab_o_12",
         "text": "Ugh... my head...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.hamut.afterbattle.reply": [
@@ -490,13 +557,16 @@
         "id": "uniq_hamut_ab_r_01",
         "text": "Damn straight.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevStance": "Bragging"
+        }
       },
       {
         "id": "uniq_hamut_ab_r_02",
         "text": "Just a cut, I'll live.",
-        "stance": "Grumbling",
+        "stance": "Neutral",
         "when": {
           "wounded": true
         },
@@ -518,9 +588,10 @@
         "text": "Clean work up front.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "warmth": "NotLow"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -582,7 +653,7 @@
       },
       {
         "id": "uniq_hamut_pat_o_04",
-        "text": "Better me catching it than the lighter folks.",
+        "text": "Rather I took that hit than someone else.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -610,10 +681,13 @@
       },
       {
         "id": "uniq_hamut_pat_o_08",
-        "text": "Just a scratch, my arm lifts fine.",
+        "text": "Just a scratch. Arm still works fine.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "missingLimb": false
+        }
       },
       {
         "id": "uniq_hamut_pat_o_09",
@@ -693,7 +767,7 @@
       },
       {
         "id": "uniq_hamut_pat_r_07",
-        "text": "Not losing anybody on my shift.",
+        "text": "Not losing anybody today.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -712,8 +786,11 @@
         "id": "uniq_hamut_pat_r_09",
         "text": "Lean on me if your legs feel shaky.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_hamut_pat_r_10",
@@ -733,7 +810,7 @@
       },
       {
         "id": "uniq_hamut_grf_o_02",
-        "text": "At least {dead} died free beside friends, not in chains.",
+        "text": "At least {dead} went out free, not in chains.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -754,7 +831,7 @@
       },
       {
         "id": "uniq_hamut_grf_o_05",
-        "text": "Forever remember, never forget... rest easy, {dead}.",
+        "text": "Won't forget you, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -770,14 +847,14 @@
     "character.hamut.grief.reply": [
       {
         "id": "uniq_hamut_grf_r_01",
-        "text": "I know that hollow feeling too well... poor {dead}.",
+        "text": "Yeah... I know how that hits. Poor {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_r_02",
-        "text": "Don't let losing {dead} eat you alive like I let grief eat me.",
+        "text": "Don't let losing {dead} drag you under. Nearly did me in once.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -786,8 +863,11 @@
         "id": "uniq_hamut_grf_r_03",
         "text": "Stick close on the road. Can't lose you after {dead}.",
         "stance": "Somber",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "uniq_hamut_grf_r_04",
@@ -854,7 +934,7 @@
       },
       {
         "id": "uniq_hamut_crm_o_05",
-        "text": "Getting pinched in {town} for {crime} puts you in a stone camp...",
+        "text": "Getting pinched in {town} for {crime} puts you in a cage...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -865,7 +945,7 @@
       },
       {
         "id": "uniq_hamut_crm_o_06",
-        "text": "Keep us out of {crime}!",
+        "text": "Don't get us blamed for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -889,16 +969,17 @@
         "text": "Did the guards just yell about {crime}?",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.hamut.crime.reply": [
       {
         "id": "uniq_hamut_crm_r_01",
-        "text": "Keep moving, getting pinched for {crime} means slave irons here...",
+        "text": "Keep moving. Last thing we need is getting locked up for {crime}.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -911,9 +992,10 @@
         "text": "Duck down the side street before they box us in over {crime}.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -925,7 +1007,7 @@
       },
       {
         "id": "uniq_hamut_crm_r_04",
-        "text": "Step off! Nobody's clapping chains on me for {crime}!",
+        "text": "Back off! Nobody's putting chains on me for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -938,17 +1020,21 @@
         "text": "Keep your head low past the gate...",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_r_06",
         "text": "Just walk normal.",
-        "stance": "Accusing",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.hamut.combat.taunt": [
@@ -1027,7 +1113,7 @@
       },
       {
         "id": "uniq_hamut_taunt_11",
-        "text": "Forever remember, never forget!",
+        "text": "I'm not done with you yet!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1043,7 +1129,7 @@
     "character.hamut.combat.ally_down": [
       {
         "id": "uniq_hamut_ad_01",
-        "text": "{subject}'s down! Don't let 'em take {subject}!",
+        "text": "{subject}'s down! Don't let 'em drag them off!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1156,7 +1242,7 @@
       },
       {
         "id": "uniq_hamut_int_g_05",
-        "text": "I'm Hamut, just trying to keep decent folk out of chains.",
+        "text": "I'm Hamut. Just trying to keep my head down and stay free.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1186,7 +1272,7 @@
       },
       {
         "id": "uniq_hamut_int_r_03",
-        "text": "Give Empire stone camps a wide berth.",
+        "text": "Hamut. Give Empire stone camps a wide berth.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -1218,43 +1304,61 @@
         "id": "uniq_hamut_any_01",
         "text": "Quiet road...",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_hamut_any_02",
-        "text": "Catch-gangs love careless travelers.",
+        "text": "Manhunters love careless travelers.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_any_03",
         "text": "Open air still beats hiding in the Swamp.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "RoadAndTown",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "uniq_hamut_any_04",
         "text": "Wonder what Tinfist's people are hitting next...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_hamut_any_05",
-        "text": "Head's clear, grip's steady.",
+        "text": "I'm good to keep moving.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "SelfCondition",
+        "when": {
+          "wounded": false
+        }
       },
       {
         "id": "uniq_hamut_any_06",
         "text": "How far to the next stop?",
-        "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.hamut.mask_strain.compliance": [
@@ -1282,7 +1386,7 @@
     "character.hamut.mask_strain.defiance": [
       {
         "id": "uniq_hamut_msd_01",
-        "text": "I suggest you watch your mouth, nobody talks overseer to me.",
+        "text": "I suggest you watch your mouth. Nobody talks to me like an overseer.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1292,7 +1396,7 @@
       },
       {
         "id": "uniq_hamut_msd_02",
-        "text": "Keep barking at free folk like slaver scum and we're done!",
+        "text": "Keep barking orders like a slaver and we're done!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Honor",
@@ -1327,7 +1431,7 @@
       },
       {
         "id": "uniq_hamut_snp_02",
-        "text": "Wasn't mad at you back there, slaver country sets me off.",
+        "text": "Wasn't mad at you back there. Some days I've just got a short fuse.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Truth"
@@ -1336,23 +1440,25 @@
     "character.hamut.stress": [
       {
         "id": "uniq_hamut_str_01",
-        "text": "Nobody gets taken alive here, stay close...",
-        "stance": "Accusing",
+        "text": "Nobody's getting dragged off here. Stay close...",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_hamut_str_02",
-        "text": "Keep your head and swing hard.",
+        "text": "Keep your head and watch your back.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

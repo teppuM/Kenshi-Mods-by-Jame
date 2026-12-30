@@ -1,0 +1,4274 @@
+{
+  "packId": "lv_exchange_frames_and_interjections",
+  "version": "0.11.0",
+  "pools": {
+    "romance.courting.reply": [
+      {
+        "id": "xf_rcrt_r_01",
+        "text": "... Same here.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_02",
+        "text": "You don't have to look for excuses to walk over.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_03",
+        "text": "Keep talking like that and I might start believing you...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_04",
+        "text": "Look at you, trying to be smooth out here...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_05",
+        "text": "Quit grinning... alright, stay close.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_06",
+        "text": "Don't make a big deal out of it... alright.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_07",
+        "text": "Glad you said something... was hoping you would.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_08",
+        "text": "Rather stick by you anyway.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_09",
+        "text": "Hah, thought you'd never say it!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_10",
+        "text": "Wait, really?... Yeah, feels the same on my end.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Rattled,Earnest"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_11",
+        "text": "Probably gonna regret getting fond of someone out here...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Fatalist,Rattled"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_12",
+        "text": "Beats doing this alone.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "xf_rcrt_r_13",
+        "text": "Yeah... same.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rcrt_r_14",
+        "text": "You're alright, you know that?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "romance.partners.reply": [
+      {
+        "id": "xf_rprt_r_01",
+        "text": "Didn't plan on letting you out of my sight anyway.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_02",
+        "text": "Come here while it's quiet.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Blunt",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_03",
+        "text": "Look at you, still trying to charm me after all these miles...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_04",
+        "text": "Real charmer when nobody's swinging at us...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_05",
+        "text": "Hmph. Quit smiling like that, it's distracting.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_06",
+        "text": "You know I'm not going anywhere without you.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_07",
+        "text": "Relax, I'm not going anywhere.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Stoic,Guarded",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_08",
+        "text": "Just glad it's you next to me when the dust settles.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_09",
+        "text": "Just promise you'll stop scaring me in fights, alright?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_10",
+        "text": "Don't let the rest of 'em hear you talk like that...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_11",
+        "text": "Best luck I've had out here, hands down!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_12",
+        "text": "Yeah... hate when you're on the other side of a brawl.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Rattled,Guarded",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_13",
+        "text": "World's still trying to kill us, least I've got you.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Fatalist,Eccentric",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_14",
+        "text": "Stuck with me for good now.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Blunt,Eccentric",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_15",
+        "text": "Right here with you.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rprt_r_16",
+        "text": "Still sore at you, alright... still glad you're here, though.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "warmth": "Low"
+        }
+      }
+    ],
+    "romance.spouses.reply": [
+      {
+        "id": "xf_rsps_r_01",
+        "text": "Right where I belong.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded,Blunt",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_02",
+        "text": "Still trying to win me over after marrying me?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_03",
+        "text": "Yeah, yeah, stuck with me till one of us drops.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_04",
+        "text": "Makes the long stretches easier, having you next to me.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_05",
+        "text": "Lucky I married you, huh!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_06",
+        "text": "Long as I've got you next to me, I can handle the rest...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Rattled,Fatalist",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_07",
+        "text": "Could've married someone sensible, glad I didn't.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Eccentric,DryWit",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_08",
+        "text": "Quit smirking, you're just as bad.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Smooth,Warmhearted",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_09",
+        "text": "Wouldn't trade you for anyone.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_rsps_r_10",
+        "text": "Still mad at you... still not letting anything touch you, though.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "warmth": "Low"
+        }
+      }
+    ],
+    "romance.ex_amicable.reply": [
+      {
+        "id": "xf_rexa_r_01",
+        "text": "Glad there's no bad blood between us.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rexa_r_02",
+        "text": "Better as friends anyway.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Blunt,Guarded,DryWit"
+        }
+      },
+      {
+        "id": "xf_rexa_r_03",
+        "text": "Feels way easier like this, honestly.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "xf_rexa_r_04",
+        "text": "Fair enough, still watching your side in fights.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash,Prickly,Fatalist,Eccentric"
+        }
+      }
+    ],
+    "romance.ex_bitter.reply": [
+      {
+        "id": "xf_rexb_r_01",
+        "text": "Suits me.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rexb_r_02",
+        "text": "Fine by me, save it.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt,Stoic,Guarded"
+        }
+      },
+      {
+        "id": "xf_rexb_r_03",
+        "text": "Wasn't looking to chat anyway.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth,Brash,Fatalist"
+        }
+      },
+      {
+        "id": "xf_rexb_r_04",
+        "text": "... Alright, I'll keep my distance.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Eccentric"
+        }
+      }
+    ],
+    "romance.afterbattle": [
+      {
+        "id": "xf_rbat_01",
+        "text": "Hey... look at me, you bleeding anywhere?",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "xf_rbat_02",
+        "text": "Thought that last hit had you, don't scare me like that again.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_rbat_03",
+        "text": "Pull a dumb stunt like that again and I'll patch you up just to hit you myself.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "xf_rbat_04",
+        "text": "Still breathing? Couldn't stand walking out of here without you.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Fatalist,Rattled"
+        }
+      },
+      {
+        "id": "xf_rbat_05",
+        "text": "Thought that swing had you... come here, let me check.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "xf_rbat_06",
+        "text": "Both of us still standing, almost makes the bruises worth it, huh?",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "xf_rbat_07",
+        "text": "Told you nobody's separating us! You alright?",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_rbat_08",
+        "text": "Check yourself over. Not losing you to a scrap like that.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Guarded,Eccentric"
+        }
+      },
+      {
+        "id": "xf_rbat_09",
+        "text": "Still in one piece, {listener}? Stay close.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rbat_10",
+        "text": "Bloody hell, glad you're upright... hated watching them crowd you.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "romance.afterbattle.reply": [
+      {
+        "id": "xf_rbat_r_01",
+        "text": "I'm fine. Wasn't going down in front of you.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "xf_rbat_r_02",
+        "text": "Just a scrape. Glad you're standing too.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_rbat_r_03",
+        "text": "Quit fussing, we're both still upright.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "xf_rbat_r_04",
+        "text": "Takes more than that lot to put me under... come here.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "xf_rbat_r_05",
+        "text": "Still breathing. You didn't take a hit anywhere, did you?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "xf_rbat_r_06",
+        "text": "Barely a scratch... stop looking at me like I'm dying.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "xf_rbat_r_07",
+        "text": "Hah, they barely touched me! You holding up?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_rbat_r_08",
+        "text": "Hands are still shaking a bit, glad it's over...",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Rattled,Fatalist"
+        }
+      },
+      {
+        "id": "xf_rbat_r_09",
+        "text": "Still here. Not leaving you to deal with this mess alone.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Fatalist,Eccentric,Guarded"
+        }
+      },
+      {
+        "id": "xf_rbat_r_10",
+        "text": "Still standing. You didn't take a bad hit, did you?",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "romance.patching.open": [
+      {
+        "id": "xf_rpat_o_01",
+        "text": "Easy... I'm alright, just wrap it tight.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rpat_o_02",
+        "text": "Quit glaring at the cut, I'm not dying on you.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Brash,DryWit,Smooth"
+        }
+      },
+      {
+        "id": "xf_rpat_o_03",
+        "text": "Your hands are shaking a bit... hey, I'm not going anywhere.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Stoic,Blunt"
+        }
+      },
+      {
+        "id": "xf_rpat_o_04",
+        "text": "Glad it's you patching me up... stings less somehow.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Rattled,Warmhearted,Earnest,Eccentric"
+        }
+      },
+      {
+        "id": "xf_rpat_o_05",
+        "text": "Yeah, yeah, I should've ducked, just wrap it.",
+        "stance": "Neutral",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Guarded,Fatalist,Prickly,Blunt"
+        }
+      }
+    ],
+    "romance.patching.reply": [
+      {
+        "id": "xf_rpat_r_01",
+        "text": "Hold still for me, hate seeing you cut up like this.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rpat_r_02",
+        "text": "Quit squirming, you idiot, not letting you bleed out on me.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Brash,Blunt"
+        }
+      },
+      {
+        "id": "xf_rpat_r_03",
+        "text": "Easy, I've got you... stay behind me next time, alright?",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_rpat_r_04",
+        "text": "Quit talking and hold still, you're making a mess...",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth,Rattled"
+        }
+      },
+      {
+        "id": "xf_rpat_r_05",
+        "text": "That'll hold, just don't make me do this twice.",
+        "stance": "Reassuring",
+        "subject": "Affection",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Fatalist,Eccentric,Stoic"
+        }
+      }
+    ],
+    "kin.sworn.reply": [
+      {
+        "id": "xf_ksw_r_01",
+        "text": "Always, you know where I stand.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "xf_ksw_r_02",
+        "text": "Been through worse together, not backing off now.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_ksw_r_03",
+        "text": "Yeah, yeah, sworn blood and all that.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,DryWit,Smooth",
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_ksw_r_04",
+        "text": "Hah, try stopping us!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_ksw_r_05",
+        "text": "Only reason I'm still standing out here...",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ksw_r_06",
+        "text": "Got your back, same as always.",
+        "stance": "Reassuring"
+      }
+    ],
+    "kin.parent.reply": [
+      {
+        "id": "xf_kpar_r_01",
+        "text": "I know, keep your own guard up too.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kpar_r_02",
+        "text": "Stop worrying so much, I can handle myself.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Prickly,Blunt,DryWit"
+        }
+      },
+      {
+        "id": "xf_kpar_r_03",
+        "text": "Glad you're still looking out for me.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled,Stoic"
+        }
+      }
+    ],
+    "kin.child.reply": [
+      {
+        "id": "xf_kchd_r_01",
+        "text": "Just stay alive out here, alright?",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kchd_r_02",
+        "text": "Still watching your back whether you like it or not.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kchd_r_03",
+        "text": "Just don't get reckless on me.",
+        "stance": "Neutral"
+      }
+    ],
+    "kin.sibling.reply": [
+      {
+        "id": "xf_ksib_r_01",
+        "text": "Yeah, yeah, still stuck with me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_ksib_r_02",
+        "text": "Only I'm allowed to give you grief anyway.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Prickly,Brash,Smooth"
+        }
+      },
+      {
+        "id": "xf_ksib_r_03",
+        "text": "Good having family out here.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Warmhearted,Earnest,Guarded,Rattled,Blunt,Fatalist,Eccentric"
+        }
+      }
+    ],
+    "kin.clutchmate.reply": [
+      {
+        "id": "xf_kclt_r_01",
+        "text": "Same clutch, same road.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kclt_r_02",
+        "text": "Good we didn't split up out here.",
+        "stance": "Reassuring"
+      }
+    ],
+    "kin.mentor.reply": [
+      {
+        "id": "xf_kmnt_r_01",
+        "text": "Listening, won't forget it.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kmnt_r_02",
+        "text": "Learned that the hard way already.",
+        "stance": "Neutral"
+      }
+    ],
+    "kin.apprentice.reply": [
+      {
+        "id": "xf_kapp_r_01",
+        "text": "You're picking it up quick.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kapp_r_02",
+        "text": "Keep at it, just don't get sloppy when it counts.",
+        "stance": "Neutral"
+      }
+    ],
+    "kin.any.reply": [
+      {
+        "id": "xf_kany_r_01",
+        "text": "We stick together out here.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kany_r_02",
+        "text": "Got your back, you know that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_kany_r_03",
+        "text": "Yeah... glad we've still got each other.",
+        "stance": "Reassuring"
+      }
+    ],
+    "target.wounded.romance": [
+      {
+        "id": "xf_tw_rom_01",
+        "text": "Hold still, {listener}, you're bleeding through that wrap.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_rom_02",
+        "text": "Sit down before I make you, hate seeing you limp around like that.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt,Stoic,Guarded"
+        }
+      },
+      {
+        "id": "xf_tw_rom_03",
+        "text": "Hey... you're hurting worse than you're letting on.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "xf_tw_rom_04",
+        "text": "Don't play tough with me, wrap that cut before we move.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "DryWit,Brash,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "xf_tw_rom_05",
+        "text": "You scare the hell out of me walking around bleeding like that.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "target.wounded.kin": [
+      {
+        "id": "xf_tw_kin_01",
+        "text": "You're favoring that side, {listener}, don't hide a wound from me.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_kin_02",
+        "text": "That bandage is soaking through, fix it before we walk.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_kin_03",
+        "text": "That plating's cracked right open, patch it before your joint locks.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "xf_tw_kin_04",
+        "text": "Quit acting like it's nothing, we've got med kits for a reason.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      }
+    ],
+    "target.wounded.stoic": [
+      {
+        "id": "xf_tw_sto_01",
+        "text": "You're favoring that side, {listener}, wrap it before we move.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_sto_02",
+        "text": "That cut's still bleeding, tie it tighter.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_sto_03",
+        "text": "Your plating took a hard dent, run a repair kit on it.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.drywit": [
+      {
+        "id": "xf_tw_dry_01",
+        "text": "Leaving a blood trail makes us real easy to track, you know.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_dry_02",
+        "text": "Not a doctor, though I'm pretty sure the blood goes inside.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_dry_03",
+        "text": "You're leaking oil everywhere, got a repair kit?",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.prickly": [
+      {
+        "id": "xf_tw_pri_01",
+        "text": "Patch that up before you drop and make me carry you.",
+        "stance": "Grumbling",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_pri_02",
+        "text": "Stop limping around and wrap the damn cut already.",
+        "stance": "Grumbling",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_pri_03",
+        "text": "Fix that busted limb before it jams mid-fight.",
+        "stance": "Grumbling",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.warmhearted": [
+      {
+        "id": "xf_tw_war_01",
+        "text": "Hey, {listener}, that bandage is soaking through.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_war_02",
+        "text": "You're still bleeding there... let's get a fresh wrap on it.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_war_03",
+        "text": "That plating dent looks rough, got a spare repair kit?",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.guarded": [
+      {
+        "id": "xf_tw_gua_01",
+        "text": "Patch that leg before we move. Limping draws trouble.",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_gua_02",
+        "text": "Still bleeding? Wrap it tight before it gets worse.",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_gua_03",
+        "text": "Sparking joints draw eyes, patch it before we head out.",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.rattled": [
+      {
+        "id": "xf_tw_rat_01",
+        "text": "Uh... that's a lot of blood, are you sure you can walk?",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_rat_02",
+        "text": "Shouldn't we stop and bandage that before it gets worse...?",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_rat_03",
+        "text": "Your chestplate's cracked bad... got any repair kits left?",
+        "stance": "Wary",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.blunt": [
+      {
+        "id": "xf_tw_blu_01",
+        "text": "You're bleeding, wrap it.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_blu_02",
+        "text": "Looks bad, use a med kit.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_blu_03",
+        "text": "Plating's split, patch it.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.brash": [
+      {
+        "id": "xf_tw_bra_01",
+        "text": "Whoa, nasty hit there, wrap it before you keel over!",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_bra_02",
+        "text": "Patch that up so you're ready for round two!",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_bra_03",
+        "text": "Hammer those dents out before the next brawl!",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.earnest": [
+      {
+        "id": "xf_tw_ern_01",
+        "text": "You're still hurt, {listener}, take a minute and wrap that.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_ern_02",
+        "text": "You're still bleeding pretty bad. Let's get that wrapped.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_ern_03",
+        "text": "That damage looks serious, run a repair kit when you can.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.fatalist": [
+      {
+        "id": "xf_tw_fat_01",
+        "text": "Might as well wrap that cut... slows down the inevitable.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_fat_02",
+        "text": "Still leaking, huh? Grab a bandage before you ruin your boots.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_fat_03",
+        "text": "Another crack in the plating... got a repair kit left?",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.smooth": [
+      {
+        "id": "xf_tw_smo_01",
+        "text": "Easy there, wrap that cut before you ruin your gear.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_smo_02",
+        "text": "Limping makes for bad bargaining, sit and patch it.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_smo_03",
+        "text": "Rough dent in your plating, worth a repair kit before town.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true,
+          "inTown": false
+        }
+      }
+    ],
+    "target.wounded.eccentric": [
+      {
+        "id": "xf_tw_ecc_01",
+        "text": "Ooh, deep one... tie it off before the flies get ideas.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_ecc_02",
+        "text": "You're leaning left like a crooked shack, wrap that cut.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_ecc_03",
+        "text": "Hear that rattle in your chestplate? Patch it before it falls off.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "target.wounded.any": [
+      {
+        "id": "xf_tw_any_01",
+        "text": "That cut still looks rough, wrap it before we move.",
+        "stance": "Reassuring",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_tw_any_02",
+        "text": "Patch that damage before it slows you down.",
+        "stance": "Neutral",
+        "subject": "TargetWounded",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "reply.target_wounded.romance": [
+      {
+        "id": "xf_rtw_rom_01",
+        "text": "I'm fine... alright, I'll sit, quit giving me that look.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rtw_rom_02",
+        "text": "Just a bad scratch, wrap it if it'll stop you worrying.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_rtw_rom_03",
+        "text": "Bossy as ever... thanks for noticing.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Prickly,DryWit,Brash,Smooth"
+        }
+      },
+      {
+        "id": "xf_rtw_rom_04",
+        "text": "Sorry for scaring you, I'll tie a fresh bandage on now.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Stoic"
+        }
+      }
+    ],
+    "reply.target_wounded.stoic": [
+      {
+        "id": "xf_rtw_sto_01",
+        "text": "It's nothing, I can still walk.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rtw_sto_02",
+        "text": "Bandage is holding, save the fuss.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_sto_03",
+        "text": "Joints still turn, I'll patch it later.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "reply.target_wounded.drywit": [
+      {
+        "id": "xf_rtw_dry_01",
+        "text": "Good, was worried nobody noticed my dramatic limp.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_dry_02",
+        "text": "Holding together mostly out of spite.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.target_wounded.prickly": [
+      {
+        "id": "xf_rtw_pri_01",
+        "text": "Quit staring at it, I've walked off worse.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rtw_pri_02",
+        "text": "Yeah, yeah, I'll wrap it, get off my back.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.warmhearted": [
+      {
+        "id": "xf_rtw_war_01",
+        "text": "Thanks... stings a bit more than I thought.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_war_02",
+        "text": "Good catch, grabbing a fresh bandage now.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.guarded": [
+      {
+        "id": "xf_rtw_gua_01",
+        "text": "Got it handled, keep your eyes up.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rtw_gua_02",
+        "text": "Not bad enough to slow me down.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.rattled": [
+      {
+        "id": "xf_rtw_rat_01",
+        "text": "Yeah... hurts worse than it looks, honestly.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_rat_02",
+        "text": "Please tell me we still have med kits left...",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.blunt": [
+      {
+        "id": "xf_rtw_blu_01",
+        "text": "Just a cut, I'll live.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_blu_02",
+        "text": "Wrapping it now.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_blu_03",
+        "text": "Minor dent, still works.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "reply.target_wounded.brash": [
+      {
+        "id": "xf_rtw_bra_01",
+        "text": "Barely a scratch, wait till you see the other guy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rtw_bra_02",
+        "text": "Had worse in a bar fight, I'm fine!",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.earnest": [
+      {
+        "id": "xf_rtw_ern_01",
+        "text": "Appreciate you checking, I'll patch it right away.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rtw_ern_02",
+        "text": "Didn't want to slow everyone down...",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.fatalist": [
+      {
+        "id": "xf_rtw_fat_01",
+        "text": "If it kills me, at least my feet stop aching...",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_fat_02",
+        "text": "One more dent for the pile, I'll patch it.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "reply.target_wounded.smooth": [
+      {
+        "id": "xf_rtw_smo_01",
+        "text": "Relax, looks uglier than it feels.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_smo_02",
+        "text": "Good eye, give me a minute with a med kit.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_wounded.eccentric": [
+      {
+        "id": "xf_rtw_ecc_01",
+        "text": "Barely hurts unless I breathe or move.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rtw_ecc_02",
+        "text": "Adds character, doesn't it?",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.target_wounded.any": [
+      {
+        "id": "xf_rtw_any_01",
+        "text": "I'll live, give me a minute.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rtw_any_02",
+        "text": "Not as bad as it looks.",
+        "stance": "Neutral"
+      }
+    ],
+    "target.weary.any": [
+      {
+        "id": "xf_twe_01",
+        "text": "You look dead on your feet, {listener}, sit a minute.",
+        "stance": "Reassuring",
+        "subject": "TargetWeary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Stoic,Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "xf_twe_02",
+        "text": "Your eyes are half shut, take five before you trip over your own feet.",
+        "stance": "Neutral",
+        "subject": "TargetWeary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "DryWit,Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "xf_twe_03",
+        "text": "Quit swaying on your feet and sit down already.",
+        "stance": "Grumbling",
+        "subject": "TargetWeary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "xf_twe_04",
+        "text": "Don't pass out on your feet, catch five while it's quiet.",
+        "stance": "Wary",
+        "subject": "TargetWeary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Guarded,Rattled"
+        }
+      },
+      {
+        "id": "xf_twe_05",
+        "text": "Dragging your boots already? Sit down before I have to haul you!",
+        "stance": "Bragging",
+        "subject": "TargetWeary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_twe_06",
+        "text": "I don't tire out, sit while I watch the bags.",
+        "stance": "Reassuring",
+        "subject": "TargetWeary",
+        "when": {
+          "robot": true,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "reply.target_weary.any": [
+      {
+        "id": "xf_rtwe_01",
+        "text": "... Five minutes sounds pretty good right now.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Warmhearted,Earnest,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "xf_rtwe_02",
+        "text": "I'm fine, just blinked a little slow.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Brash,Guarded,Eccentric"
+        }
+      },
+      {
+        "id": "xf_rtwe_03",
+        "text": "Get off my back, I'm still walking, aren't I?",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "xf_rtwe_04",
+        "text": "Sleep's a luxury out here anyway...",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist"
+        }
+      },
+      {
+        "id": "xf_rtwe_05",
+        "text": "Yeah, alright, my legs won't argue.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "target.hungry.any": [
+      {
+        "id": "xf_thu_01",
+        "text": "Can hear your stomach from here, eat something.",
+        "stance": "Neutral",
+        "subject": "TargetHungry",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Stoic,Blunt,DryWit,Smooth"
+        }
+      },
+      {
+        "id": "xf_thu_02",
+        "text": "Grab a ration before you keel over, alright?",
+        "stance": "Reassuring",
+        "subject": "TargetHungry",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "xf_thu_03",
+        "text": "Eat something before your belly draws every bonedog in range.",
+        "stance": "Grumbling",
+        "subject": "TargetHungry",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Prickly,Brash,Guarded"
+        }
+      },
+      {
+        "id": "xf_thu_04",
+        "text": "Fleshies fade fast on empty stomachs, eat before we move.",
+        "stance": "Neutral",
+        "subject": "TargetHungry",
+        "when": {
+          "robot": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_thu_05",
+        "text": "Chewstick's awful, sure, still beats starving.",
+        "stance": "Neutral",
+        "subject": "TargetHungry",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Fatalist,Eccentric",
+          "robot": false
+        }
+      }
+    ],
+    "reply.target_hungry.any": [
+      {
+        "id": "xf_rthu_01",
+        "text": "Got any dried meat left in those packs?",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Warmhearted,Earnest,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "xf_rthu_02",
+        "text": "If it's chewsticks again, I might just starve.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Prickly,Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "xf_rthu_03",
+        "text": "I'll eat when we stop.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Blunt,Guarded"
+        }
+      },
+      {
+        "id": "xf_rthu_04",
+        "text": "Throw me a meatwrap and watch me perk right up!",
+        "stance": "Bragging",
+        "when": {
+          "robot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "xf_rthu_05",
+        "text": "Yeah, need to eat soon.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "reply.praise.stoic": [
+      {
+        "id": "xf_rprs_sto_01",
+        "text": "Beats walking alone, I'll give you that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_sto_02",
+        "text": "You hold your own too.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_sto_03",
+        "text": "Save the warm talk for later.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_sto_04",
+        "text": "Just doing my part.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.praise.drywit": [
+      {
+        "id": "xf_rprs_dry_01",
+        "text": "Careful, keep talking like that and I'll charge extra.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_dry_02",
+        "text": "Almost sounds like you enjoy my company.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_dry_03",
+        "text": "Don't let it become a habit.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_dry_04",
+        "text": "Don't tell everyone, it'll ruin my reputation.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.prickly": [
+      {
+        "id": "xf_rprs_pri_01",
+        "text": "Don't start getting soft now.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_pri_02",
+        "text": "Save the flattery, just watch your own side.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_pri_03",
+        "text": "Least somebody around here notices.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_pri_04",
+        "text": "Hmph. Well, you aren't useless yourself.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.praise.warmhearted": [
+      {
+        "id": "xf_rprs_war_01",
+        "text": "Can't think of anyone I'd rather travel with.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_war_02",
+        "text": "Means a lot hearing that out here.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_war_03",
+        "text": "Right back at you.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_war_04",
+        "text": "Means a lot hearing that out here.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.guarded": [
+      {
+        "id": "xf_rprs_gua_01",
+        "text": "You hold your own too. Good enough.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_gua_02",
+        "text": "Just doing my part.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_gua_03",
+        "text": "Glad you see it that way.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_gua_04",
+        "text": "You've held up your end too.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.praise.rattled": [
+      {
+        "id": "xf_rprs_rat_01",
+        "text": "Really? Glad I'm not slowing everyone down...",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_rat_02",
+        "text": "Trying my best not to get us killed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_rat_03",
+        "text": "Thanks... needed to hear that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_rat_04",
+        "text": "Wait, really? Glad I'm not just dead weight...",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.blunt": [
+      {
+        "id": "xf_rprs_blu_01",
+        "text": "Good to know.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_blu_02",
+        "text": "Pull your end and we're even.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_blu_03",
+        "text": "Good.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_blu_04",
+        "text": "Fair enough.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.praise.brash": [
+      {
+        "id": "xf_rprs_bra_01",
+        "text": "Hah, knew you had good taste!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_bra_02",
+        "text": "Stick with me and we'll stay upright!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_bra_03",
+        "text": "Damn right!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rprs_bra_04",
+        "text": "Stick with me and we'll do even better!",
+        "stance": "Bragging"
+      }
+    ],
+    "reply.praise.earnest": [
+      {
+        "id": "xf_rprs_ern_01",
+        "text": "Glad we ended up in the same squad.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ern_02",
+        "text": "Same goes. Glad to be in this squad.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ern_03",
+        "text": "You've got my back and I've got yours.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ern_04",
+        "text": "I'm glad you've got my back out here.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.fatalist": [
+      {
+        "id": "xf_rprs_fat_01",
+        "text": "Nice while it lasts, anyway.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rprs_fat_02",
+        "text": "Could do a lot worse for company out here.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_fat_03",
+        "text": "Nice hearing something decent for once...",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_fat_04",
+        "text": "Long as we keep surviving, I'll take it.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.praise.smooth": [
+      {
+        "id": "xf_rprs_smo_01",
+        "text": "Flattery won't get you out of hauling bags, though I appreciate it.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_smo_02",
+        "text": "Good to know my charm's still working.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_smo_03",
+        "text": "Always a pleasure working with someone sharp.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_smo_04",
+        "text": "Glad we're on the same side.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.eccentric": [
+      {
+        "id": "xf_rprs_ecc_01",
+        "text": "Wait, was that a compliment? Marking it down.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ecc_02",
+        "text": "Good company beats a dry camp, almost.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ecc_03",
+        "text": "Hey, thanks! Didn't think anybody noticed.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_ecc_04",
+        "text": "Good crew makes the weird days worth it.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.praise.any": [
+      {
+        "id": "xf_rprs_any_01",
+        "text": "Same goes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rprs_any_02",
+        "text": "Still standing. That's what counts.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.friction.stoic": [
+      {
+        "id": "xf_rfrc_sto_01",
+        "text": "Not here to be liked. Just watch your side.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_sto_02",
+        "text": "Long as you hold your end, I don't care.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_sto_03",
+        "text": "Save it. We've got work to do.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_sto_04",
+        "text": "Keep your distance and do your part.",
+        "stance": "Grumbling"
+      }
+    ],
+    "reply.friction.drywit": [
+      {
+        "id": "xf_rfrc_dry_01",
+        "text": "Flattered, really.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_dry_02",
+        "text": "Good, wouldn't want us getting too cozy.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_dry_03",
+        "text": "Always a joy talking to you...",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rfrc_dry_04",
+        "text": "Noted. Anything else off your chest?",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.prickly": [
+      {
+        "id": "xf_rfrc_pri_01",
+        "text": "Feeling's mutual.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rfrc_pri_02",
+        "text": "Quit whining. Nobody asked.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rfrc_pri_03",
+        "text": "Mind your own business and leave me out of it.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rfrc_pri_04",
+        "text": "Keep pushing and see what happens.",
+        "stance": "Grumbling"
+      }
+    ],
+    "reply.friction.warmhearted": [
+      {
+        "id": "xf_rfrc_war_01",
+        "text": "Yeah, well... glad we're still on the same side.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rfrc_war_02",
+        "text": "No hard feelings, let's just drop it.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_war_03",
+        "text": "Come on, we don't need to be at each other's throats.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rfrc_war_04",
+        "text": "Alright, alright, I'll give you some space.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.guarded": [
+      {
+        "id": "xf_rfrc_gua_01",
+        "text": "Don't need to like each other to survive.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_gua_02",
+        "text": "Keep your distance and do your part.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rfrc_gua_03",
+        "text": "You keep to your side, I'll keep to mine.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rfrc_gua_04",
+        "text": "Save the snapping for people trying to kill us.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.friction.rattled": [
+      {
+        "id": "xf_rfrc_rat_01",
+        "text": "Hey, I'm not trying to start anything...",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rfrc_rat_02",
+        "text": "Can we just not argue right now?",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rfrc_rat_03",
+        "text": "Hey, ease off, I'm trying my best here...",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rfrc_rat_04",
+        "text": "Not looking for a fight with you too...",
+        "stance": "Wary"
+      }
+    ],
+    "reply.friction.blunt": [
+      {
+        "id": "xf_rfrc_blu_01",
+        "text": "Don't care. Just fight when it counts.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_blu_02",
+        "text": "Fine by me.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_blu_03",
+        "text": "Drop it.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rfrc_blu_04",
+        "text": "Done talking?",
+        "stance": "Grumbling"
+      }
+    ],
+    "reply.friction.brash": [
+      {
+        "id": "xf_rfrc_bra_01",
+        "text": "Talk all you want, you still need me when fights start!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rfrc_bra_02",
+        "text": "Keep talking, long as you swing hard.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_bra_03",
+        "text": "Hah, cry about it! Still doing my part!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rfrc_bra_04",
+        "text": "Quit grumbling before I leave you behind!",
+        "stance": "Grumbling"
+      }
+    ],
+    "reply.friction.earnest": [
+      {
+        "id": "xf_rfrc_ern_01",
+        "text": "Yeah, well... glad you haven't ditched me yet.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rfrc_ern_02",
+        "text": "Fair enough. Still watching your side.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_ern_03",
+        "text": "We're on the same side here, alright?",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rfrc_ern_04",
+        "text": "Fair enough. Let's just focus on the job.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.fatalist": [
+      {
+        "id": "xf_rfrc_fat_01",
+        "text": "Stuck with each other either way.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_fat_02",
+        "text": "Could be worse, I could be bleeding out.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rfrc_fat_03",
+        "text": "Bickering won't change our odds out here...",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_fat_04",
+        "text": "Say what you like. Doesn't bother me.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.smooth": [
+      {
+        "id": "xf_rfrc_smo_01",
+        "text": "Charming as ever.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_smo_02",
+        "text": "No need for smiles, long as we're both getting paid.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_smo_03",
+        "text": "Easy now. No profit in fighting each other.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_smo_04",
+        "text": "Keep it professional and we'll get along fine.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.eccentric": [
+      {
+        "id": "xf_rfrc_ecc_01",
+        "text": "People who get along too well make me nervous anyway.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_ecc_02",
+        "text": "Suit yourself, I'm used to it.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_ecc_03",
+        "text": "Whoa, grumpy today, aren't we?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_ecc_04",
+        "text": "Fine, fine, staying on my own side.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.friction.any": [
+      {
+        "id": "xf_rfrc_any_01",
+        "text": "Long as you do your part, we're fine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rfrc_any_02",
+        "text": "Fair enough.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.supplies.stoic": [
+      {
+        "id": "xf_rsup_sto_01",
+        "text": "Med kits and rations first. Rest can wait.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_sto_02",
+        "text": "Buy only what lasts.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_sto_03",
+        "text": "Check the packs. Take only what pulls its weight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_sto_04",
+        "text": "Split the heavy loads evenly before we go.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_sto_05",
+        "text": "Price is steep here, though running dry costs worse.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.drywit": [
+      {
+        "id": "xf_rsup_dry_01",
+        "text": "Beats starving on principle.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rsup_dry_02",
+        "text": "Grab what we need before they raise prices again.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_dry_03",
+        "text": "Let's check the bags before we find out we packed rocks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_dry_04",
+        "text": "Nothing says luxury like paying double for stale rations...",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rsup_dry_05",
+        "text": "Sure. Whoever holds the purse gets blamed if we go broke.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.prickly": [
+      {
+        "id": "xf_rsup_pri_01",
+        "text": "Every shop out here's a scam anyway.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_pri_02",
+        "text": "Don't waste our cats on junk.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_pri_03",
+        "text": "Sort your own bag first, then talk.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rsup_pri_04",
+        "text": "Just don't leave us short on the next stretch.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "xf_rsup_pri_05",
+        "text": "Haggle hard or walk out. Sick of greedy traders.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.warmhearted": [
+      {
+        "id": "xf_rsup_war_01",
+        "text": "Make sure everyone's got bandages before we leave.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_war_02",
+        "text": "Let's pool our cats and buy what we actually need.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_war_03",
+        "text": "Let's see who's carrying the heaviest pack and even it out.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rsup_war_04",
+        "text": "Good thinking. Running short out here's miserable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rsup_war_05",
+        "text": "I'll check if we've got enough kits to go around.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.supplies.guarded": [
+      {
+        "id": "xf_rsup_gua_01",
+        "text": "Count the cats twice before paying.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_gua_02",
+        "text": "Get in, grab essentials, get out.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_gua_03",
+        "text": "Keep the good gear strapped tight, not loose on top.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rsup_gua_04",
+        "text": "Check the straps and count what's left.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rsup_gua_05",
+        "text": "Don't flash a full purse in front of the whole street.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.rattled": [
+      {
+        "id": "xf_rsup_rat_01",
+        "text": "Let's stock up quick before we run short on the road...",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_rat_02",
+        "text": "Make sure we've got spare bandages, alright?",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rsup_rat_03",
+        "text": "Should we pack extra, just in case we get stuck out there...?",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rsup_rat_04",
+        "text": "Hope we've got enough left to make the next stop...",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rsup_rat_05",
+        "text": "Yeah, better check the bags twice before we move.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.supplies.blunt": [
+      {
+        "id": "xf_rsup_blu_01",
+        "text": "Grab what's useful, leave the junk.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_blu_02",
+        "text": "Mostly junk anyway. Grab essentials.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_blu_03",
+        "text": "Pack light. Move faster.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_blu_04",
+        "text": "Dump the junk, keep the kits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_blu_05",
+        "text": "Pay up and let's go.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.brash": [
+      {
+        "id": "xf_rsup_bra_01",
+        "text": "Buy the good stuff, we'll earn more cats soon!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_bra_02",
+        "text": "Grab supplies quick and let's move!",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_bra_03",
+        "text": "Load me up! I can haul twice this!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rsup_bra_04",
+        "text": "We'll loot the rest off whoever tries stopping us!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "xf_rsup_bra_05",
+        "text": "Don't be stingy, spend a few cats!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.earnest": [
+      {
+        "id": "xf_rsup_ern_01",
+        "text": "I'll help haul the packs once we're stocked.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_ern_02",
+        "text": "Let's make sure we've got enough rations for everyone.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rsup_ern_03",
+        "text": "Let's check everyone's packs so nobody gets caught short.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rsup_ern_04",
+        "text": "I can carry extra if anyone's overloaded.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rsup_ern_05",
+        "text": "Worth checking the stalls while we've got the chance.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.fatalist": [
+      {
+        "id": "xf_rsup_fat_01",
+        "text": "Spend it before someone takes it off our bodies.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_fat_02",
+        "text": "Cats never last long out here anyway.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_fat_03",
+        "text": "Half the stuff we haul just slows us down anyway...",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_fat_04",
+        "text": "Pack what keeps us upright, leave the rest.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_fat_05",
+        "text": "Never enough cats, never enough kits. Same as ever.",
+        "stance": "Grumbling"
+      }
+    ],
+    "reply.supplies.smooth": [
+      {
+        "id": "xf_rsup_smo_01",
+        "text": "Let me talk to the merchant, save us a few cats.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_smo_02",
+        "text": "Buy smart and leave the rust on the shelf.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_smo_03",
+        "text": "Smart call. Running short costs twice as much later.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_smo_04",
+        "text": "Let's balance the packs clean before we head out.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_smo_05",
+        "text": "I know how to spot a fair price when I see one.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "reply.supplies.eccentric": [
+      {
+        "id": "xf_rsup_ecc_01",
+        "text": "Half of it's junk, sure, though useful junk.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rsup_ecc_02",
+        "text": "Never pass up spare parts or med kits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_ecc_03",
+        "text": "Pretty sure half my bag is rusty hinges, let me check...",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_ecc_04",
+        "text": "Always pack one weird extra thing. Saves you later.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_ecc_05",
+        "text": "Yeah, let's check what we've got before we wander off.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.supplies.any": [
+      {
+        "id": "xf_rsup_any_01",
+        "text": "Check the packs and see what we're short on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rsup_any_02",
+        "text": "We'll sort the packs out at the next stop.",
+        "stance": "Neutral"
+      }
+    ],
+    "reply.danger.stoic": [
+      {
+        "id": "xf_rdng_sto_01",
+        "text": "I'm ready if anything starts.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rdng_sto_02",
+        "text": "Eyes open. Ready if anything moves.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_sto_03",
+        "text": "Keep your eyes open and stay steady.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_sto_04",
+        "text": "Stay close. No straying.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.drywit": [
+      {
+        "id": "xf_rdng_dry_01",
+        "text": "Comforting as always.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rdng_dry_02",
+        "text": "Well, my running boots are laced.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "xf_rdng_dry_03",
+        "text": "Wonderful. Just what I wanted today.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_dry_04",
+        "text": "Keeping my head down and my eyes up.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.prickly": [
+      {
+        "id": "xf_rdng_pri_01",
+        "text": "Let 'em try. Saves looking for trouble.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": false
+        }
+      },
+      {
+        "id": "xf_rdng_pri_02",
+        "text": "I'm already watching my side.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_pri_03",
+        "text": "I see it. Just keep moving.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_pri_04",
+        "text": "Stay out of trouble and stay close.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.warmhearted": [
+      {
+        "id": "xf_rdng_war_01",
+        "text": "Stick close together, we'll be fine.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rdng_war_02",
+        "text": "Got your back if anything starts.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rdng_war_03",
+        "text": "Got your back. Stay right near me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rdng_war_04",
+        "text": "Let's stay calm and keep everyone together.",
+        "stance": "Reassuring"
+      }
+    ],
+    "reply.danger.guarded": [
+      {
+        "id": "xf_rdng_gua_01",
+        "text": "Already watching the blind side.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_gua_02",
+        "text": "Keep your voice low and stay sharp.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_gua_03",
+        "text": "Noted. Keep your voice down.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_gua_04",
+        "text": "Staying clear of trouble till we know who's around.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.rattled": [
+      {
+        "id": "xf_rdng_rat_01",
+        "text": "Hate walking after dark... anything could step right out of it.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inTown": false,
+          "indoors": false
+        }
+      },
+      {
+        "id": "xf_rdng_rat_02",
+        "text": "Just don't split up if anything hits us, alright?",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_rat_03",
+        "text": "Right behind you... don't lose me.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_rat_04",
+        "text": "Let's just get through here quick, alright?",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.blunt": [
+      {
+        "id": "xf_rdng_blu_01",
+        "text": "Ready if they try.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_blu_02",
+        "text": "Stay close.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_blu_03",
+        "text": "Stay sharp.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_blu_04",
+        "text": "Got my side.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.brash": [
+      {
+        "id": "xf_rdng_bra_01",
+        "text": "Let 'em come, I'm itching for a swing!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": false
+        }
+      },
+      {
+        "id": "xf_rdng_bra_02",
+        "text": "Anything jumping us picked the wrong crew!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": false
+        }
+      },
+      {
+        "id": "xf_rdng_bra_03",
+        "text": "Fine, fine, playing it cool... for now.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "xf_rdng_bra_04",
+        "text": "Don't sweat it, I've got us covered!",
+        "stance": "Bragging"
+      }
+    ],
+    "reply.danger.earnest": [
+      {
+        "id": "xf_rdng_ern_01",
+        "text": "I'm right beside you if trouble hits.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "xf_rdng_ern_02",
+        "text": "Stay sharp, nobody wanders off.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_ern_03",
+        "text": "Keeping an eye out right beside you.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_ern_04",
+        "text": "Good call. Staying close.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.fatalist": [
+      {
+        "id": "xf_rdng_fat_01",
+        "text": "Something's always waiting around the corner anyway.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rdng_fat_02",
+        "text": "If trouble's looking for us, it'll find us.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_fat_03",
+        "text": "Figures. Always something waiting.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_fat_04",
+        "text": "Keep your head low and hope they pass.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.smooth": [
+      {
+        "id": "xf_rdng_smo_01",
+        "text": "Let's try getting clear before anyone pulls a weapon, huh?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rdng_smo_02",
+        "text": "I'm keeping an eye on the exits.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": true
+        }
+      },
+      {
+        "id": "xf_rdng_smo_03",
+        "text": "Act casual. Saves a messy fight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "xf_rdng_smo_04",
+        "text": "Stay sharp and don't draw eyes.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.eccentric": [
+      {
+        "id": "xf_rdng_ecc_01",
+        "text": "Quiet stretches are always when the spiders show up.",
+        "stance": "Wary",
+        "when": {
+          "inTown": false,
+          "indoors": false
+        }
+      },
+      {
+        "id": "xf_rdng_ecc_02",
+        "text": "Relax, I'm paying attention.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_ecc_03",
+        "text": "Yeah, got a weird feeling about this place too...",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_ecc_04",
+        "text": "Eyes peeled. Nothing sneaking past me.",
+        "stance": "Wary"
+      }
+    ],
+    "reply.danger.any": [
+      {
+        "id": "xf_rdng_any_01",
+        "text": "Stay sharp.",
+        "stance": "Wary"
+      },
+      {
+        "id": "xf_rdng_any_02",
+        "text": "Watching my side.",
+        "stance": "Wary"
+      }
+    ],
+    "interject.target_wounded": [
+      {
+        "id": "xf_ij_tw_01",
+        "text": "Listen to {origin}. Let somebody patch that.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "opinionTarget": "NotLow",
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Stoic,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_tw_02",
+        "text": "{origin}'s right, take a load off before you drop.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "High",
+          "opinionTarget": "NotLow",
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_ij_tw_03",
+        "text": "You aren't winning that argument, {target}, just wrap it.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "listenerRobot": false,
+          "voice": "DryWit,Smooth,Eccentric",
+          "prevStance": "Neutral,Grumbling,Bragging,Wary"
+        }
+      },
+      {
+        "id": "xf_ij_tw_04",
+        "text": "Listen to {origin:him|her} before {origin:he|she} ties you down and wraps it {origin:himself|herself}.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "kinOrigin": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_ij_tw_05",
+        "text": "Let {target:him|her} bleed on {target:his|her} own boots if {target:he|she}'s that stubborn.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "Low",
+          "listenerRobot": false,
+          "voice": "Prickly,Blunt,DryWit,Brash",
+          "prevStance": "Neutral,Grumbling,Bragging,Wary"
+        }
+      },
+      {
+        "id": "xf_ij_tw_06",
+        "text": "Waste of time, {origin}, {target} never listens anyway.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "opinionTarget": "Low",
+          "prevStance": "Neutral,Grumbling,Bragging,Wary"
+        }
+      },
+      {
+        "id": "xf_ij_tw_07",
+        "text": "Patch it or don't, just don't slow us down.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "NotHigh",
+          "voice": "Blunt,Prickly,Guarded,Stoic"
+        }
+      },
+      {
+        "id": "xf_ij_tw_08",
+        "text": "Sit down, {target}, I've got a spare bandage right here.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "High",
+          "listenerRobot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_tw_09",
+        "text": "Don't make me haul you, {target}. Wrap it now.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "kinTarget": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "xf_ij_tw_10",
+        "text": "Wrap it quick before you pass out.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "listenerRobot": false,
+          "voice": "Guarded,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "xf_ij_tw_11",
+        "text": "Stubborn as a garru, patch it up already!",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "voice": "Brash",
+          "prevStance": "Neutral,Grumbling,Bragging,Wary"
+        }
+      },
+      {
+        "id": "xf_ij_tw_12",
+        "text": "Nobody wants to carry dead weight later.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "NotHigh",
+          "kinTarget": false,
+          "voice": "Fatalist,Blunt,Prickly"
+        }
+      }
+    ],
+    "interject.pair.partners": [
+      {
+        "id": "xf_ij_prt_01",
+        "text": "Should I leave you two alone, or are we still moving?",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "DryWit,Smooth,Eccentric",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_prt_02",
+        "text": "Take the sweet talk somewhere else, will you?",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Prickly,Blunt",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_prt_03",
+        "text": "Good seeing you two look out for each other.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "opinionOrigin": "NotLow",
+          "opinionTarget": "NotLow",
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_ij_prt_04",
+        "text": "Tell me when you two are done making eyes so we can go!",
+        "stance": "Bragging",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Brash",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_prt_05",
+        "text": "Cute.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Blunt,Stoic",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_prt_06",
+        "text": "Keep one eye open while you two are busy fussing.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Guarded,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_prt_07",
+        "text": "Two people actually happy in this wasteland... feels suspicious.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Fatalist,DryWit",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_prt_08",
+        "text": "Ugh, keep it down, you two.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "opinionOrigin": "Low"
+        }
+      },
+      {
+        "id": "xf_ij_prt_09",
+        "text": "Go on, you two, I'll watch the gear.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "kinOrigin": true
+        }
+      },
+      {
+        "id": "xf_ij_prt_10",
+        "text": "You treat {target} right, {origin}, or you're answering to me.",
+        "stance": "Accusing",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "kinTarget": true
+        }
+      }
+    ],
+    "interject.pair.spouses": [
+      {
+        "id": "xf_ij_sps_01",
+        "text": "Still acting like newlyweds out here, huh?",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "DryWit,Smooth,Brash,Eccentric",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_sps_02",
+        "text": "Least somebody in this squad's got a reason to smile.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Warmhearted,Earnest,Rattled",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_sps_03",
+        "text": "Alright, you two, save it for later.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Prickly,Blunt,Stoic,Guarded,Fatalist"
+        }
+      }
+    ],
+    "interject.pair.courting": [
+      {
+        "id": "xf_ij_crt_01",
+        "text": "Oh, just admit you like each other already.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "DryWit,Smooth,Brash,Prickly",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_crt_02",
+        "text": "Watching you two dance around it is painful...",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "DryWit,Fatalist,Eccentric,Blunt",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_crt_03",
+        "text": "Nice seeing two people get along out here for once.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Affection",
+          "voice": "Warmhearted,Earnest,Rattled",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "interject.affection": [
+      {
+        "id": "xf_ij_aff_01",
+        "text": "Don't mind me, just checking my pack over here...",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "DryWit,Smooth,Eccentric,Rattled",
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "xf_ij_aff_02",
+        "text": "Good to see you two holding up.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "opinionTarget": "NotLow",
+          "voice": "Warmhearted,Earnest,Stoic"
+        }
+      },
+      {
+        "id": "xf_ij_aff_03",
+        "text": "Move when you're done.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Blunt,Prickly,Guarded,Fatalist,Brash"
+        }
+      }
+    ],
+    "interject.pair.kin": [
+      {
+        "id": "xf_ij_kin_01",
+        "text": "You two finish each other's fights and sentences now?",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Kinship",
+          "voice": "DryWit,Smooth,Brash,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_kin_02",
+        "text": "Good having someone you can actually count on out here.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Kinship",
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Stoic,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_kin_03",
+        "text": "Must be nice having someone always take your side.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Kinship",
+          "voice": "Prickly,Fatalist,Guarded,Blunt"
+        }
+      }
+    ],
+    "interject.kinship": [
+      {
+        "id": "xf_ij_kin_04",
+        "text": "Solid pair, those two.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "opinionTarget": "NotLow",
+          "voice": "Stoic,Blunt,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_ij_kin_05",
+        "text": "Always the two of you against the world, huh?",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "DryWit,Smooth,Brash,Eccentric,Fatalist,Rattled,Guarded,Prickly"
+        }
+      }
+    ],
+    "interject.friction": [
+      {
+        "id": "xf_ij_frc_01",
+        "text": "Back off, {target}, {origin} wasn't talking out of turn.",
+        "stance": "Accusing",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "High",
+          "opinionTarget": "Low",
+          "prevStance": "Grumbling,Accusing,Bragging"
+        }
+      },
+      {
+        "id": "xf_ij_frc_02",
+        "text": "{origin}'s got a point, whether you like it or not.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "High",
+          "opinionTarget": "NotHigh"
+        }
+      },
+      {
+        "id": "xf_ij_frc_03",
+        "text": "Watch your tone with {origin}, {target}.",
+        "stance": "Accusing",
+        "when": {
+          "thirdParty": true,
+          "kinOrigin": true,
+          "prevStance": "Grumbling,Accusing,Bragging"
+        }
+      },
+      {
+        "id": "xf_ij_frc_04",
+        "text": "Leave {target} alone, {origin}, pick a fight outside the squad.",
+        "stance": "Accusing",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "High",
+          "opinionOrigin": "Low"
+        }
+      },
+      {
+        "id": "xf_ij_frc_05",
+        "text": "Save the bickering for when we're broke again.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "High"
+        }
+      },
+      {
+        "id": "xf_ij_frc_06",
+        "text": "Drop it, {origin}, leave {target} out of your bad mood.",
+        "stance": "Accusing",
+        "when": {
+          "thirdParty": true,
+          "kinTarget": true
+        }
+      },
+      {
+        "id": "xf_ij_frc_07",
+        "text": "Knock it off, both of you.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Stoic,Blunt,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "xf_ij_frc_08",
+        "text": "Save the glaring for bandits, not each other.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_frc_09",
+        "text": "Not this again... take it outside if you're gonna swing.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "indoors": true,
+          "voice": "DryWit,Prickly,Fatalist"
+        }
+      },
+      {
+        "id": "xf_ij_frc_10",
+        "text": "Keep it down before you draw the guards.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "voice": "Guarded,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_frc_11",
+        "text": "Five cats says nobody actually throws a punch!",
+        "stance": "Bragging",
+        "when": {
+          "thirdParty": true,
+          "voice": "Brash,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_frc_12",
+        "text": "Quit barking, both of you.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "voice": "Blunt,Prickly,Stoic"
+        }
+      }
+    ],
+    "interject.pair.rivals": [
+      {
+        "id": "xf_ij_riv_01",
+        "text": "Here they go again...",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Friction,Praise,Aftermath",
+          "voice": "DryWit,Fatalist,Smooth,Eccentric",
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "xf_ij_riv_02",
+        "text": "Try not to kill each other before the next town, alright?",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Friction,Aftermath",
+          "voice": "Prickly,Blunt,Stoic,Guarded",
+          "topic": "TavernChatter,RoadArrival,AfterBattle",
+          "inTown": false
+        }
+      }
+    ],
+    "interject.pair.hostile": [
+      {
+        "id": "xf_ij_hst_01",
+        "text": "Stay on opposite sides if you two can't be civil.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Friction",
+          "voice": "Stoic,Blunt,Guarded,Prickly"
+        }
+      },
+      {
+        "id": "xf_ij_hst_02",
+        "text": "Hate when the air gets this thick...",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "prevSubject": "Friction",
+          "voice": "Rattled,Warmhearted,Earnest,Fatalist"
+        }
+      }
+    ],
+    "interject.danger": [
+      {
+        "id": "xf_ij_dng_01",
+        "text": "Good. I'm watching behind us too.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "High",
+          "voice": "Stoic,Guarded,Blunt,Earnest"
+        }
+      },
+      {
+        "id": "xf_ij_dng_02",
+        "text": "Quit jumping at shadows, both of you.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "Low",
+          "voice": "Prickly,Brash,DryWit"
+        }
+      },
+      {
+        "id": "xf_ij_dng_03",
+        "text": "Yeah... don't like the look of this place either.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "voice": "Rattled,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "xf_ij_dng_04",
+        "text": "Let 'em try something!",
+        "stance": "Bragging",
+        "when": {
+          "thirdParty": true,
+          "voice": "Brash",
+          "inTown": false
+        }
+      },
+      {
+        "id": "xf_ij_dng_05",
+        "text": "Keep your eyes peeled and we'll be fine.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Stoic,Blunt,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_dng_06",
+        "text": "Stick close and nobody's picking us off.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "voice": "Warmhearted,Earnest",
+          "inTown": false,
+          "indoors": false
+        }
+      },
+      {
+        "id": "xf_ij_dng_07",
+        "text": "If trouble starts, I'm blaming whoever jinxed it.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "DryWit,Eccentric,Prickly"
+        }
+      }
+    ],
+    "interject.supplies": [
+      {
+        "id": "xf_ij_sup_01",
+        "text": "Grab extra med kits if we've got the cats.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "voice": "Stoic,Warmhearted,Earnest,Guarded"
+        }
+      },
+      {
+        "id": "xf_ij_sup_02",
+        "text": "Don't forget repair kits while we're here.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "robot": true
+        }
+      },
+      {
+        "id": "xf_ij_sup_03",
+        "text": "Long as we buy real food instead of chewsticks, I'm happy.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "robot": false,
+          "voice": "Prickly,Brash,DryWit,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_sup_04",
+        "text": "Half my bandages are rags at this point.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "robot": false,
+          "voice": "Fatalist,Smooth,DryWit,Blunt"
+        }
+      },
+      {
+        "id": "xf_ij_sup_05",
+        "text": "Check who's lowest on med kits before we move.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Stoic,Guarded,Blunt,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_sup_06",
+        "text": "If we're short on meds, I'll hit a shop before we leave.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "robot": false,
+          "voice": "Stoic,Warmhearted,Earnest,Prickly"
+        }
+      }
+    ],
+    "interject.shelter_rest": [
+      {
+        "id": "xf_ij_rst_01",
+        "text": "Five more minutes, then we move.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "xf_ij_rst_02",
+        "text": "No argument here, nice not walking for a second.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_rst_03",
+        "text": "Don't get too comfortable, still got miles to burn.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "voice": "Brash,Prickly"
+        }
+      },
+      {
+        "id": "xf_ij_rst_04",
+        "text": "Wake me when everybody decides if we're staying or going.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "robot": false,
+          "voice": "DryWit,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_rst_05",
+        "text": "Take the break if you need it, I don't tire out.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "robot": true,
+          "listenerRobot": false
+        }
+      }
+    ],
+    "interject.road_and_town": [
+      {
+        "id": "xf_ij_rd_01",
+        "text": "Give us ten minutes before we head back out.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "voice": "DryWit,Fatalist,Prickly,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_rd_02",
+        "text": "Don't jinx it, {origin}.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Warmhearted,Earnest,Brash,Eccentric",
+          "originStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "xf_ij_rd_03",
+        "text": "My feet are cooked. Let's sit a minute.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "inTown": true,
+          "robot": false,
+          "voice": "Blunt,Prickly,DryWit,Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_rd_04",
+        "text": "Just keep moving and keep your eyes open.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "inTown": false,
+          "indoors": false,
+          "voice": "Guarded,Stoic,Blunt"
+        }
+      },
+      {
+        "id": "xf_ij_rd_05",
+        "text": "Hate standing around in the open like this...",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "indoors": false,
+          "voice": "Rattled"
+        }
+      },
+      {
+        "id": "xf_ij_rd_06",
+        "text": "Can we not linger here too long?",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "voice": "Rattled,Guarded"
+        }
+      }
+    ],
+    "interject.self_condition": [
+      {
+        "id": "xf_ij_sc_01",
+        "text": "Take five if you need it, {origin}.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "NotLow",
+          "voice": "Warmhearted,Earnest,Stoic,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_sc_02",
+        "text": "Quit whining, {origin}, everybody's sore.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "opinionOrigin": "Low",
+          "robot": false,
+          "voice": "Prickly,Blunt,Brash"
+        }
+      },
+      {
+        "id": "xf_ij_sc_03",
+        "text": "Falling apart already, {origin}?",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "DryWit,Fatalist,Eccentric,Prickly"
+        }
+      },
+      {
+        "id": "xf_ij_sc_04",
+        "text": "Sort yourself out before we hit trouble.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "voice": "Guarded,Rattled,Stoic,Blunt"
+        }
+      }
+    ],
+    "interject.praise": [
+      {
+        "id": "xf_ij_prs_01",
+        "text": "Alright, save the patting on the back for later.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "DryWit,Smooth,Brash,Prickly"
+        }
+      },
+      {
+        "id": "xf_ij_prs_02",
+        "text": "Stay sharp, all of you.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "NotLow",
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "xf_ij_prs_03",
+        "text": "Pat each other on the back later.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "opinionTarget": "Low",
+          "voice": "Prickly,Fatalist,Blunt"
+        }
+      },
+      {
+        "id": "xf_ij_prs_04",
+        "text": "Long as nobody loses the rations again, I'm not complaining.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Warmhearted,Earnest,Rattled,Eccentric",
+          "robot": false
+        }
+      }
+    ],
+    "interject.target_weary": [
+      {
+        "id": "xf_ij_twe_01",
+        "text": "Give {target:him|her} five minutes before {target:he|she} drops.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "voice": "Stoic,Guarded,Warmhearted,Earnest,Blunt"
+        }
+      },
+      {
+        "id": "xf_ij_twe_02",
+        "text": "Wouldn't say no to sitting down either...",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "robot": false,
+          "voice": "DryWit,Rattled,Fatalist,Smooth,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_twe_03",
+        "text": "Walk it off, we aren't stopping every hour.",
+        "stance": "Grumbling",
+        "when": {
+          "thirdParty": true,
+          "voice": "Prickly,Brash"
+        }
+      }
+    ],
+    "interject.target_hungry": [
+      {
+        "id": "xf_ij_thu_01",
+        "text": "Got a spare chewstick if nobody's picky.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "voice": "Warmhearted,Earnest,Stoic,Smooth"
+        }
+      },
+      {
+        "id": "xf_ij_thu_02",
+        "text": "We should buy real rations at the next stop anyway.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "robot": false,
+          "voice": "DryWit,Brash,Rattled,Eccentric",
+          "inTown": false
+        }
+      },
+      {
+        "id": "xf_ij_thu_03",
+        "text": "Grab food while we're stopped, not mid-march.",
+        "stance": "Neutral",
+        "when": {
+          "thirdParty": true,
+          "listenerRobot": false,
+          "voice": "Blunt,Prickly,Guarded,Fatalist"
+        }
+      }
+    ],
+    "interject.aftermath": [
+      {
+        "id": "xf_ij_aft_01",
+        "text": "Patch up and loot what's worth carrying before more trouble shows up.",
+        "stance": "Wary",
+        "when": {
+          "thirdParty": true,
+          "topic": "AfterBattle",
+          "voice": "Stoic,Guarded,Blunt,Prickly"
+        }
+      },
+      {
+        "id": "xf_ij_aft_02",
+        "text": "Everyone still got all their limbs?",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "topic": "AfterBattle",
+          "voice": "DryWit,Smooth,Brash,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ij_aft_03",
+        "text": "Just glad we walked out of that one together.",
+        "stance": "Reassuring",
+        "when": {
+          "thirdParty": true,
+          "topic": "AfterBattle",
+          "voice": "Warmhearted,Earnest,Rattled,Fatalist"
+        }
+      },
+      {
+        "id": "xf_ij_aft_04",
+        "text": "... Standing around doesn't bring {dead} back.",
+        "stance": "Somber",
+        "when": {
+          "thirdParty": true,
+          "topic": "Grief",
+          "voice": "Stoic,Blunt,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "xf_ij_aft_05",
+        "text": "Nothing more we can do for {dead} now.",
+        "stance": "Somber",
+        "when": {
+          "thirdParty": true,
+          "topic": "Grief",
+          "voice": "Warmhearted,Earnest,Rattled,DryWit,Smooth,Brash,Prickly,Eccentric"
+        }
+      }
+    ],
+    "kin.spouse.reply": [
+      {
+        "id": "xf_ksps_r_01",
+        "text": "You're stuck with me now, like it or not.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow",
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "xf_ksps_r_02",
+        "text": "Right here beside you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow",
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "xf_ksps_r_03",
+        "text": "Glad we're still in this together.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow",
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "xf_ksps_r_04",
+        "text": "Hmph... wouldn't want anyone else.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow",
+          "voice": "Prickly,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "xf_ksps_r_05",
+        "text": "Yeah. Got your back.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "xf_ksps_r_06",
+        "text": "We'll talk it out later. Just stay upright.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      }
+    ]
+  }
+}

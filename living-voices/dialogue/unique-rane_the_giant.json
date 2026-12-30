@@ -31,24 +31,27 @@
     "character.rane_the_giant.tavern.open": [
       {
         "id": "uniq_rane_the_giant_tav_o_01",
-        "text": "Esata named me Giant once, old titles don't feed a warrior.",
+        "text": "Old Guardian titles don't buy food.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_02",
-        "text": "My bones went rusty sitting in Squin bars...",
+        "text": "My bones went rusty sitting idle in bars...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_03",
         "text": "Lose one duel in Admag and past glory means nothing.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_04",
@@ -58,71 +61,79 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_05",
-        "text": "Heavy armor slows sloppy feet.",
+        "text": "Cheap armor splits on the first real hit.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_06",
-        "text": "See anything moving down that pass?",
+        "text": "See anything moving out there?",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_07",
-        "text": "Lost my Hundred Guardian seat, didn't lose my swing...",
-        "stance": "Somber",
+        "text": "Lost my Hundred Guardian seat, though I didn't lose my swing...",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_08",
         "text": "Stock up on meds and dried meat before we head back out.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_09",
-        "text": "Bar brawlers swing wide like drunks.",
+        "text": "Sitting indoors too long makes me restless.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_10",
-        "text": "Too much politics back in Admag, out here it's simple.",
+        "text": "Admag had too much politics, so I'll take the open road.",
         "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_11",
-        "text": "Real fights and full meals beat rotting on a stool, {listener}.",
+        "text": "Real fights and full meals beat rotting indoors, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_12",
@@ -133,30 +144,33 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_13",
-        "text": "The guards in {town} wouldn't last five minutes against Hundred Guardians.",
+        "text": "Half the guards in {town} look soft to me.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_14",
         "text": "My stomach's growling again... when do we eat?",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.rane_the_giant.tavern.reply": [
       {
         "id": "uniq_rane_the_giant_tav_r_01",
-        "text": "Sensible call.",
+        "text": "Fair enough.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Reassuring,Neutral"
@@ -166,25 +180,27 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_02",
-        "text": "Agreed, bar chatter buys nothing.",
+        "text": "Agreed. Empty talk buys nothing.",
         "stance": "Neutral",
         "when": {
-          "indoors": true,
           "prevStance": "Neutral,Grumbling"
         },
-        "specificity": 2,
+        "specificity": 1,
         "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_03",
         "text": "Point me at the biggest one when trouble starts.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Danger"
+        }
       },
       {
         "id": "uniq_rane_the_giant_tav_r_04",
-        "text": "Grumbling doesn't lighten heavy armor.",
+        "text": "Hmph. Grumbling won't fix it.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Grumbling"
@@ -205,8 +221,8 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_06",
-        "text": "Cool your temper, save it for someone armed.",
-        "stance": "Wary",
+        "text": "Cool your temper and save it for someone armed.",
+        "stance": "Neutral",
         "when": {
           "prevStance": "Accusing"
         },
@@ -215,7 +231,7 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_07",
-        "text": "Big talk, let's see your footwork match it.",
+        "text": "Big talk. Let's see your footwork match it.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Bragging"
@@ -225,7 +241,7 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_08",
-        "text": "I'll stay up and keep my eyes open.",
+        "text": "I'll keep my eyes open.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -235,7 +251,7 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_09",
-        "text": "You pay fair and pick real fights.",
+        "text": "You hold your own in real fights.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -245,7 +261,7 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_10",
-        "text": "Hard days pass, we're still upright.",
+        "text": "Hard days pass, and we're still upright.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -255,75 +271,95 @@
       },
       {
         "id": "uniq_rane_the_giant_tav_r_11",
-        "text": "Hmph, let weaklings boast...",
+        "text": "Hmph... let weaklings boast.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging"
+        }
       },
       {
         "id": "uniq_rane_the_giant_tav_r_12",
         "text": "Agreed.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Grumbling,Wary"
+        }
       }
     ],
     "character.rane_the_giant.road.open": [
       {
         "id": "uniq_rane_the_giant_rd_o_01",
-        "text": "{town} ahead, hope the food stalls are open.",
+        "text": "{town} ahead... hope the food stalls are open.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_02",
         "text": "Made {town} without breaking a sweat.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_03",
-        "text": "Narrow road into {town}, {listener}, stay alert...",
+        "text": "Stay sharp heading into {town}, {listener}...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_04",
         "text": "Meat and meds in {town}, then back out.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_05",
         "text": "Decent march. Nobody fell behind.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_06",
-        "text": "Check the boulders before dropping heavy packs.",
-        "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Check around us before dropping the packs.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_rane_the_giant_rd_o_07",
-        "text": "Walking beats sitting rusty in a tavern.",
+        "text": "Walking beats growing rusty in a bar.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_08",
-        "text": "Rest your legs, I'll stand lookout.",
+        "text": "Rest your legs while I keep lookout.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_09",
@@ -333,41 +369,48 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_10",
         "text": "Straps buckled tight before we move on?",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_11",
-        "text": "Worked up a real appetite on that trail. Got any meat?",
+        "text": "That march left me hungry. Got any meat?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_12",
-        "text": "Clear view from this rock.",
+        "text": "Road looks clear enough.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.rane_the_giant.road.reply": [
       {
         "id": "uniq_rane_the_giant_rd_r_01",
-        "text": "Walking point.",
+        "text": "I'll take the front.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Wary,Reassuring"
+        }
       },
       {
         "id": "uniq_rane_the_giant_rd_r_02",
-        "text": "Nothing moving down that pass yet...",
+        "text": "Nothing stirring out there yet...",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -380,7 +423,7 @@
         "text": "Hard dirt beats going soft indoors.",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling"
         },
         "specificity": 1,
         "domain": "Autonomy"
@@ -397,10 +440,13 @@
       },
       {
         "id": "uniq_rane_the_giant_rd_r_05",
-        "text": "Keep the wounded near the middle while we rest.",
+        "text": "Let's catch our breath and move on.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Somber"
+        }
       },
       {
         "id": "uniq_rane_the_giant_rd_r_06",
@@ -416,84 +462,96 @@
         "text": "{enemy} couldn't take a real hit.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_02",
         "text": "Good fight. Almost felt like my Guardian days.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_03",
         "text": "Finally, something that didn't run away!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_04",
-        "text": "{enemy} swung wild and paid for it.",
+        "text": "{enemy} fought sloppy and paid for it.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_05",
         "text": "Everyone still upright?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_06",
-        "text": "Paid my fee for {enemy}? Worth every cat.",
+        "text": "Earned my fee against {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_07",
         "text": "Held your ground against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_08",
         "text": "Not even a warm-up...",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_09",
-        "text": "Keep eyes open in case {enemy} had friends nearby...",
+        "text": "Keep your eyes open in case {enemy} had more nearby...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_10",
         "text": "Clean work. Now I'm starving.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_11",
-        "text": "Check your weapon edge for chips.",
+        "text": "Check your gear before we move.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_12",
         "text": "{enemy} tested us and broke.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       }
     ],
     "character.rane_the_giant.afterbattle.reply": [
@@ -520,7 +578,7 @@
       },
       {
         "id": "uniq_rane_the_giant_ab_r_03",
-        "text": "Keeping lookout while you strip {enemy}.",
+        "text": "I'll keep lookout while you loot {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -532,8 +590,12 @@
         "id": "uniq_rane_the_giant_ab_r_04",
         "text": "Earned my respect out there.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Bragging",
+          "respect": "NotLow"
+        }
       },
       {
         "id": "uniq_rane_the_giant_ab_r_05",
@@ -547,7 +609,7 @@
       },
       {
         "id": "uniq_rane_the_giant_ab_r_06",
-        "text": "Easy, tempers after a win get people killed.",
+        "text": "Easy... save that temper for the next fight.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing,Grumbling"
@@ -557,8 +619,8 @@
       },
       {
         "id": "uniq_rane_the_giant_ab_r_07",
-        "text": "One more real fight under my belt...",
-        "stance": "Reassuring",
+        "text": "That's another real fight done...",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -580,7 +642,7 @@
       },
       {
         "id": "uniq_rane_the_giant_pat_o_02",
-        "text": "Plain bandage is fine, save the rest.",
+        "text": "Just wrap it quick and save the meds.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -594,21 +656,21 @@
       },
       {
         "id": "uniq_rane_the_giant_pat_o_04",
-        "text": "Firm grip on that wrap, {listener}.",
-        "stance": "Reassuring",
+        "text": "Pull that bandage tighter, {listener}.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_05",
-        "text": "Don't tie it loose for comfort, stop the bleeding.",
+        "text": "Skip the comfort and just stop the bleeding.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_06",
-        "text": "Hmph, barely stings.",
+        "text": "Hmph... barely stings.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -645,7 +707,7 @@
     "character.rane_the_giant.patching.reply": [
       {
         "id": "uniq_rane_the_giant_pat_r_01",
-        "text": "Hold still, I've wrapped plenty of cuts.",
+        "text": "Hold still. I've wrapped plenty of cuts.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -665,7 +727,7 @@
       },
       {
         "id": "uniq_rane_the_giant_pat_r_03",
-        "text": "Breathe slow, this bandage won't slip.",
+        "text": "Steady now... this bandage won't slip.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -685,7 +747,7 @@
       },
       {
         "id": "uniq_rane_the_giant_pat_r_05",
-        "text": "Fought well, let me tie that off.",
+        "text": "You fought well, so sit still while I tie this off.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -705,7 +767,7 @@
       },
       {
         "id": "uniq_rane_the_giant_pat_r_07",
-        "text": "Nobody bleeds out behind Rane.",
+        "text": "Not letting you bleed out here.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -754,7 +816,7 @@
       },
       {
         "id": "uniq_rane_the_giant_grf_o_02",
-        "text": "Losing my Guardian seat stung, losing {dead} cuts deeper...",
+        "text": "Losing my Guardian seat stung, though losing {dead} is worse...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -791,21 +853,21 @@
     "character.rane_the_giant.grief.reply": [
       {
         "id": "uniq_rane_the_giant_grf_r_01",
-        "text": "{dead} fought better than half Admag's hall.",
+        "text": "{dead} fought better than half the warriors in Admag.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_02",
-        "text": "Stand firm for {dead}.",
+        "text": "Come on... {dead} wouldn't want us lingering here.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_03",
-        "text": "Stay near me, we aren't losing another after {dead}.",
+        "text": "Stay close... we aren't losing anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -819,7 +881,7 @@
       },
       {
         "id": "uniq_rane_the_giant_grf_r_05",
-        "text": "Let's bury {dead} properly before moving on.",
+        "text": "Hard walking on without {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -835,7 +897,7 @@
     "character.rane_the_giant.crime.open": [
       {
         "id": "uniq_rane_the_giant_crm_o_01",
-        "text": "Stealing from market stalls? Embarrassment.",
+        "text": "Sneaking around stealing? Disgraceful.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -876,7 +938,7 @@
       },
       {
         "id": "uniq_rane_the_giant_crm_o_05",
-        "text": "Getting pinched for {crime} isn't what you hired me for...",
+        "text": "Getting locked up over {crime} isn't why I joined up...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -899,26 +961,28 @@
         "text": "Guards are shouting about {crime}...",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_08",
-        "text": "Town guards swing first over {crime}, watch yourself.",
+        "text": "Town guards swing first over {crime}, so stay sharp.",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.rane_the_giant.crime.reply": [
       {
         "id": "uniq_rane_the_giant_crm_r_01",
-        "text": "Hate sneaking around over {crime}, just keep moving...",
+        "text": "Hate sneaking around over {crime}, so just keep moving...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -931,14 +995,15 @@
         "text": "Let's clear {town}'s gate before they pin {crime} on me.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_03",
-        "text": "Spare me the lecture, I won't bow to town clerks over {crime}.",
+        "text": "Save the lecture, because I'm not bowing to town clerks over {crime}.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -948,7 +1013,7 @@
       },
       {
         "id": "uniq_rane_the_giant_crm_r_04",
-        "text": "Try caging Rane the Giant for {crime} and lose your head!",
+        "text": "Try caging me for {crime} and lose your head!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -958,7 +1023,7 @@
       },
       {
         "id": "uniq_rane_the_giant_crm_r_05",
-        "text": "Weapon's ready if guards press us over {crime}...",
+        "text": "My weapon's ready if anyone presses me over {crime}...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -968,23 +1033,24 @@
         "text": "Walk steady past the gate.",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.rane_the_giant.combat.taunt": [
       {
         "id": "uniq_rane_the_giant_taunt_01",
-        "text": "Face Rane the Giant!",
+        "text": "Step up and face me!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_02",
-        "text": "Come test a Hundred Guardian!",
+        "text": "Come test a real warrior!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1005,14 +1071,14 @@
       },
       {
         "id": "uniq_rane_the_giant_taunt_05",
-        "text": "Wide open, fool!",
+        "text": "Wide open, weakling!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_rane_the_giant_taunt_06",
-        "text": "{enemy} brought weak swings!",
+        "text": "{enemy} fight like weaklings!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1026,7 +1092,7 @@
       },
       {
         "id": "uniq_rane_the_giant_taunt_08",
-        "text": "Fight me front on!",
+        "text": "Fight me head-on!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1063,7 +1129,7 @@
     "character.rane_the_giant.combat.ally_down": [
       {
         "id": "uniq_rane_the_giant_ad_01",
-        "text": "{subject} fell! Stand over {subject}!",
+        "text": "{subject}'s down! Cover them!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1077,7 +1143,7 @@
       },
       {
         "id": "uniq_rane_the_giant_ad_03",
-        "text": "{subject} lost a limb, tie that off!",
+        "text": "{subject} lost a limb! Tie it off!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1088,7 +1154,7 @@
       },
       {
         "id": "uniq_rane_the_giant_ad_04",
-        "text": "{subject} dropped, bring a repair kit!",
+        "text": "{subject}'s down! Bring a repair kit!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1098,17 +1164,14 @@
       },
       {
         "id": "uniq_rane_the_giant_ad_05",
-        "text": "Nobody touches {subject} while I'm breathing!",
+        "text": "Nobody touches {subject} while I'm standing!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Loyalty",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_06",
-        "text": "Meds on {subject}, I've got them pinned!",
+        "text": "Get meds on {subject}! I've got them pinned!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1118,7 +1181,7 @@
       },
       {
         "id": "uniq_rane_the_giant_ad_07",
-        "text": "Haul {subject} behind my heels!",
+        "text": "Haul {subject} behind me!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1158,7 +1221,7 @@
       },
       {
         "id": "uniq_rane_the_giant_int_g_02",
-        "text": "I'm Rane the Giant, point me at your enemies.",
+        "text": "I'm Rane the Giant. Point me at your enemies.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1172,14 +1235,14 @@
       },
       {
         "id": "uniq_rane_the_giant_int_g_04",
-        "text": "Rane, named Giant by Esata herself.",
+        "text": "Rane the Giant. Looking for real fights.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_g_05",
-        "text": "I'm Rane the Giant, done sitting rusty in bars.",
+        "text": "I'm Rane the Giant, and I'm done growing rusty in bars.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
@@ -1202,21 +1265,21 @@
       },
       {
         "id": "uniq_rane_the_giant_int_r_02",
-        "text": "Well met, keep your arm ready.",
+        "text": "Rane. Keep your weapon ready.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_int_r_03",
-        "text": "Rough country ahead.",
+        "text": "I'm Rane. Rough country ahead.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_r_04",
-        "text": "Decent weapon on you.",
+        "text": "Rane. Hope you can fight.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1239,51 +1302,60 @@
     "character.rane_the_giant.any": [
       {
         "id": "uniq_rane_the_giant_any_01",
-        "text": "Old seats in Admag buy nothing out here.",
+        "text": "A full pack of rations matters more than old Admag honors.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_any_02",
         "text": "At least my bones aren't rusting anymore...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_rane_the_giant_any_03",
         "text": "Could go for dried meat right about now.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_rane_the_giant_any_04",
-        "text": "Quiet out there... maybe too quiet?",
+        "text": "Hear that... or is it just the wind?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_rane_the_giant_any_05",
-        "text": "Bar talk's cheap, real fights aren't.",
+        "text": "Bar talk's cheap, while the road shows what you're made of.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_rane_the_giant_any_06",
         "text": "Wonder who holds my old Guardian post now...",
-        "stance": "Reassuring",
+        "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ],
     "character.rane_the_giant.mask_strain.compliance": [
       {
         "id": "uniq_rane_the_giant_msc_01",
-        "text": "I heard you, spare me the shouting.",
+        "text": "I heard you, so spare me the shouting.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
@@ -1305,7 +1377,7 @@
     "character.rane_the_giant.mask_strain.defiance": [
       {
         "id": "uniq_rane_the_giant_msd_01",
-        "text": "Rane the Giant didn't sign on to get barked at like a dog!",
+        "text": "I didn't sign on to get barked at like a dog!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1315,7 +1387,7 @@
       },
       {
         "id": "uniq_rane_the_giant_msd_02",
-        "text": "You hired a warrior, not a servant!",
+        "text": "I'm a warrior, not a servant!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1335,7 +1407,7 @@
       {
         "id": "uniq_rane_the_giant_sil_02",
         "text": "...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       }
@@ -1343,14 +1415,14 @@
     "character.rane_the_giant.memory.snapped_at_ally": [
       {
         "id": "uniq_rane_the_giant_snp_01",
-        "text": "Spoke too rough earlier, old pride talking...",
-        "stance": "Neutral",
+        "text": "Spoke too rough earlier... old pride talking.",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_snp_02",
-        "text": "Forget that snap back there, you've got nerve.",
+        "text": "Forget that snap back there... you've got nerve.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1359,23 +1431,25 @@
     "character.rane_the_giant.stress": [
       {
         "id": "uniq_rane_the_giant_str_01",
-        "text": "Heavy odds... plant your feet and swing hard!",
-        "stance": "Reassuring",
+        "text": "Rough stretch... keep your guard up.",
+        "stance": "Wary",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_rane_the_giant_str_02",
-        "text": "Let 'em pile on, Rane the Giant doesn't back up!",
+        "text": "Pain and hunger won't slow me down.",
         "stance": "Bragging",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ]
   }

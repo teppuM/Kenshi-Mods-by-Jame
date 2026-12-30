@@ -19,8 +19,7 @@
     "Tinfist",
     "Traders",
     "United",
-    "Wretched",
-    "Yamdu"
+    "Wretched"
   ],
   "characterSets": [
     {
@@ -42,24 +41,28 @@
         "text": "Care for some bloodrum?",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "listenerRobot": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_longen_tav_o_02",
         "text": "Tengu wears the silk, while the Guild signs the grain receipts.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_03",
-        "text": "Tinfist smashes a farm gate and acts shocked when bread triples.",
+        "text": "Tinfist smashes a farm gate and acts shocked when bread costs triple.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_04",
@@ -69,14 +72,16 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_05",
         "text": "A feral stays a feral, so a leash is really a kindness.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_06",
@@ -86,31 +91,35 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_07",
-        "text": "I can spot a shaved slave skull across a street.",
+        "text": "Funny how the nobles sneer at us right up until they need a loan.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_08",
-        "text": "*Click* Have Yamdu audit this place's tariffs.",
+        "text": "*Click* Somebody pull the tariff books for this town.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_09",
         "text": "Why batter a gate when the gatekeeper takes Guild credit?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_10",
@@ -120,45 +129,50 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_11",
-        "text": "Dark roads invite shrinkage, keep samurai near the packs...",
+        "text": "Dark roads invite thieves, so keep the samurai near the packs...",
         "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_tav_o_12",
-        "text": "Heng dust stalls the stone wagons. Delays eat margin.",
+        "text": "Dust like this stalls the stone wagons and costs us cats.",
         "stance": "Grumbling",
         "when": {
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_13",
-        "text": "I pay samurai so my own sword stays clean.",
+        "text": "I pay samurai so my own hands stay clean.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_tav_o_14",
-        "text": "Reliable partners always clear a profit with me, {listener}.",
+        "text": "Reliable partners always come out ahead with me, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Praise"
       }
     ],
     "character.longen.tavern.reply": [
@@ -171,10 +185,11 @@
       },
       {
         "id": "uniq_longen_tav_r_02",
-        "text": "Pour some bloodrum on that, my friend.",
+        "text": "That calls for a glass of bloodrum.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "Supplies,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -184,12 +199,15 @@
         "text": "People weep over chains until their own pantry goes empty...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "uniq_longen_tav_r_04",
         "text": "Boasting doesn't balance a ledger.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
         "when": {
@@ -198,41 +216,49 @@
       },
       {
         "id": "uniq_longen_tav_r_05",
-        "text": "Keep the guards awake out here, Tinfist's thugs prowl.",
+        "text": "Keep the guards awake out here with Tinfist's thugs around.",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_06",
-        "text": "Loosen one link in the quarries and cities starve.",
+        "text": "Pull workers out of the stone camps and the cities starve.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevSubject": "RoadAndTown,Supplies"
+        }
       },
       {
         "id": "uniq_longen_tav_r_07",
         "text": "Lower your voice in here...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_08",
         "text": "Bring me Tinfist in irons and name your price.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "prevStance": "Bragging"
+        }
       },
       {
         "id": "uniq_longen_tav_r_09",
-        "text": "Dyed silk breathes nicely, stops very little iron though...",
+        "text": "Silk breathes nicely, but it won't stop a sword...",
         "stance": "Wary",
         "when": {
           "inSettlement": false
@@ -252,7 +278,7 @@
       },
       {
         "id": "uniq_longen_tav_r_11",
-        "text": "Paranoia keeps cargo attached to its owner.",
+        "text": "Paranoia keeps cargo in the right hands.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -276,88 +302,119 @@
         "id": "uniq_longen_rd_o_01",
         "text": "Ah, {town}. A Guild seal clears the gate fast.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_longen_rd_o_02",
-        "text": "Check {town}'s stone yards first for labor prices.",
+        "text": "Check {town}'s markets first for labor prices.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_longen_rd_o_03",
-        "text": "Mind the alleys in {town}, {listener}. Anti-Slavers lurk.",
+        "text": "Mind the alleys in {town}, {listener}, in case Anti-Slavers are about.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_longen_rd_o_04",
         "text": "Right on time into {town}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_rd_o_05",
-        "text": "Give me Trader's Edge cushions over this sand...",
-        "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Gain"
+        "text": "Give me Trader's Edge cushions over this road...",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Gain",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_longen_rd_o_06",
         "text": "Half the drifters out here hide slave brands under rags.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_rd_o_07",
         "text": "Have the guards check the rocks before unloading.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_longen_rd_o_08",
         "text": "Keep the samurai between me and the scrub, would you?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_longen_rd_o_09",
-        "text": "Low fire after dark, don't advertise our cargo...",
+        "text": "Keep the fire low after dark so we don't advertise our cargo...",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_rd_o_10",
         "text": "Count the ration packs and med kits.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_longen_rd_o_11",
-        "text": "Every caravan track out here settles at Trader's Edge.",
+        "text": "Every caravan road out here leads back to Trader's Edge.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_rd_o_12",
         "text": "Stopping here? Rotate the guards.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.longen.road.reply": [
@@ -373,14 +430,15 @@
         "text": "Keep an eye on those rocks...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "inSettlement": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_03",
-        "text": "Pack hands haul crates, I carry the purse.",
+        "text": "Pack hands haul crates while I carry the purse.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -390,7 +448,7 @@
       },
       {
         "id": "uniq_longen_rd_r_04",
-        "text": "Dry ground, clear sightlines...",
+        "text": "At least the ground's dry and we can see who's coming...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -407,93 +465,108 @@
         "text": "Time is cats.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       }
     ],
     "character.longen.afterbattle.open": [
       {
         "id": "uniq_longen_ab_o_01",
         "text": "Look at the mess {enemy} left on an honest trade road...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_02",
         "text": "Any of {enemy} left alive would fetch decent quarry prices.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_03",
         "text": "Riffraff got far too close to my sleeves...",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_04",
         "text": "Without Guild escorts, {enemy} would strip every merchant bare.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_05",
-        "text": "Tally the med kits used. Every brawl has an invoice.",
+        "text": "Count the med kits we used, because every fight goes on the ledger.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_06",
-        "text": "Stay alert, stragglers behind {enemy} love unguarded packs.",
+        "text": "Stay alert in case more of {enemy} try for our packs.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_07",
         "text": "Clean escort work against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_08",
         "text": "Did {enemy} tear my robe? This silk came from Heng...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_09",
         "text": "Check whether {enemy} carried any Guild property.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_10",
         "text": "Tinfist calls thugs like {enemy} free citizens. Charming, right?",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_11",
-        "text": "Patch the hired guards first, replacements cost too much.",
+        "text": "Patch the hired guards first because replacements cost too much.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_longen_ab_o_12",
         "text": "Cargo untouched?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       }
     ],
     "character.longen.afterbattle.reply": [
@@ -519,7 +592,7 @@
       },
       {
         "id": "uniq_longen_ab_r_03",
-        "text": "Eyes out while my mercenaries strip {enemy} of cats.",
+        "text": "Keep your eyes open while we check {enemy} for cats.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -543,14 +616,14 @@
       },
       {
         "id": "uniq_longen_ab_r_06",
-        "text": "Pack what sells, leave the junk.",
+        "text": "Pack what sells and leave the junk.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_longen_ab_r_07",
-        "text": "Assets intact.",
+        "text": "Cargo's still intact.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -566,7 +639,7 @@
     "character.longen.patching.open": [
       {
         "id": "uniq_longen_pat_o_01",
-        "text": "Hurry with that med kit, {listener}, I despise my own blood...",
+        "text": "Hurry with that med kit, {listener}... I hate bleeding.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -580,7 +653,7 @@
       },
       {
         "id": "uniq_longen_pat_o_03",
-        "text": "Steady hands. Guild ledgers reward discreet service.",
+        "text": "Steady hands. The Guild pays well for discreet service.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -601,7 +674,7 @@
       },
       {
         "id": "uniq_longen_pat_o_06",
-        "text": "Tie it snug. Infection ruins margins.",
+        "text": "Tie it snug. I don't want to bleed through another silk sleeve.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -629,7 +702,7 @@
       },
       {
         "id": "uniq_longen_pat_o_10",
-        "text": "Much obliged, my friend.",
+        "text": "Much obliged.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -638,7 +711,7 @@
     "character.longen.patching.reply": [
       {
         "id": "uniq_longen_pat_r_01",
-        "text": "Hold still, losing good partners is bad business.",
+        "text": "Hold still because losing good partners is bad business.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -678,7 +751,7 @@
       },
       {
         "id": "uniq_longen_pat_r_05",
-        "text": "Easy breaths, best bandages Guild coin buys.",
+        "text": "Easy now... these are the best bandages Guild coin buys.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -698,7 +771,7 @@
       },
       {
         "id": "uniq_longen_pat_r_07",
-        "text": "Dead partners collect zero share, hold still for the bandage.",
+        "text": "Dead partners don't collect a share, so hold still.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -708,7 +781,7 @@
       },
       {
         "id": "uniq_longen_pat_r_08",
-        "text": "Clean wrap. Let the hired guards take the first swing.",
+        "text": "That should hold. Let the hired guards take the first hit next time.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -740,14 +813,14 @@
     "character.longen.grief.open": [
       {
         "id": "uniq_longen_grf_o_01",
-        "text": "No column in Yamdu's books covers losing {dead}...",
+        "text": "No column in my books covers losing {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_o_02",
-        "text": "Coin hires twenty drifters, never another {dead}.",
+        "text": "Coin can hire twenty drifters, but never another {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
@@ -761,7 +834,7 @@
       },
       {
         "id": "uniq_longen_grf_o_04",
-        "text": "Outland chaos always bills the wrong account... poor {dead}.",
+        "text": "This place always takes the wrong people... poor {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -775,7 +848,7 @@
       },
       {
         "id": "uniq_longen_grf_o_06",
-        "text": "Account closed in full, {dead}.",
+        "text": "Still doesn't sit right, losing {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -784,7 +857,7 @@
     "character.longen.grief.reply": [
       {
         "id": "uniq_longen_grf_r_01",
-        "text": "Loyalty is a scarce commodity. {dead} had it.",
+        "text": "Loyalty's rare enough out here, and {dead} had it.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -798,14 +871,14 @@
       },
       {
         "id": "uniq_longen_grf_r_03",
-        "text": "Stay behind the guards, losing {dead} was plenty.",
+        "text": "Stay behind the guards because losing {dead} was plenty.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_r_04",
-        "text": "We'll settle {dead}'s balance in full.",
+        "text": "Whoever did this to {dead} is going to pay for it.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -828,13 +901,14 @@
     "character.longen.crime.open": [
       {
         "id": "uniq_longen_crm_o_01",
-        "text": "Stealing Guild stock? Guards, clap shackles on them!",
+        "text": "Stealing Guild stock? Guards, put them in shackles!",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing",
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -872,7 +946,7 @@
       },
       {
         "id": "uniq_longen_crm_o_05",
-        "text": "Drawing {town}'s guards over {crime} freezes business.",
+        "text": "Getting caught for {crime} in {town} is bad for business.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -883,7 +957,7 @@
       },
       {
         "id": "uniq_longen_crm_o_06",
-        "text": "Are you mad, staging {crime} beside a Guild Master?",
+        "text": "Are you mad, getting caught for {crime} right beside a Guild Master?",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -893,39 +967,42 @@
       },
       {
         "id": "uniq_longen_crm_o_07",
-        "text": "Street noise over {crime} costs ten times a quiet bribe.",
+        "text": "Making a scene with {crime} costs ten times a quiet bribe.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_o_08",
-        "text": "The samurai heard about {crime}, pay them or move.",
+        "text": "The samurai caught wind of {crime}, so pay them off or move.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.longen.crime.reply": [
       {
         "id": "uniq_longen_crm_r_01",
-        "text": "Walk calmly out of {town}, coin settles {crime} quietly...",
+        "text": "Walk calmly out of {town} while coin smooths over {crime}...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_longen_crm_r_02",
-        "text": "Yamdu writes off magistrate fees for {crime} every month.",
+        "text": "My clerks pay off magistrate fines for {crime} all the time.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -935,7 +1012,7 @@
       },
       {
         "id": "uniq_longen_crm_r_03",
-        "text": "Accusing Longen of {crime}? Take these cats and forget my face.",
+        "text": "Accusing me of {crime}? Take these cats and forget my face.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -947,25 +1024,32 @@
         "id": "uniq_longen_crm_r_04",
         "text": "Call it Guild prerogative, not {crime}.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_longen_crm_r_05",
-        "text": "Step inside till the street noise fades.",
+        "text": "Stay out of sight till the street quiets down.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_r_06",
         "text": "Laws are priced for poor people.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.longen.combat.taunt": [
@@ -985,7 +1069,7 @@
       },
       {
         "id": "uniq_longen_taunt_03",
-        "text": "Do you know who owns this road?!",
+        "text": "Do you know who runs this Guild?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -999,7 +1083,7 @@
       },
       {
         "id": "uniq_longen_taunt_05",
-        "text": "Take the sturdy ones alive for stone camps!",
+        "text": "Take the sturdy ones alive for the stone camps!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1007,7 +1091,7 @@
       {
         "id": "uniq_longen_taunt_06",
         "text": "Did Tinfist send {enemy}?!",
-        "stance": "Bragging",
+        "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1037,7 +1121,7 @@
       },
       {
         "id": "uniq_longen_taunt_10",
-        "text": "Guild cats pay for your head!",
+        "text": "The Guild will pay for your head!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
@@ -1060,7 +1144,7 @@
     "character.longen.combat.ally_down": [
       {
         "id": "uniq_longen_ad_01",
-        "text": "{subject} is down! Guard {subject}!",
+        "text": "{subject}'s down! Keep them covered!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1085,7 +1169,7 @@
       },
       {
         "id": "uniq_longen_ad_04",
-        "text": "{subject} buckled! Cover {subject} for a repair kit!",
+        "text": "{subject}'s down! Get a repair kit over there!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1126,7 +1210,7 @@
       },
       {
         "id": "uniq_longen_ad_09",
-        "text": "Staunch {subject}'s bleeding now!",
+        "text": "Stop {subject}'s bleeding, now!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1147,8 +1231,11 @@
         "id": "uniq_longen_int_g_01",
         "text": "Longen, Traders Guild. Care for a sip of bloodrum?",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_longen_int_g_02",
@@ -1159,7 +1246,7 @@
       },
       {
         "id": "uniq_longen_int_g_03",
-        "text": "Welcome to Guild territory, friend. Longen.",
+        "text": "Longen, of the Traders Guild. Pleased to meet you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1173,14 +1260,14 @@
       },
       {
         "id": "uniq_longen_int_g_05",
-        "text": "Longen. Don't hide your past, I read travellers for a living...",
+        "text": "Longen. Don't hide your past... I read people for a living.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_g_06",
-        "text": "Master Longen. Solvent roads to you.",
+        "text": "Master Longen. Good fortune on the road.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -1198,33 +1285,36 @@
         "id": "uniq_longen_int_r_02",
         "text": "Avoid Tinfist's fanatics if you enjoy eating.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_longen_int_r_03",
-        "text": "Open roads and obedient labor.",
+        "text": "Always glad to meet someone who appreciates open roads.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_04",
-        "text": "Courtesy pays dividends, {listener}.",
+        "text": "Good manners go a long way with the Guild, {listener}.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_05",
-        "text": "Return to Trader's Edge when your purse matures.",
+        "text": "Come back to Trader's Edge once your purse is heavier.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_06",
-        "text": "Profitable travels, my friend.",
+        "text": "Profitable travels to you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1233,51 +1323,57 @@
     "character.longen.any": [
       {
         "id": "uniq_longen_any_01",
-        "text": "Bloodrum, balanced books, leashed labor...",
+        "text": "Give me a full ledger and a glass of bloodrum, and I'm content...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_any_02",
         "text": "I still spot escaped slaves at forty paces.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_any_03",
         "text": "Tinfist never asks who harvests the greenfruit afterward.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_any_04",
         "text": "*Click* Where did my escort drift off to?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_any_05",
-        "text": "Every shortage is just a route waiting for Guild pricing.",
+        "text": "Every shortage is just another profit for the Guild.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_any_06",
         "text": "Everything has a clean price.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.mask_strain.compliance": [
       {
         "id": "uniq_longen_msc_01",
-        "text": "Easy on the tone, I am no counting-house clerk.",
+        "text": "Easy on the tone... I'm no counting-house clerk.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1287,7 +1383,7 @@
       },
       {
         "id": "uniq_longen_msc_02",
-        "text": "My patience stays under contract...",
+        "text": "Even my patience has a limit...",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Gain",
@@ -1297,7 +1393,7 @@
       },
       {
         "id": "uniq_longen_msc_03",
-        "text": "I heard you. Polite partners keep better margins.",
+        "text": "I heard you. Polite partners get better terms.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Truth",
@@ -1309,7 +1405,7 @@
     "character.longen.mask_strain.defiance": [
       {
         "id": "uniq_longen_msd_01",
-        "text": "Enough. I bankroll cities, don't bark at me.",
+        "text": "Enough. I fund whole cities, so don't bark at me.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Gain",
@@ -1371,12 +1467,12 @@
       },
       {
         "id": "uniq_longen_snp_02",
-        "text": "Allow me to pour bloodrum next stop.",
+        "text": "Let me pour you some bloodrum at our next stop.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Loyalty",
         "when": {
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -1396,27 +1492,30 @@
         "domain": "Gain",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_str_02",
-        "text": "Ferals everywhere, keep samurai tight round the packs.",
+        "text": "Too many ferals out there, so keep the samurai near the packs.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_str_03",
-        "text": "Steady, panic ruins a caravan.",
+        "text": "Stay steady... panic ruins a caravan.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_str_04",
@@ -1426,8 +1525,9 @@
         "domain": "Survival",
         "when": {
           "underStress": true,
-          "robot": false
-        }
+          "inSettlement": false
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.scar.active.starvation_scarred": [
@@ -1436,165 +1536,185 @@
         "text": "Empty ration crates on my own march? Somebody miscounted.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_longen_sas_02",
-        "text": "Lock the ration bags, hungry clerks turn feral fast.",
+        "text": "Lock the ration bags because hungry clerks turn feral fast.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       }
     ],
     "character.longen.scar.weathered.starvation_scarred": [
       {
         "id": "uniq_longen_sws_01",
-        "text": "Going hungry on the Heng road cured me of cheap provisioning.",
+        "text": "Going hungry once cured me of skimping on rations.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_longen_sws_02",
         "text": "Fed guards don't eye the cargo.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Supplies"
       }
     ],
     "character.longen.scar.active.betrayal_hardened": [
       {
         "id": "uniq_longen_sab_01",
-        "text": "Tinfist's spies wear friendly grins, vet every hire twice.",
+        "text": "Tinfist's spies wear friendly grins, so check every new hand twice.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Danger"
       },
       {
         "id": "uniq_longen_sab_02",
-        "text": "Broken contracts cut deeper than iron.",
+        "text": "I'd rather face a bandit than a partner who breaks a deal.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.scar.weathered.betrayal_hardened": [
       {
         "id": "uniq_longen_swb_01",
-        "text": "Trade breeds snakes, so steady partners are gold.",
+        "text": "Trade breeds snakes, so a steady partner is worth their pay.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_swb_02",
-        "text": "Trust audited ledgers and paid retainers.",
+        "text": "Trust signed ledgers and paid guards, nothing else.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.scar.active.battle_tested": [
       {
         "id": "uniq_longen_sat_01",
-        "text": "Torn silk and nicked iron, still solvent though...",
+        "text": "Torn silk and bruised ribs, but at least I'm still breathing...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_longen_sat_02",
-        "text": "Count the wounded and spare med kits.",
+        "text": "Check our spare med kits before the next scrap.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Supplies"
       }
     ],
     "character.longen.scar.weathered.battle_tested": [
       {
         "id": "uniq_longen_swt_01",
-        "text": "Raiders see silk and forget I learned swordwork first.",
+        "text": "Never thought I'd survive this many fights outside Trader's Edge.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_swt_02",
-        "text": "Clean cuts, cargo moving again.",
+        "text": "Rough fights don't rattle me like they used to.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.longen.scar.active.mercy_touched": [
       {
         "id": "uniq_longen_sam_01",
-        "text": "Patching Longen without asking ransom first... curious.",
+        "text": "Patching me up without asking for ransom first... curious.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_sam_02",
-        "text": "An unbilled life-debt? Consider it honored.",
+        "text": "When someone saves my skin without naming a price, I remember it.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.scar.weathered.mercy_touched": [
       {
         "id": "uniq_longen_swm_01",
-        "text": "Med kits spent on partners buy loyalty coin can't.",
+        "text": "A med kit spent on a partner buys loyalty that coin can't.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_longen_swm_02",
-        "text": "Longen clears every debt in full.",
+        "text": "I clear every debt in full.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.longen.scar.active.limb_lost": [
       {
         "id": "uniq_longen_sal_01",
-        "text": "My limb! Carry me to a surgeon, somebody!",
-        "stance": "Accusing",
+        "text": "I can't walk like this... carry me to a doctor, somebody.",
+        "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_longen_sal_02",
-        "text": "Do you know what masterwork prosthetics cost in Heft?",
+        "text": "Do you know what a decent replacement limb costs?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ],
     "character.longen.scar.weathered.limb_lost": [
       {
         "id": "uniq_longen_swl_01",
-        "text": "Finest iron limb Heft sold, swings a longsword nicely.",
+        "text": "Best replacement limb coin could buy, and it holds up fine.",
         "stance": "Bragging",
         "specificity": 2,
         "domain": "Gain",
         "when": {
           "prosthetic": true,
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_longen_swl_02",
-        "text": "Lost flesh, bought better iron, kept trading.",
+        "text": "Lost a limb and kept right on trading.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ]
   }

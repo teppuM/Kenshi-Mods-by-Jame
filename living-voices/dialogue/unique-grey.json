@@ -49,95 +49,108 @@
         "text": "Tinfist loves big hero speeches... my job is checking who actually means it.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_02",
-        "text": "Guild posters say don't be fooled by Old Grey's age. Fair advice.",
+        "text": "My wanted poster says not to be fooled by my age. Fair advice.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_03",
-        "text": "Smashing a slave camp is fast, figuring out how freed folk eat tomorrow isn't...",
+        "text": "Smashing a slave camp is fast, but figuring out how freed folk eat tomorrow isn't...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_grey_tav_o_04",
-        "text": "Careful in {town}, Guild snitches wear cleaner rags than real drifters.",
+        "text": "Watch yourself in {town}... Guild snitches always wear cleaner rags than real drifters.",
         "stance": "Wary",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_05",
-        "text": "Quiet corner under a roof before Tinfist punches another hornet nest...",
+        "text": "Nice to have a quiet roof before Tinfist punches his way into another mess...",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_grey_tav_o_06",
-        "text": "Ex-slaves don't need speeches in Spring, shackle scars say enough.",
-        "stance": "Reassuring",
+        "text": "Ex-slaves in Spring don't need speeches when their scars say enough already.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_07",
-        "text": "You fight for what's noble and high, you live grim and low.",
-        "stance": "Wary",
+        "text": "You fight for what's noble and high, but you live grim and low.",
+        "stance": "Somber",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_08",
-        "text": "Longen put a fat bounty on an old quartermaster... almost flattering.",
+        "text": "Longen put thirty thousand cats on my head... almost flattering.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_grey_tav_o_09",
-        "text": "Get some sleep while there's walls around us, Eyegore punishes tired crews.",
+        "text": "Get some sleep while we've got walls around us, because Eyegore punishes tired crews.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "listenerRobot": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_grey_tav_o_10",
-        "text": "Acid rain doesn't bother me, just keep your iron oiled.",
+        "text": "Acid rain doesn't bother me, though I'd still find cover soon.",
         "stance": "Neutral",
         "when": {
-          "weather": "Acid"
+          "weather": "Acid",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_grey_tav_o_11",
-        "text": "Notice how {town}'s samurai guard tax vaults tighter than food stores?",
+        "text": "Notice who the guards in {town} actually bother to protect?",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_12",
@@ -148,24 +161,27 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_13",
         "text": "A forged pass moves more runaways than kicking down front gates.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_tav_o_14",
-        "text": "You proved yourself in the dirt, {listener}, not bar talk.",
+        "text": "You proved yourself in the dirt, {listener}, not with bar talk.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       }
     ],
     "character.grey.tavern.reply": [
@@ -173,12 +189,15 @@
         "id": "uniq_grey_tav_r_01",
         "text": "Calm and practical. Spring needs more of that.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "uniq_grey_tav_r_02",
-        "text": "Boasts are cheap... show me fed runaways.",
+        "text": "Boasts are cheap... show me empty cages instead.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Autonomy",
@@ -188,71 +207,82 @@
       },
       {
         "id": "uniq_grey_tav_r_03",
-        "text": "Voices down in here, paid ears sit everywhere.",
+        "text": "Keep your voice down... paid ears are everywhere.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_04",
-        "text": "Tired tempers miss details, get some rest later.",
+        "text": "You miss things when you're tired, so get some rest when we stop.",
         "stance": "Neutral",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "prevStance": "Grumbling"
+          "prevStance": "Grumbling",
+          "listenerRobot": false
         }
       },
       {
         "id": "uniq_grey_tav_r_05",
-        "text": "Bounty hunters trailing us through those rocks?",
+        "text": "Bounty hunters trailing us out here?",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_grey_tav_r_06",
-        "text": "Drop one slave master and ten camps double their guards, got an exit plan?",
+        "text": "Drop one slave master and ten camps double their guards... got an exit plan?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "uniq_grey_tav_r_07",
-        "text": "You've got full standing in Spring.",
+        "text": "You've earned your place with us in Spring.",
         "stance": "Reassuring",
         "when": {
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Somber"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_08",
-        "text": "Quiet habits keep cells alive between raids.",
+        "text": "Keeping quiet is what keeps a crew alive between raids.",
         "stance": "Neutral",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown,ShelterRest"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_09",
-        "text": "Anyone pulling weight against the Guild has a stool at my table.",
+        "text": "Anyone who actually fights the Guild is alright by me.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "uniq_grey_tav_r_10",
-        "text": "Does infighting help anyone besides Longen?",
+        "text": "Does fighting each other help anyone besides Longen?",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
@@ -262,7 +292,7 @@
       },
       {
         "id": "uniq_grey_tav_r_11",
-        "text": "Approaches look clear?",
+        "text": "Anything moving out there?",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -284,90 +314,106 @@
     "character.grey.road.open": [
       {
         "id": "uniq_grey_rd_o_01",
-        "text": "{town} ahead, pull hoods low.",
+        "text": "That's {town} ahead, so keep your head down.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_rd_o_02",
-        "text": "Check {town}'s food stalls, empty bins show where a noble's weak.",
+        "text": "Check the food stalls in {town} first, because empty shelves tell you plenty about a place.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_grey_rd_o_03",
-        "text": "Buy med kits quietly in {town} and skip samurai patrols.",
+        "text": "Pick up med kits quietly in {town} and stay out of the guards' way.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_grey_rd_o_04",
-        "text": "Made {town} quiet and intact.",
+        "text": "Made it to {town} in one piece.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_rd_o_05",
-        "text": "Old legs still handle ash and rock fine...",
+        "text": "These old legs still hold up fine on a long march...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_grey_rd_o_06",
-        "text": "A Falling Sun rides lighter once you learn the balance.",
+        "text": "A Falling Sun carries easier once you get the balance right.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_rd_o_07",
-        "text": "Pick a camp spot with two ways out.",
+        "text": "Wherever we stop, make sure there's two ways out.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_grey_rd_o_08",
-        "text": "I'll take first lookout, old Spring habit.",
+        "text": "I'll keep an eye out first... old habit from Spring.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_grey_rd_o_09",
-        "text": "No loud talk, no high fire in the dark...",
+        "text": "Keep your voices down and skip the big fire in the dark...",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_rd_o_10",
-        "text": "Did we count rations and med kits? Starving rebels save nobody.",
+        "text": "Did we check rations and med kits? Can't free anyone on an empty stomach.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_grey_rd_o_11",
         "text": "Nobody spotted our tracks on that stretch.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_rd_o_12",
         "text": "Quiet enough. Sleep in shifts.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "ShelterRest",
+        "when": {
+          "listenerRobot": false
+        }
       }
     ],
     "character.grey.road.reply": [
@@ -380,7 +426,7 @@
       },
       {
         "id": "uniq_grey_rd_r_02",
-        "text": "Checking the pass ahead...",
+        "text": "Keeping an eye up ahead...",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -399,22 +445,27 @@
         "id": "uniq_grey_rd_r_04",
         "text": "Out of the wind and off the road. Good spot.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "ShelterRest",
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_grey_rd_r_05",
         "text": "Sit ten minutes and rest your legs.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling,Somber",
+          "listenerRobot": false
         }
       },
       {
         "id": "uniq_grey_rd_r_06",
-        "text": "Clean tracks?",
+        "text": "Anyone following us?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -423,93 +474,105 @@
     "character.grey.afterbattle.open": [
       {
         "id": "uniq_grey_ab_o_01",
-        "text": "Posters warned {enemy} not to underestimate my age...",
+        "text": "Looks like {enemy} underestimated my age...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_02",
-        "text": "Subtlety's nice until {enemy} closes in, then the Falling Sun talks.",
+        "text": "I prefer staying quiet, but once {enemy} gets close the Falling Sun has to do the work.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_03",
-        "text": "Check the wounded first, deep cuts drain fast.",
+        "text": "Check the wounded first, because deep cuts bleed out fast.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_04",
-        "text": "Unlock any shackles {enemy} had on captives first.",
+        "text": "Make sure {enemy} didn't drag anyone off, and then let's move.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_05",
-        "text": "Clean work against {enemy}, {listener}. Read you right in Spring.",
+        "text": "Clean work against {enemy}, {listener}. Glad I trusted my read on you.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_06",
-        "text": "Post lookouts, scraps with {enemy} bring Guild hunters.",
+        "text": "Keep a lookout, because a noisy fight with {enemy} always draws more trouble.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_07",
-        "text": "Grab med kits and rations off {enemy}, then clear out.",
+        "text": "Check {enemy} for med kits or food, and then let's clear out.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_08",
         "text": "Tinfist cheers the punches... I'm just glad nobody dropped to {enemy}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_09",
-        "text": "Check every body from {enemy} twice for fakers.",
+        "text": "Check {enemy} twice to make sure none of them are playing dead.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_10",
-        "text": "One less slaver pack on the road.",
-        "stance": "Bragging",
+        "text": "That's one less problem on the road.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_11",
-        "text": "Wipe the Falling Sun dry.",
+        "text": "Let me wipe the Falling Sun down first.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_grey_ab_o_12",
-        "text": "Move before trackers spot the dust.",
+        "text": "Let's move before trackers spot the dust.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.grey.afterbattle.reply": [
       {
         "id": "uniq_grey_ab_r_01",
-        "text": "Low noise, clean finish.",
+        "text": "Quick enough, and not too loud.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -543,7 +606,7 @@
       },
       {
         "id": "uniq_grey_ab_r_05",
-        "text": "{enemy} misjudged our reach.",
+        "text": "Yeah, {enemy} clearly didn't expect us to hit back that hard.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -553,7 +616,7 @@
       },
       {
         "id": "uniq_grey_ab_r_06",
-        "text": "Save the cursing and wrap those cuts so we move.",
+        "text": "Save the cursing and patch up so we can move.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -570,7 +633,7 @@
       },
       {
         "id": "uniq_grey_ab_r_08",
-        "text": "Grim business, keeps manhunters off weaker folks though.",
+        "text": "Grim business, but at least we're still here to keep folks safe.",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Survival",
@@ -603,37 +666,37 @@
       },
       {
         "id": "uniq_grey_pat_o_04",
-        "text": "Tie the bandage firm enough to swing heavy iron.",
+        "text": "Wrap it tight enough that I can still swing a heavy sword.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_05",
-        "text": "Eyes on the trail while tying this?",
+        "text": "Mind keeping an ear out while you wrap that?",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_06",
-        "text": "Check the front fighters next.",
+        "text": "Check the others once you're done here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_07",
-        "text": "Don't last long on Guild wanted boards if you ignore cuts.",
+        "text": "You don't last long with a bounty on your head if you ignore bad cuts.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_grey_pat_o_08",
-        "text": "Spare the extra bandage roll, long walk back to Spring...",
+        "text": "Save the extra bandages, because it's a long walk back to Spring...",
         "stance": "Neutral",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "inSettlement": false
@@ -657,7 +720,7 @@
     "character.grey.patching.reply": [
       {
         "id": "uniq_grey_pat_r_01",
-        "text": "Hold still, old hands tie fast bandages.",
+        "text": "Hold still... these old hands are still quick with a bandage.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -667,17 +730,17 @@
       },
       {
         "id": "uniq_grey_pat_r_02",
-        "text": "Years fixing Tinfist's crew taught me repair kits, hold steady.",
+        "text": "I learned my way around repair kits patching up Tinfist's crew, so hold steady.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_03",
-        "text": "Stay awake, closing that bleed now...",
+        "text": "Stay awake while I get this bleeding stopped...",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -697,7 +760,7 @@
       },
       {
         "id": "uniq_grey_pat_r_05",
-        "text": "Breathe slow, Spring doesn't waste good comrades.",
+        "text": "Just breathe slow... Spring can't afford to lose you.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -707,7 +770,7 @@
       },
       {
         "id": "uniq_grey_pat_r_06",
-        "text": "Joint housing's bolted tight again.",
+        "text": "That joint's bolted tight again.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -727,7 +790,7 @@
       },
       {
         "id": "uniq_grey_pat_r_08",
-        "text": "Flat bandage, won't catch on straps.",
+        "text": "Kept the wrap flat so it won't catch on your straps.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -737,7 +800,7 @@
       },
       {
         "id": "uniq_grey_pat_r_09",
-        "text": "Give it five heartbeats before lifting iron.",
+        "text": "Give it a second before you pick up your weapon again.",
         "stance": "Neutral",
         "specificity": 1,
         "domain": "Survival",
@@ -756,21 +819,21 @@
     "character.grey.grief.open": [
       {
         "id": "uniq_grey_grf_o_01",
-        "text": "Grown old burying comrades in this war... losing {dead} still cuts.",
+        "text": "I've grown old burying comrades, and losing {dead} still hurts.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_02",
-        "text": "{dead} knew the odds against the Guild and walked in anyway.",
+        "text": "{dead} knew the odds out here and walked in anyway.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_03",
-        "text": "Empty spot where {dead} covered us...",
+        "text": "Still feels wrong looking back and not seeing {dead} there...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -784,14 +847,14 @@
       },
       {
         "id": "uniq_grey_grf_o_05",
-        "text": "Make sure the folks {dead} died freeing actually stay fed.",
+        "text": "Least we can do is make sure the folks {dead} fought for stay fed.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_o_06",
-        "text": "Rest unchained, {dead}.",
+        "text": "Rest easy, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -800,14 +863,14 @@
     "character.grey.grief.reply": [
       {
         "id": "uniq_grey_grf_r_01",
-        "text": "Reckless grief just feeds slavers, keep your head for {dead}.",
+        "text": "Getting yourself killed won't help {dead}, so keep your head.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_r_02",
-        "text": "{dead} never flinched when raids went bad.",
+        "text": "{dead} never flinched when things went bad.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -821,14 +884,14 @@
       },
       {
         "id": "uniq_grey_grf_r_04",
-        "text": "Every collar broken ahead goes on {dead}'s count.",
+        "text": "Every cage we open from here on is for {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_r_05",
-        "text": "Bury {dead} quiet where bounty hunters won't dig.",
+        "text": "Bury {dead} somewhere quiet where bounty hunters won't go poking around.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
@@ -844,7 +907,7 @@
     "character.grey.crime.open": [
       {
         "id": "uniq_grey_crm_o_01",
-        "text": "Slaver shackles? Cut them down!",
+        "text": "Slaver shackles? Drop them before I put you in the dirt!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -854,37 +917,42 @@
       },
       {
         "id": "uniq_grey_crm_o_02",
-        "text": "Cages open? Move the captives before samurai seal the gate.",
+        "text": "Cages open? Get them moving before the guards shut the gate.",
         "stance": "Reassuring",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_crm_o_03",
-        "text": "Clean breakout... check the alarm bell.",
+        "text": "Clean breakout... keep an eye out for guards.",
         "stance": "Wary",
         "when": {
-          "crime": "Jailbreak"
+          "crime": "Jailbreak",
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_o_04",
-        "text": "Dropping a slave lord? Mind his samurai bodyguards.",
+        "text": "Taking down a noble? Watch the samurai bodyguards.",
         "stance": "Reassuring",
         "when": {
-          "crime": "AttackingNoble"
+          "crime": "AttackingNoble",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_crm_o_05",
-        "text": "Tripping alarms in {town} over {crime} burns our cover.",
+        "text": "Getting caught for {crime} in {town} is going to blow our cover.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -895,17 +963,18 @@
       },
       {
         "id": "uniq_grey_crm_o_06",
-        "text": "Don't draw samurai patrols onto our cell over {crime}.",
+        "text": "Keep clear of us if you're getting chased for {crime}, because we don't need the guards here.",
         "stance": "Accusing",
         "when": {
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_o_07",
-        "text": "Noise over {crime} wastes months of quiet legwork...",
+        "text": "Getting pinched for {crime} right now wastes months of quiet work...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -915,7 +984,7 @@
       },
       {
         "id": "uniq_grey_crm_o_08",
-        "text": "Alarms up over {crime}, break contact.",
+        "text": "We're about to get chased for {crime}, so let's clear out now.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -927,54 +996,62 @@
     "character.grey.crime.reply": [
       {
         "id": "uniq_grey_crm_r_01",
-        "text": "Empire cages wait for anyone pinched for {crime}, walk calm out of {town}.",
+        "text": "You'll end up in a cage if they pinch you for {crime}, so just walk out of {town} nice and calm.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_02",
-        "text": "Stick to the blind alley on my heels before alarms ring over {crime}...",
+        "text": "Stay close and cut through the side alley before the guards come looking for {crime}...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_grey_crm_r_03",
-        "text": "Look the other way on {crime}, citizen, calling guards just gets folks hurt.",
+        "text": "Forget you saw anything about {crime}, because calling the guards just gets folks hurt.",
         "stance": "Accusing",
         "when": {
-          "factionRel": "neutral,hostile"
+          "factionRel": "neutral,hostile",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_04",
-        "text": "Weapons stay put unless samurai block the last exit over {crime}.",
+        "text": "Keep your weapon put away unless the guards actually try to grab us for {crime}.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied",
+          "inTown": true
+        }
       },
       {
         "id": "uniq_grey_crm_r_05",
         "text": "Blend into the crowd and don't look back.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_06",
-        "text": "Had to be done... watch the corner.",
+        "text": "Had to be done... just keep your eyes open.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -986,28 +1063,28 @@
     "character.grey.combat.taunt": [
       {
         "id": "uniq_grey_taunt_01",
-        "text": "Don't let the gray fool you!",
+        "text": "Don't let the age fool you!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_02",
-        "text": "Longen's hounds never collect!",
+        "text": "Nobody's collecting on me today!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_grey_taunt_03",
-        "text": "{enemy} mistook quiet for weak!",
+        "text": "{enemy} thought I was an easy mark!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_04",
-        "text": "Break their collars and their guards!",
+        "text": "You're not taking anyone today!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1021,21 +1098,21 @@
       },
       {
         "id": "uniq_grey_taunt_06",
-        "text": "{enemy} left wide gaps!",
+        "text": "{enemy} left themselves wide open!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_07",
-        "text": "Step into a Falling Sun and see!",
+        "text": "Come on, let's see you block a Falling Sun!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_08",
-        "text": "Spring veterans don't miss!",
+        "text": "Still got plenty of fight left!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1049,7 +1126,7 @@
       },
       {
         "id": "uniq_grey_taunt_10",
-        "text": "No chains touch anyone here!",
+        "text": "You're not taking a single one of us!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1072,21 +1149,21 @@
     "character.grey.combat.ally_down": [
       {
         "id": "uniq_grey_ad_01",
-        "text": "{subject} dropped, cover {subject}!",
+        "text": "Cover {subject} before they finish them off!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_02",
-        "text": "Step off {subject}!",
+        "text": "Get off {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_03",
-        "text": "{subject} lost a limb, bandages tight!",
+        "text": "{subject} lost a limb! Somebody get bandages on them!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1097,7 +1174,7 @@
       },
       {
         "id": "uniq_grey_ad_04",
-        "text": "Repair kit on {subject}, cover them!",
+        "text": "Get a repair kit on {subject} and cover them!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1107,14 +1184,14 @@
       },
       {
         "id": "uniq_grey_ad_05",
-        "text": "Nobody gets left for chains, over {subject}!",
+        "text": "We're not leaving {subject} behind!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_06",
-        "text": "Med kits on {subject}, I'll pin their front!",
+        "text": "Get a med kit on {subject} while I hold them off!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1124,7 +1201,7 @@
       },
       {
         "id": "uniq_grey_ad_07",
-        "text": "Cross me toward {subject} and die!",
+        "text": "If you want {subject}, come through me first!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1157,28 +1234,28 @@
     "character.grey.intro.give": [
       {
         "id": "uniq_grey_int_g_01",
-        "text": "Grey of Spring. Tinfist inspires the recruits, I check if they're serious.",
+        "text": "Grey. Tinfist gets recruits fired up, and I check who actually means it.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_02",
-        "text": "Grey... 'Old Grey' if you read Guild bounty boards.",
+        "text": "Grey... 'Old Grey' if you read the wanted posters.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_03",
-        "text": "I'm Grey. Ex-slaves are welcome in Spring, big talkers prove it first.",
+        "text": "I'm Grey. Runaways are welcome in Spring, but big talkers have to prove themselves first.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_04",
-        "text": "Grey. Heavy sword, short patience for slavers.",
+        "text": "Name's Grey. I hide runaways and I don't care much for slavers.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -1201,14 +1278,14 @@
     "character.grey.intro.reply": [
       {
         "id": "uniq_grey_int_r_01",
-        "text": "Deeds against slavers talk louder than names.",
+        "text": "Names don't mean much out here... what you do to slavers does.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_02",
-        "text": "Spring remembers folks who break collars.",
+        "text": "Spring remembers folks who help out runaways.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1222,14 +1299,14 @@
       },
       {
         "id": "uniq_grey_int_r_04",
-        "text": "Drop a slave master sometime, {listener}, then come talk in Spring.",
+        "text": "Drop a slave master sometime, {listener}, and come talk in Spring.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_05",
-        "text": "Walk quiet and free.",
+        "text": "Stay sharp out there, and keep your head down.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1248,51 +1325,57 @@
         "text": "Tinfist sees broken chains... somebody still has to count grain sacks.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_grey_any_02",
-        "text": "Too many Guild bounties on me to bother counting.",
+        "text": "Between the Guild and the Empire, my wanted poster's been up longer than I care to think about.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_grey_any_03",
-        "text": "Live grim and low so others don't live in cages.",
+        "text": "Live grim and low... beats watching folks rot in cages.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_any_04",
         "text": "Informers watch town gates closer than roads...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_any_05",
         "text": "Wonder what crazy raid Tinfist is planning back in Spring.",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "stance": "Neutral",
+        "specificity": 1,
         "domain": "Autonomy",
         "when": {
           "inSettlement": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_grey_any_06",
         "text": "... Quiet stretch.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.grey.mask_strain.compliance": [
       {
         "id": "uniq_grey_msc_01",
-        "text": "Thirty years keeping rebels alive makes me allergic to barking...",
+        "text": "I've spent too long keeping runaways alive to care much for people barking orders...",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Truth",
@@ -1324,7 +1407,7 @@
       },
       {
         "id": "uniq_grey_msd_02",
-        "text": "Spring fights by choice, never under a boot.",
+        "text": "We fight by choice in Spring, not because somebody barks orders.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Autonomy",
@@ -1365,7 +1448,7 @@
       },
       {
         "id": "uniq_grey_snp_02",
-        "text": "Sorry for snapping back there, thin supplies wear me down.",
+        "text": "Sorry for snapping back there... long stretches like this wear on my patience.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1374,23 +1457,25 @@
     "character.grey.stress": [
       {
         "id": "uniq_grey_str_01",
-        "text": "Don't let ugly odds rattle you, cold heads walk out.",
+        "text": "Don't let ugly odds rattle you... keeping a cool head gets us through.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_grey_str_02",
-        "text": "Cover the supply carriers and check blind corners.",
+        "text": "I'm wearing thin here, so keep an eye out before somebody catches us off guard.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

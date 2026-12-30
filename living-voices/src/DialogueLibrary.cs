@@ -68,6 +68,9 @@ public sealed class DialogueCondition
 {
     public bool? Robot { get; init; }
     public bool? ListenerRobot { get; init; }
+    public bool? ListenerHuman { get; init; }
+    public bool? ListenerProsthetic { get; init; }
+    public bool? ListenerFemale { get; init; }
     public bool? Indoors { get; init; }
     public bool? InTown { get; init; }
     public bool? InSettlement { get; init; }
@@ -98,6 +101,12 @@ public sealed class DialogueCondition
     public bool? Adoptive { get; init; }
     public bool? Vendetta { get; init; }
     public bool? Overprotective { get; init; }
+    public bool? ThirdParty { get; init; }
+    public bool? KinOrigin { get; init; }
+    public bool? KinTarget { get; init; }
+    public bool? ListenerWounded { get; init; }
+    public bool? ListenerWeary { get; init; }
+    public bool? ListenerHungry { get; init; }
     // Game hours, from HoursFrom up to (not including) HoursTo, wrapping past midnight when From > To; -1 = any.
     public sbyte HoursFrom { get; init; } = -1;
     public sbyte HoursTo { get; init; } = -1;
@@ -118,6 +127,11 @@ public sealed class DialogueCondition
     public byte CultureMask { get; init; } // 0 = any; bit (1 << (int)CultureTag)
     public ushort TopicMask { get; init; } // 0 = any; bit (1 << (int)DialogueTopic)
     public byte PrevStanceMask { get; init; } // 0 = any; bit (1 << (int)TurnStance)
+    public ushort PrevSubjectMask { get; init; } // 0 = any; bit (1 << (int)ExchangeSubject)
+    public byte OriginStanceMask { get; init; } // 0 = any; bit (1 << (int)TurnStance)
+    public ushort PairRelationMask { get; init; } // 0 = any; bit (1 << (int)PairRelationKind)
+    public byte OpinionOriginMask { get; init; } // 0 = any; bit (1 << (int)RegardBand)
+    public byte OpinionTargetMask { get; init; } // 0 = any; bit (1 << (int)RegardBand)
     // Lists, any one matching, like every other list condition ("neutral,hostile"); 0 = any.
     public byte RankDeltaMask { get; init; } // RankSuperior (listener outranks), RankSubordinate, RankPeer
     public byte FactionRelMask { get; init; } // RelAllied (>= 50), RelHostile (<= -25), RelNeutral (between)
@@ -220,6 +234,9 @@ public sealed class DialogueCondition
     {
         if (Robot.HasValue && Robot.Value != ctx.IsRobot) return false;
         if (ListenerRobot.HasValue && ListenerRobot.Value != ctx.ListenerIsRobot) return false;
+        if (ListenerHuman.HasValue && ListenerHuman.Value != (ctx.ListenerIsHuman && !ctx.ListenerIsRobot)) return false;
+        if (ListenerProsthetic.HasValue && ListenerProsthetic.Value != (ctx.ListenerHasProsthetic && !ctx.ListenerIsRobot)) return false;
+        if (ListenerFemale.HasValue && ListenerFemale.Value != ctx.ListenerIsFemale) return false;
         if (Indoors.HasValue && Indoors.Value != ctx.Indoors) return false;
         if (InTown.HasValue && InTown.Value != ctx.InTown) return false;
         if (InSettlement.HasValue && InSettlement.Value != ctx.InSettlementOrIndoors) return false;
@@ -246,6 +263,12 @@ public sealed class DialogueCondition
         if (Adoptive.HasValue && Adoptive.Value != ctx.KinAdoptive) return false;
         if (Vendetta.HasValue && Vendetta.Value != ctx.HasVendetta) return false;
         if (Overprotective.HasValue && Overprotective.Value != ctx.OverprotectiveKin) return false;
+        if (ThirdParty.HasValue && ThirdParty.Value != ctx.Frame.IsThirdParty) return false;
+        if (KinOrigin.HasValue && KinOrigin.Value != ctx.Frame.KinOrPartnerOfOrigin) return false;
+        if (KinTarget.HasValue && KinTarget.Value != ctx.Frame.KinOrPartnerOfTarget) return false;
+        if (ListenerWounded.HasValue && (isReply || ListenerWounded.Value != (ctx.Frame.TargetWounded || ctx.Frame.TargetBleeding))) return false;
+        if (ListenerWeary.HasValue && (isReply || ListenerWeary.Value != (ctx.Frame.TargetWeary && !ctx.Frame.TargetIsRobot))) return false;
+        if (ListenerHungry.HasValue && (isReply || ListenerHungry.Value != (ctx.Frame.TargetHungry && !ctx.Frame.TargetIsRobot))) return false;
         if (HoursFrom >= 0 && !InHours(ctx.Hour, HoursFrom, HoursTo)) return false;
 
         if (KinMask != 0 && (ctx.Kin == KinDialogueSlot.None || (KinMask & (1 << (int)ctx.Kin)) == 0)) return false;
@@ -266,6 +289,11 @@ public sealed class DialogueCondition
         if (CultureMask != 0 && (CultureMask & (1 << (int)speaker.Culture)) == 0) return false;
         if (TopicMask != 0 && (TopicMask & (1 << (int)topic)) == 0) return false;
         if (PrevStanceMask != 0 && (PrevStanceMask & (1 << (int)prevStance)) == 0) return false;
+        if (PrevSubjectMask != 0 && (ctx.Frame.Subject == ExchangeSubject.None || (PrevSubjectMask & (1 << (int)ctx.Frame.Subject)) == 0)) return false;
+        if (OriginStanceMask != 0 && (OriginStanceMask & (1 << (int)ctx.Frame.OriginStance)) == 0) return false;
+        if (PairRelationMask != 0 && (ctx.Frame.PairRelation == PairRelationKind.None || (PairRelationMask & (1 << (int)ctx.Frame.PairRelation)) == 0)) return false;
+        if (OpinionOriginMask != 0 && (!ctx.Frame.IsThirdParty || (OpinionOriginMask & (1 << (int)ctx.Frame.OpinionOnOrigin)) == 0)) return false;
+        if (OpinionTargetMask != 0 && (!ctx.Frame.IsThirdParty || (OpinionTargetMask & (1 << (int)ctx.Frame.OpinionOnTarget)) == 0)) return false;
 
         if (RankDeltaMask != 0)
         {
@@ -323,7 +351,8 @@ public readonly record struct DialogueLineDef(
     ulong RequiredMask = 0,
     ulong ForbiddenMask = 0,
     sbyte Domain = -1,
-    string? Shown = null);
+    string? Shown = null,
+    ExchangeSubject Subject = ExchangeSubject.None);
 
 /// <summary>
 /// Overridable, multi-pack JSON dialogue library.
@@ -708,8 +737,9 @@ public static class DialogueLibrary
                         sbyte dom = -1;
                         if (!string.IsNullOrWhiteSpace(e.Domain) && IndividualityRoll.TryParseValueDomain(e.Domain, out var vd))
                             dom = (sbyte)vd;
+                        var subj = ParseSubject(e.Subject);
                         string text = e.Text.Trim();
-                        var def = new DialogueLineDef(e.Id.Trim(), text, stance, spec, e.Trait, cond, DialogueTokens.Needed(text), req, forb, dom);
+                        var def = new DialogueLineDef(e.Id.Trim(), text, stance, spec, e.Trait, cond, DialogueTokens.Needed(text), req, forb, dom, null, subj);
 
                         if (byId is not null && byId.TryGetValue(def.RuleId, out int idx))
                         {
@@ -790,12 +820,21 @@ public static class DialogueLibrary
         return Enum.TryParse<TurnStance>(s.Trim(), ignoreCase: true, out var parsed) ? parsed : TurnStance.Neutral;
     }
 
+    static ExchangeSubject ParseSubject(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s)) return ExchangeSubject.None;
+        return Enum.TryParse<ExchangeSubject>(s.Trim(), ignoreCase: true, out var parsed) ? parsed : ExchangeSubject.None;
+    }
+
     static DialogueCondition CompileCondition(ConditionDto d)
     {
         return new DialogueCondition
         {
             Robot = d.Robot,
             ListenerRobot = d.ListenerRobot,
+            ListenerHuman = d.ListenerHuman,
+            ListenerProsthetic = d.ListenerProsthetic,
+            ListenerFemale = d.ListenerFemale,
             Indoors = d.Indoors,
             InTown = d.InTown,
             InSettlement = d.InSettlement,
@@ -826,6 +865,12 @@ public static class DialogueLibrary
             Adoptive = d.Adoptive,
             Vendetta = d.Vendetta,
             Overprotective = d.Overprotective,
+            ThirdParty = d.ThirdParty,
+            KinOrigin = d.KinOrigin,
+            KinTarget = d.KinTarget,
+            ListenerWounded = d.ListenerWounded,
+            ListenerWeary = d.ListenerWeary,
+            ListenerHungry = d.ListenerHungry,
             HoursFrom = ParseHours(d.Hours).From,
             HoursTo = ParseHours(d.Hours).To,
             WeatherMask = ParseWeatherMask(d.Weather),
@@ -843,6 +888,11 @@ public static class DialogueLibrary
             CultureMask = ParseEnumMaskByte<CultureTag>(d.Culture),
             TopicMask = ParseEnumMaskUShort<DialogueTopic>(d.Topic),
             PrevStanceMask = ParseEnumMaskByte<TurnStance>(d.PrevStance),
+            PrevSubjectMask = ParseEnumMaskUShort<ExchangeSubject>(d.PrevSubject),
+            OriginStanceMask = ParseEnumMaskByte<TurnStance>(d.OriginStance),
+            PairRelationMask = ParseEnumMaskUShort<PairRelationKind>(d.PairRelation),
+            OpinionOriginMask = ParseRegardMask(d.OpinionOrigin),
+            OpinionTargetMask = ParseRegardMask(d.OpinionTarget),
             RankDeltaMask = ParseListMask(d.RankDelta, ParseRankDelta),
             FactionRelMask = ParseListMask(d.FactionRel, ParseFactionRel),
             StressMask = ParseStressMask(d.Stress),
@@ -1161,6 +1211,7 @@ public static class DialogueLibrary
         public string? Id { get; set; }
         public string? Text { get; set; }
         public string? Stance { get; set; }
+        public string? Subject { get; set; }
         public int? Specificity { get; set; }
         public string? Trait { get; set; }
         public string? Domain { get; set; }
@@ -1171,6 +1222,9 @@ public static class DialogueLibrary
     {
         public bool? Robot { get; set; }
         public bool? ListenerRobot { get; set; }
+        public bool? ListenerHuman { get; set; }
+        public bool? ListenerProsthetic { get; set; }
+        public bool? ListenerFemale { get; set; }
         public bool? Indoors { get; set; }
         public bool? InTown { get; set; }
         public bool? InSettlement { get; set; }
@@ -1201,6 +1255,12 @@ public static class DialogueLibrary
         public bool? Adoptive { get; set; }
         public bool? Vendetta { get; set; }
         public bool? Overprotective { get; set; }
+        public bool? ThirdParty { get; set; }
+        public bool? KinOrigin { get; set; }
+        public bool? KinTarget { get; set; }
+        public bool? ListenerWounded { get; set; }
+        public bool? ListenerWeary { get; set; }
+        public bool? ListenerHungry { get; set; }
         public string? Hours { get; set; }
         public string? Weather { get; set; }
         public string? Activity { get; set; }
@@ -1217,6 +1277,11 @@ public static class DialogueLibrary
         public string? Culture { get; set; }
         public string? Topic { get; set; }
         public string? PrevStance { get; set; }
+        public string? PrevSubject { get; set; }
+        public string? OriginStance { get; set; }
+        public string? PairRelation { get; set; }
+        public string? OpinionOrigin { get; set; }
+        public string? OpinionTarget { get; set; }
         public string? RankDelta { get; set; }
         public string? FactionRel { get; set; }
         public string? Stress { get; set; }

@@ -1637,7 +1637,8 @@ public sealed partial class LivingVoicesSystem :
         string enemyName = "",
         bool subjectIsRobot = false,
         bool subjectIsFemale = false,
-        int enemyFaction = -1)
+        int enemyFaction = -1,
+        CharacterCold? targetCold = null)
     {
         if (!Settings.CombatBarksEnabled) return false;
         long tick = world.Tick;
@@ -1671,16 +1672,18 @@ public sealed partial class LivingVoicesSystem :
                 subjectCold = world.Characters.Cold(sslot);
             _profiles.TryGetValue(subjectLid, out subjectProf);
         }
-        bool sameBarkFaction = subjectCold is null || subjectCold.Faction == speakerCold.Faction;
+        CharacterCold? barkListenerCold = subjectCold ?? targetCold;
+        bool barkListenerIsRobot = subjectIsRobot || (barkListenerCold?.Race?.IsRobot ?? false);
+        bool sameBarkFaction = barkListenerCold is null || barkListenerCold.Faction == speakerCold.Faction;
         int rankDelta = sameBarkFaction && subjectRank > 0 ? subjectRank - myRank : 0;
         var baseBarkCtx = BuildDialogueContext(
             world, speakerSlot, speakerCold, mood,
-            listenerIsRobot: subjectIsRobot, isMedicReply: false, isBystanderReply: false, // a bark's "listener" is its subject
+            listenerIsRobot: barkListenerIsRobot, isMedicReply: false, isBystanderReply: false, // a bark's "listener" is its subject or target
             factionRelation: 0, rankDelta: rankDelta, acquainted: true,
             speakerName: speakerName, subjectName: subjectName, subjectLostLimb: lostLimb,
             speakerIsSlave: myRank == 0, listenerIsSlave: false)
-            with { EnemyName = enemyName, SubjectIsFemale = subjectIsFemale, SameFaction = sameBarkFaction };
-        var ctx = EnrichSocialContext(world, speakerLid, speakerCold, profile, subjectLid, subjectCold, subjectProf, topic, barkEnemyFac, in baseBarkCtx);
+            with { EnemyName = enemyName, SubjectIsFemale = subjectIsFemale, ListenerIsFemale = subjectIsFemale, SameFaction = sameBarkFaction };
+        var ctx = EnrichSocialContext(world, speakerLid, speakerCold, profile, subjectLid, barkListenerCold, subjectProf, topic, barkEnemyFac, in baseBarkCtx);
 
         var budget = new ExchangeBudget();
         var turn = DialogueEngine.RenderTurn(
@@ -1708,6 +1711,14 @@ public sealed partial class LivingVoicesSystem :
 
     static string DialogueName(CharacterCold cold, ulong lastingId) =>
         ShownText.Any ? ShownText.Name("character", cold.RecordId, "", cold.Name, lastingId, ShownPlace.Dialogue) : cold.Name;
+
+    internal static bool HasReplacedLimb(CharacterCold? cold)
+    {
+        if (cold?.Medical is not { Parts: { Count: > 0 } parts }) return false;
+        for (int p = 0; p < parts.Count; p++)
+            if (parts[p].Limb == LimbState.Replaced) return true;
+        return false;
+    }
 
     DialogueContext BuildDialogueContext(
         World world,
@@ -2037,8 +2048,37 @@ public sealed partial class LivingVoicesSystem :
         int activeEnemyFac = topic == DialogueTopic.AfterBattle && _lastPersonEnemy.TryGetValue(starterLid, out int ef0) ? ef0 : -1;
         CharacterCold? firstListenerCold = _nearbyScratch.Count > 0 ? table.Cold(_nearbyScratch[0].Slot) : null;
         PersonalityProfile? firstListenerProf = firstListenerLid != 0 && _profiles.TryGetValue(firstListenerLid, out var flp) ? flp : null;
+        MoodKind firstListenerMood = firstListenerCold is not null && firstListenerLid != 0
+            ? EffectiveMood(firstListenerLid, firstListenerCold)
+            : MoodKind.Steady;
         bool starterIsSlave = IsSlaveInExchange(starterCold, starterRank, firstListenerCold, firstListenerRank);
         bool firstListenerIsSlave = IsSlaveInExchange(firstListenerCold, firstListenerRank, starterCold, starterRank);
+        bool firstListenerWounded = firstListenerMood == MoodKind.Wounded;
+        bool firstListenerBleeding = !firstListenerIsRobot && firstListenerCold?.Medical is { Bleeding: > 0.08f };
+        bool firstListenerWeary = firstListenerMood == MoodKind.Weary;
+        bool firstListenerHungry = !firstListenerIsRobot && firstListenerCold?.Medical is { ReallyHungry: true };
+        bool firstListenerWanted = firstListenerCold?.Bounties is { Any: true };
+        bool firstListenerExSlave = firstListenerCold?.SlaveState == 2;
+        PairRelationKind originPairRelation = ClassifyPairRelation(starterLid, starterProfile, firstListenerLid, firstListenerProf, starterBond);
+        var exchangeFrame = new ExchangeFrame(
+            OriginId: starterLid,
+            OriginName: starterKnowsListenerName ? starterName : "",
+            OriginIsRobot: starterIsRobot,
+            OriginIsFemale: IsFemale(world, starter),
+            TargetId: firstListenerLid,
+            TargetName: starterKnowsListenerName ? firstListenerName : "",
+            TargetIsRobot: firstListenerIsRobot,
+            TargetIsFemale: IsFemale(world, firstListenerId),
+            Subject: ExchangeSubject.None,
+            OriginStance: TurnStance.Neutral,
+            PairRelation: originPairRelation,
+            IsThirdParty: false,
+            TargetWounded: firstListenerWounded,
+            TargetBleeding: firstListenerBleeding,
+            TargetWeary: firstListenerWeary,
+            TargetHungry: firstListenerHungry,
+            TargetWanted: firstListenerWanted,
+            TargetExSlave: firstListenerExSlave);
         var baseStarterCtx = BuildDialogueContext(
             world, starterSlot, starterCold, starterMood,
             listenerIsRobot: firstListenerIsRobot, isMedicReply: false, isBystanderReply: false,
@@ -2046,7 +2086,7 @@ public sealed partial class LivingVoicesSystem :
             acquainted: starterAcquainted, speakerName: starterName,
             subjectName: "", subjectLostLimb: false,
             speakerIsSlave: starterIsSlave, listenerIsSlave: firstListenerIsSlave)
-            with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = firstListenerLid, ListenerIsFemale = IsFemale(world, firstListenerId), SameFaction = starterSameFaction, AnsweringUnresolved = true, KnowsListener = starterKnowsListenerName };
+            with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = firstListenerLid, ListenerIsFemale = IsFemale(world, firstListenerId), SameFaction = starterSameFaction, AnsweringUnresolved = true, KnowsListener = starterKnowsListenerName, Frame = exchangeFrame };
         var starterCtx = EnrichSocialContext(world, starterLid, starterCold, starterProfile, firstListenerLid, firstListenerCold, firstListenerProf, topic, activeEnemyFac, in baseStarterCtx);
 
         // Propagate any resolved deceased name across the entire Grief exchange so reply speakers mourn the exact same person.
@@ -2073,6 +2113,7 @@ public sealed partial class LivingVoicesSystem :
             world.Seed + (ulong)tick, starterLid, RollPurpose, starterProfile, starterMood,
             starterBond, starterAudience, starterListenerName, topic, isReply: false,
             previousStance: TurnStance.Neutral, turnIndex: 0, budget, RecentOf(starterLid), _globalRecentLines, starterCtx);
+        exchangeFrame = exchangeFrame with { OriginIsLeader = starterCtx.SpeakerIsLeader, Subject = turn0.Subject, OriginStance = turn0.Stance };
         if (activeEnemyFac >= 0 && starterCtx.HasVendetta && turn0.Trace.Contains("vendetta:", StringComparison.Ordinal))
         {
             if (_kinship.MarkVendettaAvenged(starterLid, activeEnemyFac))
@@ -2115,8 +2156,8 @@ public sealed partial class LivingVoicesSystem :
         ulong gossipLid = hasGossip ? starterLid : 0;
 
         // Natural exchange length: first-meeting introductions stay strictly two-party (starter + primary listener);
-        // healing and crime allow medic/culprit plus at most one bystander; casual/aftermath chatter favors crisp 2-person
-        // exchanges (70%) with an occasional 3-person chime-in (30%) so conversations never drift into 4-way broken telephone.
+        // healing and crime allow medic/culprit plus at most one bystander; general exchanges allow a third-party opinion
+        // interjector more often on personal/dramatic beats because DialogueEngine cleanly skips Turn 2 when nothing fits.
         int maxReplies;
         if (turn0.HeldBackIntro)
             maxReplies = 0;
@@ -2125,7 +2166,14 @@ public sealed partial class LivingVoicesSystem :
         else if (topic is DialogueTopic.PatchingUp or DialogueTopic.CrimeReaction)
             maxReplies = 2;
         else
-            maxReplies = (Rng.Hash(world.Seed, starterLid, RollPurpose, (ulong)tick ^ 0x5245504C454EUL) % 100UL) < 70UL ? 1 : 2;
+        {
+            bool highInterest = exchangeFrame.Subject is ExchangeSubject.TargetWounded or ExchangeSubject.Affection
+                or ExchangeSubject.Kinship or ExchangeSubject.Friction or ExchangeSubject.Praise or ExchangeSubject.Danger
+                || exchangeFrame.PairRelation is PairRelationKind.Partners or PairRelationKind.Spouses or PairRelationKind.Courting
+                or PairRelationKind.Kin or PairRelationKind.Rivals or PairRelationKind.Hostile;
+            ulong thirdChance = highInterest ? 60UL : 35UL;
+            maxReplies = (Rng.Hash(world.Seed, starterLid, RollPurpose, (ulong)tick ^ 0x5245504C454EUL) % 100UL) < thirdChance ? 2 : 1;
+        }
         int replies = Math.Min(maxReplies, _nearbyScratch.Count);
         for (int r = 0; r < replies; r++)
         {
@@ -2159,8 +2207,13 @@ public sealed partial class LivingVoicesSystem :
 
         for (int r = 0; r < replies; r++)
         {
+            bool generalTurn1 = r == 0 && topic is not (DialogueTopic.PatchingUp or DialogueTopic.CrimeReaction);
             var peer = _nearbyScratch[r];
-            if (table.Cold(peer.Slot) is not { } peerCold) continue;
+            if (table.Cold(peer.Slot) is not { } peerCold)
+            {
+                if (generalTurn1) break;
+                continue;
+            }
             var peerProfile = EnsureProfile(world, peer.LastingId, peerCold);
             if (!hasPeacemaker && peerProfile.HasTrait(TraitCatalog.Peacemaker))
             {
@@ -2172,7 +2225,11 @@ public sealed partial class LivingVoicesSystem :
                 hasGossip = true;
                 gossipLid = peer.LastingId;
             }
-            if (VoiceRegistry.Get(peerProfile.Voice).Silent) continue;
+            if (VoiceRegistry.Get(peerProfile.Voice).Silent)
+            {
+                if (generalTurn1) break;
+                continue;
+            }
             var peerMood = EffectiveMood(peer.LastingId, peerCold);
 
             // Pick the natural addressee for this reply:
@@ -2236,6 +2293,28 @@ public sealed partial class LivingVoicesSystem :
             PersonalityProfile? targetProf = targetLid != 0 && _profiles.TryGetValue(targetLid, out var tp) ? tp : null;
             bool peerIsSlave = IsSlaveInExchange(peerCold, peer.Rank, targetCold, targetRank);
             bool targetIsSlave = IsSlaveInExchange(targetCold, targetRank, peerCold, peer.Rank);
+            bool isThirdParty = r >= 1 && topic is not (DialogueTopic.PatchingUp or DialogueTopic.CrimeReaction);
+            var peerFrame = exchangeFrame with { IsThirdParty = isThirdParty };
+            if (isThirdParty)
+            {
+                var opOriginBond = peer.IsNamed && starterNamed && starterLid != 0 ? GetBond(peer.LastingId, starterLid) : null;
+                var opTargetBond = peer.IsNamed && firstListenerNamed && firstListenerLid != 0 ? GetBond(peer.LastingId, firstListenerLid) : null;
+                bool kinOrigin = PairShareCloseKinOrActivePartner(peer.LastingId, starterLid);
+                bool kinTarget = PairShareCloseKinOrActivePartner(peer.LastingId, firstListenerLid);
+                bool peerKnowsOrigin = peer.Faction == starterCold.Faction || PairShareKinOrRomance(peer.LastingId, starterLid) || BondImpliesAcquainted(opOriginBond);
+                bool peerKnowsTarget = peer.Faction == firstListenerFaction || PairShareKinOrRomance(peer.LastingId, firstListenerLid) || BondImpliesAcquainted(opTargetBond);
+                bool originIsPeersLeader = peer.Faction == starterCold.Faction && EffectiveRankTier(world, starterCold, starterProfile) == RankTier.Leader;
+                peerFrame = peerFrame with
+                {
+                    OriginName = peerKnowsOrigin ? starterName : "",
+                    TargetName = peerKnowsTarget ? firstListenerName : "",
+                    OriginIsLeader = originIsPeersLeader,
+                    OpinionOnOrigin = opOriginBond?.WarmthBand ?? RegardBand.Neutral,
+                    OpinionOnTarget = opTargetBond?.WarmthBand ?? RegardBand.Neutral,
+                    KinOrPartnerOfOrigin = kinOrigin,
+                    KinOrPartnerOfTarget = kinTarget,
+                };
+            }
             var basePeerCtx = BuildDialogueContext(
                 world, peer.Slot, peerCold, peerMood,
                 listenerIsRobot: targetIsRobot, isMedicReply: isMedicReply, isBystanderReply: isBystanderReply,
@@ -2244,7 +2323,7 @@ public sealed partial class LivingVoicesSystem :
                 acquainted: peerAcquainted, speakerName: peer.Name,
                 subjectName: "", subjectLostLimb: false,
                 speakerIsSlave: peerIsSlave, listenerIsSlave: targetIsSlave)
-                with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = targetLid, ListenerIsFemale = IsFemale(world, targetId), SameFaction = peerSameFaction, AnsweringUnresolved = r == 0 && turn0.ConsumedUnresolvedMemory, KnowsListener = peerKnowsTargetName };
+                with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = targetLid, ListenerIsFemale = IsFemale(world, targetId), SameFaction = peerSameFaction, AnsweringUnresolved = r == 0 && turn0.ConsumedUnresolvedMemory, KnowsListener = peerKnowsTargetName, Frame = peerFrame };
             var peerCtx = EnrichSocialContext(world, peer.LastingId, peerCold, peerProfile, targetLid, targetCold, targetProf, topic, activeEnemyFac, in basePeerCtx);
 
             string replyListenerName = peerKnowsTargetName ? targetName : "";
@@ -2252,6 +2331,11 @@ public sealed partial class LivingVoicesSystem :
                 world.Seed + (ulong)tick, peer.LastingId, RollPurpose, peerProfile, peerMood,
                 peerBond, peerAudience, replyListenerName, topic, isReply: true,
                 previousStance: currentStance, turnIndex: r + 1, budget, RecentOf(peer.LastingId), _globalRecentLines, peerCtx);
+            if (reply.Skipped || string.IsNullOrEmpty(reply.Text))
+            {
+                if (generalTurn1) break;
+                continue;
+            }
             if (reply.ConsumedUnresolvedMemory && peerBond is not null)
                 peerBond.RemoveMemory(MemoryKind.UnresolvedExchange);
             if (reply.ConsumedApology && peerBond is not null)
@@ -2301,6 +2385,13 @@ public sealed partial class LivingVoicesSystem :
                     peerIsSlave, targetIsSlave, hasPeacemaker);
             }
             else
+            {
+                break;
+            }
+
+            // If Turn 1 ended with a direct question back to Turn 0 (checked on the language-independent English template),
+            // don't let a third party talk over it.
+            if (r == 0 && topic is not (DialogueTopic.PatchingUp or DialogueTopic.CrimeReaction) && reply.EndsWithQuestion)
             {
                 break;
             }
@@ -2384,7 +2475,52 @@ public sealed partial class LivingVoicesSystem :
 
     bool PairShareKinOrRomance(ulong a, ulong b)
         => a != 0 && b != 0 && a != b
-            && (_kinship.Resolve(a, b).Any || _kinship.GetRomanceStage(a, b) != RomanceStage.None);
+            && (_kinship.Resolve(a, b).Any
+                || ((_worldRomanceMode != RomanceMode.Off || _kinship.AreSpouses(a, b)) && _kinship.GetRomanceStage(a, b) != RomanceStage.None));
+
+    bool PairShareCloseKinOrActivePartner(ulong a, ulong b)
+    {
+        if (a == 0 || b == 0 || a == b) return false;
+        if (_kinship.Resolve(a, b).Any) return true;
+        if (_worldRomanceMode != RomanceMode.Off || _kinship.AreSpouses(a, b))
+            return _kinship.GetRomanceStage(a, b) is RomanceStage.Partners or RomanceStage.Spouses;
+        return false;
+    }
+
+    PairRelationKind ClassifyPairRelation(ulong originId, PersonalityProfile originProf, ulong targetId, PersonalityProfile? targetProf, BondRecord? originToTarget)
+    {
+        if (originId == 0 || targetId == 0 || originId == targetId) return PairRelationKind.None;
+        if (_worldRomanceMode != RomanceMode.Off || _kinship.AreSpouses(originId, targetId))
+        {
+            var rom = _kinship.GetRomanceStage(originId, targetId);
+            if (rom != RomanceStage.None)
+            {
+                return rom switch
+                {
+                    RomanceStage.Courting => PairRelationKind.Courting,
+                    RomanceStage.Partners => PairRelationKind.Partners,
+                    RomanceStage.Spouses => PairRelationKind.Spouses,
+                    RomanceStage.ExAmicable => PairRelationKind.ExAmicable,
+                    RomanceStage.ExBitter => PairRelationKind.ExBitter,
+                    _ => PairRelationKind.None,
+                };
+            }
+        }
+        var kin = _kinship.Resolve(originId, targetId);
+        if (kin.Any) return PairRelationKind.Kin;
+        var stA = originToTarget?.ResolveStanding(originProf) ?? SocialStanding.None;
+        var tgtToOrig = GetBond(targetId, originId);
+        var stB = tgtToOrig is not null && targetProf is not null ? tgtToOrig.ResolveStanding(targetProf) : SocialStanding.None;
+        if (stA is SocialStanding.BitterEnemy or SocialStanding.Disliked || stB is SocialStanding.BitterEnemy or SocialStanding.Disliked)
+            return PairRelationKind.Hostile;
+        if (stA is SocialStanding.BitterRival or SocialStanding.FriendlyRival || stB is SocialStanding.BitterRival or SocialStanding.FriendlyRival)
+            return PairRelationKind.Rivals;
+        if (stA is SocialStanding.CloseFriend or SocialStanding.Friend || stB is SocialStanding.CloseFriend or SocialStanding.Friend)
+            return PairRelationKind.CloseFriends;
+        if ((originToTarget?.WarmthBand == RegardBand.Low) || (tgtToOrig?.WarmthBand == RegardBand.Low))
+            return PairRelationKind.Hostile;
+        return PairRelationKind.None;
+    }
 
     /// <summary>
     /// Applies directional bond ripples for one spoken turn (opener or reply): warm reassurance, accusations, grumbling,

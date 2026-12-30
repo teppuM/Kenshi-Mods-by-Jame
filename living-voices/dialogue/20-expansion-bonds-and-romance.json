@@ -6,7 +6,7 @@
     "bond.friend": [
       {
         "id": "x20_bfrd_01",
-        "text": "Moved the heavy plates to my bag.",
+        "text": "Took the heavy scrap out of your pack.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
@@ -20,7 +20,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_03",
@@ -32,12 +33,13 @@
       },
       {
         "id": "x20_bfrd_04",
-        "text": "Pulled the tarp wider for us.",
+        "text": "Good having you walking beside me out here.",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_05",
@@ -47,16 +49,18 @@
           "robot": false,
           "voice": "Guarded",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_06",
-        "text": "Gully noises fade when we talk...",
+        "text": "Weird noises out here bother me less when you're talking...",
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_07",
@@ -64,7 +68,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_08",
@@ -80,7 +85,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_10",
@@ -89,26 +95,27 @@
         "when": {
           "voice": "Fatalist",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_11",
-        "text": "Dry food's tolerable with good talk.",
+        "text": "Even chewsticks go down easier with decent company.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_12",
-        "text": "Matching steps without trying, huh?",
+        "text": "Funny how easy it is walking with you. Half these folks trip over themselves.",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
-          "listenerRobot": false,
-          "voice": "Eccentric"
+          "voice": "Eccentric",
+          "indoors": false
         }
       },
       {
@@ -121,11 +128,12 @@
       },
       {
         "id": "x20_bfrd_14",
-        "text": "Good timing on that joke.",
+        "text": "Least you know how to crack a joke when the road drags.",
         "stance": "Reassuring",
         "when": {
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_15",
@@ -133,7 +141,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_16",
@@ -150,21 +159,24 @@
         "text": "Ugly sky... glad you're here.",
         "stance": "Reassuring",
         "when": {
-          "voice": "Rattled,Fatalist"
-        }
+          "voice": "Rattled,Fatalist",
+          "indoors": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_18",
-        "text": "Got another bad bar story?",
+        "text": "Your awful bar stories actually make these miles go quicker.",
         "stance": "Neutral",
         "when": {
           "voice": "Brash,DryWit",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_19",
-        "text": "Fixed that loose pin on your rig.",
+        "text": "Tightened that loose strap on your pack.",
         "stance": "Neutral",
         "when": {
           "voice": "Guarded,Stoic"
@@ -176,7 +188,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_21",
@@ -187,11 +200,12 @@
           "listenerRobot": false,
           "voice": "Smooth,Eccentric",
           "indoors": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_22",
-        "text": "Straps biting in, {listener}? Swap?",
+        "text": "Pack digging into your shoulders, {listener}? I can take it a stretch.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
@@ -205,16 +219,19 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist,Stoic,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_24",
-        "text": "First shade past those rocks is ours!",
+        "text": "First shade past those rocks is ours.",
         "stance": "Reassuring",
         "when": {
           "voice": "Brash,Earnest",
           "indoors": false,
-          "night": false
+          "night": false,
+          "robot": false,
+          "listenerRobot": false
         }
       },
       {
@@ -223,7 +240,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_26",
@@ -233,7 +251,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric,Warmhearted"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_27",
@@ -251,11 +270,12 @@
         "when": {
           "robot": true,
           "voice": "DryWit,Smooth,Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfrd_29",
-        "text": "Bought extra grog and hot gohan!",
+        "text": "Picked up extra grog and gohan while we're in town. Grab some.",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
@@ -274,17 +294,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,DryWit,Prickly,Blunt"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "bond.close_friend": [
       {
         "id": "x20_bcf_01",
-        "text": "Quit thanking me. Sand buries you, I dig you out.",
+        "text": "Sand buries you, I dig you out. Simple as that.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_02",
@@ -292,7 +314,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_03",
@@ -300,7 +323,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_04",
@@ -316,15 +340,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_06",
-        "text": "Only kept my nerve back there 'cause you held...",
+        "text": "Only keep my nerve in scraps 'cause you don't run...",
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_07",
@@ -332,17 +358,19 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_08",
-        "text": "Let the whole region try us! Like our odds!",
+        "text": "Let 'em all try us. I like our odds!",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_09",
@@ -350,7 +378,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_10",
@@ -358,7 +387,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_11",
@@ -366,7 +396,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_12",
@@ -374,23 +405,26 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_13",
-        "text": "You catch my blind corners before I even turn.",
+        "text": "You always watch my blind side before I even look.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_14",
         "text": "Get killed acting heroic and I'll drag you back just to yell.",
-        "stance": "Wary",
+        "stance": "Reassuring",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_15",
@@ -398,7 +432,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_16",
@@ -406,7 +441,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Blunt,Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_17",
@@ -415,8 +451,10 @@
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "Rattled,Warmhearted"
-        }
+          "voice": "Rattled,Warmhearted",
+          "indoors": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_18",
@@ -426,7 +464,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist,DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_19",
@@ -434,7 +473,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_20",
@@ -442,7 +482,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly,Stoic,Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_21",
@@ -450,15 +491,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_22",
         "text": "Name one tighter pair out here, go on!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Earnest"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_23",
@@ -468,7 +511,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_24",
@@ -476,11 +520,12 @@
         "stance": "Reassuring",
         "when": {
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_25",
-        "text": "Fixed your worn rig strap earlier. Watch yourself.",
+        "text": "Stitched up that worn strap on your pack earlier. Don't let it snap on you.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Warmhearted"
@@ -489,12 +534,14 @@
       {
         "id": "x20_bcf_26",
         "text": "Hiding a bruise from me? I know all your tells.",
-        "stance": "Wary",
+        "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "Prickly,Brash"
-        }
+          "voice": "Prickly,Brash",
+          "listenerWounded": true
+        },
+        "subject": "TargetWounded"
       },
       {
         "id": "x20_bcf_27",
@@ -502,7 +549,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest,Smooth,Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_28",
@@ -510,7 +558,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Blunt,Fatalist,Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_29",
@@ -519,7 +568,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bcf_30",
@@ -528,17 +578,19 @@
         "when": {
           "robot": true,
           "voice": "DryWit,Blunt,Eccentric"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "bond.trusted_comrade": [
       {
         "id": "x20_btc_01",
-        "text": "Zero chatter, zero missed cues in a fight.",
+        "text": "No useless chatter, and you don't slip up in a fight.",
         "stance": "Neutral",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_02",
@@ -546,23 +598,26 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_03",
-        "text": "Skip the bonding talk. You swing straight, we're good.",
+        "text": "Skip the friendly chatter. You swing straight, we're good.",
         "stance": "Neutral",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_04",
-        "text": "Not big talkers, sure, still respect how you help tired crew.",
+        "text": "We don't talk much, sure, though I notice how you look out for the tired ones.",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_05",
@@ -570,7 +625,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_06",
@@ -578,7 +634,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_07",
@@ -586,7 +643,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_08",
@@ -594,15 +652,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_09",
-        "text": "Steady under fire every time. Respect.",
+        "text": "You never lose your head when things turn ugly. I respect that.",
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_10",
@@ -610,15 +670,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_11",
-        "text": "Cool head, clean work.",
+        "text": "You keep a cool head and get the job done. Can't ask for more.",
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_12",
@@ -626,7 +688,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_13",
@@ -646,7 +709,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_15",
@@ -654,7 +718,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_16",
@@ -662,7 +727,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth,Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_17",
@@ -670,11 +736,12 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_18",
-        "text": "Point at the choke point and we clear it.",
+        "text": "Point at the trouble and we'll clear it.",
         "stance": "Neutral",
         "when": {
           "voice": "Brash,Blunt"
@@ -682,11 +749,12 @@
       },
       {
         "id": "x20_btc_19",
-        "text": "Seeing you check corners calm keeps the rest of us steady.",
+        "text": "Watching you stay calm out here keeps the rest of us steady.",
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_20",
@@ -694,7 +762,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_21",
@@ -702,7 +771,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest,Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_22",
@@ -710,7 +780,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist,Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_23",
@@ -718,15 +789,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_24",
-        "text": "Rear's yours, {listener}. No reminders needed.",
+        "text": "You've got the rear covered, {listener}. Never have to remind you.",
         "stance": "Neutral",
         "when": {
           "voice": "Guarded,Blunt,Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_25",
@@ -734,7 +807,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Rattled,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_26",
@@ -742,15 +816,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_27",
-        "text": "Sharp eyes, zero excuses.",
+        "text": "You keep your eyes open and never make excuses. Good enough for me.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Blunt,Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_28",
@@ -759,7 +835,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_29",
@@ -768,16 +845,18 @@
         "when": {
           "robot": true,
           "voice": "DryWit,Smooth,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_btc_30",
-        "text": "Angles covered, zero fuss. Good partner.",
+        "text": "You watch your side and don't make a fuss. Good working with you.",
         "stance": "Neutral",
         "when": {
           "robot": true,
           "voice": "Prickly,Earnest,Eccentric"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "bond.friendly_rival": [
@@ -791,7 +870,7 @@
       },
       {
         "id": "x20_bfr_02",
-        "text": "Ten cats says you blink first on the next climb.",
+        "text": "Ten cats says you're wheezing first on the next hill.",
         "stance": "Bragging",
         "when": {
           "robot": false,
@@ -812,7 +891,7 @@
       },
       {
         "id": "x20_bfr_04",
-        "text": "Fair win! Loser cleans both packs at camp, deal?",
+        "text": "Fair win. Loser hauls the heavy sack next stretch, deal?",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
@@ -820,7 +899,7 @@
       },
       {
         "id": "x20_bfr_05",
-        "text": "Spotted those tracks half a second before me. Next one's mine.",
+        "text": "You've been spotting trouble faster than me lately. Won't stay that way.",
         "stance": "Neutral",
         "when": {
           "robot": false,
@@ -831,11 +910,12 @@
       },
       {
         "id": "x20_bfr_06",
-        "text": "Trying to beat your count makes me forget to panic!",
+        "text": "Trying to beat your count actually helps me stop panicking...",
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_07",
@@ -859,7 +939,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_10",
@@ -879,7 +960,7 @@
       },
       {
         "id": "x20_bfr_12",
-        "text": "Two people racing climb faster than one.",
+        "text": "Funny how much faster I move when you're trying to beat me to the loot.",
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
@@ -887,10 +968,11 @@
       },
       {
         "id": "x20_bfr_13",
-        "text": "Wipe that smug grin off, top count's mine next round!",
+        "text": "Wipe that smug grin off, top count's mine next round.",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,DryWit"
+          "voice": "Brash,DryWit",
+          "listenerRobot": false
         }
       },
       {
@@ -898,7 +980,10 @@
         "text": "Whoever spots water last hauls the heavy sack.",
         "stance": "Neutral",
         "when": {
-          "voice": "Stoic,Blunt"
+          "voice": "Stoic,Blunt",
+          "indoors": false,
+          "robot": false,
+          "listenerRobot": false
         }
       },
       {
@@ -907,7 +992,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly,Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_16",
@@ -915,11 +1001,12 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_17",
-        "text": "Dead tied! Next scrap settles it!",
+        "text": "We're dead tied. Next scrap settles it.",
         "stance": "Bragging",
         "when": {
           "voice": "Earnest,Brash"
@@ -940,8 +1027,10 @@
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "Rattled,Warmhearted"
-        }
+          "voice": "Rattled,Warmhearted",
+          "indoors": false
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_20",
@@ -957,7 +1046,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Guarded,Stoic,Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_22",
@@ -977,20 +1067,22 @@
       },
       {
         "id": "x20_bfr_24",
-        "text": "Clean contest, zero bad blood.",
+        "text": "Fair fight between us, no hard feelings.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest,Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_25",
         "text": "Turning miserable ground into a bet helps.",
         "stance": "Neutral",
         "when": {
-          "voice": "Fatalist,Smooth"
+          "voice": "Fatalist,Smooth",
+          "indoors": false
         }
       },
       {
@@ -1009,11 +1101,12 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_bfr_28",
-        "text": "Admit it, {listener}, you only sprinted 'cause I caught up!",
+        "text": "Admit it, {listener}, you only sprinted 'cause I caught up.",
         "stance": "Bragging",
         "when": {
           "voice": "DryWit,Brash,Smooth",
@@ -1046,7 +1139,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_02",
@@ -1054,7 +1148,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_03",
@@ -1062,7 +1157,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_04",
@@ -1070,7 +1166,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_05",
@@ -1078,7 +1175,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_06",
@@ -1087,7 +1185,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_07",
@@ -1097,7 +1196,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_08",
@@ -1105,7 +1205,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_09",
@@ -1113,7 +1214,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_10",
@@ -1121,7 +1223,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_11",
@@ -1129,15 +1232,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_12",
-        "text": "Frosty at camp, sharp in a brawl.",
+        "text": "You're miserable company at camp, I'll admit you're sharp in a brawl.",
         "stance": "Wary",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_13",
@@ -1145,7 +1250,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_14",
@@ -1153,7 +1259,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_15",
@@ -1161,15 +1268,18 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_16",
-        "text": "Drop the smirk, matching your count without lectures!",
+        "text": "Drop the smirk. I'll match your count without any lectures from you!",
         "stance": "Grumbling",
         "when": {
-          "voice": "Brash,Prickly"
-        }
+          "voice": "Brash,Prickly",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_17",
@@ -1177,7 +1287,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist,Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_18",
@@ -1185,7 +1296,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Warmhearted,Earnest,Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_19",
@@ -1193,7 +1305,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Guarded,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_20",
@@ -1201,23 +1314,26 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_21",
-        "text": "Think that sets the bar? Watch me beat it!",
+        "text": "Think your count sets the bar? I'll beat it next scrap.",
         "stance": "Wary",
         "when": {
           "voice": "Brash,Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_22",
-        "text": "Icy truce between real fighters works fine.",
+        "text": "A cold truce works fine as long as we both swing straight.",
         "stance": "Neutral",
         "when": {
           "voice": "Smooth,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_23",
@@ -1225,15 +1341,17 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_24",
-        "text": "Separate corners at camp, same target in a scrap.",
+        "text": "Keep to your own corner at camp, and we'll hit the same target in a scrap.",
         "stance": "Wary",
         "when": {
           "voice": "Eccentric,Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_25",
@@ -1241,7 +1359,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt,Stoic,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_26",
@@ -1249,7 +1368,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Warmhearted,Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_27",
@@ -1257,15 +1377,17 @@
         "stance": "Wary",
         "when": {
           "voice": "Brash,Blunt,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_28",
-        "text": "Rub each other raw talking, never cheat a fight.",
+        "text": "We grate on each other talking, sure, though neither of us slacks in a fight.",
         "stance": "Neutral",
         "when": {
           "voice": "Earnest,Guarded,Eccentric"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_29",
@@ -1274,7 +1396,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,DryWit,Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbr_30",
@@ -1283,7 +1406,8 @@
         "when": {
           "robot": true,
           "voice": "Prickly,Guarded,Blunt"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "bond.disliked": [
@@ -1293,16 +1417,18 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_02",
-        "text": "Whole desert and you crowd me?",
+        "text": "All this open ground and you crowd me?",
         "stance": "Grumbling",
         "when": {
           "voice": "DryWit",
           "indoors": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_03",
@@ -1311,23 +1437,27 @@
         "when": {
           "robot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_04",
-        "text": "Wide distance works better...",
+        "text": "Think it's better if we keep our distance...",
         "stance": "Grumbling",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_05",
         "text": "Quit kicking dust near my bag.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded"
-        }
+          "voice": "Guarded",
+          "indoors": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_06",
@@ -1336,7 +1466,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_07",
@@ -1344,7 +1475,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_08",
@@ -1352,25 +1484,29 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_09",
-        "text": "We don't click. Separate chores.",
+        "text": "We don't get along. Let's just stick to our own chores.",
         "stance": "Neutral",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_10",
-        "text": "Heat above and you beside...",
+        "text": "Miserable sun out here, and I'm stuck walking next to you...",
         "stance": "Grumbling",
         "when": {
           "voice": "Fatalist",
           "indoors": false,
-          "night": false
-        }
+          "night": false,
+          "robot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_11",
@@ -1378,23 +1514,28 @@
         "stance": "Neutral",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_12",
-        "text": "Gravel in a buckle every mile...",
+        "text": "Walking with you is like having a pebble in my boot every mile...",
         "stance": "Grumbling",
         "when": {
-          "voice": "Eccentric"
-        }
+          "voice": "Eccentric",
+          "indoors": false,
+          "robot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_13",
-        "text": "Is that crate even yours?",
+        "text": "Keep your hands off my gear.",
         "stance": "Wary",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_14",
@@ -1402,7 +1543,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_15",
@@ -1411,8 +1553,11 @@
         "when": {
           "voice": "DryWit,Fatalist",
           "indoors": false,
-          "night": false
-        }
+          "night": false,
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_16",
@@ -1422,7 +1567,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_17",
@@ -1430,7 +1576,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Warmhearted,Earnest,Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_18",
@@ -1438,7 +1585,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Smooth,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_19",
@@ -1446,7 +1594,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_20",
@@ -1454,31 +1603,35 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt,Stoic,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_21",
-        "text": "Tin scraping rusty iron...",
+        "text": "Listening to you is like tin scraping rusty iron...",
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly,Eccentric"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_22",
-        "text": "Did I ask for advice, {listener}?",
+        "text": "Don't start giving me advice, {listener}.",
         "stance": "Grumbling",
         "when": {
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_23",
-        "text": "Past chores, leave me alone.",
+        "text": "Outside of work, leave me alone.",
         "stance": "Neutral",
         "when": {
           "voice": "Earnest,Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_24",
@@ -1486,7 +1639,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Smooth,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_25",
@@ -1494,7 +1648,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Rattled,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_26",
@@ -1502,25 +1657,29 @@
         "stance": "Neutral",
         "when": {
           "voice": "Warmhearted,Smooth,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_27",
-        "text": "Chew quieter.",
+        "text": "Keep it down over there.",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Prickly,Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_28",
         "text": "Stay on your side of the trail.",
         "stance": "Wary",
         "when": {
-          "voice": "Eccentric,Guarded"
-        }
+          "voice": "Eccentric,Guarded",
+          "indoors": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_29",
@@ -1529,7 +1688,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,DryWit,Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bdsl_30",
@@ -1538,7 +1698,8 @@
         "when": {
           "robot": true,
           "voice": "Prickly,Guarded,Blunt"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "bond.bitter_enemy": [
@@ -1548,7 +1709,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_02",
@@ -1556,17 +1718,19 @@
         "stance": "Accusing",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_03",
-        "text": "Hands off your belt passing my gear.",
+        "text": "Keep your hands away from my gear when you walk past.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_04",
@@ -1574,7 +1738,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_05",
@@ -1583,7 +1748,8 @@
         "when": {
           "robot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_06",
@@ -1591,7 +1757,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_07",
@@ -1601,7 +1768,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_08",
@@ -1609,7 +1777,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_09",
@@ -1617,7 +1786,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_10",
@@ -1625,7 +1795,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_11",
@@ -1635,7 +1806,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_12",
@@ -1646,7 +1818,8 @@
           "listenerRobot": false,
           "voice": "Eccentric",
           "indoors": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_13",
@@ -1656,7 +1829,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_14",
@@ -1664,7 +1838,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_15",
@@ -1672,7 +1847,8 @@
         "stance": "Wary",
         "when": {
           "voice": "DryWit,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_16",
@@ -1680,15 +1856,17 @@
         "stance": "Accusing",
         "when": {
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_17",
-        "text": "Makes me sick sharing colors with a backstabber.",
+        "text": "Can't stand walking in the same squad as you.",
         "stance": "Accusing",
         "when": {
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_18",
@@ -1698,7 +1876,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_19",
@@ -1706,7 +1885,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Smooth,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_20",
@@ -1715,7 +1895,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_21",
@@ -1723,7 +1904,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Stoic,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_22",
@@ -1731,7 +1913,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Eccentric,Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_23",
@@ -1739,7 +1922,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "Blunt,Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_24",
@@ -1747,7 +1931,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Earnest,Stoic,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_25",
@@ -1755,15 +1940,17 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Smooth,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_26",
-        "text": "Save fake favors for somebody gullible.",
+        "text": "Don't try playing nice with me now.",
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_27",
@@ -1771,7 +1958,8 @@
         "stance": "Accusing",
         "when": {
           "voice": "DryWit,Prickly,Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_28",
@@ -1779,16 +1967,18 @@
         "stance": "Wary",
         "when": {
           "voice": "Blunt,Fatalist,Eccentric"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_29",
-        "text": "Humans forget double-crosses after a few years. I don't.",
+        "text": "People forget double-crosses after a few years. I don't.",
         "stance": "Accusing",
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_bbe_30",
@@ -1797,19 +1987,21 @@
         "when": {
           "robot": true,
           "voice": "Prickly,Blunt,DryWit"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "romance.courting": [
       {
         "id": "x20_rcrt_01",
-        "text": "Left an unbroken ration tin by your bag. Eat.",
+        "text": "Saved you the good ration pack. Just wanted an excuse to walk over.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_02",
@@ -1818,18 +2010,21 @@
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "DryWit"
-        }
+          "voice": "DryWit",
+          "indoors": false
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_03",
-        "text": "Patched your worn strap. Don't make a thing out of it.",
+        "text": "I'm walking beside you on the next stretch. Don't make a thing out of it.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_04",
@@ -1839,8 +2034,10 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted",
-          "indoors": false
-        }
+          "indoors": false,
+          "hours": "18-6"
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_05",
@@ -1850,7 +2047,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_06",
@@ -1860,7 +2058,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_07",
@@ -1870,17 +2069,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_08",
-        "text": "Nobody else claimed sitting next to you at camp, right?!",
+        "text": "Nobody else claimed sitting next to you at camp, right?",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_09",
@@ -1890,17 +2091,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_10",
-        "text": "Getting attached here is dumb, right...?",
+        "text": "Getting attached out here is probably dumb... still want to walk beside me?",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_11",
@@ -1910,49 +2113,54 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_12",
-        "text": "Keep drifting to your side of the fire, huh?",
+        "text": "Funny how I keep drifting over to your side of the fire...",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_13",
-        "text": "Cleared rocks off that flat spot, want to sit?",
+        "text": "Cleared a flat spot right next to mine, want to sit with me?",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Blunt",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_14",
-        "text": "Smug 'cause I saved you the whole chewstick?",
+        "text": "Saved you the last chewstick. Sit over here before I eat it myself.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_15",
-        "text": "Get a quiet camp later, sit and talk?",
+        "text": "If we get a quiet camp later, want to sit and talk a while?",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_16",
@@ -1962,17 +2170,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_17",
-        "text": "Hard not staring after how you handled that trail.",
+        "text": "Hard not to look at you after how you handled that last fight.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_18",
@@ -1982,17 +2192,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist,DryWit"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_19",
-        "text": "Glad you didn't walk with the rear group, {listener}.",
+        "text": "Glad you walked up here with me instead of hanging back, {listener}.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Guarded"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_20",
@@ -2002,17 +2214,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest,Rattled"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_21",
-        "text": "Wiped the dust off your spare gear while doing mine.",
+        "text": "Cleaned your spare gear while doing mine. Thought it might get a smile.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_22",
@@ -2023,17 +2237,19 @@
           "listenerRobot": false,
           "voice": "Smooth,Eccentric",
           "hours": "18-22"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_23",
-        "text": "Not subtle, {listener}: want the next shift beside you.",
+        "text": "I'm not subtle, {listener}. I want the next stretch beside you.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_24",
@@ -2042,22 +2258,26 @@
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "DryWit,Warmhearted"
-        }
+          "voice": "DryWit,Warmhearted",
+          "indoors": false,
+          "night": false
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_25",
-        "text": "Rare finding somebody decent out here. Not standing shy.",
+        "text": "Rare finding somebody decent out here. Not gonna waste it acting shy.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist,Eccentric"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rcrt_26",
-        "text": "Quiet corner away from the street, split hot gohan with me?",
+        "text": "Once we're done in here, want to find a quiet corner and split some gohan?",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
@@ -2065,20 +2285,22 @@
           "listenerRobot": false,
           "voice": "Smooth,Warmhearted,Earnest",
           "inTown": true
-        }
+        },
+        "subject": "Affection"
       }
     ],
     "romance.partners": [
       {
         "id": "x20_rprt_01",
-        "text": "Stay where I can see you out here, alright?",
+        "text": "Stay close to me out here. Hate not knowing where you are.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_02",
@@ -2090,39 +2312,43 @@
           "voice": "DryWit",
           "indoors": false,
           "night": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_03",
-        "text": "Hold still, brushing sand out of your collar.",
+        "text": "Hold still, you've got dust all over your collar... quit smirking.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_04",
-        "text": "Sit close while water heats. Takes the ache right out.",
+        "text": "Come sit close by me a minute. Takes the ache right out.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_05",
-        "text": "Always check escape routes for two now.",
+        "text": "Funny how I always check the way out for both of us now.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_06",
@@ -2132,7 +2358,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_07",
@@ -2142,7 +2369,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_08",
@@ -2152,18 +2380,20 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_09",
-        "text": "Rough miles weigh half as much beside you.",
+        "text": "Even the worst days out here feel easier with you beside me.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_10",
@@ -2174,7 +2404,8 @@
           "listenerRobot": false,
           "voice": "Fatalist",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_11",
@@ -2184,7 +2415,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_12",
@@ -2194,18 +2426,20 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_13",
-        "text": "Drop your pack by my camp bed when we stop.",
+        "text": "Put your bedroll next to mine when we stop, alright?",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Guarded",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_14",
@@ -2215,17 +2449,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_15",
-        "text": "Don't rush three guys without me, we split dumb risks!",
+        "text": "Don't rush three guys without me. I'm not patching you up while I'm mad.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_16",
@@ -2236,7 +2472,8 @@
           "listenerRobot": false,
           "warmth": "High",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_17",
@@ -2246,17 +2483,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_18",
-        "text": "Tap my arm at camp so I know you aren't hurt?",
+        "text": "Just tell me straight at camp if you're hurt, alright? Don't hide it.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_19",
@@ -2267,7 +2506,8 @@
           "listenerRobot": false,
           "voice": "Smooth,Eccentric",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_20",
@@ -2276,39 +2516,43 @@
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "Brash,DryWit"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_21",
-        "text": "Checked your armor straps twice.",
+        "text": "Keep your head down out there. I care too much to watch you drop.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Stoic,Blunt"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_22",
-        "text": "Any ugly town ahead feels manageable walking in with you.",
+        "text": "Even the ugliest town ahead doesn't feel so bad walking in with you.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest,Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_23",
-        "text": "Roof overhead and off shift for once... come sit close.",
+        "text": "Roof overhead and quiet for once... come sit close to me.",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Smooth,DryWit"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_24",
@@ -2319,7 +2563,8 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "Stoic,Blunt,Guarded,Prickly"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_25",
@@ -2330,7 +2575,8 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "DryWit,Smooth,Brash,Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rprt_26",
@@ -2341,7 +2587,8 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "Warmhearted,Earnest,Rattled,Eccentric"
-        }
+        },
+        "subject": "Affection"
       }
     ],
     "romance.spouses": [
@@ -2353,7 +2600,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_02",
@@ -2364,7 +2612,8 @@
           "listenerRobot": false,
           "voice": "DryWit",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_03",
@@ -2374,27 +2623,30 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_04",
-        "text": "Stitched your frayed coat seam while we rested.",
+        "text": "Stitched up your coat while we rested. Didn't marry you just to watch you freeze.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_05",
-        "text": "Married means I check crossings twice as hard.",
+        "text": "Being married to you makes me watch every doorway twice as hard.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_06",
@@ -2404,17 +2656,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_07",
-        "text": "One purse, one fire, one road. Best deal I made.",
+        "text": "We split our cats, our camp, and the road. Best deal I ever made.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_08",
@@ -2424,7 +2678,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_09",
@@ -2435,38 +2690,43 @@
           "listenerRobot": false,
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_10",
-        "text": "Ruins everywhere, and two stubborn spouses still splitting one camp bed...",
+        "text": "World's falling apart around us, and we're still stubborn enough to stay married...",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_11",
-        "text": "Road marriage drops all bluff quick. Glad it's you.",
+        "text": "Being married on the road strips away all the bluff fast. Glad it's you.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_12",
-        "text": "Fitted close enough wind doesn't get between us.",
+        "text": "Sit closer. Plenty of room for two out of the wind.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
-          "voice": "Eccentric"
-        }
+          "voice": "Eccentric",
+          "indoors": false
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_13",
@@ -2476,7 +2736,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_14",
@@ -2486,17 +2747,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_15",
-        "text": "Anyone looking crooked at my spouse learns fast.",
+        "text": "Anyone looks crooked at who I married learns fast.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Guarded"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_16",
@@ -2507,17 +2770,19 @@
           "listenerRobot": false,
           "warmth": "High",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_17",
-        "text": "Admit marrying me beats a boring town life!",
+        "text": "Admit marrying me beats a boring town life.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_18",
@@ -2528,58 +2793,64 @@
           "listenerRobot": false,
           "voice": "Rattled,Fatalist",
           "indoors": false
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_19",
-        "text": "Save the fake fine nod for the squad. I know when you're beat.",
+        "text": "Save the tough act for the squad. I know when you're beat.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_20",
-        "text": "Dusty miles haven't worn my fondness thin yet.",
+        "text": "All these dusty miles and I'm still not tired of looking at you.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth,Warmhearted"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_21",
-        "text": "Eat something right now. Spouse's right to nag.",
+        "text": "Eat something. I married you, I get to nag.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Prickly,Brash"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_22",
-        "text": "Both packs worn smooth in the exact same spots.",
+        "text": "Still can't believe I talked you into marrying me out in this wasteland.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric,Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_23",
-        "text": "Hot food under a real roof with my spouse. Let wind howl.",
+        "text": "Real roof overhead and you right next to me. Let the wind howl all it wants.",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Warmhearted,Earnest,Smooth"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_24",
@@ -2590,18 +2861,20 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "Stoic,Blunt,Guarded,Prickly"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_25",
-        "text": "Only a spouse knows just which nerve to pinch, {listener}...",
+        "text": "Only someone you're married to knows just which nerve to hit, {listener}...",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "DryWit,Smooth,Brash,Fatalist"
-        }
+        },
+        "subject": "Affection"
       },
       {
         "id": "x20_rsps_26",
@@ -2612,19 +2885,21 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "Warmhearted,Earnest,Rattled,Eccentric"
-        }
+        },
+        "subject": "Affection"
       }
     ],
     "romance.ex_amicable": [
       {
         "id": "x20_rexa_01",
-        "text": "Work smoother as squadmates than sweethearts. Good call.",
+        "text": "We work better as squadmates than a couple. Good call.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_02",
@@ -2634,7 +2909,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_03",
@@ -2644,7 +2920,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_04",
@@ -2654,7 +2931,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_05",
@@ -2664,7 +2942,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_06",
@@ -2674,7 +2953,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_07",
@@ -2684,17 +2964,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_08",
-        "text": "Awful couple, great fight pair!",
+        "text": "Awful couple, hell of a team in a scrap!",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_09",
@@ -2704,7 +2986,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_10",
@@ -2714,7 +2997,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_11",
@@ -2724,7 +3008,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_12",
@@ -2734,7 +3019,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_13",
@@ -2744,7 +3030,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_14",
@@ -2754,7 +3041,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_15",
@@ -2764,17 +3052,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_16",
-        "text": "Still spot that limp when you hide a sore ankle.",
+        "text": "Still know every tell when you're hiding a sore leg.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_17",
@@ -2784,7 +3074,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_18",
@@ -2794,7 +3085,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest,Warmhearted"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_19",
@@ -2804,7 +3096,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_20",
@@ -2814,27 +3107,30 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_21",
-        "text": "Kept the jokes, dropped the fights. Better deal.",
+        "text": "Best breakup I've had. Nobody even stole my boots on the way out.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth,DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_22",
-        "text": "Crossed paths, split clean, still walking parallel.",
+        "text": "Tried walking together, didn't stick, still heading the same way. Works for me.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric,Fatalist"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_23",
@@ -2844,17 +3140,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded,Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_24",
-        "text": "Still rooting for you out here, {listener}!",
+        "text": "Glad you're doing alright out here, {listener}.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,Warmhearted"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_25",
@@ -2864,7 +3162,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Smooth"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x20_rexa_26",
@@ -2874,7 +3173,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled,Prickly,DryWit"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "romance.ex_bitter": [
@@ -2886,17 +3186,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_02",
-        "text": "Same squad doesn't make us warm.",
+        "text": "Same squad doesn't mean we're friendly.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_03",
@@ -2906,17 +3208,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_04",
-        "text": "Keep polite distance.",
+        "text": "Just keep your distance, alright?",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_05",
@@ -2926,7 +3230,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_06",
@@ -2936,7 +3241,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_07",
@@ -2946,7 +3252,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_08",
@@ -2956,17 +3263,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_09",
         "text": "Save casual chat for someone else.",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_10",
@@ -2976,7 +3285,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_11",
@@ -2986,7 +3296,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_12",
@@ -2997,17 +3308,19 @@
           "listenerRobot": false,
           "voice": "Eccentric",
           "indoors": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_13",
         "text": "Don't act cozy around the crew.",
-        "stance": "Accusing",
+        "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_14",
@@ -3017,7 +3330,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_15",
@@ -3027,7 +3341,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_16",
@@ -3037,38 +3352,42 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_17",
-        "text": "Take the downwind fire!",
+        "text": "Sit downwind of the smoke next time we camp!",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,Prickly",
           "indoors": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_18",
-        "text": "Wrecked it in calm weather...",
+        "text": "Couldn't even make it work when things were easy...",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Fatalist,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_19",
-        "text": "Wide space suits us.",
+        "text": "Keeping our distance works better for both of us.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_20",
@@ -3078,7 +3397,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Stoic"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_21",
@@ -3088,7 +3408,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Smooth,Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_22",
@@ -3098,7 +3419,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Earnest,Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_23",
@@ -3108,7 +3430,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Eccentric,Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_24",
@@ -3118,7 +3441,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Brash,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_25",
@@ -3128,17 +3452,19 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x20_rexb_26",
-        "text": "Focus on the road and don't talk.",
+        "text": "Focus on your job and don't talk.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "DryWit,Stoic,Fatalist"
-        }
+        },
+        "subject": "Friction"
       }
     ]
   }

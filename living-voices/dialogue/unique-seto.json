@@ -35,88 +35,100 @@
         "text": "Admag's hall felt huge when I was little...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_02",
         "text": "Mother didn't send me out here to sit idle. When do we fight?",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival",
         "when": {
           "inSettlement": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_03",
         "text": "Outlanders talk more over one mug than Bayan does all month...",
         "stance": "Neutral",
         "when": {
+          "inTown": true,
           "indoors": true
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_04",
-        "text": "Everyone in {town} argues over petty cats. Irksome.",
-        "stance": "Neutral",
+        "text": "Everyone in {town} bickers over a few cats. Irksome.",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_05",
         "text": "Okranites call us horned devils on their posters.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_06",
-        "text": "Sparring Hundred Guardians was clean, real fights get ugly.",
+        "text": "Sparring Hundred Guardians was clean, though real fights get ugly.",
         "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_07",
         "text": "Challengers will test me one day...",
-        "stance": "Somber",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_08",
-        "text": "My shoulders don't even ache under this heavy weapon anymore.",
-        "stance": "Reassuring",
+        "text": "My shoulders don't even ache from hauling gear anymore.",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_09",
-        "text": "Blind charges get fools buried.",
+        "text": "Mother was right about blind charges. Wastes good fighters.",
         "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_10",
-        "text": "Keep one eye on the door, {listener}, bounty hunters know my face...",
+        "text": "Keep one eye on the door, {listener}. People know my mother's name...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         },
-        "specificity": 1,
-        "domain": "Gain"
+        "specificity": 2,
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_seto_tav_o_11",
@@ -126,7 +138,8 @@
           "respect": "High"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_seto_tav_o_12",
@@ -137,24 +150,27 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_13",
         "text": "Look at {town}'s guards slouching at their posts. Disdain.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_tav_o_14",
         "text": "Bloodline buys nothing among Shek, only proven strength.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.seto.tavern.reply": [
@@ -180,10 +196,13 @@
       },
       {
         "id": "uniq_seto_tav_r_03",
-        "text": "Put me up front next scrap, don't shelter me.",
+        "text": "Put me up front next scrap. Don't shelter me.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Wary,Reassuring"
+        }
       },
       {
         "id": "uniq_seto_tav_r_04",
@@ -191,9 +210,10 @@
         "stance": "Neutral",
         "when": {
           "indoors": true,
+          "inTown": true,
           "prevStance": "Wary,Neutral"
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -208,14 +228,17 @@
       },
       {
         "id": "uniq_seto_tav_r_06",
-        "text": "Waiting for an opening isn't cowardice, Bayan was right...",
+        "text": "Waiting for an opening isn't cowardice. Bayan was right...",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Wary,Neutral"
+        }
       },
       {
         "id": "uniq_seto_tav_r_07",
-        "text": "Saw it too, stay sharp.",
+        "text": "I don't like it either. Stay sharp.",
         "stance": "Wary",
         "when": {
           "inSettlement": false,
@@ -236,7 +259,7 @@
       },
       {
         "id": "uniq_seto_tav_r_09",
-        "text": "Don't hang your head, we're still standing.",
+        "text": "Don't hang your head. We're still standing.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -248,22 +271,27 @@
         "id": "uniq_seto_tav_r_10",
         "text": "My sword is yours, kin.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "respect": "High",
+          "prevStance": "Reassuring,Neutral"
+        }
       },
       {
         "id": "uniq_seto_tav_r_11",
-        "text": "Nothing moving in the scrub yet...",
+        "text": "Nothing moving out there yet...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevStance": "Wary,Neutral"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_12",
-        "text": "Did I miss something?",
+        "text": "Hmph. Noted.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -275,87 +303,106 @@
         "text": "Am I supposed to be impressed by {town}?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_rd_o_02",
         "text": "Eyes open walking into {town}, {listener}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_seto_rd_o_03",
-        "text": "Look at {town}'s walls, flimsy stone or decent work?",
+        "text": "Look at {town}'s walls. Flimsy stone or decent work?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_rd_o_04",
         "text": "Walk tall through {town}'s gate.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_rd_o_05",
         "text": "Good march, barely even winded.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_rd_o_06",
         "text": "Walking foreign dirt teaches more than sitting in Admag.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_rd_o_07",
-        "text": "Check the high rocks before unstrapping packs.",
+        "text": "Check the high ground before unstrapping packs.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_rd_o_08",
         "text": "Let me take first lookout.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_rd_o_09",
-        "text": "Dark out there, keep weapons loose...",
+        "text": "Dark out there. Keep weapons ready...",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_seto_rd_o_10",
         "text": "Thin rations and sore legs, nobody back home sees this part...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_seto_rd_o_11",
         "text": "Do we have enough dried meat left in the packs?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_seto_rd_o_12",
         "text": "Long way from Kral's mountains now...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.seto.road.reply": [
@@ -368,7 +415,7 @@
       },
       {
         "id": "uniq_seto_rd_r_02",
-        "text": "Trail looks clear on my side.",
+        "text": "Looks clear on my side.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -378,10 +425,10 @@
       },
       {
         "id": "uniq_seto_rd_r_03",
-        "text": "Stop moaning about the dust.",
+        "text": "Noise. Save your breath and keep moving.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -398,17 +445,23 @@
       },
       {
         "id": "uniq_seto_rd_r_05",
-        "text": "Toss me my share of the packs, I carry my own.",
+        "text": "Toss me my share of the packs. I carry my own.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies"
+        }
       },
       {
         "id": "uniq_seto_rd_r_06",
-        "text": "I'll stay up on the rocks while you rest.",
+        "text": "I'll take lookout when we stop.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.seto.afterbattle.open": [
@@ -417,84 +470,96 @@
         "text": "{enemy} went down quick. Pathetic.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_02",
         "text": "Real blood teaches faster than yard drills ever did.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_03",
         "text": "{enemy} shouldn't have crossed us.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_04",
         "text": "Kept my footing and didn't chase blind...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_05",
-        "text": "Who's bleeding? Check everyone first.",
+        "text": "Anyone hurt bad? Patch up before we move.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_06",
         "text": "Did {enemy} think I was some soft palace kid?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_07",
         "text": "Saw how you read their rush, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_seto_ab_o_08",
-        "text": "More of {enemy} might still be lurking nearby...",
+        "text": "Keep sharp. {enemy} might not be done yet...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_seto_ab_o_09",
         "text": "Good fight. Mother would've approved.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_10",
         "text": "My grip didn't slip once against {enemy}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_11",
-        "text": "Wipe your weapons and check the wounded.",
+        "text": "Good scrap. Better patch up before we move.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_seto_ab_o_12",
         "text": "Winning without wasting lives, that's what Mother meant...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       }
     ],
     "character.seto.afterbattle.reply": [
@@ -521,7 +586,7 @@
       },
       {
         "id": "uniq_seto_ab_r_03",
-        "text": "Keeping my eyes up while you strip {enemy}.",
+        "text": "Keeping an eye out. {enemy} might have more nearby.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -531,7 +596,7 @@
       },
       {
         "id": "uniq_seto_ab_r_04",
-        "text": "Clean call against {enemy}.",
+        "text": "We handled {enemy} clean enough.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -548,7 +613,7 @@
       },
       {
         "id": "uniq_seto_ab_r_06",
-        "text": "Bite that snarl back, we won.",
+        "text": "Save the grumbling. We won.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Accusing,Grumbling"
@@ -574,14 +639,14 @@
     "character.seto.patching.open": [
       {
         "id": "uniq_seto_pat_o_01",
-        "text": "Tie it tight, {listener}, I don't flinch.",
+        "text": "Tie it tight, {listener}. I don't flinch.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_02",
-        "text": "Do not coddle me like an Admag guard, just wrap it.",
+        "text": "Do not coddle me like an Admag guard. Just wrap it.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
@@ -595,7 +660,7 @@
       },
       {
         "id": "uniq_seto_pat_o_04",
-        "text": "Honest scar, beats sitting spotless indoors.",
+        "text": "Honest scar. Beats sitting spotless indoors.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -609,7 +674,7 @@
       },
       {
         "id": "uniq_seto_pat_o_06",
-        "text": "Pull the bandage tighter, I'm walking on my own legs.",
+        "text": "Pull the bandage tighter so I can walk on my own.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -630,7 +695,7 @@
       },
       {
         "id": "uniq_seto_pat_o_09",
-        "text": "Just a scratch, are we done?",
+        "text": "Just a scratch. Are we done?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
@@ -666,7 +731,7 @@
       },
       {
         "id": "uniq_seto_pat_r_03",
-        "text": "Don't pass out on me! Stopping the bleeding!",
+        "text": "Hold still. I'm stopping the bleeding.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -676,7 +741,7 @@
       },
       {
         "id": "uniq_seto_pat_r_04",
-        "text": "Pulling that bent joint straight, try moving it.",
+        "text": "Got that bent joint straight. Try moving it.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -686,7 +751,7 @@
       },
       {
         "id": "uniq_seto_pat_r_05",
-        "text": "Breathe slow, bandage is snug.",
+        "text": "Breathe slow. Bandage will hold.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -706,7 +771,7 @@
       },
       {
         "id": "uniq_seto_pat_r_07",
-        "text": "Throwing wounded fighters away nearly ruined our kingdom.",
+        "text": "Hold still. Throwing wounded fighters away nearly ruined our kingdom.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -716,12 +781,13 @@
       },
       {
         "id": "uniq_seto_pat_r_08",
-        "text": "Bandage is set, didn't even flinch.",
+        "text": "Bandage is set and you didn't even flinch.",
         "stance": "Reassuring",
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival",
         "when": {
-          "listenerRobot": false
+          "listenerRobot": false,
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -799,7 +865,7 @@
       },
       {
         "id": "uniq_seto_grf_r_02",
-        "text": "Hard loss, I won't forget {dead}...",
+        "text": "Hard loss. I won't forget {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -820,7 +886,7 @@
       },
       {
         "id": "uniq_seto_grf_r_05",
-        "text": "Let's bury {dead} deep enough that beasts can't dig.",
+        "text": "Hard leaving {dead} behind like this.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -836,7 +902,7 @@
     "character.seto.crime.open": [
       {
         "id": "uniq_seto_crm_o_01",
-        "text": "Stealing from stalls? Fight for what you want.",
+        "text": "Sneaking around stealing? Fight for what you want.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -856,7 +922,7 @@
       },
       {
         "id": "uniq_seto_crm_o_03",
-        "text": "Getting caught for {crime} in {town} turns the whole street hostile.",
+        "text": "Getting caught in {town} for {crime} turns the whole street hostile.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -877,7 +943,7 @@
       },
       {
         "id": "uniq_seto_crm_o_05",
-        "text": "Getting pinched for {crime} shuts foreign town gates fast...",
+        "text": "Getting caught for {crime} closes town gates fast...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -890,14 +956,15 @@
         "text": "Breaking cages open? Watch for guards.",
         "stance": "Reassuring",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_seto_crm_o_07",
-        "text": "Guards noticed, are we fighting over {crime} or moving?",
+        "text": "Guards noticed. Are we fighting over {crime} or moving?",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -919,7 +986,7 @@
     "character.seto.crime.reply": [
       {
         "id": "uniq_seto_crm_r_01",
-        "text": "Quiet about {crime}, duck down the side street...",
+        "text": "Quiet about {crime}, just keep moving and don't look back...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -942,14 +1009,15 @@
         "text": "Clear {town}'s gate before they yell about {crime}...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_crm_r_04",
-        "text": "Out of my way, Esata's blood doesn't wear irons for {crime}!",
+        "text": "Out of my way. Esata's blood doesn't wear irons for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -985,7 +1053,7 @@
       },
       {
         "id": "uniq_seto_taunt_02",
-        "text": "Heir of Kral's Kingdom! Come on!",
+        "text": "Heir of the Stone Golem! Come on!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1078,7 +1146,7 @@
       },
       {
         "id": "uniq_seto_ad_03",
-        "text": "{subject} lost a limb, bandages right now!",
+        "text": "{subject} lost a limb! Bandages, right now!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1089,7 +1157,7 @@
       },
       {
         "id": "uniq_seto_ad_04",
-        "text": "{subject} went down, grab a repair kit!",
+        "text": "{subject} went down! Grab a repair kit!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1106,7 +1174,7 @@
       },
       {
         "id": "uniq_seto_ad_06",
-        "text": "Bandage {subject}, I've got them covered!",
+        "text": "Bandage {subject}! I've got them covered!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1166,7 +1234,7 @@
       },
       {
         "id": "uniq_seto_int_g_03",
-        "text": "Name's Seto, speak plain.",
+        "text": "Name's Seto. Speak plain.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1180,7 +1248,7 @@
       },
       {
         "id": "uniq_seto_int_g_05",
-        "text": "Judge my swings, not my mother's throne. I'm Seto.",
+        "text": "Judge my swings, not my mother's name. I'm Seto.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1196,7 +1264,7 @@
     "character.seto.intro.reply": [
       {
         "id": "uniq_seto_int_r_01",
-        "text": "Well met, {listener}, I'm Seto.",
+        "text": "Good to meet you, {listener}. I'm Seto.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1231,7 +1299,7 @@
       },
       {
         "id": "uniq_seto_int_r_06",
-        "text": "Until paths cross again.",
+        "text": "Hmph. I'm Seto.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1240,17 +1308,19 @@
     "character.seto.any": [
       {
         "id": "uniq_seto_any_01",
-        "text": "Strength to win duels and sense not to waste lives...",
+        "text": "Need the strength to win and the sense not to waste lives...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_any_02",
         "text": "Nobody inherits respect among Shek.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_any_03",
@@ -1260,28 +1330,35 @@
         "domain": "Survival",
         "when": {
           "inSettlement": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_seto_any_04",
-        "text": "Weapon's heavy and the trail's clear.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "text": "Legs are steady and the trail's clear.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_any_05",
         "text": "Vigilance...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_seto_any_06",
         "text": "Mother's name means nothing if my own footing slips.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       }
     ],
     "character.seto.mask_strain.compliance": [
@@ -1339,7 +1416,7 @@
       {
         "id": "uniq_seto_sil_02",
         "text": "...",
-        "stance": "Wary",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
       }
@@ -1347,7 +1424,7 @@
     "character.seto.memory.snapped_at_ally": [
       {
         "id": "uniq_seto_snp_01",
-        "text": "Lost my temper earlier, unworthy of kin...",
+        "text": "Lost my temper earlier. Unworthy of a warrior...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -1363,23 +1440,25 @@
     "character.seto.stress": [
       {
         "id": "uniq_seto_str_01",
-        "text": "Ugly odds, let's show them why Admag sent me!",
-        "stance": "Bragging",
+        "text": "Kch... I'm fine. Don't tell me to sit down.",
+        "stance": "Grumbling",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_seto_str_02",
-        "text": "Drop the nearest one first...",
-        "stance": "Reassuring",
+        "text": "Everything aches... keep moving anyway.",
+        "stance": "Grumbling",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       }
     ]
   }

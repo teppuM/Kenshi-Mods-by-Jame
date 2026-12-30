@@ -5,48 +5,337 @@
   "pools": {
     "kin.parent": [
       {
+        "id": "x19_kchd_01",
+        "text": "Patched that torn strap on your backpack.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Stoic"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_02",
+        "text": "Caught myself sounding just like you earlier... awful.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_03",
+        "text": "Quit hovering, I'm not five anymore...",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Prickly",
+          "robot": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_04",
+        "text": "Sit down. I'll sort the gear.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted",
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_05",
+        "text": "Save your legs, {listener}, I'll go take a look.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Guarded",
+          "indoors": false,
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_06",
+        "text": "Don't charge in solo, please...?",
+        "stance": "Wary",
+        "when": {
+          "voice": "Rattled"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_07",
+        "text": "Hand over the heavy pack.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_08",
+        "text": "Your kid doesn't back down!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_09",
+        "text": "Learned my good habits watching you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High",
+          "voice": "Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_10",
+        "text": "Could've done a lot worse than getting raised by you...",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_11",
+        "text": "Quick eyes run in the family, huh?",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": false,
+          "voice": "Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_12",
+        "text": "Notice you always took the windy side?",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_13",
+        "text": "Hip stiff again? Slow down.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Stoic,Blunt",
+          "indoors": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_14",
+        "text": "Free backup for all the food I ate.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High",
+          "voice": "DryWit,Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_15",
+        "text": "Stop bragging about me to strangers, it's embarrassing.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "NotLow",
+          "voice": "Prickly,Brash"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_16",
+        "text": "Here, take the bigger piece of dried meat.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest",
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_17",
+        "text": "Staying careful beats showing off, like you taught me.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_18",
+        "text": "Ugly sky... walking near you helps.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Eccentric",
+          "indoors": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_19",
+        "text": "Took in a stray kid anyway.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "robot": false,
+          "voice": "Stoic,Guarded,Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_20",
+        "text": "Got lucky when you took me in.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "robot": false,
+          "voice": "DryWit,Warmhearted,Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_21",
+        "text": "Patched me when others saw scrap...",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "robot": true,
+          "voice": "Stoic,Earnest,Eccentric"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_22",
+        "text": "Hard keeping up with you, {listener}...",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "listenerRobot": true,
+          "voice": "Warmhearted,DryWit,Fatalist",
+          "robot": false,
+          "indoors": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_23",
+        "text": "Stop hovering over me.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Stoic,Guarded"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_24",
+        "text": "Quit judging every step I take.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "voice": "Prickly,Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_25",
+        "text": "Guess where my stubborn streak came from?",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "voice": "DryWit,Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_26",
+        "text": "We argue, sure. Still doesn't mean anyone gets to touch you.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Brash,Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_27",
+        "text": "Stay careful out here, alright?",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Warmhearted,Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kchd_28",
+        "text": "Still watching your blind spot...",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Rattled,Eccentric"
+        },
+        "subject": "Kinship"
+      }
+    ],
+    "kin.child": [
+      {
         "id": "x19_kpar_01",
         "text": "Checked the rocks first. Good.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_02",
-        "text": "Making traders cry... almost proud.",
+        "text": "You still haggle traders into the dirt... almost proud.",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_03",
-        "text": "Quit hovering, you fought fine.",
+        "text": "Quit hovering. You're fine.",
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_04",
-        "text": "Put a clean cloth in your pack.",
+        "text": "Put some extra bandages in your pack.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_05",
-        "text": "Stay off that loose slope.",
+        "text": "Watch your footing out here.",
         "stance": "Wary",
         "when": {
           "voice": "Guarded",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_06",
@@ -55,7 +344,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_07",
@@ -63,24 +353,27 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_08",
-        "text": "Look at raiders bounce off my kid!",
+        "text": "Hardly any raider out here can touch my kid!",
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_09",
-        "text": "Looking out for tired crew? Good kid.",
+        "text": "Good seeing you look out for the rest of us.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_10",
@@ -88,7 +381,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_11",
@@ -96,7 +390,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_12",
@@ -105,16 +400,18 @@
         "when": {
           "adoptive": false,
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_13",
-        "text": "Listen once, {listener}: proud of you.",
+        "text": "I don't say it much, {listener}. Proud of you.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_14",
@@ -126,7 +423,8 @@
           "voice": "Warmhearted,Smooth",
           "indoors": false,
           "night": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_15",
@@ -135,34 +433,38 @@
         "when": {
           "adoptive": false,
           "voice": "DryWit,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_16",
-        "text": "Nobody raised sharper company than mine!",
+        "text": "Hard to find sharper company than you.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Brash,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_17",
-        "text": "Eat yours or eyeing mine?",
+        "text": "You eating yours, or eyeing mine?",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "listenerRobot": false,
           "voice": "Blunt,Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_18",
-        "text": "Still count your shadow first...",
+        "text": "Still check where you're standing before anyone else...",
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_19",
@@ -171,7 +473,8 @@
         "when": {
           "adoptive": true,
           "voice": "Stoic,Blunt,Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_20",
@@ -181,45 +484,50 @@
           "adoptive": true,
           "robot": false,
           "voice": "DryWit,Smooth,Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_21",
-        "text": "Empires rusted, raising you mattered more.",
+        "text": "Watched whole empires fall. Taking you in was worth more.",
         "stance": "Reassuring",
         "when": {
           "adoptive": true,
           "robot": true,
           "voice": "Stoic,Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_22",
-        "text": "Sand off your plate. Still my kid.",
+        "text": "Metal or not, you're still mine.",
         "stance": "Reassuring",
         "when": {
           "adoptive": true,
           "listenerRobot": true,
           "voice": "Warmhearted,Earnest,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_23",
-        "text": "Argue later, follow my mark now.",
+        "text": "Argue later. Stick with me.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_24",
-        "text": "Don't snap at me, I raised you!",
+        "text": "Quit giving me that look. I raised you.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_25",
@@ -228,285 +536,38 @@
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_26",
-        "text": "Stay mad, {listener}, just watch ahead.",
+        "text": "Stay mad, {listener}. Just keep your guard up.",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_27",
-        "text": "Still got your back, even shut out...",
-        "stance": "Wary",
+        "text": "You don't have to talk to me. I've still got your back.",
+        "stance": "Neutral",
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kpar_28",
-        "text": "Still checking you made it out...",
+        "text": "Still checking you're behind me, even when you're mad...",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
-      }
-    ],
-    "kin.child": [
-      {
-        "id": "x19_kchd_01",
-        "text": "Patched that torn strap on your backpack.",
-        "stance": "Reassuring",
-        "when": {
-          "listenerRobot": false,
-          "voice": "Stoic"
-        }
-      },
-      {
-        "id": "x19_kchd_02",
-        "text": "Just sounded exactly like you... awful.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "DryWit"
-        }
-      },
-      {
-        "id": "x19_kchd_03",
-        "text": "Quit hovering, I'm not five anymore...",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Prickly"
-        }
-      },
-      {
-        "id": "x19_kchd_04",
-        "text": "Sit down awhile, I'll sort gear.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Warmhearted"
-        }
-      },
-      {
-        "id": "x19_kchd_05",
-        "text": "Save your legs, {listener}, I'll check.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Guarded",
-          "indoors": false
-        }
-      },
-      {
-        "id": "x19_kchd_06",
-        "text": "Don't charge in solo, please...?",
-        "stance": "Wary",
-        "when": {
-          "voice": "Rattled"
-        }
-      },
-      {
-        "id": "x19_kchd_07",
-        "text": "My turn hauling the heavy crate.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Blunt"
-        }
-      },
-      {
-        "id": "x19_kchd_08",
-        "text": "Your kid doesn't back down!",
-        "stance": "Bragging",
-        "when": {
-          "voice": "Brash"
-        }
-      },
-      {
-        "id": "x19_kchd_09",
-        "text": "Learned my good habits watching you.",
-        "stance": "Reassuring",
-        "when": {
-          "warmth": "High",
-          "voice": "Earnest"
-        }
-      },
-      {
-        "id": "x19_kchd_10",
-        "text": "Got lucky having a steady parent.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Fatalist"
-        }
-      },
-      {
-        "id": "x19_kchd_11",
-        "text": "Quick eyes run in the family, huh?",
-        "stance": "Reassuring",
-        "when": {
-          "adoptive": false,
-          "voice": "Smooth"
-        }
-      },
-      {
-        "id": "x19_kchd_12",
-        "text": "Notice you always took the windy side?",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Eccentric"
-        }
-      },
-      {
-        "id": "x19_kchd_13",
-        "text": "Hip stiff again? Slow down.",
-        "stance": "Wary",
-        "when": {
-          "listenerRobot": false,
-          "voice": "Stoic,Blunt",
-          "indoors": false
-        }
-      },
-      {
-        "id": "x19_kchd_14",
-        "text": "Free backup for all the food I ate.",
-        "stance": "Reassuring",
-        "when": {
-          "robot": false,
-          "warmth": "High",
-          "voice": "DryWit,Smooth"
-        }
-      },
-      {
-        "id": "x19_kchd_15",
-        "text": "Quit bragging about me, it's embarrassing!",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "NotLow",
-          "voice": "Prickly,Brash"
-        }
-      },
-      {
-        "id": "x19_kchd_16",
-        "text": "Take the thick meat strip.",
-        "stance": "Reassuring",
-        "when": {
-          "robot": false,
-          "voice": "Warmhearted,Earnest",
-          "listenerRobot": false
-        }
-      },
-      {
-        "id": "x19_kchd_17",
-        "text": "Caution beats bragging, like you taught.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Guarded,Fatalist"
-        }
-      },
-      {
-        "id": "x19_kchd_18",
-        "text": "Ugly sky... walking near you helps.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Rattled,Eccentric"
-        }
-      },
-      {
-        "id": "x19_kchd_19",
-        "text": "Took in a stray kid anyway.",
-        "stance": "Reassuring",
-        "when": {
-          "adoptive": true,
-          "robot": false,
-          "voice": "Stoic,Guarded,Blunt"
-        }
-      },
-      {
-        "id": "x19_kchd_20",
-        "text": "Got lucky when you took me in.",
-        "stance": "Reassuring",
-        "when": {
-          "adoptive": true,
-          "robot": false,
-          "voice": "DryWit,Warmhearted,Smooth"
-        }
-      },
-      {
-        "id": "x19_kchd_21",
-        "text": "Patched me when others saw scrap...",
-        "stance": "Reassuring",
-        "when": {
-          "adoptive": true,
-          "robot": true,
-          "voice": "Stoic,Earnest,Eccentric"
-        }
-      },
-      {
-        "id": "x19_kchd_22",
-        "text": "Hard keeping up with you, {listener}...",
-        "stance": "Reassuring",
-        "when": {
-          "adoptive": true,
-          "listenerRobot": true,
-          "voice": "Warmhearted,DryWit,Fatalist"
-        }
-      },
-      {
-        "id": "x19_kchd_23",
-        "text": "Stop hovering over me.",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Stoic,Guarded"
-        }
-      },
-      {
-        "id": "x19_kchd_24",
-        "text": "Quit judging every step I take.",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "Low",
-          "voice": "Prickly,Blunt"
-        }
-      },
-      {
-        "id": "x19_kchd_25",
-        "text": "Guess where my stubborn streak came from?",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "Low",
-          "voice": "DryWit,Smooth"
-        }
-      },
-      {
-        "id": "x19_kchd_26",
-        "text": "We argue, sure, nobody touches my parent.",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Brash,Fatalist"
-        }
-      },
-      {
-        "id": "x19_kchd_27",
-        "text": "Be careful up ahead, alright?",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Warmhearted,Earnest"
-        }
-      },
-      {
-        "id": "x19_kchd_28",
-        "text": "Still watching your blind spot...",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.sibling": [
@@ -516,7 +577,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_02",
@@ -526,34 +588,38 @@
           "robot": false,
           "voice": "DryWit",
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_03",
-        "text": "Quit copying my footing.",
+        "text": "Quit walking right on my heels.",
         "stance": "Neutral",
         "when": {
           "voice": "Prickly",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_04",
-        "text": "Tossed my tarp over your bag.",
+        "text": "Retied that loose strap on your bag.",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_05",
         "text": "Whistle twice if it looks wrong.",
         "stance": "Wary",
         "when": {
-          "robot": false,
           "voice": "Guarded",
-          "indoors": false
-        }
+          "indoors": false,
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_06",
@@ -561,23 +627,26 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_07",
-        "text": "You draw 'em in, I sweep.",
+        "text": "Next scrap, you draw 'em in and I'll swing around.",
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_08",
-        "text": "Bet five cats I drop two first!",
+        "text": "Next fight, bet five cats I drop two first!",
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_09",
@@ -586,7 +655,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_10",
@@ -594,7 +664,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_11",
@@ -602,15 +673,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_12",
-        "text": "Still step over rocks on the same beat?",
+        "text": "Funny how we still walk on the exact same beat.",
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_13",
@@ -619,15 +692,17 @@
         "when": {
           "warmth": "High",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_14",
         "text": "Trip and I'll mock you forever.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_15",
@@ -637,16 +712,18 @@
           "robot": false,
           "voice": "Warmhearted,Smooth",
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_16",
-        "text": "Always check for your head first.",
+        "text": "First thing I check after a scrap is that you're still upright.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_17",
@@ -654,7 +731,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Brash,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_18",
@@ -664,18 +742,20 @@
           "adoptive": false,
           "robot": false,
           "voice": "Fatalist,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_19",
-        "text": "Blood couldn't make us closer.",
+        "text": "Blood doesn't matter. You're still my family.",
         "stance": "Reassuring",
         "when": {
           "adoptive": true,
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Earnest,Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_20",
@@ -684,7 +764,8 @@
         "when": {
           "adoptive": true,
           "voice": "DryWit,Brash,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_21",
@@ -694,7 +775,8 @@
           "adoptive": true,
           "robot": true,
           "voice": "Stoic,Guarded,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_22",
@@ -703,17 +785,20 @@
         "when": {
           "adoptive": true,
           "listenerRobot": true,
-          "voice": "DryWit,Smooth,Warmhearted"
-        }
+          "voice": "DryWit,Smooth,Warmhearted",
+          "robot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_23",
-        "text": "Save house fights for later.",
+        "text": "Save the family fights for later.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_24",
@@ -722,7 +807,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_25",
@@ -731,16 +817,18 @@
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_26",
-        "text": "Still got your back, {listener}.",
+        "text": "Don't have to like you to cover your back, {listener}.",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_27",
@@ -749,7 +837,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksib_28",
@@ -758,17 +847,20 @@
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.clutchmate": [
       {
         "id": "x19_kclt_01",
-        "text": "Big quiet sky feels less weird with a clutchmate nearby.",
+        "text": "Open sky's less weird with you here.",
         "stance": "Reassuring",
         "when": {
-          "voice": "Stoic"
-        }
+          "voice": "Stoic",
+          "indoors": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_02",
@@ -777,7 +869,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_03",
@@ -786,31 +879,37 @@
         "when": {
           "robot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_04",
-        "text": "Brought extra salve for your shell seams. Sand chews 'em up.",
+        "text": "Kept some extra bandages in my bag for you.",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_05",
         "text": "Wind smells wrong... keep low.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded"
-        }
+          "voice": "Guarded",
+          "indoors": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_06",
         "text": "Too much open sky out here... stay where I hear your steps!",
         "stance": "Wary",
         "when": {
-          "voice": "Rattled"
-        }
+          "voice": "Rattled",
+          "indoors": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_07",
@@ -818,24 +917,27 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_08",
-        "text": "Look at these slow soft-skins!",
+        "text": "Soft-skins can never keep up with us!",
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_09",
-        "text": "Same hatch-batch, still standing!",
+        "text": "Same clutch, still standing.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_10",
@@ -843,31 +945,36 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_11",
-        "text": "Know your stall price by one twitch.",
+        "text": "Can tell when you're bluffing a trader by one twitch.",
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_12",
-        "text": "Foul rain smells like hive mud, huh?",
+        "text": "Rain out here never smells quite like hive mud, huh?",
         "stance": "Neutral",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_13",
-        "text": "No-hives miss tremors in the dirt.",
-        "stance": "Reassuring",
+        "text": "No-hives stomp right past trouble without noticing.",
+        "stance": "Wary",
         "when": {
-          "voice": "Stoic,Guarded"
-        }
+          "voice": "Stoic,Guarded",
+          "indoors": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_14",
@@ -876,16 +983,18 @@
         "when": {
           "warmth": "High",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_15",
-        "text": "Eat the dried meat anyway.",
+        "text": "Eat something. You'll keel over before night.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_16",
@@ -894,25 +1003,29 @@
         "when": {
           "warmth": "High",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_17",
-        "text": "Soft-skins puffing while we trot past!",
+        "text": "Half the no-hives out here can't keep our pace.",
         "stance": "Bragging",
         "when": {
           "robot": false,
           "voice": "Brash,DryWit",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_18",
-        "text": "Matching steps makes miles quiet...",
+        "text": "Walking in step makes the road quieter...",
         "stance": "Reassuring",
         "when": {
-          "voice": "Rattled,Eccentric"
-        }
+          "voice": "Rattled,Eccentric",
+          "indoors": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_19",
@@ -920,7 +1033,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist,Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_20",
@@ -928,7 +1042,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_21",
@@ -937,15 +1052,19 @@
         "when": {
           "inTown": true,
           "voice": "Warmhearted,Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_22",
         "text": "You check the rocks, I'll check the brush.",
         "stance": "Neutral",
         "when": {
-          "voice": "Blunt,Earnest"
-        }
+          "voice": "Blunt,Earnest",
+          "indoors": false,
+          "inTown": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_23",
@@ -954,16 +1073,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_24",
-        "text": "Stop clicking in my ear! Walking together's loud enough!",
+        "text": "Quit clicking in my ear. Enough noise out here already.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_25",
@@ -972,16 +1093,18 @@
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_26",
-        "text": "Getting on my nerves bad, still won't leave a clutchmate.",
+        "text": "You're getting on my nerves, but I'm not leaving you behind.",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_27",
@@ -990,16 +1113,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kclt_28",
-        "text": "Just walk quiet awhile, my head's buzzing...",
+        "text": "Just keep it quiet awhile, my head's buzzing...",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.extended": [
@@ -1009,24 +1134,28 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_02",
-        "text": "Our aunts would faint seeing how we make a living out here...",
+        "text": "Half the family would faint seeing how we make a living out here...",
         "stance": "Neutral",
         "when": {
           "voice": "DryWit",
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_03",
-        "text": "Cousin or in-law, you still carry your own pack.",
+        "text": "Family or not, you still carry your own pack.",
         "stance": "Neutral",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_04",
@@ -1035,7 +1164,8 @@
         "when": {
           "voice": "Warmhearted",
           "robot": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_05",
@@ -1043,7 +1173,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_06",
@@ -1051,7 +1182,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_07",
@@ -1059,7 +1191,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_08",
@@ -1067,7 +1200,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_09",
@@ -1076,7 +1210,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_10",
@@ -1084,16 +1219,18 @@
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_11",
-        "text": "Marriage brought some decent help into the family, at least.",
+        "text": "Good having family out here who actually know what they're doing.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_12",
@@ -1101,17 +1238,22 @@
         "stance": "Neutral",
         "when": {
           "voice": "Eccentric",
-          "indoors": false
-        }
+          "indoors": false,
+          "robot": false,
+          "listenerRobot": false,
+          "inTown": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_13",
-        "text": "Don't trust strangers fast. With kin like you, {listener}, easy.",
+        "text": "Don't trust strangers fast. With family like you, {listener}, it's easy.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_14",
@@ -1119,24 +1261,27 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_15",
         "text": "Tucked extra bandages aside for family, just in case.",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
-          "voice": "Warmhearted,Earnest"
-        }
+          "voice": "Warmhearted,Earnest",
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_16",
-        "text": "Blood kin or married in, nobody pushes our family around!",
-        "stance": "Reassuring",
+        "text": "Blood or married in, nobody pushes our family around.",
+        "stance": "Wary",
         "when": {
           "voice": "Blunt,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_17",
@@ -1144,16 +1289,18 @@
         "stance": "Neutral",
         "when": {
           "voice": "Smooth,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_18",
-        "text": "Old house songs travel easier when two people remember 'em.",
+        "text": "Nice having somebody else who remembers the old family stories.",
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric",
           "robot": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_19",
@@ -1164,23 +1311,26 @@
           "warmth": "High",
           "voice": "Stoic,Warmhearted",
           "listenerRobot": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_20",
-        "text": "If another cousin turns up, hope they fight half as good as you.",
+        "text": "If more of the family turns up, hope they fight half as good as you.",
         "stance": "Neutral",
         "when": {
           "voice": "Guarded,DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_21",
-        "text": "Not letting our branch of the family look soft!",
+        "text": "Not letting our side of the family look soft.",
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_22",
@@ -1188,25 +1338,28 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_23",
-        "text": "Family means I watch your back, not chat all afternoon.",
+        "text": "Family means I watch your back, not make small talk.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_24",
-        "text": "Keep your unwanted advice on your side of the family!",
+        "text": "Keep your advice to yourself. Being family doesn't mean I asked.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_25",
@@ -1215,16 +1368,18 @@
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_26",
-        "text": "Don't have to like cousins to cover them, {listener}.",
+        "text": "Don't have to like relatives to cover them, {listener}.",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_27",
@@ -1233,7 +1388,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kext_28",
@@ -1243,7 +1399,8 @@
           "listenerRobot": false,
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.spouse": [
@@ -1253,7 +1410,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_02",
@@ -1263,7 +1421,8 @@
           "voice": "DryWit",
           "indoors": false,
           "night": true
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_03",
@@ -1271,17 +1430,18 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_04",
         "text": "Sit down, bags are sorted.",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
           "voice": "Warmhearted",
-          "indoors": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_05",
@@ -1289,7 +1449,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_06",
@@ -1299,7 +1460,8 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_07",
@@ -1307,8 +1469,10 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "voice": "Blunt"
-        }
+          "voice": "Blunt",
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_08",
@@ -1316,7 +1480,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_09",
@@ -1325,7 +1490,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_10",
@@ -1333,15 +1499,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_11",
-        "text": "Like how calm you stay under fire.",
+        "text": "Like how calm you stay when things go sideways.",
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_12",
@@ -1349,16 +1517,18 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_13",
-        "text": "Just walk back to me in one piece, {listener}.",
+        "text": "Just come out of the next fight in one piece, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_14",
@@ -1367,32 +1537,36 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_15",
-        "text": "Anyone else nagged me like that, I'd bite. Lucky I like you.",
+        "text": "Anyone else fussed over me like you do, I'd bite. Lucky I like you.",
         "stance": "Reassuring",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_16",
-        "text": "Still good seeing your face through all this dust.",
+        "text": "Still glad yours is the face I see out here.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_17",
-        "text": "Bandits never expect a married pair keeping score!",
-        "stance": "Reassuring",
+        "text": "Bandits never expect a married pair keeping score.",
+        "stance": "Neutral",
         "when": {
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_18",
@@ -1401,7 +1575,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_19",
@@ -1409,7 +1584,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric,Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_20",
@@ -1417,7 +1593,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_21",
@@ -1426,17 +1603,19 @@
         "when": {
           "inTown": true,
           "voice": "Guarded,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_22",
-        "text": "Eat something before you get cranky on the climb.",
+        "text": "Eat something before you get cranky out here.",
         "stance": "Reassuring",
         "when": {
-          "robot": false,
           "voice": "Earnest,Prickly",
-          "indoors": false
-        }
+          "indoors": false,
+          "listenerRobot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_23",
@@ -1445,8 +1624,10 @@
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt",
-          "indoors": false
-        }
+          "indoors": false,
+          "inTown": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_24",
@@ -1455,16 +1636,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_25",
-        "text": "Stick to trail calls till we stop snapping at each other...",
+        "text": "Keep to business for now...",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_26",
@@ -1473,7 +1656,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_27",
@@ -1481,8 +1665,11 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low",
-          "voice": "Warmhearted,Earnest"
-        }
+          "voice": "Warmhearted,Earnest",
+          "indoors": false,
+          "inTown": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_ksps_28",
@@ -1491,7 +1678,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.sworn": [
@@ -1501,7 +1689,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_02",
@@ -1509,7 +1698,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_03",
@@ -1517,7 +1707,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_04",
@@ -1525,7 +1716,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_05",
@@ -1533,31 +1725,35 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_06",
-        "text": "Knowing sworn kin won't ditch me keeps me steady...",
+        "text": "Knowing you won't ditch me keeps me steady...",
         "stance": "Reassuring",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_07",
-        "text": "Split risk, split loot. Deal?",
+        "text": "We split the risk and we split the loot. Still holds.",
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_08",
-        "text": "Two sworn siblings hit like ten!",
+        "text": "Nobody's getting through the two of us!",
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_09",
@@ -1566,7 +1762,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_10",
@@ -1574,7 +1771,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_11",
@@ -1582,7 +1780,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_12",
@@ -1590,7 +1789,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_13",
@@ -1599,16 +1799,18 @@
         "when": {
           "warmth": "High",
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_14",
-        "text": "Still got the bruise from the day we called it kin!",
+        "text": "Still got the scar from the day we called it kin.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_15",
@@ -1618,15 +1820,17 @@
           "robot": false,
           "listenerRobot": false,
           "voice": "Warmhearted,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_16",
-        "text": "Skip the speeches. Point at the problem.",
+        "text": "I don't do speeches. You need a hand, you say so.",
         "stance": "Neutral",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_17",
@@ -1634,42 +1838,48 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest,Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_18",
-        "text": "Old clan names blow away. Chosen kin sticks.",
+        "text": "Blood families fall apart out here anyway. At least we chose ours.",
         "stance": "Neutral",
         "when": {
           "voice": "Fatalist,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_19",
-        "text": "Bloodlines turn to dust. Chosen kin doesn't.",
+        "text": "Families come and go. A word kept between us lasts longer.",
         "stance": "Reassuring",
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_20",
-        "text": "Centuries rot paper contracts, not the word I gave you.",
+        "text": "Paper contracts rot. I keep my word.",
         "stance": "Reassuring",
         "when": {
           "robot": true,
           "voice": "DryWit,Eccentric,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_21",
-        "text": "Sworn kin with a Skeleton? Loyalty that never rusts.",
+        "text": "Sworn kin with a Skeleton... at least I know you won't flake out.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true,
-          "voice": "Warmhearted,Earnest,Smooth"
-        }
+          "voice": "Warmhearted,Earnest,Smooth",
+          "robot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_22",
@@ -1678,7 +1888,8 @@
         "when": {
           "warmth": "High",
           "voice": "Brash,Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_23",
@@ -1687,7 +1898,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_24",
@@ -1696,16 +1908,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_25",
-        "text": "Lifelong kin pact... try making it less exhausting?",
+        "text": "Sworn for life... could you try making it a bit less exhausting?",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_26",
@@ -1714,16 +1928,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_27",
-        "text": "Even mad as hell, I don't break word with sworn kin.",
+        "text": "Even mad as hell, I don't break my word to you.",
         "stance": "Wary",
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kswr_28",
@@ -1732,261 +1948,19 @@
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.mentor": [
-      {
-        "id": "x19_kmnt_01",
-        "text": "Hold the stone flat. Rush the edge and it chips.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Stoic"
-        }
-      },
-      {
-        "id": "x19_kmnt_02",
-        "text": "Checking footing before swinging now? Look at you.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "DryWit"
-        }
-      },
-      {
-        "id": "x19_kmnt_03",
-        "text": "Tuck that elbow in before somebody takes it off!",
-        "stance": "Wary",
-        "when": {
-          "listenerRobot": false,
-          "voice": "Prickly"
-        }
-      },
-      {
-        "id": "x19_kmnt_04",
-        "text": "Getting cleaner every week. Don't sweat one clumsy swing.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Warmhearted"
-        }
-      },
-      {
-        "id": "x19_kmnt_05",
-        "text": "Check scuff marks on the rock first. Ambushes leave signs.",
-        "stance": "Wary",
-        "when": {
-          "voice": "Guarded",
-          "indoors": false
-        }
-      },
-      {
-        "id": "x19_kmnt_06",
-        "text": "Lesson one if we're outnumbered: run fast, live longer!",
-        "stance": "Wary",
-        "when": {
-          "voice": "Rattled"
-        }
-      },
-      {
-        "id": "x19_kmnt_07",
-        "text": "Shorter steps on loose gravel. Overreach and you fall.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Blunt",
-          "indoors": false
-        }
-      },
-      {
-        "id": "x19_kmnt_08",
-        "text": "Hah! Clean follow-through! Taught you right!",
-        "stance": "Bragging",
-        "when": {
-          "voice": "Brash"
-        }
-      },
-      {
-        "id": "x19_kmnt_09",
-        "text": "Catching your own mistakes mid-fight now. Good.",
-        "stance": "Reassuring",
-        "when": {
-          "warmth": "High",
-          "voice": "Earnest"
-        }
-      },
-      {
-        "id": "x19_kmnt_10",
-        "text": "Every scar I've got is a mistake you don't need to repeat.",
-        "stance": "Neutral",
-        "when": {
-          "robot": false,
-          "voice": "Fatalist"
-        }
-      },
-      {
-        "id": "x19_kmnt_11",
-        "text": "Let loud idiots tire their arms out first, {listener}.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Smooth"
-        }
-      },
-      {
-        "id": "x19_kmnt_12",
-        "text": "Loosen your wrist half a notch. Strangling the grip slows you.",
-        "stance": "Neutral",
-        "when": {
-          "voice": "Eccentric"
-        }
-      },
-      {
-        "id": "x19_kmnt_13",
-        "text": "No wasted motion back there. Clean work.",
-        "stance": "Reassuring",
-        "when": {
-          "warmth": "High",
-          "voice": "Stoic,Blunt"
-        }
-      },
-      {
-        "id": "x19_kmnt_14",
-        "text": "Pretty soon people'll ask if you trained me...",
-        "stance": "Reassuring",
-        "when": {
-          "warmth": "High",
-          "voice": "DryWit,Smooth"
-        }
-      },
-      {
-        "id": "x19_kmnt_15",
-        "text": "Something feels awkward in the grip, ask.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Warmhearted,Earnest"
-        }
-      },
-      {
-        "id": "x19_kmnt_16",
-        "text": "Don't stand admiring one hit while two more guys rush you!",
-        "stance": "Wary",
-        "when": {
-          "voice": "Guarded,Prickly"
-        }
-      },
-      {
-        "id": "x19_kmnt_17",
-        "text": "Step aside and let their own rush dump 'em in the dirt.",
-        "stance": "Reassuring",
-        "when": {
-          "voice": "Brash,Eccentric"
-        }
-      },
-      {
-        "id": "x19_kmnt_18",
-        "text": "Wrap your knuckles before practice. Busted hands kill fighters.",
-        "stance": "Wary",
-        "when": {
-          "listenerRobot": false,
-          "voice": "Rattled,Fatalist"
-        }
-      },
-      {
-        "id": "x19_kmnt_19",
-        "text": "Recovery's faster than before. Keep doing that.",
-        "stance": "Reassuring",
-        "when": {
-          "robot": true,
-          "voice": "Stoic,Guarded,Blunt"
-        }
-      },
-      {
-        "id": "x19_kmnt_20",
-        "text": "Centuries of habits don't teach easy, yet you caught on quick.",
-        "stance": "Reassuring",
-        "when": {
-          "robot": true,
-          "voice": "DryWit,Fatalist,Eccentric"
-        }
-      },
-      {
-        "id": "x19_kmnt_21",
-        "text": "Plant your back leg first. Heavy metal carries extra swing.",
-        "stance": "Neutral",
-        "when": {
-          "listenerRobot": true,
-          "voice": "Stoic,Smooth,Earnest"
-        }
-      },
-      {
-        "id": "x19_kmnt_22",
-        "text": "Metal arms still telegraph a wide lunge, {listener}.",
-        "stance": "Neutral",
-        "when": {
-          "listenerRobot": true,
-          "voice": "DryWit,Brash,Prickly"
-        }
-      },
-      {
-        "id": "x19_kmnt_23",
-        "text": "Fix your footwork. Dead students waste my time.",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "Low",
-          "voice": "Stoic,Blunt"
-        }
-      },
-      {
-        "id": "x19_kmnt_24",
-        "text": "Quit glaring at me and get your off-hand up!",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "Low",
-          "voice": "Prickly,Brash"
-        }
-      },
-      {
-        "id": "x19_kmnt_25",
-        "text": "Amazing how fast you forgot every drill once the fight started...",
-        "stance": "Grumbling",
-        "when": {
-          "warmth": "Low",
-          "voice": "DryWit,Smooth"
-        }
-      },
-      {
-        "id": "x19_kmnt_26",
-        "text": "Rushing gets rookies buried. Slow down.",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Guarded,Fatalist"
-        }
-      },
-      {
-        "id": "x19_kmnt_27",
-        "text": "Nagging stings, sure... sloppy guard stings worse.",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Warmhearted,Earnest"
-        }
-      },
-      {
-        "id": "x19_kmnt_28",
-        "text": "Wild swings get teammates hit, reset your footing!",
-        "stance": "Wary",
-        "when": {
-          "warmth": "Low",
-          "voice": "Rattled,Eccentric"
-        }
-      }
-    ],
-    "kin.apprentice": [
       {
         "id": "x19_kapp_01",
         "text": "Shortened my step like you said. Blocks feel solid.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_02",
@@ -1995,7 +1969,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_03",
@@ -2003,7 +1978,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_04",
@@ -2011,7 +1987,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_05",
@@ -2020,7 +1997,8 @@
         "when": {
           "voice": "Guarded",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_06",
@@ -2029,7 +2007,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_07",
@@ -2037,7 +2016,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_08",
@@ -2045,7 +2025,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_09",
@@ -2054,7 +2035,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_10",
@@ -2062,7 +2044,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_11",
@@ -2070,7 +2053,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_12",
@@ -2078,17 +2062,19 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_13",
-        "text": "Good catch on that blind gully. Remembering that one.",
+        "text": "Good catch back there. I'll remember that one.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Stoic,Guarded",
           "indoors": false
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_14",
@@ -2096,7 +2082,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_15",
@@ -2105,7 +2092,8 @@
         "when": {
           "warmth": "High",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_16",
@@ -2113,7 +2101,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_17",
@@ -2121,7 +2110,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_18",
@@ -2129,7 +2119,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_19",
@@ -2138,7 +2129,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_20",
@@ -2147,7 +2139,8 @@
         "when": {
           "robot": true,
           "voice": "DryWit,Blunt,Eccentric"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_21",
@@ -2155,17 +2148,21 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true,
-          "voice": "Stoic,Earnest,Warmhearted"
-        }
+          "voice": "Stoic,Earnest,Warmhearted",
+          "robot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_22",
-        "text": "Easy for a Skeleton to hold low stance all hour...",
+        "text": "Easy for a Skeleton to hold a low stance for an hour...",
         "stance": "Neutral",
         "when": {
           "listenerRobot": true,
-          "voice": "DryWit,Smooth,Brash"
-        }
+          "voice": "DryWit,Smooth,Brash",
+          "robot": false
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_23",
@@ -2174,7 +2171,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_24",
@@ -2183,16 +2181,18 @@
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_25",
-        "text": "Yes, my footwork slipped, and yes, I'm fixing it...",
+        "text": "I know my footwork slipped, alright? I'm fixing it...",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_26",
@@ -2201,7 +2201,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Guarded,Fatalist"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_27",
@@ -2210,7 +2211,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "Kinship"
       },
       {
         "id": "x19_kapp_28",
@@ -2219,18 +2221,292 @@
         "when": {
           "warmth": "Low",
           "voice": "Rattled,Eccentric"
-        }
+        },
+        "subject": "Kinship"
+      }
+    ],
+    "kin.apprentice": [
+      {
+        "id": "x19_kmnt_01",
+        "text": "Hold the whetstone flat when you sharpen. Rush it and you chip the edge.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_02",
+        "text": "Checking footing before swinging now? Look at you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_03",
+        "text": "Keep your elbow tucked next fight, or somebody's taking it off.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_04",
+        "text": "Getting cleaner every week. Don't sweat one clumsy swing.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_05",
+        "text": "Check scuff marks on the ground first. Ambushes leave signs.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded",
+          "indoors": false,
+          "inTown": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_06",
+        "text": "Lesson one if we're outnumbered: run fast, live longer!",
+        "stance": "Wary",
+        "when": {
+          "voice": "Rattled"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_07",
+        "text": "Shorter steps on loose gravel. Overreach and you fall.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt",
+          "indoors": false
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_08",
+        "text": "Hah! Remember that last scrap? Clean follow-through. Taught you right!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_09",
+        "text": "Catching your own mistakes mid-fight now. Good.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High",
+          "voice": "Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_10",
+        "text": "Every scar I've got is a mistake you don't need to repeat.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_11",
+        "text": "Let loud idiots tire their arms out first, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_12",
+        "text": "Loosen your wrist half a notch. Strangling the grip slows you.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_13",
+        "text": "No wasted motion back there. Clean work.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High",
+          "voice": "Stoic,Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_14",
+        "text": "Pretty soon people'll ask if you trained me...",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High",
+          "voice": "DryWit,Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_15",
+        "text": "Something feels awkward in the grip, ask.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_16",
+        "text": "Don't stand admiring one hit while two more guys rush you.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded,Prickly"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_17",
+        "text": "Step aside and let their own rush dump 'em in the dirt.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Eccentric"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_18",
+        "text": "Wrap your knuckles before practice. Busted hands kill fighters.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Rattled,Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_19",
+        "text": "Recovery's faster than before. Keep doing that.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true,
+          "voice": "Stoic,Guarded,Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_20",
+        "text": "Centuries of habits don't teach easy, yet you caught on quick.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true,
+          "voice": "DryWit,Fatalist,Eccentric"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_21",
+        "text": "Plant your back leg first. Heavy metal carries extra swing.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true,
+          "voice": "Stoic,Smooth,Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_22",
+        "text": "Metal arms still telegraph a wide lunge, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true,
+          "voice": "DryWit,Brash,Prickly"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_23",
+        "text": "Fix your footwork. Dead students waste my time.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "voice": "Stoic,Blunt"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_24",
+        "text": "Quit glaring at me. Next drill, keep your off-hand up.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "voice": "Prickly,Brash"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_25",
+        "text": "Amazing how fast you forgot every drill once the fight started...",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "voice": "DryWit,Smooth"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_26",
+        "text": "Rushing gets rookies buried. Slow down.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Guarded,Fatalist"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_27",
+        "text": "Nagging stings, sure... sloppy guard stings worse.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Warmhearted,Earnest"
+        },
+        "subject": "Kinship"
+      },
+      {
+        "id": "x19_kmnt_28",
+        "text": "Wild swings get teammates hit. Watch your footing next time...",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low",
+          "voice": "Rattled,Eccentric"
+        },
+        "subject": "Kinship"
       }
     ],
     "kin.overprotective": [
       {
         "id": "x19_kovp_01",
-        "text": "Saw you block that bolt meant for {subject}. Appreciated.",
+        "text": "Saw you stepping in for {subject} back there. Appreciated.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "voice": "Stoic"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x19_kovp_02",
@@ -2238,7 +2514,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_03",
@@ -2247,7 +2524,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Prickly"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_04",
@@ -2256,7 +2534,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_05",
@@ -2264,7 +2543,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_06",
@@ -2272,7 +2552,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_07",
@@ -2280,7 +2561,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_08",
@@ -2288,7 +2570,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_09",
@@ -2297,7 +2580,8 @@
         "when": {
           "warmth": "High",
           "voice": "Earnest"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x19_kovp_10",
@@ -2305,7 +2589,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_11",
@@ -2313,7 +2598,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_12",
@@ -2321,7 +2607,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_13",
@@ -2330,7 +2617,8 @@
         "when": {
           "trust": "Low",
           "voice": "Stoic,Guarded,Blunt"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_14",
@@ -2339,7 +2627,8 @@
         "when": {
           "trust": "Low",
           "voice": "Prickly,DryWit,Brash"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_15",
@@ -2348,7 +2637,8 @@
         "when": {
           "warmth": "Low",
           "voice": "Fatalist,Smooth,Rattled"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_16",
@@ -2357,7 +2647,8 @@
         "when": {
           "warmth": "High",
           "voice": "Prickly,DryWit"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x19_kovp_17",
@@ -2366,7 +2657,8 @@
         "when": {
           "warmth": "High",
           "voice": "Warmhearted,Smooth,Brash"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x19_kovp_18",
@@ -2375,7 +2667,8 @@
         "when": {
           "trust": "High",
           "voice": "Guarded,Earnest,Rattled"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x19_kovp_19",
@@ -2384,16 +2677,18 @@
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,DryWit"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x19_kovp_20",
         "text": "Split water fair and back {subject} up, and we're fine.",
         "stance": "Neutral",
         "when": {
-          "robot": false,
-          "voice": "Stoic,Blunt,Eccentric"
-        }
+          "voice": "Stoic,Blunt,Eccentric",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       }
     ],
     "memory.fallen_kin": [
@@ -2440,7 +2735,7 @@
       },
       {
         "id": "mem_x19_fkin_06",
-        "text": "Saw a dusty coat ahead and thought it was {dead} for a second...",
+        "text": "Saw somebody in a dusty coat earlier and thought it was {dead} for a second...",
         "stance": "Somber",
         "when": {
           "voice": "Rattled"
@@ -2456,7 +2751,7 @@
       },
       {
         "id": "mem_x19_fkin_08",
-        "text": "Still kicking loud enough for both of us, {dead}...",
+        "text": "Guess I'll just have to make enough noise for both of us now {dead}'s gone...",
         "stance": "Somber",
         "when": {
           "voice": "Brash"
@@ -2464,7 +2759,7 @@
       },
       {
         "id": "mem_x19_fkin_09",
-        "text": "Told {dead} I'd see past these border hills. Still going.",
+        "text": "Told {dead} I'd keep going no matter what. Still at it.",
         "stance": "Somber",
         "when": {
           "voice": "Earnest"
@@ -2505,7 +2800,7 @@
       },
       {
         "id": "mem_x19_fkin_14",
-        "text": "{dead} would take one look at this camp and scoff...",
+        "text": "{dead} would take one look at this dump and scoff...",
         "stance": "Somber",
         "when": {
           "voice": "DryWit,Prickly"
@@ -2554,7 +2849,7 @@
       },
       {
         "id": "mem_x19_fkin_20",
-        "text": "Tracks blow away fast out here... {dead} didn't.",
+        "text": "Footprints blow away in an hour out here. Funny how {dead}'s still stuck in my head.",
         "stance": "Somber",
         "when": {
           "voice": "Eccentric,Fatalist"
@@ -2562,7 +2857,7 @@
       },
       {
         "id": "mem_x19_fkin_21",
-        "text": "Don't bring up {dead} just to fill quiet air.",
+        "text": "Keep thinking about {dead}, and I don't want any sympathy over it.",
         "stance": "Somber",
         "when": {
           "voice": "Prickly,Guarded"
@@ -2600,26 +2895,29 @@
       {
         "id": "mem_x19_part_01",
         "text": "Rope splice {dead} tied before leaving still holds.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_02",
         "text": "Ten cats says {dead}'s arguing prices two towns over right now.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_03",
         "text": "Hope {dead} found quieter work instead of new trouble.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_04",
@@ -2627,7 +2925,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_05",
@@ -2635,23 +2934,26 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_06",
         "text": "Weird walking miles together, and now {dead}'s just somewhere else...",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_07",
         "text": "{dead} wanted another road and took it. Fair enough.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_08",
@@ -2659,7 +2961,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_09",
@@ -2667,39 +2970,44 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Earnest"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_10",
         "text": "Parting ways alive out here is rare enough. Good luck to {dead}.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Fatalist"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_11",
         "text": "Missed {dead}'s company at first... everyone picks their own road.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Smooth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_12",
-        "text": "Walk three hills together, wind shifts, and {dead} moves on...",
-        "stance": "Neutral",
+        "text": "Funny how you walk a hundred miles with somebody, and then {dead} just takes a different turn...",
+        "stance": "Somber",
         "when": {
           "voice": "Eccentric"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_13",
         "text": "Sent {dead} off with full bags and a clean weapon. Good parting.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_14",
@@ -2708,16 +3016,18 @@
         "when": {
           "warmth": "NotLow",
           "voice": "DryWit,Smooth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_15",
         "text": "Even miss {dead}'s awful humming while packing up.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "robot": false,
           "voice": "Warmhearted,Earnest"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_16",
@@ -2726,77 +3036,86 @@
         "when": {
           "warmth": "NotLow",
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_17",
-        "text": "Wonder if {dead}'s dodging the same dust storms right now...",
-        "stance": "Neutral",
+        "text": "Wonder if {dead}'s dodging dust storms somewhere right now...",
+        "stance": "Somber",
         "when": {
           "voice": "Rattled,Fatalist"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_18",
         "text": "Still look twice at drifters in town thinking it's {dead}.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "voice": "Blunt,Eccentric"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_19",
         "text": "Shared a long stretch of road with {dead}. Trails split eventually.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "robot": true,
           "voice": "Stoic,Guarded,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_20",
         "text": "Crews change over the years... glad {dead} walked off whole.",
-        "stance": "Neutral",
+        "stance": "Somber",
         "when": {
           "robot": true,
           "voice": "Fatalist,Eccentric,Smooth"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_21",
-        "text": "Way less bickering on shift since {dead} headed out.",
-        "stance": "Neutral",
+        "text": "{dead} left, and somehow I'm stuck with you instead.",
+        "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_22",
-        "text": "Glad {dead}'s fine, and gladder another camp hears the whining now.",
-        "stance": "Neutral",
+        "text": "At least {dead} didn't stick around to listen to your whining.",
+        "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Prickly,Brash,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_23",
-        "text": "Smart call when {dead} moved on before tempers blew.",
-        "stance": "Neutral",
+        "text": "{dead} had the right idea heading out early...",
+        "stance": "Grumbling",
         "when": {
           "warmth": "Low",
           "voice": "Smooth,Fatalist,Eccentric"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "mem_x19_part_24",
-        "text": "Never clicked with {dead}, honestly... still hope they're alright.",
-        "stance": "Neutral",
+        "text": "Don't get along with everyone here, but I still miss {dead}...",
+        "stance": "Somber",
         "when": {
           "warmth": "Low",
           "voice": "Warmhearted,Earnest,Rattled"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ]
   }

@@ -26,21 +26,24 @@
         "text": "Saving lives feels better than stealing organs, pays worse though...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_doctor_chung_tav_o_02",
         "text": "Mah, meds aren't armor.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_tav_o_03",
         "text": "Got any spare med kits?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_tav_o_04",
@@ -50,27 +53,31 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_tav_o_05",
-        "text": "Dry bench beats swamp leeches.",
+        "text": "Dry roof beats swamp leeches.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_doctor_chung_tav_o_06",
-        "text": "Decent face on you, {listener}, don't make me stitch it back together.",
+        "text": "Decent face on you, {listener}. Don't make me stitch it back together.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "NotLow"
+          "warmth": "NotLow",
+          "listenerRobot": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_doctor_chung_tav_o_07",
@@ -80,7 +87,8 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_doctor_chung_tav_o_08",
@@ -90,37 +98,41 @@
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_tav_o_09",
         "text": "Crooked noses all over {town}...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_tav_o_10",
         "text": "Keep your guts on the inside, putting 'em back is messy.",
         "stance": "Wary",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_doctor_chung_tav_o_11",
-        "text": "Quiet bench, cold drink, nobody bleeding on my shoes.",
+        "text": "Roof overhead, dry floor, nobody bleeding on my shoes.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_doctor_chung_tav_o_12",
@@ -131,21 +143,24 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_doctor_chung_tav_o_13",
         "text": "Buy real meds next trader we pass, dirty rags insult these hands.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_tav_o_14",
         "text": "If it keeps us alive, who cares if it's pretty?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.doctor_chung.tavern.reply": [
@@ -153,7 +168,7 @@
         "id": "uniq_doctor_chung_tav_r_01",
         "text": "Fine by me, long as your blood stays inside.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
@@ -164,9 +179,10 @@
         "text": "Careful getting smart with the guy holding the needle.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Accusing,Bragging"
+          "prevStance": "Accusing,Bragging",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
@@ -174,17 +190,21 @@
         "text": "Beats Twinblades hammering on my door in Shark...",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevStance": "Neutral,Reassuring,Grumbling"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_doctor_chung_tav_r_04",
         "text": "Keep clubs off my head and I'll keep sewing you up.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_doctor_chung_tav_r_05",
@@ -194,7 +214,7 @@
           "prevStance": "Grumbling",
           "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -203,9 +223,10 @@
         "stance": "Wary",
         "when": {
           "indoors": true,
+          "inTown": true,
           "prevStance": "Wary"
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
@@ -214,14 +235,15 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false,
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "listenerRobot": false
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_doctor_chung_tav_r_08",
-        "text": "Seen uglier scrapes pull through on cheap thread.",
+        "text": "Seen folks walk away from worse than this. Save the gloom.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -243,22 +265,26 @@
         "id": "uniq_doctor_chung_tav_r_10",
         "text": "How many first aid kits have we got left?",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Supplies"
+        }
       },
       {
         "id": "uniq_doctor_chung_tav_r_11",
-        "text": "I hate stitching people up on an empty stomach...",
-        "stance": "Wary",
+        "text": "Yeah, well, I hate stitching people up on an empty stomach...",
+        "stance": "Grumbling",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevStance": "Grumbling,Wary,Neutral"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_doctor_chung_tav_r_12",
-        "text": "Just don't put me in front.",
+        "text": "Whatever we're doing, just don't put me in front.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -270,56 +296,64 @@
         "text": "Mah, {town} at last... let's buy med kits first.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_rd_o_02",
         "text": "Hope none of my botched Shark patients moved to {town}...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_rd_o_03",
         "text": "Made {town} with nobody leaking.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_rd_o_04",
         "text": "Do beds in {town} have dry sheets?",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_doctor_chung_rd_o_05",
         "text": "Mah, my feet are killing me...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_doctor_chung_rd_o_06",
         "text": "Stay in front of me, {listener}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Danger"
       },
       {
         "id": "uniq_doctor_chung_rd_o_07",
         "text": "Who's limping back there?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_rd_o_08",
-        "text": "Dry air beats swamp rot.",
+        "text": "Open air beats swamp rot.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_rd_o_09",
@@ -329,35 +363,42 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_doctor_chung_rd_o_10",
         "text": "Don't drink ditch water unless you enjoy gut cramps.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Supplies",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_doctor_chung_rd_o_11",
         "text": "Everybody still got the same number of limbs?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_rd_o_12",
         "text": "Can we sit five minutes?",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.doctor_chung.road.reply": [
       {
         "id": "uniq_doctor_chung_rd_r_01",
         "text": "Staying right behind the fighters where smart doctors belong.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -376,10 +417,10 @@
         "text": "Mah, my legs ache worse than yours.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Grumbling,Accusing",
+          "prevStance": "Grumbling",
           "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -391,10 +432,10 @@
       },
       {
         "id": "uniq_doctor_chung_rd_r_05",
-        "text": "Dry spot to sit, won't complain.",
+        "text": "Find me a dry spot to sit and I won't complain.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Bragging,Reassuring"
+          "prevStance": "Reassuring,Neutral"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -411,89 +452,107 @@
       {
         "id": "uniq_doctor_chung_ab_o_01",
         "text": "First one up... guess I'm gonna be busy.",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_02",
         "text": "{enemy} hacked away like drunk butchers.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_03",
         "text": "Back in Shark, {enemy} would've lost a kidney or two... kidding. Mostly.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_04",
         "text": "Nobody dropped anything vital in the dirt, right?",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_05",
-        "text": "Keep an eye out while I'm kneeling here.",
+        "text": "Keep an eye out while I check everybody over.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_06",
-        "text": "Even Twinblade thugs swing straighter than {enemy}...",
+        "text": "Even half-drunk swamp thugs swing straighter than {enemy}...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_07",
         "text": "Check under your shirt, {listener}, adrenaline hides cracked ribs.",
         "stance": "Neutral",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_08",
         "text": "Check {enemy} for med kits, you lot burn through mine fast.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_09",
         "text": "All ten fingers intact on these handsome hands.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "missingLimb": false
+        }
       },
       {
         "id": "uniq_doctor_chung_ab_o_10",
-        "text": "Don't yank sharp metal out yourself, let me wrap it first!",
+        "text": "Don't yank sharp metal out yourself. Let me wrap it first.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_doctor_chung_ab_o_11",
         "text": "Bad luck for {enemy} jumping a crew with a real doctor.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_doctor_chung_ab_o_12",
         "text": "Everybody still breathing?",
-        "stance": "Grumbling",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.doctor_chung.afterbattle.reply": [
@@ -546,7 +605,7 @@
         "text": "Quit barking at me, and check 'em for meds.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Accusing"
         },
         "specificity": 1,
         "domain": "Truth"
@@ -555,15 +614,21 @@
         "id": "uniq_doctor_chung_ab_r_07",
         "text": "Stitches holding up alright?",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_doctor_chung_ab_r_08",
         "text": "Don't sprint on fresh stitches.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       }
     ],
     "character.doctor_chung.patching.open": [
@@ -591,13 +656,13 @@
       {
         "id": "uniq_doctor_chung_pat_o_04",
         "text": "Can't stitch my own ribs.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_doctor_chung_pat_o_05",
-        "text": "Not bad wrapping, {listener}?",
+        "text": "Not a bad wrap, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -642,7 +707,7 @@
       {
         "id": "uniq_doctor_chung_pat_r_01",
         "text": "Relax, you're in good, handsome hands.",
-        "stance": "Grumbling",
+        "stance": "Reassuring",
         "when": {
           "listenerRobot": false
         },
@@ -662,7 +727,7 @@
       {
         "id": "uniq_doctor_chung_pat_r_03",
         "text": "Quit squirming, can't stitch a moving target!",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "when": {
           "listenerRobot": false
         },
@@ -758,7 +823,7 @@
       },
       {
         "id": "uniq_doctor_chung_grf_o_04",
-        "text": "{dead} kept clubs off my back more times than I counted.",
+        "text": "{dead} kept clubs off my back more times than I could count.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -816,7 +881,7 @@
       },
       {
         "id": "uniq_doctor_chung_grf_r_06",
-        "text": "Keep your head down for {dead}.",
+        "text": "Keep your head down. I'm not burying another one after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -835,7 +900,7 @@
       },
       {
         "id": "uniq_doctor_chung_crm_o_02",
-        "text": "Getting caught in {town} for {crime} lands the doctor in cages too...",
+        "text": "Getting caught in {town} for {crime} lands the doctor in a cage too...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -846,7 +911,7 @@
       },
       {
         "id": "uniq_doctor_chung_crm_o_03",
-        "text": "Hey, don't drag us into {crime}!",
+        "text": "Hey, keep me out of your mess! I want nothing to do with {crime}.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -869,9 +934,10 @@
         "text": "Popping cages? Fine, just keep the guards off me.",
         "stance": "Wary",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -896,12 +962,13 @@
       },
       {
         "id": "uniq_doctor_chung_crm_o_08",
-        "text": "Uh, the guards just looked over here after {crime}...",
+        "text": "Keep moving, the guards aren't gonna ignore {crime}.",
         "stance": "Wary",
         "when": {
+          "inTown": true,
           "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -911,9 +978,10 @@
         "text": "Duck down an alley before they pin {crime} on me...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -940,8 +1008,12 @@
         "id": "uniq_doctor_chung_crm_r_04",
         "text": "If guards swing over {crime}, keep 'em off these hands!",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_doctor_chung_crm_r_05",
@@ -958,9 +1030,10 @@
         "text": "Act normal and walk...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -988,7 +1061,7 @@
       },
       {
         "id": "uniq_doctor_chung_taunt_04",
-        "text": "Watch the hands! Watch the doctor!",
+        "text": "Watch the hands! I'm the doctor!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -996,7 +1069,7 @@
       {
         "id": "uniq_doctor_chung_taunt_05",
         "text": "Dammit, I'm a doctor, not a brawler!",
-        "stance": "Bragging",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1047,7 +1120,7 @@
       },
       {
         "id": "uniq_doctor_chung_taunt_12",
-        "text": "Hold still for the blade!",
+        "text": "Hold still! This'll only hurt a lot!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1169,7 +1242,7 @@
       {
         "id": "uniq_doctor_chung_int_g_04",
         "text": "Doctor Chung.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -1193,7 +1266,7 @@
         "id": "uniq_doctor_chung_int_r_01",
         "text": "Try keeping your blood inside your veins out there, {listener}.",
         "stance": "Neutral",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
@@ -1210,12 +1283,15 @@
         "id": "uniq_doctor_chung_int_r_03",
         "text": "Healthy enough from here.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_doctor_chung_int_r_04",
-        "text": "Steer clear of Twinblades down south.",
+        "text": "Got it. Just steer clear of Twinblades down south.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -1224,7 +1300,7 @@
         "id": "uniq_doctor_chung_int_r_05",
         "text": "Nice talking to somebody who isn't bleeding yet.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "specificity": 1,
         "domain": "Survival",
         "when": {
           "listenerRobot": false
@@ -1241,45 +1317,51 @@
     "character.doctor_chung.any": [
       {
         "id": "uniq_doctor_chung_any_01",
-        "text": "Saving lives pays awful, sleeps cleaner though...",
+        "text": "Long as my med bag stays dry, I'm not complaining.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_any_02",
         "text": "Counting med kits in my head again.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_any_03",
-        "text": "Dry dirt beats swamp mud any day.",
+        "text": "Beats wading through swamp mud any day.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_doctor_chung_any_04",
-        "text": "Mah, my feet hurt...",
+        "text": "Mah, my back's stiff again...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_doctor_chung_any_05",
         "text": "How many bandages did we burn through?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_doctor_chung_any_06",
         "text": "Keep my bag stocked and clubs off my head.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.doctor_chung.mask_strain.compliance": [
@@ -1313,7 +1395,7 @@
           "defianceReady": true,
           "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {

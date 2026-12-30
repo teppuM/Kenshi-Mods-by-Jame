@@ -6,40 +6,48 @@
       {
         "id": "x10_bat_sto_o_01",
         "text": "Check your armor straps before the next fight.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_02",
         "text": "Wipe your weapons off while we've got a minute.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_03",
         "text": "Catch your breath and check who took a cut.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_04",
         "text": "Everyone still upright?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_05",
         "text": "Nobody panicked out there.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_06",
         "text": "{enemy} went down, so let's patch up and move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_07",
         "text": "Stragglers from {enemy} might still be nearby... don't linger.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_08",
@@ -47,7 +55,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_09",
@@ -55,7 +64,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_10",
@@ -63,15 +73,17 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_11",
         "text": "If {enemy} brought friends, let 'em come.",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_12",
@@ -79,7 +91,8 @@
         "stance": "Wary",
         "when": {
           "boldness": "Neutral"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_13",
@@ -88,7 +101,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_14",
@@ -97,7 +111,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_sto_o_15",
@@ -106,14 +121,16 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.drywit.open": [
       {
         "id": "x10_bat_dry_o_01",
         "text": "Well, nobody lost an arm...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_02",
@@ -121,7 +138,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_03",
@@ -129,27 +147,32 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_04",
         "text": "Free scrap iron and all our limbs intact...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_05",
         "text": "Running away was right there, and somehow we won instead.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_06",
         "text": "Did {enemy} really think we looked rich?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_07",
         "text": "If {enemy} wanted our bags, they could've asked nicely...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_08",
@@ -157,7 +180,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_09",
@@ -165,7 +189,8 @@
         "stance": "Bragging",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_10",
@@ -173,7 +198,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_11",
@@ -181,7 +207,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_12",
@@ -189,7 +216,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_13",
@@ -198,16 +226,18 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_14",
         "text": "Big swing back there... try hitting {enemy} next time.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_dry_o_15",
@@ -216,24 +246,28 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.prickly.open": [
       {
         "id": "x10_bat_pri_o_01",
         "text": "Drop one bunch of idiots, three more crawl out of the rocks...",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_02",
         "text": "Chipped my weapon on their cheap junk.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_03",
         "text": "Grab whatever's worth cats before bonedogs smell 'em.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_04",
@@ -241,17 +275,20 @@
         "stance": "Accusing",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_05",
         "text": "{enemy} went down like a sack of rocks.",
-        "stance": "Grumbling"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_06",
         "text": "Bet {enemy} didn't even carry ten cats between 'em...",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_07",
@@ -259,7 +296,8 @@
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_08",
@@ -267,7 +305,8 @@
         "stance": "Bragging",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_09",
@@ -275,16 +314,18 @@
         "stance": "Grumbling",
         "when": {
           "boldness": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_10",
-        "text": "Got blood on my rags... patch your own damn cuts.",
+        "text": "Got blood on my rags... patch yourself up.",
         "stance": "Grumbling",
         "when": {
           "personalWarmth": "Low",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_11",
@@ -292,17 +333,18 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_12",
-        "text": "Can't stand your face, though you tore right through {enemy}.",
+        "text": "Can't stand you, though you tore right through {enemy}.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High",
-          "robot": false
-        }
+          "respect": "High"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_13",
@@ -311,7 +353,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_pri_o_14",
@@ -320,7 +363,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.warmhearted.open": [
@@ -330,17 +374,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_02",
         "text": "Check on each other first, loot can wait.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_03",
         "text": "Anyone hurt? Speak up.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_04",
@@ -348,17 +395,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_05",
         "text": "{enemy} hit hard... glad everybody's still standing.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_06",
         "text": "Did {enemy} catch anybody? I've got a spare med kit.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_07",
@@ -366,7 +416,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_08",
@@ -374,7 +425,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_09",
@@ -382,7 +434,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_10",
@@ -390,7 +443,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_11",
@@ -398,7 +452,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_12",
@@ -407,16 +462,18 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_13",
         "text": "Glad you're alright, just quit charging {enemy} alone!",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_war_o_14",
@@ -425,39 +482,49 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.guarded.open": [
       {
         "id": "x10_bat_gua_o_01",
         "text": "Take their crossbows first in case one wakes up.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_02",
         "text": "Bodies draw beak things... don't hang around here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "x10_bat_gua_o_03",
-        "text": "Somebody keep looking up the hill while we loot.",
-        "stance": "Wary"
+        "text": "Somebody keep watch while we loot.",
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_04",
         "text": "Friends of {enemy} might've heard the racket. Patch quick.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_05",
         "text": "Sure {enemy} didn't have a second group trailing behind?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_06",
         "text": "Check which ones are playing dead before turning your back.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_07",
@@ -465,7 +532,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_08",
@@ -474,23 +542,27 @@
         "when": {
           "personalWarmth": "NotLow",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_09",
         "text": "They're down... keep an eye on the rocks.",
         "stance": "Wary",
         "when": {
-          "cadence": "Low"
-        }
+          "cadence": "Low",
+          "inSettlement": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_10",
-        "text": "Noise carries out here. Strip {enemy} quick and move.",
+        "text": "Noise carries. Strip {enemy} quick and move.",
         "stance": "Wary",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_11",
@@ -499,17 +571,20 @@
         "when": {
           "warmth": "Low",
           "respect": "High",
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_12",
-        "text": "Check behind you next time, {listener}! {enemy} nearly had your back!",
+        "text": "Check behind you next time, {listener}. {enemy} nearly had your back.",
         "stance": "Wary",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_gua_o_13",
@@ -518,39 +593,49 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.rattled.open": [
       {
         "id": "x10_bat_rat_o_01",
         "text": "Are any of 'em playing dead? Poke 'em first!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_02",
         "text": "Thought that swing took my head off...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_03",
         "text": "Grab the med kits and let's get out of here!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_04",
         "text": "{enemy} came out of nowhere... was that all of 'em?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_05",
         "text": "If {enemy} sent another group behind 'em, we're done for...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_06",
         "text": "My hands still won't stop shaking...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "x10_bat_rat_o_07",
@@ -558,7 +643,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_08",
@@ -567,7 +653,8 @@
         "when": {
           "pride": "NotLow",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_09",
@@ -576,7 +663,8 @@
         "when": {
           "cadence": "High",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_10",
@@ -584,7 +672,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_11",
@@ -593,16 +682,18 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_12",
-        "text": "Almost took my head off when {enemy} swung at us!",
+        "text": "Careful! {enemy} almost took your head off back there!",
         "stance": "Wary",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_rat_o_13",
@@ -611,34 +702,40 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.blunt.open": [
       {
         "id": "x10_bat_blu_o_01",
         "text": "Let's move out.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_02",
         "text": "Patch up and check the bodies.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_03",
         "text": "Everyone still standing?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_04",
         "text": "Take the meds off {enemy}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_05",
         "text": "{enemy} folded fast.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_06",
@@ -646,7 +743,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_07",
@@ -654,7 +752,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_08",
@@ -662,7 +761,8 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_09",
@@ -670,7 +770,8 @@
         "stance": "Bragging",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_10",
@@ -678,7 +779,8 @@
         "stance": "Wary",
         "when": {
           "boldness": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_11",
@@ -688,7 +790,8 @@
           "warmth": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_12",
@@ -697,7 +800,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_blu_o_13",
@@ -706,19 +810,22 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.brash.open": [
       {
         "id": "x10_bat_bra_o_01",
         "text": "Did you see that hit? Folded 'em right into the dirt!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_02",
         "text": "Picked the wrong crew to mug!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_03",
@@ -726,7 +833,8 @@
         "stance": "Bragging",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_04",
@@ -734,17 +842,20 @@
         "stance": "Bragging",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_05",
         "text": "That all {enemy} had?",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_06",
         "text": "Let {enemy} send ten more, they'll end up face-down too!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_07",
@@ -752,7 +863,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_08",
@@ -760,7 +872,8 @@
         "stance": "Bragging",
         "when": {
           "personalWarmth": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_09",
@@ -768,7 +881,8 @@
         "stance": "Bragging",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_10",
@@ -776,7 +890,8 @@
         "stance": "Bragging",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_11",
@@ -784,7 +899,8 @@
         "stance": "Bragging",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_12",
@@ -793,7 +909,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_13",
@@ -802,7 +919,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_bat_bra_o_14",
@@ -811,7 +929,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Aftermath"
       }
     ],
     "battle.stoic.reply": [
@@ -833,7 +952,7 @@
       },
       {
         "id": "x10_bat_sto_r_03",
-        "text": "{enemy} won't follow us soon.",
+        "text": "{enemy} won't be following us anytime soon.",
         "stance": "Neutral"
       },
       {
@@ -853,7 +972,7 @@
         "text": "Don't get comfortable yet... let's patch up and go.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Reassuring,Bragging"
         }
       },
       {
@@ -871,12 +990,13 @@
       },
       {
         "id": "x10_bat_dry_r_04",
-        "text": "Wouldn't trade my spot next to you for noble cats.",
+        "text": "Glad you're on our side instead of theirs.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
@@ -891,11 +1011,10 @@
       },
       {
         "id": "x10_bat_pri_r_02",
-        "text": "Save the speeches till we aren't standing in blood.",
+        "text": "Save the relief till we're off this dirt.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Reassuring",
-          "robot": false
+          "prevStance": "Reassuring"
         }
       },
       {
@@ -918,7 +1037,7 @@
     "battle.warmhearted.reply": [
       {
         "id": "x10_bat_war_r_01",
-        "text": "Keep an eye on the hills while I check who's hurt.",
+        "text": "Keep an eye on the way out while I check who's hurt.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Wary"
@@ -939,12 +1058,13 @@
       },
       {
         "id": "x10_bat_war_r_04",
-        "text": "Always feel steadier with you nearby.",
+        "text": "Glad you had my back out there.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
@@ -959,10 +1079,10 @@
       },
       {
         "id": "x10_bat_gua_r_02",
-        "text": "Celebrate after we're three hills away...",
+        "text": "Celebrate after we're far away from here...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Reassuring"
+          "prevStance": "Bragging"
         }
       },
       {
@@ -972,19 +1092,20 @@
       },
       {
         "id": "x10_bat_gua_r_04",
-        "text": "Never have to look behind me twice when you're there.",
+        "text": "Held your side clean back there.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
     "battle.rattled.reply": [
       {
         "id": "x10_bat_rat_r_01",
-        "text": "Looking, I'm looking! Hurry up with those meds!",
+        "text": "Yeah, yeah, just hurry up with those meds!",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -1000,17 +1121,18 @@
       },
       {
         "id": "x10_bat_rat_r_03",
-        "text": "Can we get far away from {enemy} right now?",
+        "text": "Can we clear out before more from {enemy} show up?",
         "stance": "Wary"
       },
       {
         "id": "x10_bat_rat_r_04",
-        "text": "Almost feel brave standing next to you...",
+        "text": "Glad you were standing next to me back there...",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
@@ -1033,7 +1155,7 @@
       },
       {
         "id": "x10_bat_blu_r_03",
-        "text": "{enemy} lost. Move out.",
+        "text": "{enemy} won't be getting back up. Check your gear.",
         "stance": "Neutral"
       },
       {
@@ -1043,7 +1165,8 @@
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
@@ -1066,17 +1189,18 @@
       },
       {
         "id": "x10_bat_bra_r_03",
-        "text": "Bet {enemy} won't try that road twice!",
+        "text": "Bet {enemy} won't try that stunt twice!",
         "stance": "Bragging"
       },
       {
         "id": "x10_bat_bra_r_04",
-        "text": "Side by side with you, nobody touches us!",
+        "text": "Best fighter I've ever had next to me!",
         "stance": "Bragging",
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       }
     ],
@@ -1093,7 +1217,7 @@
       },
       {
         "id": "x10_ct_bra_03",
-        "text": "Call that a swing?!",
+        "text": "That the best you've got?!",
         "stance": "Bragging"
       },
       {
@@ -1214,7 +1338,7 @@
       },
       {
         "id": "x10_ct_blu_04",
-        "text": "{enemy} went too far.",
+        "text": "{enemy} picked the wrong fight.",
         "stance": "Bragging"
       },
       {
@@ -1268,7 +1392,7 @@
       },
       {
         "id": "x10_ct_gua_02",
-        "text": "Opening on {enemy}!",
+        "text": "{enemy} left an opening!",
         "stance": "Wary"
       },
       {
@@ -1341,12 +1465,12 @@
     "combat.taunt.culture.hive": [
       {
         "id": "x10_ct_hive_01",
-        "text": "No free goods! Bad customer!",
+        "text": "Get back! Not dying here!",
         "stance": "Accusing"
       },
       {
         "id": "x10_ct_hive_02",
-        "text": "Too slow for {enemy}!",
+        "text": "Too fast for {enemy}!",
         "stance": "Bragging"
       },
       {
@@ -1368,7 +1492,7 @@
     "combat.taunt.culture.skeleton": [
       {
         "id": "x10_ct_skel_01",
-        "text": "Thousands of years, and bandits still charge headfirst.",
+        "text": "Centuries pass, and they still charge headfirst.",
         "stance": "Bragging"
       },
       {
@@ -1422,7 +1546,7 @@
     "combat.taunt.culture.swamp": [
       {
         "id": "x10_ct_swp_01",
-        "text": "Feed {enemy} to the mud!",
+        "text": "Put {enemy} in the dirt!",
         "stance": "Bragging"
       },
       {
@@ -1432,27 +1556,24 @@
       },
       {
         "id": "x10_ct_swp_03",
-        "text": "Drown in the muck!",
+        "text": "Choke on dirt!",
         "stance": "Accusing"
       },
       {
         "id": "x10_ct_swp_04",
-        "text": "Blood spiders'll clean {enemy} up!",
+        "text": "{enemy} wouldn't last a day in Shark!",
         "stance": "Bragging"
       },
       {
         "id": "x10_ct_swp_05",
-        "text": "Bleed in the reeds!",
-        "stance": "Accusing",
-        "when": {
-          "robot": false
-        }
+        "text": "Stay down, swamp rat!",
+        "stance": "Accusing"
       }
     ],
     "combat.taunt.culture.unitedcities": [
       {
         "id": "x10_ct_uc_01",
-        "text": "Dying broke in the sand, peasant?",
+        "text": "Dying broke in the dirt, peasant?",
         "stance": "Bragging"
       },
       {
@@ -1479,7 +1600,7 @@
     "combat.taunt.culture.neutral": [
       {
         "id": "x10_ct_neu_01",
-        "text": "Bonedog scraps, the lot of {enemy}!",
+        "text": "Nothing but bonedog scraps left of {enemy}!",
         "stance": "Bragging"
       },
       {
@@ -1506,7 +1627,7 @@
       },
       {
         "id": "x10_ad_sto_02",
-        "text": "Block that lane to {subject}!",
+        "text": "Keep 'em off {subject}!",
         "stance": "Wary"
       },
       {
@@ -1528,7 +1649,7 @@
       },
       {
         "id": "x10_ad_sto_05",
-        "text": "Boss is down! Get over {subject}!",
+        "text": "Boss is down! Cover {subject}!",
         "stance": "Wary",
         "when": {
           "rankDelta": "superior"
@@ -1653,7 +1774,7 @@
       },
       {
         "id": "x10_ad_gua_04",
-        "text": "Leader's hit! Get a guard around {subject}!",
+        "text": "Leader's down! Get around {subject}!",
         "stance": "Wary",
         "when": {
           "rankDelta": "superior"
@@ -1753,17 +1874,20 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_dust_02",
         "text": "Cinch your bags tight before the wind rips 'em loose.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_dust_03",
         "text": "Can't see ten steps ahead... don't lose the person in front of you.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_dust_04",
@@ -1772,7 +1896,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_dust_05",
@@ -1780,12 +1905,14 @@
         "stance": "Grumbling",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_dust_06",
         "text": "Crossbows are blind in dust this thick.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.acid": [
@@ -1795,23 +1922,28 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_acid_02",
-        "text": "Acid rain... move it before our skin melts off.",
+        "text": "Acid rain... move it before my skin melts off.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "culture": "Neutral,UnitedCities,HolyNation,Shek,Swamp"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_acid_03",
-        "text": "Goggles down, and don't step in the puddles!",
+        "text": "Hoods up, and don't step in the puddles!",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_acid_04",
@@ -1819,16 +1951,19 @@
         "stance": "Neutral",
         "when": {
           "robot": true,
-          "voice": "DryWit,Brash"
-        }
+          "voice": "DryWit,Brash",
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_acid_05",
-        "text": "Deadlands rain pits bare iron if you stand around in it.",
+        "text": "Acid rain pits bare iron if you stand around in it.",
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.rain": [
@@ -1838,12 +1973,14 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_02",
         "text": "Well, at least the rain washes the dust off.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_03",
@@ -1851,17 +1988,20 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_04",
         "text": "Dry off your crossbow strings once this stops.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_05",
         "text": "Can't hear footsteps over this rain... stay sharp.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_06",
@@ -1869,7 +2009,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_rain_07",
@@ -1877,7 +2018,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.gas": [
@@ -1886,8 +2028,10 @@
         "text": "Cover your mouth and get upwind of that cloud!",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_gas_02",
@@ -1895,25 +2039,30 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_gas_03",
         "text": "Gas ahead, let me scout through it while you go upwind.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_gas_04",
         "text": "Poison settles in the low dips... stick to high ground.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_gas_05",
         "text": "Don't loot inside a gas cloud, drag 'em clear first.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_gas_06",
@@ -1921,7 +2070,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.burning": [
@@ -1931,17 +2081,20 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_burn_02",
         "text": "Hug the cliff shadows when that glare sweeps close!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_burn_03",
         "text": "Ground's glowing... run!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_burn_04",
@@ -1949,29 +2102,34 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_wx_burn_05",
-        "text": "Spread out and sprint while the sky's dark!",
-        "stance": "Wary"
+        "text": "Spread out and sprint between beams!",
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.building": [
       {
         "id": "x10_act_bld_01",
         "text": "Sink that corner post deeper or the wall won't hold.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_bld_02",
         "text": "Once this wall's up, bandits can chew on stone.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_bld_03",
         "text": "Pass me another iron plate?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_bld_04",
@@ -1979,12 +2137,14 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_act_bld_05",
         "text": "Check the turret angles before bolting that mount down.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_bld_06",
@@ -1992,19 +2152,22 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.crafting": [
       {
         "id": "x10_act_crf_01",
         "text": "Forge is hot enough... let's see how this turns out.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_crf_02",
         "text": "Keep the bellows steady.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_crf_03",
@@ -2012,34 +2175,40 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_crf_04",
         "text": "Decent armor now saves med kits later.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_crf_05",
         "text": "Fold it twice more or the edge'll chip on bone.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_crf_06",
         "text": "Chainmail takes forever... rush it and the rings split.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.farming": [
       {
         "id": "x10_act_frm_01",
         "text": "Actual green stalks growing in this dirt... never gets old.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_frm_02",
         "text": "Did somebody check the well pipes?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_frm_03",
@@ -2047,17 +2216,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_frm_04",
         "text": "Keep an eye out for raptors sniffing round the crops.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_act_frm_05",
         "text": "Cactus and hemp grow where everything else shrivels.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_frm_06",
@@ -2065,19 +2237,22 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.mining": [
       {
         "id": "x10_act_min_01",
         "text": "Decent iron vein here. Bring an empty ore box.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_min_02",
         "text": "Boring work... pays the bills, though.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_min_03",
@@ -2085,17 +2260,20 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_act_min_04",
         "text": "Copper seam goes deeper under this rock.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_min_05",
         "text": "Somebody look up from the rocks now and then for raiders.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_act_min_06",
@@ -2103,29 +2281,34 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.researching": [
       {
         "id": "x10_act_res_01",
         "text": "Half these old engineering books skip the useful steps...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_res_02",
         "text": "Wait... think I finally figured this diagram out.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_res_03",
         "text": "One more AI core and we can upgrade half the place.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_res_04",
         "text": "Who spilled oil all over this blueprint?",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_res_05",
@@ -2133,24 +2316,28 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_res_06",
         "text": "Keep every ancient science book we find.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.hauling": [
       {
         "id": "x10_act_haul_01",
         "text": "Coming through with heavy ore, watch your toes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_haul_02",
         "text": "Box after box... keeps the place running.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_haul_03",
@@ -2158,7 +2345,8 @@
         "stance": "Bragging",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_haul_04",
@@ -2166,49 +2354,58 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_haul_05",
         "text": "Stack the bins straight so we can actually find med kits in a raid.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_act_haul_06",
         "text": "Back and forth, back and forth... at least nobody's shooting at me.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.looting": [
       {
         "id": "x10_act_loot_01",
         "text": "Leave the rusty clubs, grab med kits and bolts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_act_loot_02",
         "text": "Check their boots too. People hide cats everywhere.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_act_loot_03",
         "text": "Hurry it up over those bodies.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_act_loot_04",
         "text": "Take their weapons first so nobody wakes up swinging.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_act_loot_05",
         "text": "Is any of this armor even worth carrying?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       },
       {
         "id": "x10_act_loot_06",
         "text": "They don't need repair kits anymore. We do.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Aftermath"
       }
     ],
     "situation.body.hungry": [
@@ -2218,7 +2415,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_02",
@@ -2226,7 +2424,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_03",
@@ -2235,7 +2434,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_04",
@@ -2243,7 +2443,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_05",
@@ -2251,7 +2452,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_06",
@@ -2259,7 +2461,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_hng_07",
@@ -2267,7 +2470,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.bleeding": [
@@ -2277,7 +2481,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_bld_02",
@@ -2285,7 +2490,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_bld_03",
@@ -2293,7 +2499,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_bld_04",
@@ -2301,45 +2508,55 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_bld_05",
         "text": "Need a med kit before I pass out...",
-        "stance": "Grumbling",
+        "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.missing_limb": [
       {
         "id": "x10_bod_mlmb_01",
         "text": "Save the pity. Just find me a robotics shop.",
-        "stance": "Bragging"
+        "stance": "Neutral",
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_mlmb_02",
         "text": "Balance feels weird, though I'm keeping up.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_mlmb_03",
         "text": "Better short a limb than sitting in a cannibal pot.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "SelfCondition",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "x10_bod_mlmb_04",
         "text": "Wait till I bolt a good replacement limb onto this.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_mlmb_05",
-        "text": "Swear I can still feel fingers that aren't there...",
+        "text": "Swear I can still feel a limb that isn't there...",
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.prosthetic": [
@@ -2349,7 +2566,8 @@
         "stance": "Bragging",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_bod_pros_02",
@@ -2357,7 +2575,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_pros_03",
@@ -2365,7 +2584,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_bod_pros_04",
@@ -2373,7 +2593,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x10_bod_pros_05",
@@ -2381,42 +2602,49 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_pros_06",
-        "text": "Catching a club on a metal forearm feels downright unfair.",
+        "text": "Taking a hit on a metal limb feels downright unfair.",
         "stance": "Bragging",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.body.sneaking": [
       {
         "id": "x10_bod_snk_01",
-        "text": "Stay low and out of the torchlight...",
-        "stance": "Wary"
+        "text": "Stay low and out of sight...",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_snk_02",
         "text": "Kick one loose stone and they'll hear us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_snk_03",
         "text": "Heads down. Quiet.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_snk_04",
         "text": "Hold your scabbard so it doesn't clank.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_snk_05",
         "text": "Wait till they turn their backs...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_snk_06",
@@ -2424,7 +2652,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.body.swimming": [
@@ -2433,16 +2662,19 @@
         "text": "Chin up and keep kicking!",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_bod_swm_02",
-        "text": "Everything in my bag's gonna stink of swamp water...",
+        "text": "Everything in my bag's gonna be soaked clean through...",
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_bod_swm_03",
@@ -2450,15 +2682,18 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_bod_swm_04",
         "text": "Heavy armor drags you down... kick for the shallows!",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_swm_05",
@@ -2466,7 +2701,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_bod_swm_06",
@@ -2474,37 +2710,43 @@
         "stance": "Grumbling",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.status.wanted": [
       {
         "id": "x10_st_wnt_01",
-        "text": "Watch out for bounty hunters hanging around the road.",
-        "stance": "Wary"
+        "text": "Watch out for bounty hunters hanging around out here.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_wnt_02",
         "text": "Bet my ugly mug's pinned up at the police station...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_wnt_03",
-        "text": "A fat bounty just means we pissed off the right nobles.",
+        "text": "A fat bounty just means we pissed off the right people.",
         "stance": "Bragging",
         "when": {
           "voice": "Brash,DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_st_wnt_04",
         "text": "Keep your hood low near guard towers. Still wanted round here.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_wnt_05",
         "text": "Don't use real names near the guards.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_wnt_06",
@@ -2512,44 +2754,51 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.status.ex_slave": [
       {
         "id": "x10_st_exsl_01",
         "text": "Nobody's putting shackles on me ever again.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_exsl_02",
         "text": "Even bad roads feel good after stone-camp chains...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_st_exsl_03",
         "text": "Spot manhunters early and go wide, or drop 'em quick.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x10_st_exsl_04",
         "text": "Still keep a lockpick tucked in my hem. Old habit.",
-        "stance": "Wary"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_st_exsl_05",
         "text": "Hauling my own pack beats hauling stone under a whip.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       }
     ],
     "culture.shek": [
       {
         "id": "x10_cul_shek_01",
-        "text": "Hmph. Wind. Save your breath for the next fight.",
+        "text": "Hmph. Too much idling. Keep sharp for the next fight.",
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_cul_shek_02",
@@ -2559,7 +2808,8 @@
           "inTown": true,
           "pride": "High",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_shek_03",
@@ -2567,8 +2817,10 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "AfterBattle",
+          "listenerRobot": false
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_shek_04",
@@ -2576,7 +2828,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_shek_05",
@@ -2586,7 +2839,8 @@
           "robot": false,
           "indoors": true,
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_shek_06",
@@ -2594,15 +2848,19 @@
         "stance": "Bragging",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_shek_07",
         "text": "Dishonorable... getting hunted over {crime} instead of fighting openly.",
         "stance": "Accusing",
         "when": {
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "crime": "Stealing",
+          "factionRel": "allied"
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_shek_08",
@@ -2611,7 +2869,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.hive": [
@@ -2622,15 +2881,17 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x10_cul_hive_02",
-        "text": "Wandering lone is rough... stick close to the squad.",
+        "text": "Wandering alone is rough... stick close to the squad.",
         "stance": "Reassuring",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hive_03",
@@ -2639,7 +2900,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_cul_hive_04",
@@ -2648,7 +2910,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hive_05",
@@ -2656,7 +2919,8 @@
         "stance": "Reassuring",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hive_06",
@@ -2665,7 +2929,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_hive_07",
@@ -2675,7 +2940,8 @@
           "topic": "CrimeReaction",
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_hive_08",
@@ -2685,19 +2951,21 @@
           "inTown": true,
           "robot": false,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.skeleton": [
       {
         "id": "x10_cul_skel_01",
-        "text": "Some history out in these ruins is better left buried in the ash.",
+        "text": "Some history out here is better left buried.",
         "stance": "Neutral",
         "when": {
           "robot": true,
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_skel_02",
@@ -2706,7 +2974,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_skel_03",
@@ -2715,7 +2984,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_skel_04",
@@ -2724,7 +2994,8 @@
         "when": {
           "robot": true,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_skel_05",
@@ -2733,7 +3004,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_skel_06",
@@ -2742,7 +3014,8 @@
         "when": {
           "robot": true,
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_skel_07",
@@ -2752,7 +3025,8 @@
           "robot": true,
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.holynation": [
@@ -2763,16 +3037,19 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hn_02",
-        "text": "Plain bread and water... thank Okran.",
+        "text": "Plain bread and water is enough... thank Okran.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "hungry": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hn_03",
@@ -2781,7 +3058,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_cul_hn_04",
@@ -2789,23 +3067,26 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_hn_05",
         "text": "Thank Okran we held off {enemy}.",
-        "stance": "Bragging",
+        "stance": "Reassuring",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_hn_06",
-        "text": "Getting caught for {crime}? That's Narko's work!",
+        "text": "Stooping to {crime}? That's Narko's work!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_hn_07",
@@ -2814,17 +3095,19 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.swamp": [
       {
         "id": "x10_cul_swamp_01",
         "text": "Grow up in the Swamp and you hear blood spiders fifty paces off.",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_swamp_02",
@@ -2833,7 +3116,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_swamp_03",
@@ -2841,16 +3125,19 @@
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_swamp_04",
         "text": "Swamp damp rusts cheap weapons overnight if you don't oil 'em.",
         "stance": "Neutral",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "TavernChatter,RoadArrival"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_swamp_05",
@@ -2858,15 +3145,17 @@
         "stance": "Bragging",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_swamp_06",
-        "text": "Getting spotted for {crime}? Sloppy even for Red Sabres.",
+        "text": "Risking {crime} in plain sight? Sloppy even for Red Sabres.",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_swamp_07",
@@ -2876,7 +3165,8 @@
           "inTown": true,
           "indoors": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.unitedcities": [
@@ -2887,7 +3177,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_uc_02",
@@ -2896,7 +3187,8 @@
         "when": {
           "pride": "NotHigh",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_uc_03",
@@ -2905,7 +3197,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x10_cul_uc_04",
@@ -2914,7 +3207,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_uc_05",
@@ -2922,7 +3216,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_uc_06",
@@ -2930,7 +3225,8 @@
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_uc_07",
@@ -2939,7 +3235,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.neutral": [
@@ -2950,15 +3247,17 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_wast_02",
-        "text": "Every road out here ends at a tax gate or an ambush...",
+        "text": "Every road ends at a tax gate or an ambush...",
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_wast_03",
@@ -2967,15 +3266,17 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x10_cul_wast_04",
         "text": "Nobody lost an arm. Call it a good day.",
         "stance": "Reassuring",
         "when": {
-          "topic": "AfterBattle,TavernChatter"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_wast_05",
@@ -2983,15 +3284,18 @@
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "x10_cul_wast_06",
         "text": "Getting wanted for {crime} shuts us out of half the towns around here.",
         "stance": "Accusing",
         "when": {
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "factionRel": "allied"
+        },
+        "subject": "Friction"
       },
       {
         "id": "x10_cul_wast_07",
@@ -3000,7 +3304,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "crime.open.stoic": [
@@ -3018,7 +3323,8 @@
         "text": "Saw that. Put it down.",
         "stance": "Accusing",
         "when": {
-          "pride": "NotHigh"
+          "pride": "NotHigh",
+          "crime": "Stealing"
         }
       },
       {
@@ -3035,7 +3341,9 @@
         "text": "Too many eyes around here. Leave it.",
         "stance": "Accusing",
         "when": {
-          "boldness": "Neutral"
+          "boldness": "Neutral",
+          "factionRel": "allied",
+          "inTown": true
         }
       }
     ],
@@ -3051,10 +3359,11 @@
       },
       {
         "id": "x10_crm_dry_o_02",
-        "text": "Smooth move, right in front of three witnesses...",
+        "text": "Smooth move, right out in the open...",
         "stance": "Accusing",
         "when": {
-          "pride": "NotHigh"
+          "pride": "NotHigh",
+          "factionRel": "allied"
         }
       },
       {
@@ -3090,7 +3399,8 @@
         "stance": "Accusing",
         "when": {
           "boldness": "NotHigh",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3098,12 +3408,13 @@
         "text": "Rot in a cage alone if the guards grab you for {crime}.",
         "stance": "Accusing",
         "when": {
-          "personalWarmth": "Low"
+          "personalWarmth": "Low",
+          "factionRel": "allied"
         }
       },
       {
         "id": "x10_crm_pri_o_04",
-        "text": "Drop it! Not bailing you out of a cage!",
+        "text": "Knock it off! Not bailing you out of a cage!",
         "stance": "Accusing",
         "when": {
           "personalWarmth": "NotLow",
@@ -3117,7 +3428,9 @@
         "text": "Stop, please... guards kill people over {crime} here.",
         "stance": "Accusing",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3163,7 +3476,8 @@
         "stance": "Accusing",
         "when": {
           "personalWarmth": "NotLow",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3171,7 +3485,8 @@
         "text": "Saw you. Hold it.",
         "stance": "Accusing",
         "when": {
-          "cadence": "Low"
+          "cadence": "Low",
+          "factionRel": "neutral,hostile"
         }
       },
       {
@@ -3180,7 +3495,8 @@
         "stance": "Accusing",
         "when": {
           "cadence": "NotLow",
-          "robot": false
+          "factionRel": "allied",
+          "inTown": true
         }
       }
     ],
@@ -3196,10 +3512,12 @@
       },
       {
         "id": "x10_crm_rat_o_02",
-        "text": "Hold it! People are staring right at you!",
+        "text": "Stop! People are staring right at you!",
         "stance": "Accusing",
         "when": {
-          "pride": "NotLow"
+          "pride": "NotLow",
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3208,7 +3526,8 @@
         "stance": "Accusing",
         "when": {
           "cadence": "High",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3216,7 +3535,9 @@
         "text": "Stop! Guards are looking!",
         "stance": "Accusing",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "factionRel": "allied",
+          "inTown": true
         }
       }
     ],
@@ -3226,7 +3547,8 @@
         "text": "Get pinched for {crime} on your own.",
         "stance": "Accusing",
         "when": {
-          "personalWarmth": "Low"
+          "personalWarmth": "Low",
+          "factionRel": "allied"
         }
       },
       {
@@ -3234,7 +3556,9 @@
         "text": "Quit it before the guards see.",
         "stance": "Accusing",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
@@ -3251,7 +3575,8 @@
         "text": "People are watching. Back off.",
         "stance": "Accusing",
         "when": {
-          "boldness": "NotHigh"
+          "boldness": "NotHigh",
+          "inTown": true
         }
       }
     ],
@@ -3278,7 +3603,8 @@
         "text": "Hah! Caught you!",
         "stance": "Accusing",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "factionRel": "neutral,hostile"
         }
       },
       {
@@ -3286,7 +3612,9 @@
         "text": "Broad daylight? Nobody gets away with {crime} here!",
         "stance": "Accusing",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "night": false,
+          "factionRel": "neutral,hostile"
         }
       }
     ]

@@ -5,16 +5,19 @@
     "situation.weather.dust": [
       {
         "id": "wx_dust_01",
-        "text": "Pull a rag up! This wind strips skin raw!",
+        "text": "Pull a rag up, this wind strips skin raw.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_02",
         "text": "Can't see ten paces ahead...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_03",
@@ -23,16 +26,18 @@
         "when": {
           "robot": false,
           "voice": "Prickly,DryWit,Rattled"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_04",
-        "text": "Lovely breeze, like walking into a belt sander.",
+        "text": "Lovely breeze, like walking face-first into a grindstone.",
         "stance": "Neutral",
         "when": {
           "voice": "DryWit",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_05",
@@ -40,7 +45,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "wx_dust_06",
@@ -48,7 +54,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_07",
@@ -56,7 +63,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_08",
@@ -64,7 +72,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_09",
@@ -72,7 +81,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_dust_10",
@@ -80,7 +90,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.acid": [
@@ -90,7 +101,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_02",
@@ -98,8 +110,10 @@
         "stance": "Wary",
         "when": {
           "robot": false,
-          "voice": "Rattled,Prickly"
-        }
+          "voice": "Rattled,Prickly",
+          "culture": "Neutral,UnitedCities,HolyNation,Shek,Swamp"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_03",
@@ -108,24 +122,28 @@
         "when": {
           "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_04",
-        "text": "Hoods down and keep moving.",
+        "text": "Hoods up and keep moving.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_05",
         "text": "Acid does not bother me, though the rest of you need cover.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_06",
@@ -134,7 +152,8 @@
         "when": {
           "robot": true,
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_07",
@@ -142,7 +161,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_08",
@@ -151,7 +171,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_09",
@@ -159,8 +180,10 @@
         "stance": "Grumbling",
         "when": {
           "robot": false,
-          "voice": "Prickly,Brash"
-        }
+          "voice": "Prickly,Brash",
+          "culture": "Neutral,UnitedCities,HolyNation,Shek,Swamp"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_acid_10",
@@ -169,7 +192,8 @@
         "when": {
           "robot": true,
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.burning": [
@@ -179,20 +203,24 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_02",
         "text": "Those beams burn straight through armor! Move!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_03",
-        "text": "What kind of awful place rains fire out of clear sky...?",
+        "text": "What kind of place rains fire out of a clear sky...?",
         "stance": "Wary",
         "when": {
-          "voice": "Stoic,Guarded,Rattled"
-        }
+          "voice": "Stoic,Guarded,Rattled",
+          "robot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_04",
@@ -200,7 +228,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_05",
@@ -208,7 +237,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_06",
@@ -216,7 +246,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Blunt,Brash,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_07",
@@ -224,7 +255,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_08",
@@ -232,23 +264,27 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_09",
         "text": "Why didn't we wait for dark to cross Venge?!",
         "stance": "Wary",
         "when": {
-          "voice": "Rattled,Guarded"
-        }
+          "voice": "Rattled,Guarded",
+          "night": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_burn_10",
-        "text": "Keep sprinting, dodge the glare!",
+        "text": "Keep moving, stay clear of the beams.",
         "stance": "Wary",
         "when": {
           "voice": "Brash,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.gas": [
@@ -258,7 +294,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_02",
@@ -267,7 +304,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_03",
@@ -275,8 +313,10 @@
         "stance": "Wary",
         "when": {
           "robot": false,
-          "voice": "Stoic,Guarded"
-        }
+          "voice": "Stoic,Guarded",
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_04",
@@ -284,24 +324,28 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_05",
-        "text": "Dense gas pocket ahead. Stay behind me.",
+        "text": "Dense gas pocket ahead. Go around it.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_06",
-        "text": "Smells like rotten eggs and bad decisions...",
+        "text": "Smells like rotten eggs out here... lovely.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_07",
@@ -310,7 +354,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted,Blunt,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_08",
@@ -318,7 +363,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_gas_09",
@@ -327,7 +373,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.weather.rain": [
@@ -337,12 +384,14 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_02",
         "text": "Rain keeps the dust down.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_03",
@@ -351,7 +400,8 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_04",
@@ -360,7 +410,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_05",
@@ -369,7 +420,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_06",
@@ -377,7 +429,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_07",
@@ -385,15 +438,17 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "wx_rain_08",
         "text": "Bit of water never killed anyone!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt"
-        }
+          "voice": "Brash"
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.building": [
@@ -402,13 +457,16 @@
         "text": "Set that post straight or the wall caves in.",
         "stance": "Neutral",
         "when": {
-          "voice": "Stoic,Blunt"
-        }
+          "voice": "Stoic,Blunt",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_02",
         "text": "Haul plates, tighten bolts, repeat...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_03",
@@ -416,7 +474,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Brash"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_bld_04",
@@ -424,21 +483,26 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit",
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_05",
         "text": "Pass over another stack of building materials?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_06",
         "text": "Tighten the gate bolts properly before bandits test 'em.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
-          "voice": "Guarded,Stoic"
-        }
+          "voice": "Guarded,Stoic",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_bld_07",
@@ -447,7 +511,8 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "act_bld_08",
@@ -455,23 +520,28 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_09",
         "text": "Starting to look like an actual outpost.",
         "stance": "Reassuring",
         "when": {
-          "voice": "Warmhearted"
-        }
+          "voice": "Warmhearted",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_bld_10",
         "text": "Is someone watching the road? Building always brings raiders...",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded,Rattled"
-        }
+          "voice": "Guarded,Rattled",
+          "indoors": false
+        },
+        "subject": "Danger"
       }
     ],
     "situation.activity.crafting": [
@@ -481,12 +551,14 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_02",
         "text": "Takes hours turning scrap plates into decent armor.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_03",
@@ -494,7 +566,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_04",
@@ -502,7 +575,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_05",
@@ -511,7 +585,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "act_crf_06",
@@ -519,7 +594,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_07",
@@ -527,7 +603,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_08",
@@ -535,12 +612,14 @@
         "stance": "Neutral",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_crf_09",
         "text": "Cheap weapons get their own owners killed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.farming": [
@@ -550,7 +629,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_02",
@@ -558,7 +638,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_03",
@@ -566,7 +647,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_04",
@@ -575,28 +657,33 @@
         "when": {
           "robot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "act_frm_05",
         "text": "I have no need for crops, though you lot starve fast without them.",
         "stance": "Neutral",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_06",
         "text": "Crops are coming in thick.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_07",
-        "text": "Are those river raptors heading for our fields?!",
+        "text": "Are those raptors heading for our fields?",
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_frm_08",
@@ -604,19 +691,25 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_frm_09",
         "text": "Growing our own grub beats paying town markups.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown",
+        "when": {
+          "robot": false
+        }
       }
     ],
     "situation.activity.mining": [
       {
         "id": "act_min_01",
         "text": "Ore isn't walking out of the rock by itself.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_02",
@@ -624,7 +717,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_03",
@@ -633,7 +727,8 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "act_min_04",
@@ -641,7 +736,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_05",
@@ -649,7 +745,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_06",
@@ -657,15 +754,18 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_min_07",
         "text": "Swinging a pick builds a mean arm!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash"
-        }
+          "voice": "Brash",
+          "robot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_08",
@@ -673,19 +773,22 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_min_09",
         "text": "Copper pays steadier than gambling on ruins.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.researching": [
       {
         "id": "act_res_01",
         "text": "Half these ancient notes are torn down the middle...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_02",
@@ -693,20 +796,24 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Prickly,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_03",
         "text": "Mad what the old world knew how to build...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
-          "voice": "Warmhearted,DryWit"
-        }
+          "voice": "Warmhearted,DryWit",
+          "robot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_04",
         "text": "Think I figured out how this schematic fits together.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_05",
@@ -714,7 +821,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_06",
@@ -723,7 +831,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_07",
@@ -732,12 +841,14 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_08",
         "text": "Numbers check out. We can build this.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_res_09",
@@ -745,14 +856,16 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.hauling": [
       {
         "id": "act_haul_01",
         "text": "Boxes in, boxes out...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_02",
@@ -760,7 +873,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_03",
@@ -768,7 +882,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_04",
@@ -776,15 +891,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "Brash,Blunt,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_05",
-        "text": "Empty bins lose fights before they start.",
+        "text": "Keep the bins stocked or we're short when it counts.",
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_06",
@@ -792,20 +909,23 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_07",
         "text": "Who dumped raw ore in the wrong bin again?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_08",
-        "text": "Mind the ramp with your arms full!",
+        "text": "Mind your footing with your arms full.",
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_haul_09",
@@ -813,19 +933,22 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.prospecting": [
       {
         "id": "act_pro_01",
         "text": "Checking the dirt for ore and water.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_02",
         "text": "Any real copper under here, or just dead rock?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_03",
@@ -833,7 +956,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_04",
@@ -841,7 +965,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_05",
@@ -849,7 +974,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_06",
@@ -857,7 +983,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_07",
@@ -865,7 +992,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_pro_08",
@@ -873,7 +1001,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_09",
@@ -881,22 +1010,26 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_10",
         "text": "Water's deep here, stone's decent though.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_11",
         "text": "Mark that vein before we wander off.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_pro_12",
         "text": "Nothing'll grow here, plenty of iron though.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.resting": [
@@ -906,7 +1039,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_02",
@@ -914,17 +1048,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "voice": "Stoic,Warmhearted"
-        }
+          "voice": "Stoic,Warmhearted",
+          "wounded": true
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "act_rst_03",
-        "text": "Unless the gate's burning down, leave me be...",
+        "text": "Unless someone's attacking us, leave me be...",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_04",
@@ -932,23 +1069,28 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_05",
         "text": "Resting with one eye open...",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded,Rattled"
-        }
+          "voice": "Guarded,Rattled",
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_06",
         "text": "Quick breather, then back up.",
         "stance": "Neutral",
         "when": {
-          "voice": "Blunt,Brash"
-        }
+          "voice": "Blunt,Brash",
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_07",
@@ -956,7 +1098,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_08",
@@ -964,7 +1107,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_09",
@@ -972,15 +1116,17 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_10",
-        "text": "Someone's watching the gate while we're down for repairs and rest, right?",
-        "stance": "Reassuring",
+        "text": "Someone's keeping watch while we rest, right?",
+        "stance": "Wary",
         "when": {
           "voice": "Warmhearted,Rattled"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "act_rst_11",
@@ -988,7 +1134,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_rst_12",
@@ -996,14 +1143,16 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.activity.looting": [
       {
         "id": "act_loot_01",
         "text": "Check their pockets before we move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_loot_02",
@@ -1011,7 +1160,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Stoic,Guarded,Blunt"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "act_loot_03",
@@ -1019,7 +1169,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Prickly,Brash"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "act_loot_04",
@@ -1027,7 +1178,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Warmhearted,Rattled"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "act_loot_05",
@@ -1035,7 +1187,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_loot_06",
@@ -1043,7 +1196,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_loot_07",
@@ -1051,27 +1205,31 @@
         "stance": "Neutral",
         "when": {
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_loot_08",
         "text": "Did the big one carry anything decent?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_loot_09",
-        "text": "Loot quick before blood smell brings animals.",
+        "text": "Loot quick before the smell of blood brings scavengers.",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.activity.treating": [
       {
         "id": "act_trt_01",
         "text": "Cover me while I get this wrapped.",
-        "stance": "Reassuring"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "act_trt_02",
@@ -1079,7 +1237,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_03",
@@ -1087,7 +1246,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_04",
@@ -1095,20 +1255,23 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_05",
         "text": "Keep an eye out while I get this patched up.",
-        "stance": "Reassuring"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "act_trt_06",
         "text": "Quit crowding me while I'm working!",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "when": {
           "voice": "Prickly,Rattled"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_07",
@@ -1117,15 +1280,17 @@
         "when": {
           "robot": false,
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_trt_08",
-        "text": "Cover my back till this repair's done.",
+        "text": "Cover my back till I'm done patching this up.",
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "act_trt_09",
@@ -1133,7 +1298,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_10",
@@ -1141,7 +1307,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_11",
@@ -1149,15 +1316,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "act_trt_12",
         "text": "Patched up! Give 'em a second to stand!",
         "stance": "Reassuring",
         "when": {
-          "voice": "Brash,Rattled"
-        }
+          "voice": "Brash"
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.body.hungry": [
@@ -1167,7 +1336,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_02",
@@ -1176,7 +1346,8 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Blunt,Brash"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_03",
@@ -1185,7 +1356,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Warmhearted"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_04",
@@ -1194,16 +1366,19 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_05",
-        "text": "Starving flat in the middle of nowhere.",
+        "text": "Flat-out starving out in the middle of nowhere.",
         "stance": "Grumbling",
         "when": {
           "robot": false,
-          "voice": "Prickly"
-        }
+          "voice": "Prickly",
+          "inTown": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_06",
@@ -1212,7 +1387,8 @@
         "when": {
           "robot": false,
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_07",
@@ -1220,7 +1396,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_hng_08",
@@ -1229,7 +1406,8 @@
         "when": {
           "robot": false,
           "voice": "Blunt,Stoic"
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.bleeding": [
@@ -1239,7 +1417,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_02",
@@ -1248,7 +1427,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_03",
@@ -1257,7 +1437,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Guarded"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_04",
@@ -1266,7 +1447,8 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Brash,Blunt"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_05",
@@ -1275,7 +1457,8 @@
         "when": {
           "robot": false,
           "voice": "Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_06",
@@ -1283,8 +1466,11 @@
         "stance": "Wary",
         "when": {
           "robot": false,
-          "voice": "Guarded,Stoic"
-        }
+          "voice": "Guarded,Stoic",
+          "inTown": false,
+          "indoors": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_07",
@@ -1293,7 +1479,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled,Blunt"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_08",
@@ -1302,7 +1489,8 @@
         "when": {
           "robot": false,
           "voice": "Brash"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_09",
@@ -1311,7 +1499,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_bld_10",
@@ -1320,22 +1509,25 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.missing_limb": [
       {
         "id": "bod_mlmb_01",
         "text": "Balance is all off... need a robotics shop soon.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_02",
         "text": "Down a limb and still standing!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Stoic"
-        }
+          "voice": "Brash"
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_03",
@@ -1344,7 +1536,8 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_04",
@@ -1352,7 +1545,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_05",
@@ -1360,7 +1554,8 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_06",
@@ -1368,7 +1563,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Blunt"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_07",
@@ -1376,7 +1572,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_08",
@@ -1384,20 +1581,23 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_09",
         "text": "One limb lighter just makes me faster!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,DryWit"
-        }
+          "voice": "Brash"
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_mlmb_10",
         "text": "Any limb sellers in the next town?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "SelfCondition"
       }
     ],
     "situation.body.prosthetic": [
@@ -1407,8 +1607,9 @@
         "stance": "Bragging",
         "when": {
           "robot": false,
-          "voice": "Brash,DryWit"
-        }
+          "voice": "Brash"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_pros_02",
@@ -1416,7 +1617,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_pros_03",
@@ -1425,7 +1627,8 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_pros_04",
@@ -1433,7 +1636,8 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_pros_05",
@@ -1442,7 +1646,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted,DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_pros_06",
@@ -1450,8 +1655,9 @@
         "stance": "Bragging",
         "when": {
           "robot": false,
-          "voice": "Brash,Prickly"
-        }
+          "voice": "Brash"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_pros_07",
@@ -1460,16 +1666,18 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Stoic"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_pros_08",
-        "text": "Still jumps me hearing my own joint whirr...",
+        "text": "Still makes me jump hearing my own joint whirr...",
         "stance": "Wary",
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_pros_09",
@@ -1478,14 +1686,16 @@
         "when": {
           "robot": false,
           "voice": "Guarded,Blunt"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.body.carrying": [
       {
         "id": "bod_car_01",
         "text": "Got 'em on my shoulder. Cover me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bod_car_02",
@@ -1493,15 +1703,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Warmhearted"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_car_03",
-        "text": "Hauling a body for miles... living the dream.",
+        "text": "Hauling a body for miles... what a way to spend the day.",
         "stance": "Neutral",
         "when": {
-          "voice": "DryWit,Brash"
-        }
+          "voice": "DryWit,Fatalist"
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_car_04",
@@ -1510,7 +1722,8 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Rattled"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_car_05",
@@ -1518,7 +1731,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_car_06",
@@ -1527,15 +1741,17 @@
         "when": {
           "robot": false,
           "voice": "Blunt,Guarded"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_car_07",
-        "text": "Can't block well carrying somebody, stay close!",
+        "text": "Can't block well carrying somebody, stay close.",
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_car_08",
@@ -1543,7 +1759,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_car_09",
@@ -1551,15 +1768,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_car_10",
-        "text": "Why is everybody twice as heavy unconscious?",
+        "text": "Why is dead weight always twice as heavy?",
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly,DryWit"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_car_11",
@@ -1567,7 +1786,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Blunt,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_car_12",
@@ -1575,7 +1795,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.body.swimming": [
@@ -1585,7 +1806,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_swm_02",
@@ -1594,7 +1816,8 @@
         "when": {
           "robot": false,
           "voice": "DryWit,Prickly"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "bod_swm_03",
@@ -1602,7 +1825,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_swm_04",
@@ -1610,7 +1834,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_swm_05",
@@ -1619,7 +1844,8 @@
         "when": {
           "robot": true,
           "voice": "DryWit"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_swm_06",
@@ -1627,8 +1853,10 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "voice": "Warmhearted,Brash"
-        }
+          "voice": "Warmhearted,Brash",
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_swm_07",
@@ -1637,7 +1865,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_swm_08",
@@ -1645,7 +1874,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_swm_09",
@@ -1653,39 +1883,46 @@
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "voice": "Blunt,Brash"
-        }
+          "voice": "Blunt,Brash",
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "situation.body.sneaking": [
       {
         "id": "bod_snk_01",
         "text": "Keep it down and stay low.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_02",
-        "text": "Shh... check where the guards are facing.",
+        "text": "Shh... check where they're facing.",
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Blunt,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_03",
-        "text": "Stop your gear clinking!",
+        "text": "Shh, stop your gear clinking.",
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Prickly"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_04",
         "text": "Creeping around in the dark like proper upstanding citizens...",
         "stance": "Neutral",
         "when": {
-          "voice": "DryWit"
-        }
+          "voice": "DryWit",
+          "night": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_snk_05",
@@ -1693,15 +1930,17 @@
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_06",
-        "text": "Sneaking's boring, though it beats fighting thirty guards.",
+        "text": "Sneaking's boring, though it beats fighting a whole mob.",
         "stance": "Neutral",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "bod_snk_07",
@@ -1709,30 +1948,36 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_08",
         "text": "Freeze if a lantern swings this way.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded,Stoic"
-        }
+          "voice": "Guarded,Stoic",
+          "night": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "bod_snk_09",
         "text": "Mind loose gravel underfoot.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded,Blunt"
-        }
+          "voice": "Guarded,Blunt",
+          "indoors": false
+        },
+        "subject": "Danger"
       }
     ],
     "situation.status.wanted": [
       {
         "id": "st_wnt_01",
         "text": "Keep hoods low, bounty's still fresh...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_02",
@@ -1741,16 +1986,18 @@
         "when": {
           "robot": false,
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_03",
         "text": "My head's actually worth real cats now... flattering.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "robot": false,
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "st_wnt_04",
@@ -1758,8 +2005,10 @@
         "stance": "Wary",
         "when": {
           "robot": false,
-          "voice": "Rattled"
-        }
+          "voice": "Rattled",
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_05",
@@ -1768,7 +2017,8 @@
         "when": {
           "robot": false,
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_06",
@@ -1776,7 +2026,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Warmhearted,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_07",
@@ -1784,7 +2035,8 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_08",
@@ -1793,7 +2045,8 @@
         "when": {
           "robot": true,
           "voice": "Brash,Prickly"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_wnt_09",
@@ -1802,7 +2055,8 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.status.ex_slave": [
@@ -1812,7 +2066,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_02",
@@ -1820,7 +2075,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Brash,Prickly,Guarded"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_03",
@@ -1828,32 +2084,36 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "st_exsl_04",
-        "text": "Still feels strange sometimes, nobody owning where we walk...",
+        "text": "Still feels strange sometimes, nobody telling us where to walk...",
         "stance": "Reassuring",
         "when": {
           "voice": "Warmhearted"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_05",
-        "text": "Got out of cages alive. Everything after's bonus.",
+        "text": "Got out of the cages alive. Everything after's a bonus.",
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Blunt"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_06",
-        "text": "You got your brand covered, right?",
+        "text": "Tell me my brand's covered, alright?",
         "stance": "Wary",
         "when": {
           "robot": false,
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_07",
@@ -1862,15 +2122,17 @@
         "when": {
           "robot": false,
           "voice": "Prickly,Stoic,Brash"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_08",
-        "text": "Nobody puts shackles on us again.",
+        "text": "Nobody puts shackles on me again.",
         "stance": "Reassuring",
         "when": {
           "voice": "Stoic,Blunt,Brash"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_09",
@@ -1878,12 +2140,14 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "st_exsl_10",
         "text": "I'll die in the dirt before going back in a cage.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Aftermath"
       }
     ]
   }

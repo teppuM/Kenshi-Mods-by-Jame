@@ -6,7 +6,8 @@
       {
         "id": "x9_tav_sto_o_01",
         "text": "Check your straps while it's quiet.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_02",
@@ -14,7 +15,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_sto_o_03",
@@ -22,7 +24,8 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_sto_o_04",
@@ -30,7 +33,8 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_05",
@@ -38,7 +42,8 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_sto_o_06",
@@ -47,23 +52,26 @@
         "when": {
           "robot": false,
           "indoors": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_sto_o_07",
-        "text": "Good time to oil my hinges and check for loose bolts.",
+        "text": "Good time to check my joints for loose bolts.",
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_tav_sto_o_08",
-        "text": "Don't all these border towns start looking the same?",
+        "text": "Don't all these towns start looking the same?",
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_sto_o_09",
@@ -71,40 +79,47 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_10",
-        "text": "Anyone check the bounty board in {town} yet?",
+        "text": "Anyone hear of any bounties near {town}?",
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_sto_o_11",
         "text": "Sit down and rest your legs.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_12",
-        "text": "Lamps are burning low... keep an eye on the door.",
+        "text": "Dark out there... keep an eye on the door.",
         "stance": "Wary",
         "when": {
           "night": true,
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_sto_o_13",
         "text": "Air's still cool. Good hour to pack up.",
         "stance": "Neutral",
         "when": {
-          "morning": true
-        }
+          "morning": true,
+          "robot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_sto_o_14",
@@ -112,7 +127,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_sto_o_15",
@@ -120,20 +136,24 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_sto_o_16",
         "text": "Count our med kits and bolts before {town}'s shops shut.",
         "stance": "Neutral",
         "when": {
-          "inTown": true
-        }
+          "inTown": true,
+          "night": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_sto_o_17",
-        "text": "Shake the sand out of your scabbard while we're stopped.",
-        "stance": "Neutral"
+        "text": "Shake the dust off your gear while we're stopped.",
+        "stance": "Neutral",
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_18",
@@ -141,7 +161,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_tav_sto_o_19",
@@ -149,26 +170,27 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_sto_o_20",
         "text": "Walls keep the wind out, not trouble.",
         "stance": "Wary",
         "when": {
-          "inSettlement": true
-        }
+          "indoors": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_sto_o_21",
-        "text": "Half the drifters in here couldn't last an hour outside.",
+        "text": "Half the locals round here couldn't last an hour outside.",
         "stance": "Neutral",
         "when": {
           "pride": "High",
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_sto_o_22",
@@ -177,7 +199,8 @@
         "when": {
           "pride": "NotHigh",
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_23",
@@ -185,7 +208,8 @@
         "stance": "Reassuring",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_24",
@@ -193,7 +217,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "Neutral"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_sto_o_25",
@@ -202,7 +227,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_sto_o_26",
@@ -211,7 +237,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_sto_o_27",
@@ -221,7 +248,8 @@
           "trust": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_sto_o_28",
@@ -231,26 +259,35 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.stoic.reply": [
       {
         "id": "x9_tav_sto_r_01",
         "text": "... Makes sense to me.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_sto_r_02",
         "text": "Can't afford broken gear out here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Supplies,ShelterRest"
+        }
       },
       {
         "id": "x9_tav_sto_r_03",
         "text": "Quiet never lasts long.",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Neutral,Reassuring,Wary"
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "ShelterRest,Danger,Aftermath"
         }
       },
       {
@@ -258,25 +295,34 @@
         "text": "Sit while we can, then.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,SelfCondition,Aftermath"
         }
       },
       {
         "id": "x9_tav_sto_r_05",
-        "text": "Makes sense.",
-        "stance": "Neutral"
+        "text": "Fair enough.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_sto_r_06",
         "text": "I'll keep an eye on the bags.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Supplies,Danger,ShelterRest"
+        }
       },
       {
         "id": "x9_tav_sto_r_07",
         "text": "Did we grab everything we needed in {town}?",
         "stance": "Neutral",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "Supplies,RoadAndTown"
         }
       },
       {
@@ -285,7 +331,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -293,7 +340,8 @@
         "text": "Traders first, then we move.",
         "stance": "Neutral",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "Supplies,RoadAndTown"
         }
       },
       {
@@ -301,20 +349,28 @@
         "text": "Half an hour out of the sun does plenty.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "night": false,
+          "robot": false,
+          "prevSubject": "ShelterRest,RoadAndTown,SelfCondition"
         }
       },
       {
         "id": "x9_tav_sto_r_11",
         "text": "I'll stay up first if we're stopping here.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "ShelterRest,Danger",
+          "prevStance": "Neutral,Reassuring,Wary"
+        }
       },
       {
         "id": "x9_tav_sto_r_12",
         "text": "... Keep the bags buckled.",
         "stance": "Neutral",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "prevSubject": "Supplies,RoadAndTown"
         }
       },
       {
@@ -322,7 +378,8 @@
         "text": "Sloppy habits get people killed.",
         "stance": "Neutral",
         "when": {
-          "pride": "High"
+          "pride": "High",
+          "prevSubject": "Supplies,Danger,Friction"
         }
       },
       {
@@ -330,7 +387,8 @@
         "text": "Work's work.",
         "stance": "Neutral",
         "when": {
-          "pride": "NotHigh"
+          "pride": "NotHigh",
+          "prevSubject": "Praise,Supplies,Aftermath"
         }
       },
       {
@@ -338,7 +396,8 @@
         "text": "Say when we're moving.",
         "stance": "Neutral",
         "when": {
-          "boldness": "High"
+          "boldness": "High",
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies"
         }
       },
       {
@@ -347,7 +406,9 @@
         "stance": "Neutral",
         "when": {
           "boldness": "Neutral",
-          "prevStance": "Neutral,Reassuring,Wary"
+          "prevStance": "Neutral,Reassuring,Wary",
+          "indoors": true,
+          "prevSubject": "Supplies,Danger"
         }
       },
       {
@@ -356,7 +417,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Praise,Aftermath,Supplies,RoadAndTown"
         }
       },
       {
@@ -365,18 +427,21 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevStance": "Neutral,Reassuring,Bragging",
+          "prevSubject": "Praise,Aftermath,Danger,RoadAndTown"
         }
       }
     ],
     "tavern.drywit.open": [
       {
         "id": "x9_tav_dry_o_01",
-        "text": "Not a single floorboard in here sits level...",
+        "text": "Not a single wall in here sits straight...",
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_02",
@@ -385,7 +450,8 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_dry_o_03",
@@ -393,15 +459,17 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_dry_o_04",
-        "text": "Do people in here ever sweep, or just push the dirt around?",
+        "text": "Does anyone ever sweep in here, or just push the dirt around?",
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_05",
@@ -410,12 +478,17 @@
         "when": {
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_06",
         "text": "One more patch on this coat and there won't be any coat left.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "ShelterRest",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "x9_tav_dry_o_07",
@@ -423,18 +496,20 @@
         "stance": "Neutral",
         "when": {
           "inTown": true,
-          "indoors": true
-        }
+          "indoors": false,
+          "robot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_dry_o_08",
-        "text": "Don't ask what animal this meatwrap came off...",
+        "text": "Never ask what animal the meatwraps out here came off...",
         "stance": "Neutral",
         "when": {
-          "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_dry_o_09",
@@ -443,7 +518,8 @@
         "when": {
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_10",
@@ -452,7 +528,8 @@
         "when": {
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_11",
@@ -460,18 +537,19 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_dry_o_12",
-        "text": "Smells like cheap grog and bad decisions in here.",
+        "text": "Half this town smells like cheap grog and bad decisions after dark.",
         "stance": "Neutral",
         "when": {
           "night": true,
-          "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_dry_o_13",
@@ -481,7 +559,8 @@
           "morning": true,
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_14",
@@ -491,7 +570,8 @@
           "morning": true,
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_15",
@@ -499,7 +579,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_dry_o_16",
@@ -508,7 +589,8 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_dry_o_17",
@@ -516,17 +598,17 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_dry_o_18",
-        "text": "Half the thugs in here take better care of their swords than their teeth.",
+        "text": "Half the locals round here take better care of their swords than their teeth.",
         "stance": "Neutral",
         "when": {
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_dry_o_19",
@@ -534,53 +616,59 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_20",
-        "text": "Keep glaring like that and you'll sour the drinks.",
+        "text": "Keep glaring like that and you'll crack the wall.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
           "indoors": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_dry_o_21",
-        "text": "Look at this crowd... miracle the building's still standing.",
+        "text": "Look at this place... miracle the roof's still up.",
         "stance": "Neutral",
         "when": {
           "pride": "High",
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "indoors": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_22",
         "text": "We fit right in with the rest of {town}'s bad ideas.",
         "stance": "Neutral",
         "when": {
-          "pride": "NotHigh"
-        }
+          "pride": "NotHigh",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_dry_o_23",
-        "text": "Dry bench, four walls, and nobody bleeding on my boots yet.",
+        "text": "Dry floor, four walls, and nobody bleeding on my boots yet.",
         "stance": "Neutral",
         "when": {
           "cadence": "High",
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_24",
         "text": "... Well, I've sheltered in worse dumps.",
         "stance": "Neutral",
         "when": {
-          "cadence": "NotHigh"
-        }
+          "cadence": "NotHigh",
+          "indoors": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_dry_o_25",
@@ -589,7 +677,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_dry_o_26",
@@ -598,16 +687,18 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_dry_o_27",
-        "text": "Nice swordwork earlier... still checking my pockets around you.",
+        "text": "Handy in a scrap... still checking my pockets around you.",
         "stance": "Wary",
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_dry_o_28",
@@ -617,7 +708,8 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.drywit.reply": [
@@ -627,7 +719,8 @@
         "stance": "Neutral",
         "when": {
           "indoors": true,
-          "prevStance": "Wary,Grumbling"
+          "prevStance": "Wary,Grumbling",
+          "roomGuarded": false
         }
       },
       {
@@ -640,41 +733,57 @@
       },
       {
         "id": "x9_tav_dry_r_03",
-        "text": "Don't make me laugh, my ribs still hurt.",
+        "text": "Don't make me laugh, I'm too tired for it.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
         "id": "x9_tav_dry_r_04",
         "text": "Careful, talk sense twice and they'll put you in charge.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_dry_r_05",
         "text": "Low standards keep you sane out here.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Grumbling",
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies"
+        }
       },
       {
         "id": "x9_tav_dry_r_06",
         "text": "Nobody's dead. I'll take it.",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,Aftermath,Danger"
         }
       },
       {
         "id": "x9_tav_dry_r_07",
         "text": "At least nobody's shooting harpoons at us right now.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Grumbling,Wary",
+          "prevSubject": "ShelterRest,RoadAndTown,Danger,Aftermath"
+        }
       },
       {
         "id": "x9_tav_dry_r_08",
         "text": "... Suppose you've got a point.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring,Wary,Grumbling",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -682,7 +791,8 @@
         "text": "Say that louder, maybe {town}'s guards need a laugh.",
         "stance": "Neutral",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -690,7 +800,8 @@
         "text": "Small mercies...",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies,Aftermath"
         }
       },
       {
@@ -698,7 +809,9 @@
         "text": "All my parts are still attached, so I can't complain.",
         "stance": "Neutral",
         "when": {
-          "robot": true
+          "robot": true,
+          "prevStance": "Neutral,Reassuring,Grumbling",
+          "prevSubject": "ShelterRest,RoadAndTown,Aftermath,SelfCondition"
         }
       },
       {
@@ -706,7 +819,8 @@
         "text": "... Charming.",
         "stance": "Neutral",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevStance": "Grumbling,Accusing,Wary,Bragging"
         }
       },
       {
@@ -714,7 +828,9 @@
         "text": "Somebody around here has to have standards.",
         "stance": "Neutral",
         "when": {
-          "pride": "High"
+          "pride": "High",
+          "prevStance": "Neutral,Grumbling,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Friction"
         }
       },
       {
@@ -723,7 +839,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Grumbling,Wary",
+          "prevSubject": "RoadAndTown,ShelterRest,Supplies"
         }
       },
       {
@@ -731,7 +848,9 @@
         "text": "Keep talking like that and people might think we have a plan.",
         "stance": "Neutral",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,Danger,RoadAndTown"
         }
       },
       {
@@ -740,7 +859,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotHigh",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,Aftermath"
         }
       },
       {
@@ -749,7 +869,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Wary,Grumbling",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -758,18 +880,20 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevStance": "Neutral,Reassuring,Bragging,Grumbling"
         }
       }
     ],
     "tavern.prickly.open": [
       {
         "id": "x9_tav_pri_o_01",
-        "text": "Ugh... this crooked bench wasn't built for sitting.",
+        "text": "Ugh... barely anywhere decent to sit in here.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_pri_o_02",
@@ -777,7 +901,8 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_pri_o_03",
@@ -785,18 +910,18 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_04",
-        "text": "Barely room to turn round in here without bumping elbows.",
+        "text": "Barely room to turn round in these cramped alleys.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true,
           "robot": false,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_pri_o_05",
@@ -804,7 +929,8 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_06",
@@ -812,7 +938,8 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_07",
@@ -820,17 +947,18 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_pri_o_08",
-        "text": "They watered this grog down till it tastes like ditch mud.",
+        "text": "The grog around here is watered down till it tastes like ditch mud.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_09",
@@ -839,26 +967,28 @@
         "when": {
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_pri_o_10",
-        "text": "Middle of the night and idiots are still yelling in here.",
+        "text": "Middle of the night and this place is still noisy as hell.",
         "stance": "Grumbling",
         "when": {
           "night": true,
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_pri_o_11",
         "text": "Don't talk to me yet. Too early.",
         "stance": "Grumbling",
         "when": {
-          "morning": true
-        }
+          "morning": true,
+          "robot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_12",
@@ -866,20 +996,23 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_pri_o_13",
         "text": "Stop bumping my elbow.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_14",
-        "text": "Gate tax, bed fee, shop markup... is {town} robbing us or what?",
+        "text": "Guard bribes, bed fees, shop markups... is {town} robbing us or what?",
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_15",
@@ -887,7 +1020,8 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_16",
@@ -895,7 +1029,8 @@
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_17",
@@ -906,16 +1041,19 @@
           "indoors": true,
           "inTown": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_pri_o_18",
-        "text": "Hate noisy rooms. Can't hear yourself think...",
+        "text": "Hate noisy towns. Can't hear yourself think...",
         "stance": "Grumbling",
         "when": {
           "boldness": "NotHigh",
-          "robot": false
-        }
+          "robot": false,
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_pri_o_19",
@@ -924,7 +1062,8 @@
         "when": {
           "personalWarmth": "Low",
           "indoors": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_20",
@@ -932,8 +1071,10 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotLow",
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_pri_o_21",
@@ -942,7 +1083,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_22",
@@ -951,7 +1093,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_23",
@@ -961,7 +1104,8 @@
           "trust": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_pri_o_24",
@@ -971,21 +1115,26 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.prickly.reply": [
       {
         "id": "x9_tav_pri_r_01",
         "text": "Yeah, yeah. Whatever gets us moving.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_pri_r_02",
         "text": "Just keep your boots off my bag.",
         "stance": "Grumbling",
         "when": {
-          "robot": false
+          "prevSubject": "Supplies,RoadAndTown",
+          "listenerRobot": false
         }
       },
       {
@@ -993,18 +1142,28 @@
         "text": "Figures for {town}...",
         "stance": "Grumbling",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "RoadAndTown,Supplies,Danger",
+          "prevStance": "Grumbling,Wary,Neutral"
         }
       },
       {
         "id": "x9_tav_pri_r_04",
         "text": "First sensible thing anyone's said today.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_pri_r_05",
         "text": "Fine. Five minutes.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "ShelterRest",
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x9_tav_pri_r_06",
@@ -1017,7 +1176,11 @@
       {
         "id": "x9_tav_pri_r_07",
         "text": "Suit yourself. Leave me out of it.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown,Danger,ShelterRest",
+          "prevStance": "Neutral,Grumbling,Bragging"
+        }
       },
       {
         "id": "x9_tav_pri_r_08",
@@ -1025,13 +1188,17 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
         "id": "x9_tav_pri_r_09",
         "text": "Worry about your own kit.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "Supplies,ShelterRest"
+        }
       },
       {
         "id": "x9_tav_pri_r_10",
@@ -1039,7 +1206,8 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true,
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,Aftermath,Danger"
         }
       },
       {
@@ -1047,16 +1215,20 @@
         "text": "Let 'em try starting something.",
         "stance": "Grumbling",
         "when": {
-          "boldness": "High"
+          "boldness": "High",
+          "prevSubject": "Danger",
+          "prevStance": "Wary,Bragging,Grumbling"
         }
       },
       {
         "id": "x9_tav_pri_r_12",
-        "text": "Fine, long as nobody crowds my bench.",
+        "text": "Fine, long as nobody crowds me.",
         "stance": "Grumbling",
         "when": {
           "boldness": "NotHigh",
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "ShelterRest,RoadAndTown",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -1064,12 +1236,13 @@
         "text": "I heard you the first time.",
         "stance": "Grumbling",
         "when": {
-          "personalWarmth": "Low"
+          "personalWarmth": "Low",
+          "prevStance": "Neutral,Wary,Grumbling,Accusing"
         }
       },
       {
         "id": "x9_tav_pri_r_14",
-        "text": "Hmph. You're less annoying when we're sitting down.",
+        "text": "Hmph. You're less annoying when we're not marching.",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "NotLow"
@@ -1081,7 +1254,9 @@
         "stance": "Grumbling",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Wary,Grumbling",
+          "prevSubject": "Supplies,Danger,RoadAndTown,ShelterRest"
         }
       },
       {
@@ -1091,19 +1266,22 @@
         "when": {
           "warmth": "High",
           "respect": "Low",
-          "indoors": true
+          "indoors": true,
+          "prevStance": "Neutral,Bragging,Reassuring",
+          "prevSubject": "Supplies,Danger,RoadAndTown"
         }
       }
     ],
     "tavern.warmhearted.open": [
       {
         "id": "x9_tav_war_o_01",
-        "text": "Dry bench and hot food... needed this.",
+        "text": "Dry floor and a minute off our feet... needed this.",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_02",
@@ -1112,25 +1290,26 @@
         "when": {
           "inTown": true,
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_war_o_03",
         "text": "Drop that heavy bag a minute. Your back's gotta ache.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_04",
-        "text": "Nice hearing normal chatter instead of wind for once.",
+        "text": "Nice hearing town noise instead of wind for once.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_war_o_05",
@@ -1138,48 +1317,60 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_war_o_06",
         "text": "{town}'s busy, at least.",
         "stance": "Reassuring",
         "when": {
-          "inTown": true
-        }
+          "inTown": true,
+          "night": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_war_o_07",
         "text": "Get some sleep if you need it. I'm awake.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false,
+          "indoors": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_08",
         "text": "Sit down. I don't get tired, I'll run the shop errands.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false,
+          "inTown": true,
+          "night": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_war_o_09",
-        "text": "Warm lamps and four walls... could be worse.",
+        "text": "Four walls and out of the dark... could be worse.",
         "stance": "Reassuring",
         "when": {
           "night": true,
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_10",
-        "text": "Morning already. Everyone ready to roll?",
+        "text": "Morning already. Everyone ready to move?",
         "stance": "Reassuring",
         "when": {
           "morning": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_war_o_11",
@@ -1187,7 +1378,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_war_o_12",
@@ -1196,12 +1388,14 @@
         "when": {
           "warmth": "High",
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_13",
-        "text": "Check your splints and meds before we head out.",
-        "stance": "Reassuring"
+        "text": "Check our splints and meds before we head out.",
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_war_o_14",
@@ -1209,28 +1403,34 @@
         "stance": "Reassuring",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_war_o_15",
         "text": "Hand over any dented armor, I'll knock it straight.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_war_o_16",
-        "text": "No need to snap... just take a rest.",
+        "text": "You look wound tight. Take five minutes.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_17",
         "text": "You look completely worn out... why don't you sit down before you fall over?",
         "stance": "Reassuring",
         "when": {
-          "cadence": "High"
-        }
+          "cadence": "High",
+          "listenerWeary": true,
+          "listenerRobot": false
+        },
+        "subject": "TargetWeary"
       },
       {
         "id": "x9_tav_war_o_18",
@@ -1238,7 +1438,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_19",
@@ -1246,7 +1447,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "Low"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_war_o_20",
@@ -1254,7 +1456,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_21",
@@ -1264,7 +1467,8 @@
           "warmth": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_war_o_22",
@@ -1273,7 +1477,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_war_o_23",
@@ -1282,7 +1487,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_war_o_24",
@@ -1292,7 +1498,8 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.warmhearted.reply": [
@@ -1301,7 +1508,8 @@
         "text": "Yeah, sounds right to me.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -1309,7 +1517,8 @@
         "text": "Was thinking the exact same thing.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -1317,7 +1526,10 @@
         "text": "Let's grab supplies in {town} and rest our legs a bit.",
         "stance": "Reassuring",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "robot": false,
+          "prevSubject": "Supplies,RoadAndTown,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Grumbling"
         }
       },
       {
@@ -1325,7 +1537,8 @@
         "text": "No rush.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,Supplies,RoadAndTown"
         }
       },
       {
@@ -1333,7 +1546,9 @@
         "text": "Appreciate you looking out for folks.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Reassuring",
+          "prevSubject": "Supplies,ShelterRest,TargetWeary,TargetWounded,TargetHungry,Praise"
         }
       },
       {
@@ -1341,7 +1556,9 @@
         "text": "Makes the rough stretches easier.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Reassuring,Neutral",
+          "prevSubject": "Praise,ShelterRest,RoadAndTown"
         }
       },
       {
@@ -1349,18 +1566,26 @@
         "text": "Sit down while we've got a roof.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "ShelterRest,RoadAndTown"
         }
       },
       {
         "id": "x9_tav_war_r_08",
         "text": "I'll help sort the med kits before we go.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Supplies,ShelterRest"
+        }
       },
       {
         "id": "x9_tav_war_r_09",
         "text": "Works better for everybody that way.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_war_r_10",
@@ -1376,7 +1601,9 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "High",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,SelfCondition,Aftermath",
+          "robot": false
         }
       },
       {
@@ -1385,7 +1612,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotHigh",
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Praise,ShelterRest,Aftermath,SelfCondition"
         }
       },
       {
@@ -1393,7 +1621,9 @@
         "text": "Just pitching in where I can...",
         "stance": "Reassuring",
         "when": {
-          "pride": "Low"
+          "pride": "Low",
+          "prevSubject": "Praise",
+          "prevStance": "Reassuring,Neutral"
         }
       },
       {
@@ -1401,7 +1631,9 @@
         "text": "Think we earned a quiet ten minutes.",
         "stance": "Reassuring",
         "when": {
-          "pride": "NotLow"
+          "pride": "NotLow",
+          "prevSubject": "ShelterRest,Aftermath,RoadAndTown",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -1410,7 +1642,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Wary,Grumbling",
+          "prevSubject": "Supplies,Danger,RoadAndTown,ShelterRest"
         }
       },
       {
@@ -1420,19 +1654,21 @@
         "when": {
           "warmth": "High",
           "respect": "Low",
-          "robot": false
+          "robot": false,
+          "prevStance": "Bragging,Grumbling,Wary",
+          "prevSubject": "Danger,Supplies,RoadAndTown"
         }
       }
     ],
     "tavern.guarded.open": [
       {
         "id": "x9_tav_gua_o_01",
-        "text": "Shopkeeper's got a heavy club under the counter. Smart.",
+        "text": "Most shopkeepers around here keep a heavy club under the counter. Smart.",
         "stance": "Wary",
         "when": {
-          "indoors": true,
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_02",
@@ -1440,8 +1676,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true,
-          "robot": false
-        }
+          "listenerRobot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_03",
@@ -1449,7 +1686,8 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_04",
@@ -1457,7 +1695,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_gua_o_05",
@@ -1465,7 +1704,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_gua_o_06",
@@ -1475,7 +1715,8 @@
           "indoors": true,
           "inTown": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_07",
@@ -1483,7 +1724,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_08",
@@ -1492,26 +1734,28 @@
         "when": {
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_09",
-        "text": "Check your belt pouches... crowded rooms get sticky fingers after dark.",
+        "text": "Check your belt pouches... towns get sticky fingers after dark.",
         "stance": "Wary",
         "when": {
           "night": true,
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_10",
         "text": "Best to leave early before the alleys fill up.",
         "stance": "Wary",
         "when": {
-          "morning": true
-        }
+          "morning": true,
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_gua_o_11",
@@ -1519,7 +1763,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_gua_o_12",
@@ -1527,24 +1772,27 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_13",
-        "text": "Those guys by the bar... manhunters, you reckon?",
+        "text": "Keep an eye on who walks past the door... bounty hunters work places like this hard.",
         "stance": "Wary",
         "when": {
           "inTown": true,
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_14",
         "text": "Don't tell strangers where we're headed.",
         "stance": "Wary",
         "when": {
-          "inSettlement": true
-        }
+          "inTown": true
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_15",
@@ -1552,15 +1800,18 @@
         "stance": "Wary",
         "when": {
           "trust": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_gua_o_16",
         "text": "Anyone smiling at you in {town} wants your cats.",
         "stance": "Wary",
         "when": {
-          "personalWarmth": "Low"
-        }
+          "personalWarmth": "Low",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_gua_o_17",
@@ -1569,7 +1820,8 @@
         "when": {
           "personalWarmth": "NotLow",
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_18",
@@ -1578,7 +1830,8 @@
         "when": {
           "cadence": "Low",
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_19",
@@ -1589,7 +1842,8 @@
           "indoors": true,
           "inTown": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_gua_o_20",
@@ -1598,7 +1852,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_gua_o_21",
@@ -1606,8 +1861,10 @@
         "stance": "Wary",
         "when": {
           "warmth": "High",
-          "respect": "Low"
-        }
+          "respect": "Low",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_gua_o_22",
@@ -1616,36 +1873,48 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_gua_o_23",
-        "text": "There aren't three people alive I trust, {listener}. You're one.",
+        "text": "Hardly trust anyone out here, {listener}. You're an exception.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.guarded.reply": [
       {
         "id": "x9_tav_gua_r_01",
         "text": "Don't get too comfortable yet.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "ShelterRest,RoadAndTown,Aftermath",
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "x9_tav_gua_r_02",
-        "text": "Keep the packs buckled in case things turn ugly.",
-        "stance": "Wary"
+        "text": "Strap your pack tight, don't like the look of this street.",
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown",
+          "inTown": true,
+          "indoors": false
+        }
       },
       {
         "id": "x9_tav_gua_r_03",
         "text": "Roof overhead doesn't mean it's safe...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "ShelterRest,RoadAndTown"
         }
       },
       {
@@ -1653,7 +1922,9 @@
         "text": "Just don't let anyone block the door.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "Danger,ShelterRest,RoadAndTown",
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
@@ -1661,7 +1932,9 @@
         "text": "Glad somebody else pays attention around here.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Wary",
+          "prevSubject": "Danger,Supplies"
         }
       },
       {
@@ -1669,25 +1942,37 @@
         "text": "Got the street side.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "Danger",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
         "id": "x9_tav_gua_r_07",
         "text": "Keep your voice down and finish buying.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "night": false,
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_tav_gua_r_08",
         "text": "Check the bags twice before we leave.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_tav_gua_r_09",
         "text": "... Don't think I'm turning my back on you, either.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "prevSubject": "Friction,Danger",
+          "prevStance": "Wary,Accusing"
         }
       },
       {
@@ -1695,7 +1980,8 @@
         "text": "Check it yourself, don't take anyone's word.",
         "stance": "Wary",
         "when": {
-          "personalWarmth": "Low"
+          "personalWarmth": "Low",
+          "prevSubject": "Supplies,Danger,RoadAndTown"
         }
       },
       {
@@ -1703,7 +1989,9 @@
         "text": "Long as it keeps us out of cages...",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "prevSubject": "Supplies,Danger,RoadAndTown,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
@@ -1712,7 +2000,9 @@
         "stance": "Wary",
         "when": {
           "cadence": "Low",
-          "indoors": true
+          "indoors": true,
+          "prevSubject": "Danger,ShelterRest",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
@@ -1722,7 +2012,9 @@
         "when": {
           "cadence": "NotLow",
           "robot": false,
-          "prevStance": "Neutral,Reassuring,Wary"
+          "prevStance": "Neutral,Reassuring,Wary",
+          "indoors": true,
+          "inTown": true
         }
       },
       {
@@ -1732,7 +2024,9 @@
         "when": {
           "warmth": "Low",
           "respect": "High",
-          "indoors": true
+          "indoors": true,
+          "prevStance": "Wary",
+          "prevSubject": "Danger,ShelterRest"
         }
       },
       {
@@ -1741,7 +2035,9 @@
         "stance": "Wary",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevStance": "Reassuring,Neutral",
+          "prevSubject": "RoadAndTown,ShelterRest,Praise"
         }
       }
     ],
@@ -1753,7 +2049,8 @@
         "when": {
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_02",
@@ -1761,7 +2058,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_03",
@@ -1769,7 +2067,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_rat_o_04",
@@ -1777,7 +2076,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_tav_rat_o_05",
@@ -1786,7 +2086,8 @@
         "when": {
           "indoors": true,
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_06",
@@ -1794,7 +2095,8 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_07",
@@ -1802,24 +2104,29 @@
         "stance": "Wary",
         "when": {
           "night": true,
-          "indoors": true
-        }
+          "indoors": true,
+          "inTown": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_08",
         "text": "Morning already? Feels like we barely sat down...",
         "stance": "Neutral",
         "when": {
-          "morning": true
-        }
+          "morning": true,
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_09",
-        "text": "Glad you're sitting over here.",
+        "text": "Glad you're right here.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_rat_o_10",
@@ -1827,7 +2134,8 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_11",
@@ -1835,15 +2143,18 @@
         "stance": "Wary",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_tav_rat_o_12",
         "text": "Can we buy extra med kits while the shops are open?",
         "stance": "Wary",
         "when": {
-          "inTown": true
-        }
+          "inTown": true,
+          "night": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_rat_o_13",
@@ -1852,24 +2163,28 @@
         "when": {
           "indoors": true,
           "trust": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_rat_o_14",
         "text": "I'll take four walls over open desert any time.",
         "stance": "Reassuring",
         "when": {
-          "pride": "Low"
-        }
+          "pride": "Low",
+          "indoors": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_15",
-        "text": "I'm not jumpy! Just watching the door, is all...",
+        "text": "Quit looking at me... I'm just watching the door.",
         "stance": "Wary",
         "when": {
           "pride": "NotLow",
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_16",
@@ -1880,7 +2195,8 @@
           "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_17",
@@ -1889,7 +2205,8 @@
         "when": {
           "cadence": "NotHigh",
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_rat_o_18",
@@ -1898,7 +2215,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_rat_o_19",
@@ -1907,7 +2225,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_rat_o_20",
@@ -1916,7 +2235,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_rat_o_21",
@@ -1926,26 +2246,36 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.rattled.reply": [
       {
         "id": "x9_tav_rat_r_01",
         "text": "Trying to relax... easier said than done.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "ShelterRest,Aftermath,RoadAndTown",
+          "prevStance": "Reassuring,Neutral"
+        }
       },
       {
         "id": "x9_tav_rat_r_02",
         "text": "Sticking right with you lot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Wary"
+        }
       },
       {
         "id": "x9_tav_rat_r_03",
         "text": "Phew... glad to hear it.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,Danger,Aftermath,Praise"
         }
       },
       {
@@ -1954,7 +2284,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true,
-          "robot": false
+          "robot": false,
+          "prevSubject": "ShelterRest,Danger,Aftermath",
+          "prevStance": "Reassuring,Neutral,Wary"
         }
       },
       {
@@ -1962,26 +2294,38 @@
         "text": "Appreciate it.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Reassuring",
+          "prevSubject": "Praise,ShelterRest,Supplies,TargetWeary"
         }
       },
       {
         "id": "x9_tav_rat_r_06",
         "text": "Long as {town}'s walls hold up...",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "ShelterRest,RoadAndTown,Danger",
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
         "id": "x9_tav_rat_r_07",
         "text": "Warn me before we head back out, alright?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies",
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x9_tav_rat_r_08",
         "text": "Checking my med kits twice anyway...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "prevSubject": "Supplies,Danger,Aftermath"
+        }
       },
       {
         "id": "x9_tav_rat_r_09",
@@ -1996,7 +2340,9 @@
         "text": "Honestly, I needed five quiet minutes.",
         "stance": "Reassuring",
         "when": {
-          "pride": "Low"
+          "pride": "Low",
+          "prevSubject": "ShelterRest,Aftermath,RoadAndTown",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -2004,7 +2350,9 @@
         "text": "I knew that! Just making sure...",
         "stance": "Neutral",
         "when": {
-          "pride": "NotLow"
+          "pride": "NotLow",
+          "prevStance": "Wary,Neutral,Accusing",
+          "prevSubject": "Danger,Supplies"
         }
       },
       {
@@ -2012,7 +2360,9 @@
         "text": "Yeah... let's not jinx the quiet.",
         "stance": "Wary",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "prevSubject": "ShelterRest,Aftermath,Danger",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -2020,7 +2370,9 @@
         "text": "Fine by me, long as nothing jumps us.",
         "stance": "Wary",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -2038,7 +2390,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevStance": "Neutral,Reassuring,Bragging",
+          "prevSubject": "ShelterRest,RoadAndTown"
         }
       }
     ],
@@ -2048,8 +2402,10 @@
         "text": "Check your boots and eat something.",
         "stance": "Neutral",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_02",
@@ -2057,7 +2413,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_03",
@@ -2065,7 +2422,8 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_04",
@@ -2073,7 +2431,8 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_05",
@@ -2081,23 +2440,27 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_06",
         "text": "Quiet enough in here. Sit down.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
-        }
+          "indoors": true,
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_07",
-        "text": "Getting dark. Who's up first?",
+        "text": "Dark out. Who's up first?",
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_08",
@@ -2105,7 +2468,8 @@
         "stance": "Neutral",
         "when": {
           "morning": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_09",
@@ -2113,7 +2477,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_blu_o_10",
@@ -2121,7 +2486,8 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_11",
@@ -2129,24 +2495,27 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_12",
         "text": "Spit it out or move.",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_blu_o_13",
-        "text": "Don't crowd my bench.",
+        "text": "Don't crowd me.",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "Low",
           "indoors": true
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_blu_o_14",
@@ -2155,23 +2524,29 @@
         "when": {
           "personalWarmth": "NotLow",
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_15",
         "text": "Rested plenty. Ready whenever.",
         "stance": "Neutral",
         "when": {
-          "boldness": "High"
-        }
+          "boldness": "High",
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_blu_o_16",
         "text": "Grab med kits before the stalls shut.",
         "stance": "Neutral",
         "when": {
-          "boldness": "NotHigh"
-        }
+          "boldness": "NotHigh",
+          "inTown": true,
+          "night": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_blu_o_17",
@@ -2180,7 +2555,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_blu_o_18",
@@ -2190,7 +2566,8 @@
           "warmth": "High",
           "respect": "Low",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_blu_o_19",
@@ -2199,7 +2576,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_blu_o_20",
@@ -2209,41 +2587,63 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.blunt.reply": [
       {
         "id": "x9_tav_blu_r_01",
         "text": "Why rush out early?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,Supplies",
+          "prevStance": "Neutral,Grumbling,Bragging"
+        }
       },
       {
         "id": "x9_tav_blu_r_02",
         "text": "Sounds right.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_blu_r_03",
         "text": "Plain enough.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_blu_r_04",
         "text": "My bag's packed. Ready whenever.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_tav_blu_r_05",
         "text": "No argument here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary,Grumbling",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_blu_r_06",
         "text": "Finish shopping first.",
         "stance": "Neutral",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "night": false,
+          "prevSubject": "Supplies,RoadAndTown,ShelterRest"
         }
       },
       {
@@ -2251,7 +2651,9 @@
         "text": "Works for me.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown"
         }
       },
       {
@@ -2274,7 +2676,9 @@
         "text": "Deal.",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -2282,7 +2686,9 @@
         "text": "Point the way.",
         "stance": "Neutral",
         "when": {
-          "boldness": "High"
+          "boldness": "High",
+          "prevSubject": "RoadAndTown",
+          "indoors": false
         }
       },
       {
@@ -2290,7 +2696,8 @@
         "text": "Save the cats for meds.",
         "stance": "Neutral",
         "when": {
-          "boldness": "NotHigh"
+          "boldness": "NotHigh",
+          "prevSubject": "Supplies,RoadAndTown"
         }
       },
       {
@@ -2299,7 +2706,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Grumbling,Wary,Neutral",
+          "prevSubject": "Supplies,Danger,RoadAndTown,ShelterRest"
         }
       },
       {
@@ -2308,7 +2717,8 @@
         "stance": "Neutral",
         "when": {
           "warmth": "High",
-          "respect": "Low"
+          "respect": "Low",
+          "prevStance": "Bragging,Grumbling,Accusing"
         }
       }
     ],
@@ -2318,18 +2728,20 @@
         "text": "Sitting around indoors makes my sword arm stiff!",
         "stance": "Neutral",
         "when": {
-          "indoors": true
-        }
+          "indoors": true,
+          "robot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_bra_o_02",
-        "text": "Who's buying the grog, then?",
+        "text": "Who's buying the grog once we hit a bar?",
         "stance": "Neutral",
         "when": {
-          "indoors": true,
           "robot": false,
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_bra_o_03",
@@ -2337,25 +2749,27 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_bra_o_04",
-        "text": "Let's check {town}'s weapon shop before we blow all our cats.",
+        "text": "Let's see if {town} has decent weapons before we blow all our cats.",
         "stance": "Neutral",
         "when": {
-          "inTown": true
-        }
+          "inTown": true,
+          "night": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_bra_o_05",
-        "text": "Hah, look how quick that table went quiet when we walked in.",
+        "text": "Hah, look how quick people get out of our way in town.",
         "stance": "Bragging",
         "when": {
-          "indoors": true,
-          "inTown": true,
-          "roomGuarded": true
-        }
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_tav_bra_o_06",
@@ -2363,7 +2777,8 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_bra_o_07",
@@ -2372,7 +2787,8 @@
         "when": {
           "indoors": true,
           "robot": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_bra_o_08",
@@ -2380,8 +2796,10 @@
         "stance": "Neutral",
         "when": {
           "night": true,
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_bra_o_09",
@@ -2389,7 +2807,8 @@
         "stance": "Neutral",
         "when": {
           "morning": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_bra_o_10",
@@ -2397,15 +2816,17 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_bra_o_11",
-        "text": "Let's check the police station for a fat bounty.",
+        "text": "Let's see if there's a fat bounty posted in town.",
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_bra_o_12",
@@ -2413,7 +2834,8 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_bra_o_13",
@@ -2421,7 +2843,8 @@
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_bra_o_14",
@@ -2429,28 +2852,33 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "High",
-          "indoors": true,
-          "robot": false
-        }
+          "robot": false,
+          "inTown": true,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_tav_bra_o_15",
-        "text": "That guy by the bar keeps eyeing my sword. Let him try.",
+        "text": "That loudmouth across the room keeps eyeing my sword. Let him try.",
         "stance": "Bragging",
         "when": {
           "personalWarmth": "NotHigh",
           "indoors": true,
           "inTown": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_bra_o_16",
-        "text": "Heavy pockets and a dry chair... not bad.",
+        "text": "Dry roof and a breather... not bad.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "NotHigh"
-        }
+          "cadence": "NotHigh",
+          "indoors": true
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_tav_bra_o_17",
@@ -2459,7 +2887,8 @@
         "when": {
           "cadence": "High",
           "inTown": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_bra_o_18",
@@ -2468,7 +2897,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_tav_bra_o_19",
@@ -2478,7 +2908,8 @@
           "warmth": "High",
           "respect": "Low",
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_tav_bra_o_20",
@@ -2488,7 +2919,8 @@
           "trust": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_tav_bra_o_21",
@@ -2498,14 +2930,19 @@
           "warmth": "High",
           "trust": "High",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "tavern.brash.reply": [
       {
         "id": "x9_tav_bra_r_01",
         "text": "Damn straight!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Bragging",
+          "prevSubject": "Praise,Supplies,RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_tav_bra_r_02",
@@ -2514,20 +2951,27 @@
         "when": {
           "robot": false,
           "indoors": true,
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,Supplies"
         }
       },
       {
         "id": "x9_tav_bra_r_03",
         "text": "Hah, that's more like it!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Bragging,Reassuring",
+          "prevSubject": "Danger,Praise,RoadAndTown,Supplies"
+        }
       },
       {
         "id": "x9_tav_bra_r_04",
         "text": "Bet I beat you out {town}'s gate!",
         "stance": "Bragging",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevSubject": "RoadAndTown,Supplies",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -2535,7 +2979,9 @@
         "text": "Hah, you've got good taste!",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Supplies,Praise",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -2543,20 +2989,27 @@
         "text": "Grab what we need before I die of boredom in here.",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true,
+          "prevSubject": "Supplies,ShelterRest,RoadAndTown"
         }
       },
       {
         "id": "x9_tav_bra_r_07",
         "text": "Count me in!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Supplies,Danger,RoadAndTown",
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "x9_tav_bra_r_08",
         "text": "Talk's cheap. Just keep up outside.",
         "stance": "Neutral",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevStance": "Bragging,Grumbling,Accusing"
         }
       },
       {
@@ -2564,7 +3017,9 @@
         "text": "Stick with me, we'll clean up out there!",
         "stance": "Bragging",
         "when": {
-          "personalWarmth": "High"
+          "personalWarmth": "High",
+          "prevSubject": "Danger,RoadAndTown,Supplies,Praise",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -2572,7 +3027,9 @@
         "text": "I still get first pick of the loot, right?",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotHigh"
+          "personalWarmth": "NotHigh",
+          "prevSubject": "Danger,Supplies,RoadAndTown",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -2580,15 +3037,18 @@
         "text": "Say when.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "prevSubject": "RoadAndTown,Danger,Supplies",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
         "id": "x9_tav_bra_r_12",
         "text": "Rest fast, I wanna go crack some heads.",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "prevSubject": "ShelterRest,RoadAndTown,Danger"
         }
       },
       {
@@ -2608,56 +3068,68 @@
         "when": {
           "warmth": "High",
           "respect": "Low",
-          "robot": false
+          "robot": false,
+          "prevSubject": "Danger,Aftermath,RoadAndTown,Praise",
+          "prevStance": "Wary,Neutral,Reassuring,Bragging"
         }
       }
     ],
     "wilds.stoic.open": [
       {
         "id": "x9_wld_sto_o_01",
-        "text": "Dust's blowing hard upwind... keep your eyes open.",
-        "stance": "Wary"
+        "text": "Wind's picking up... keep your eyes open.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_02",
         "text": "Go easy on the water.",
         "stance": "Neutral",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_sto_o_03",
-        "text": "Broken ground ahead. Watch for skimmers or dogs.",
-        "stance": "Wary"
+        "text": "Broken ground ahead. Watch for bonedogs or bandits.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_04",
-        "text": "Stay on hard dirt where you can... deep sand wears your legs out.",
+        "text": "Stay on hard dirt where you can... soft ground wears your legs out.",
         "stance": "Neutral",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_05",
         "text": "Spread out a little so we aren't bunched together.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_06",
         "text": "Ground's flat here. Let's make good time.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_07",
         "text": "Beak things love wide flats like this... don't drift off.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_08",
         "text": "Spot anything moving out there yet?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_09",
@@ -2665,7 +3137,8 @@
         "stance": "Reassuring",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_wld_sto_o_10",
@@ -2674,7 +3147,8 @@
         "when": {
           "night": true,
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_11",
@@ -2682,12 +3156,14 @@
         "stance": "Wary",
         "when": {
           "morning": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_12",
         "text": "Check your bag straps so nothing drops in the dirt.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_sto_o_13",
@@ -2695,7 +3171,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_wld_sto_o_14",
@@ -2703,7 +3180,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_15",
@@ -2711,7 +3189,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_16",
@@ -2719,15 +3198,17 @@
         "stance": "Neutral",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_sto_o_17",
         "text": "Pace yourselves before that climb.",
-        "stance": "Wary",
+        "stance": "Neutral",
         "when": {
           "boldness": "Neutral"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_18",
@@ -2736,7 +3217,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_wld_sto_o_19",
@@ -2746,7 +3228,8 @@
           "warmth": "High",
           "respect": "Low",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_sto_o_20",
@@ -2755,24 +3238,34 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.stoic.reply": [
       {
         "id": "x9_wld_sto_r_01",
         "text": "Got an eye on the high rocks.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_sto_r_02",
         "text": "Pace is fine.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,SelfCondition,ShelterRest"
+        }
       },
       {
         "id": "x9_wld_sto_r_03",
         "text": "Keeping an eye on my side.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_sto_r_04",
@@ -2786,19 +3279,27 @@
       {
         "id": "x9_wld_sto_r_05",
         "text": "Ground's firm over here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_sto_r_06",
         "text": "Nothing trailing us so far...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_sto_r_07",
         "text": "Sharp eyes.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -2806,7 +3307,8 @@
         "text": "Just don't get sloppy.",
         "stance": "Neutral",
         "when": {
-          "pride": "High"
+          "pride": "High",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
@@ -2814,7 +3316,8 @@
         "text": "... Stay sharp.",
         "stance": "Neutral",
         "when": {
-          "pride": "NotHigh"
+          "pride": "NotHigh",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -2822,7 +3325,9 @@
         "text": "Let 'em try us.",
         "stance": "Reassuring",
         "when": {
-          "boldness": "High"
+          "boldness": "High",
+          "prevSubject": "Danger",
+          "prevStance": "Wary,Bragging"
         }
       },
       {
@@ -2830,7 +3335,8 @@
         "text": "Steady across the flat, then.",
         "stance": "Neutral",
         "when": {
-          "boldness": "Neutral"
+          "boldness": "Neutral",
+          "prevSubject": "RoadAndTown,Danger"
         }
       },
       {
@@ -2839,7 +3345,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -2857,12 +3365,14 @@
       {
         "id": "x9_wld_dry_o_01",
         "text": "Miles of gravel and thorn scrub... breathtaking view.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_02",
         "text": "If anything hungry charges, heavy armor says hello first.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_dry_o_03",
@@ -2870,7 +3380,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_04",
@@ -2878,27 +3389,35 @@
         "stance": "Grumbling",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_dry_o_05",
         "text": "Look at that view... dirt all the way to the horizon.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "night": false
+        }
       },
       {
         "id": "x9_wld_dry_o_06",
         "text": "Ever notice blank spots on maps just mean the mapmaker got eaten?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_07",
         "text": "At least nobody taxes you for standing on gravel out here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_08",
         "text": "Why are we hauling half a scrapyard across the desert again?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_09",
@@ -2906,7 +3425,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_10",
@@ -2914,7 +3434,8 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_11",
@@ -2922,7 +3443,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_12",
@@ -2930,7 +3452,8 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_wld_dry_o_13",
@@ -2938,7 +3461,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_dry_o_14",
@@ -2946,7 +3470,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_15",
@@ -2954,7 +3479,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_wld_dry_o_16",
@@ -2962,7 +3488,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_17",
@@ -2971,7 +3498,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_dry_o_18",
@@ -2980,7 +3508,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_dry_o_19",
@@ -2989,34 +3518,43 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.drywit.reply": [
       {
         "id": "x9_wld_dry_r_01",
         "text": "Only the finest dirt for us.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_dry_r_02",
         "text": "Standing still out here won't make it prettier.",
         "stance": "Neutral",
         "when": {
-          "prevStance": "Neutral,Grumbling"
+          "prevStance": "Neutral,Grumbling",
+          "prevSubject": "RoadAndTown,ShelterRest"
         }
       },
       {
         "id": "x9_wld_dry_r_03",
         "text": "... Thrilling country, isn't it?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger"
+        }
       },
       {
         "id": "x9_wld_dry_r_04",
         "text": "Remind me to buy thicker boots if we live.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevSubject": "RoadAndTown,Supplies,SelfCondition"
         }
       },
       {
@@ -3025,7 +3563,8 @@
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "RoadAndTown,ShelterRest,Supplies,Danger"
         }
       },
       {
@@ -3033,20 +3572,27 @@
         "text": "My knee joints share your enthusiasm...",
         "stance": "Neutral",
         "when": {
-          "robot": true
+          "robot": true,
+          "prevSubject": "SelfCondition,ShelterRest,Aftermath"
         }
       },
       {
         "id": "x9_wld_dry_r_07",
         "text": "Long as nothing big and hungry spots us.",
-        "stance": "Reassuring"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "x9_wld_dry_r_08",
         "text": "Look at you using your head.",
         "stance": "Neutral",
         "when": {
-          "pride": "High"
+          "pride": "High",
+          "prevSubject": "Danger,Supplies,RoadAndTown",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
@@ -3054,7 +3600,9 @@
         "text": "Glad I'm not the only idiot thinking it.",
         "stance": "Neutral",
         "when": {
-          "pride": "NotHigh"
+          "pride": "NotHigh",
+          "prevSubject": "RoadAndTown,Danger,ShelterRest,Supplies",
+          "prevStance": "Neutral,Grumbling,Wary"
         }
       },
       {
@@ -3063,7 +3611,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "High",
-          "prevStance": "Neutral,Reassuring,Grumbling"
+          "prevStance": "Neutral,Wary,Reassuring",
+          "prevSubject": "RoadAndTown,Danger,Supplies"
         }
       },
       {
@@ -3071,7 +3620,8 @@
         "text": "... Well, that's comforting.",
         "stance": "Neutral",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "prevStance": "Wary,Grumbling"
         }
       },
       {
@@ -3080,7 +3630,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3102,27 +3654,35 @@
         "when": {
           "robot": false,
           "night": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_02",
-        "text": "Quit staring at the ruins and walk.",
-        "stance": "Grumbling"
+        "text": "Quit gawking around and walk.",
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_03",
         "text": "Damn wind cuts right through everything.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "x9_wld_pri_o_04",
         "text": "Why is every road in this country uphill?",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_05",
         "text": "Pick up the pace back there, we aren't sightseeing.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_06",
@@ -3130,7 +3690,8 @@
         "stance": "Grumbling",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_wld_pri_o_07",
@@ -3138,17 +3699,20 @@
         "stance": "Grumbling",
         "when": {
           "night": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_pri_o_08",
         "text": "Quit kicking dust onto me.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Friction"
       },
       {
         "id": "x9_wld_pri_o_09",
-        "text": "How much farther is this bloody town?",
-        "stance": "Grumbling"
+        "text": "How much farther are we walking?",
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_10",
@@ -3156,7 +3720,8 @@
         "stance": "Grumbling",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_pri_o_11",
@@ -3165,7 +3730,8 @@
         "when": {
           "boldness": "NotHigh",
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_wld_pri_o_12",
@@ -3174,7 +3740,8 @@
         "when": {
           "personalWarmth": "Low",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_wld_pri_o_13",
@@ -3182,7 +3749,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_14",
@@ -3191,7 +3759,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_pri_o_15",
@@ -3200,7 +3769,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_pri_o_16",
@@ -3210,7 +3780,8 @@
           "trust": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.prickly.reply": [
@@ -3227,17 +3798,27 @@
       {
         "id": "x9_wld_pri_r_03",
         "text": "Mind your own footing.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "RoadAndTown,Friction,Danger"
+        }
       },
       {
         "id": "x9_wld_pri_r_04",
         "text": "Tell me when there's actual walls in sight.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "RoadAndTown,ShelterRest"
+        }
       },
       {
         "id": "x9_wld_pri_r_05",
         "text": "... Fine, long as nothing jumps us.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,ShelterRest,Danger",
+          "prevStance": "Neutral,Reassuring,Wary"
+        }
       },
       {
         "id": "x9_wld_pri_r_06",
@@ -3253,7 +3834,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "High",
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger"
         }
       },
       {
@@ -3261,7 +3843,8 @@
         "text": "Whining won't make the road shorter.",
         "stance": "Grumbling",
         "when": {
-          "boldness": "NotHigh"
+          "boldness": "NotHigh",
+          "prevStance": "Grumbling,Wary"
         }
       },
       {
@@ -3277,7 +3860,9 @@
         "text": "Yeah, fine... just don't wander off where I can't see you.",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "prevSubject": "RoadAndTown,Danger,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
@@ -3286,7 +3871,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3296,7 +3883,8 @@
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Danger"
         }
       }
     ],
@@ -3304,7 +3892,8 @@
       {
         "id": "x9_wld_war_o_01",
         "text": "Stick close through these hills so nobody gets separated.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_02",
@@ -3312,25 +3901,30 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_war_o_03",
         "text": "Ugly stretch of dirt, though we're making decent time.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_04",
         "text": "Almost peaceful out here when nothing's chasing us...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_05",
         "text": "Say something if your pack's digging in. We can swap loads.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_war_o_06",
@@ -3338,7 +3932,8 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_07",
@@ -3347,15 +3942,18 @@
         "when": {
           "morning": true,
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_08",
-        "text": "Hand me the heavy ore sack if you're slowing down. Doesn't bother me.",
+        "text": "Hand me the heavy pack if you're slowing down. Doesn't bother me.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
-        }
+          "robot": true,
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_war_o_09",
@@ -3363,15 +3961,18 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_wld_war_o_10",
-        "text": "Just hang in there... we'll find somewhere dry to rest soon.",
+        "text": "Just hang in there... we'll find somewhere safe to rest soon.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "High"
-        }
+          "cadence": "High",
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_wld_war_o_11",
@@ -3379,7 +3980,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_wld_war_o_12",
@@ -3387,7 +3989,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "Low"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_wld_war_o_13",
@@ -3395,7 +3998,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_14",
@@ -3405,7 +4009,8 @@
           "warmth": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_wld_war_o_15",
@@ -3414,7 +4019,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_war_o_16",
@@ -3423,36 +4029,54 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.warmhearted.reply": [
       {
         "id": "x9_wld_war_r_01",
         "text": "Holding up fine back here.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "RoadAndTown,ShelterRest,SelfCondition"
+        }
       },
       {
         "id": "x9_wld_war_r_02",
         "text": "Right with you.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Wary,Bragging"
+        }
       },
       {
         "id": "x9_wld_war_r_03",
         "text": "Beats walking out here alone...",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Grumbling",
+          "prevSubject": "RoadAndTown,Praise,ShelterRest"
+        }
       },
       {
         "id": "x9_wld_war_r_04",
         "text": "Say the word if you want to swap spots.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger,SelfCondition",
+          "prevStance": "Neutral,Reassuring,Wary,Grumbling"
+        }
       },
       {
         "id": "x9_wld_war_r_05",
         "text": "Hang in there, we'll eat soon...",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "listenerRobot": false,
+          "prevSubject": "ShelterRest,SelfCondition,Supplies,RoadAndTown",
+          "prevStance": "Grumbling,Wary,Neutral"
         }
       },
       {
@@ -3460,7 +4084,9 @@
         "text": "Glad you're here too.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "Praise",
+          "prevStance": "Reassuring"
         }
       },
       {
@@ -3468,7 +4094,9 @@
         "text": "Just take it one hill at a time.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "prevSubject": "RoadAndTown,ShelterRest,SelfCondition",
+          "prevStance": "Grumbling,Neutral,Wary"
         }
       },
       {
@@ -3476,7 +4104,9 @@
         "text": "Staying right at your shoulder.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "prevSubject": "Danger,RoadAndTown",
+          "prevStance": "Wary,Reassuring,Neutral"
         }
       },
       {
@@ -3484,7 +4114,9 @@
         "text": "Just trying to keep up with the rest of you...",
         "stance": "Reassuring",
         "when": {
-          "pride": "Low"
+          "pride": "Low",
+          "prevSubject": "RoadAndTown,Praise,ShelterRest",
+          "prevStance": "Neutral,Reassuring,Bragging"
         }
       },
       {
@@ -3492,7 +4124,9 @@
         "text": "We're doing alright out here.",
         "stance": "Reassuring",
         "when": {
-          "pride": "NotLow"
+          "pride": "NotLow",
+          "prevStance": "Neutral,Reassuring,Grumbling",
+          "prevSubject": "RoadAndTown,ShelterRest,Danger"
         }
       },
       {
@@ -3501,7 +4135,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Neutral,Wary,Grumbling",
+          "prevSubject": "RoadAndTown,Danger,Supplies"
         }
       },
       {
@@ -3519,27 +4155,32 @@
       {
         "id": "x9_wld_gua_o_01",
         "text": "Fresh bootprints across the dirt... watch those boulders.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_02",
         "text": "Don't walk along the top of the hill. Draws crossbows.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_03",
         "text": "Glance back down the trail every now and then.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_04",
         "text": "What's sitting behind that blind rise up ahead...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_05",
         "text": "Keep it quiet through this gully.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_06",
@@ -3547,12 +4188,14 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_07",
         "text": "Skirt wide around that hollow up ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_08",
@@ -3560,7 +4203,8 @@
         "stance": "Wary",
         "when": {
           "trust": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_wld_gua_o_09",
@@ -3568,7 +4212,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_10",
@@ -3576,7 +4221,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_11",
@@ -3584,7 +4230,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_12",
@@ -3592,7 +4239,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_13",
@@ -3601,16 +4249,18 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_14",
-        "text": "Get off the skyline. Trying to get shot?",
+        "text": "Stay off the hilltop. Trying to get shot?",
         "stance": "Wary",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_gua_o_15",
@@ -3619,31 +4269,42 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.guarded.reply": [
       {
         "id": "x9_wld_gua_r_01",
         "text": "Checking the rocks ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_gua_r_02",
         "text": "Back trail's clear so far.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_gua_r_03",
         "text": "Stay low and watch the open ground.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_gua_r_04",
         "text": "Ready if anything rushes us.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3651,7 +4312,8 @@
         "text": "Yeah... spread out a bit over these rocks.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Neutral"
+          "prevStance": "Wary,Neutral",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3659,7 +4321,9 @@
         "text": "Trust your eyes. I've got the left side.",
         "stance": "Reassuring",
         "when": {
-          "trust": "High"
+          "trust": "High",
+          "prevSubject": "Danger,RoadAndTown",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
@@ -3675,7 +4339,8 @@
         "text": "Cover my blind side and I've got yours.",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3683,7 +4348,9 @@
         "text": "Clocked it. Keep your stride steady.",
         "stance": "Neutral",
         "when": {
-          "cadence": "Low"
+          "cadence": "Low",
+          "prevSubject": "Danger",
+          "prevStance": "Wary"
         }
       },
       {
@@ -3691,7 +4358,8 @@
         "text": "Stay clear of those low ditches ahead.",
         "stance": "Wary",
         "when": {
-          "cadence": "NotLow"
+          "cadence": "NotLow",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3700,7 +4368,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Danger,RoadAndTown,Supplies",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
@@ -3718,27 +4388,35 @@
       {
         "id": "x9_wld_rat_o_01",
         "text": "Tell me that rumble was wind and not beak things...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_02",
         "text": "Don't leave me behind if we have to run, alright?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_03",
         "text": "Anything for three miles can see us out on these flats...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "night": false
+        }
       },
       {
         "id": "x9_wld_rat_o_04",
         "text": "Why does every rusted wreck out here look like an ambush?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_05",
         "text": "Can we walk a little faster?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_rat_o_06",
@@ -3746,15 +4424,18 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_07",
         "text": "Sun's up and nothing ate us. Phew...",
         "stance": "Reassuring",
         "when": {
-          "morning": true
-        }
+          "morning": true,
+          "robot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_rat_o_08",
@@ -3763,15 +4444,17 @@
         "when": {
           "pride": "Low",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_rat_o_09",
-        "text": "I'm fine! Just don't like how quiet those rocks look...",
+        "text": "Stop staring... I just don't like how quiet those rocks look.",
         "stance": "Wary",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_10",
@@ -3779,7 +4462,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_11",
@@ -3787,7 +4471,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_12",
@@ -3795,8 +4480,10 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low",
-          "respect": "High"
-        }
+          "respect": "High",
+          "robot": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_13",
@@ -3805,7 +4492,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_rat_o_14",
@@ -3814,34 +4502,53 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.rattled.reply": [
       {
         "id": "x9_wld_rat_r_01",
         "text": "Don't wander out of earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_rat_r_02",
         "text": "Keep checking those rocks, please...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_rat_r_03",
         "text": "I'm moving, I'm moving!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Grumbling,Neutral,Bragging",
+          "prevSubject": "RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_rat_r_04",
         "text": "Long as you don't see dust clouds...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "night": false,
+          "prevSubject": "Danger,RoadAndTown",
+          "prevStance": "Neutral,Reassuring,Wary"
+        }
       },
       {
         "id": "x9_wld_rat_r_05",
         "text": "Any sign of town walls yet?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "RoadAndTown,ShelterRest,SelfCondition"
+        }
       },
       {
         "id": "x9_wld_rat_r_06",
@@ -3856,15 +4563,18 @@
         "text": "Good thing somebody knows where we're going.",
         "stance": "Reassuring",
         "when": {
-          "pride": "Low"
+          "pride": "Low",
+          "prevSubject": "RoadAndTown,Danger",
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
         "id": "x9_wld_rat_r_08",
-        "text": "Who's panicking? I just asked a question!",
+        "text": "Who's panicking? I'm just keeping my eyes open!",
         "stance": "Wary",
         "when": {
-          "pride": "NotLow"
+          "pride": "NotLow",
+          "prevStance": "Accusing,Grumbling"
         }
       },
       {
@@ -3880,7 +4590,8 @@
         "text": "Sticking close, just in case...",
         "stance": "Wary",
         "when": {
-          "cadence": "NotHigh"
+          "cadence": "NotHigh",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3889,7 +4600,9 @@
         "stance": "Wary",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Wary,Grumbling",
+          "prevSubject": "Danger,RoadAndTown"
         }
       },
       {
@@ -3908,22 +4621,26 @@
       {
         "id": "x9_wld_blu_o_01",
         "text": "Eyes on that hill ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_blu_o_02",
         "text": "Keep walking. Rest when we hit walls.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_wld_blu_o_03",
         "text": "Rough ground ahead. Stay closer.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_04",
         "text": "Eyes up. Keep moving.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_05",
@@ -3931,20 +4648,25 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_06",
         "text": "Flat dirt ahead. Pick up the pace.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_07",
         "text": "Sand's kicking up. Pull your wraps tight.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "weather": "Dust",
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_08",
@@ -3952,7 +4674,8 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_09",
@@ -3960,7 +4683,8 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_blu_o_10",
@@ -3968,7 +4692,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_blu_o_11",
@@ -3976,16 +4701,18 @@
         "stance": "Wary",
         "when": {
           "boldness": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_blu_o_12",
-        "text": "Save the chat and walk point.",
+        "text": "Save the chat and walk up front.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_wld_blu_o_13",
@@ -3994,7 +4721,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_blu_o_14",
@@ -4003,7 +4731,8 @@
         "when": {
           "trust": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.blunt.reply": [
@@ -4015,29 +4744,42 @@
       {
         "id": "x9_wld_blu_r_02",
         "text": "Nothing moving on my side.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_blu_r_03",
         "text": "Don't lag.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,ShelterRest"
+        }
       },
       {
         "id": "x9_wld_blu_r_04",
         "text": "Fine back here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger,SelfCondition,ShelterRest"
+        }
       },
       {
         "id": "x9_wld_blu_r_05",
         "text": "Eyes ahead.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "x9_wld_blu_r_06",
         "text": "Good pace.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevSubject": "RoadAndTown"
         }
       },
       {
@@ -4046,7 +4788,7 @@
         "stance": "Neutral",
         "when": {
           "personalWarmth": "Low",
-          "robot": false
+          "listenerRobot": false
         }
       },
       {
@@ -4054,7 +4796,8 @@
         "text": "Making decent time.",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
+          "personalWarmth": "NotLow",
+          "prevSubject": "RoadAndTown,ShelterRest"
         }
       },
       {
@@ -4062,7 +4805,9 @@
         "text": "Let 'em come.",
         "stance": "Neutral",
         "when": {
-          "boldness": "High"
+          "boldness": "High",
+          "prevSubject": "Danger",
+          "prevStance": "Wary,Bragging"
         }
       },
       {
@@ -4071,7 +4816,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "NotHigh",
-          "robot": false
+          "robot": false,
+          "prevSubject": "RoadAndTown,Danger"
         }
       },
       {
@@ -4080,7 +4826,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Danger,RoadAndTown,Supplies",
+          "prevStance": "Wary,Neutral"
         }
       },
       {
@@ -4090,7 +4838,8 @@
         "when": {
           "warmth": "High",
           "trust": "High",
-          "respect": "High"
+          "respect": "High",
+          "prevSubject": "Danger,RoadAndTown,Praise"
         }
       }
     ],
@@ -4098,27 +4847,32 @@
       {
         "id": "x9_wld_bra_o_01",
         "text": "Nothing out in this dirt scares us. Keep moving!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_02",
         "text": "Hope some starving bandits try their luck today...",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_bra_o_03",
         "text": "Move your legs, will you? We aren't sightseeing!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_04",
         "text": "Beats sitting round a stuffy bar, eh?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_05",
         "text": "First ugly beast over that hill's mine!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_bra_o_06",
@@ -4126,15 +4880,17 @@
         "stance": "Bragging",
         "when": {
           "night": true
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_07",
         "text": "Joints are oiled and the road's empty. Try keeping up!",
-        "stance": "Reassuring",
+        "stance": "Bragging",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_wld_bra_o_08",
@@ -4142,7 +4898,8 @@
         "stance": "Bragging",
         "when": {
           "personalWarmth": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_09",
@@ -4151,7 +4908,8 @@
         "when": {
           "personalWarmth": "NotHigh",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_10",
@@ -4159,7 +4917,8 @@
         "stance": "Bragging",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_bra_o_11",
@@ -4167,7 +4926,8 @@
         "stance": "Bragging",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_bra_o_12",
@@ -4176,7 +4936,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_wld_bra_o_13",
@@ -4185,7 +4946,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_wld_bra_o_14",
@@ -4195,36 +4957,54 @@
           "trust": "Low",
           "respect": "High",
           "robot": false
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "wilds.brash.reply": [
       {
         "id": "x9_wld_bra_r_01",
         "text": "Right here and itching for a scrap!",
-        "stance": "Reassuring"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "prevStance": "Bragging,Wary,Neutral"
+        }
       },
       {
         "id": "x9_wld_bra_r_02",
         "text": "Leave one standing for me, yeah?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Danger",
+          "prevStance": "Bragging,Wary"
+        }
       },
       {
         "id": "x9_wld_bra_r_03",
         "text": "Easy work out here today!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger",
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "x9_wld_bra_r_04",
         "text": "Nothing out here's slowing us down.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger",
+          "prevStance": "Neutral,Reassuring,Bragging,Wary"
+        }
       },
       {
         "id": "x9_wld_bra_r_05",
         "text": "Easy walk.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring"
+          "prevStance": "Neutral,Reassuring",
+          "prevSubject": "RoadAndTown,ShelterRest"
         }
       },
       {
@@ -4232,7 +5012,8 @@
         "text": "Try keeping up!",
         "stance": "Bragging",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "prevSubject": "RoadAndTown,Friction"
         }
       },
       {
@@ -4240,7 +5021,9 @@
         "text": "Hah, nothing out here stands a chance against us!",
         "stance": "Bragging",
         "when": {
-          "personalWarmth": "High"
+          "personalWarmth": "High",
+          "prevSubject": "Danger,RoadAndTown,Praise",
+          "prevStance": "Neutral,Reassuring,Bragging,Wary"
         }
       },
       {
@@ -4248,7 +5031,9 @@
         "text": "Wait till something actually tries us.",
         "stance": "Bragging",
         "when": {
-          "personalWarmth": "NotHigh"
+          "personalWarmth": "NotHigh",
+          "prevSubject": "Danger,RoadAndTown",
+          "prevStance": "Wary,Bragging,Neutral"
         }
       },
       {
@@ -4257,7 +5042,9 @@
         "stance": "Bragging",
         "when": {
           "cadence": "NotHigh",
-          "prevStance": "Neutral,Reassuring,Bragging"
+          "prevStance": "Neutral,Reassuring,Bragging",
+          "robot": false,
+          "prevSubject": "RoadAndTown,ShelterRest"
         }
       },
       {
@@ -4265,7 +5052,9 @@
         "text": "Takes a lot worse than dust to slow me down.",
         "stance": "Bragging",
         "when": {
-          "cadence": "High"
+          "cadence": "High",
+          "prevSubject": "RoadAndTown,SelfCondition",
+          "prevStance": "Grumbling,Neutral,Wary"
         }
       },
       {
@@ -4274,7 +5063,9 @@
         "stance": "Neutral",
         "when": {
           "warmth": "Low",
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Wary,Neutral",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
@@ -4293,22 +5084,26 @@
       {
         "id": "x9_rd_sto_o_01",
         "text": "{town} ahead... check the gate guards before we walk in.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_sto_o_02",
         "text": "Drop the heavy scrap first, then count our med kits.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_sto_o_03",
         "text": "Stay together till we see who's around.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_sto_o_04",
         "text": "Made it. Supplies first, rest second.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_sto_o_05",
@@ -4316,7 +5111,8 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_sto_o_06",
@@ -4324,7 +5120,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_sto_o_07",
@@ -4332,7 +5129,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "NotHigh"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_sto_o_08",
@@ -4340,7 +5138,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_sto_o_09",
@@ -4348,7 +5147,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "Neutral"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_sto_o_10",
@@ -4357,16 +5157,18 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_sto_o_11",
-        "text": "Made {town} with all your limbs attached. Good.",
+        "text": "Made {town} in one piece. Good.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.drywit.open": [
@@ -4376,27 +5178,35 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_02",
         "text": "Try getting past {town}'s gate without starting a fight this time.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_dry_o_03",
         "text": "We stopped? Must be dreaming...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "x9_rd_dry_o_04",
         "text": "Still alive at the end of the road... doesn't somebody owe me five cats?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_05",
         "text": "Ah, {town}. Exact same dust, plus taxes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_06",
@@ -4404,7 +5214,8 @@
         "stance": "Neutral",
         "when": {
           "pride": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_07",
@@ -4413,7 +5224,8 @@
         "when": {
           "pride": "NotHigh",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_08",
@@ -4422,7 +5234,8 @@
         "when": {
           "cadence": "High",
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_09",
@@ -4430,7 +5243,8 @@
         "stance": "Neutral",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_10",
@@ -4439,7 +5253,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_dry_o_11",
@@ -4448,29 +5263,34 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.prickly.open": [
       {
         "id": "x9_rd_pri_o_01",
         "text": "{town}'s gate guards already look pissy. Buy quick and leave.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_pri_o_02",
         "text": "Keep an eye on our bags before something grows legs.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_pri_o_03",
         "text": "If {town}'s guards ask to search my bag, don't let me swing.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_pri_o_04",
         "text": "'Bout bloody time.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_pri_o_05",
@@ -4478,7 +5298,8 @@
         "stance": "Wary",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_pri_o_06",
@@ -4486,7 +5307,8 @@
         "stance": "Grumbling",
         "when": {
           "boldness": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_pri_o_07",
@@ -4494,15 +5316,18 @@
         "stance": "Grumbling",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_rd_pri_o_08",
-        "text": "Take a minute off the road. I'll check the bags.",
+        "text": "Sit down if you're dragging. I'll check the bags.",
         "stance": "Neutral",
         "when": {
-          "personalWarmth": "NotLow"
-        }
+          "personalWarmth": "NotLow",
+          "listenerRobot": false
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_pri_o_09",
@@ -4511,7 +5336,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_rd_pri_o_10",
@@ -4520,7 +5346,8 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.warmhearted.open": [
@@ -4530,25 +5357,29 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_rd_war_o_02",
         "text": "Everyone okay after that walk?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_war_o_03",
-        "text": "Made it. Let's get something to eat.",
+        "text": "Made it. I could really eat.",
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_war_o_04",
-        "text": "Inside {town}'s walls at last... let's patch up.",
-        "stance": "Reassuring"
+        "text": "Inside {town}'s walls at last... let's take five.",
+        "stance": "Reassuring",
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_rd_war_o_05",
@@ -4557,15 +5388,18 @@
         "when": {
           "cadence": "High",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_war_o_06",
         "text": "We're here. Sit down a minute.",
         "stance": "Reassuring",
         "when": {
-          "cadence": "NotHigh"
-        }
+          "cadence": "NotHigh",
+          "listenerRobot": false
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_rd_war_o_07",
@@ -4573,7 +5407,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "Low"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_rd_war_o_08",
@@ -4581,7 +5416,8 @@
         "stance": "Reassuring",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_war_o_09",
@@ -4590,7 +5426,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_war_o_10",
@@ -4599,29 +5436,34 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.guarded.open": [
       {
         "id": "x9_rd_gua_o_01",
         "text": "Check the colors on {town}'s gate guards before we get close.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_gua_o_02",
         "text": "Don't drop your bags till we check around.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_gua_o_03",
         "text": "Got anything illegal? Hide it before {town}'s gate.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_gua_o_04",
         "text": "Bounty hunters hang around {town}'s gates... keep your head down.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_gua_o_05",
@@ -4629,7 +5471,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_rd_gua_o_06",
@@ -4637,7 +5480,8 @@
         "stance": "Wary",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_gua_o_07",
@@ -4645,7 +5489,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_gua_o_08",
@@ -4653,7 +5498,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotLow"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_gua_o_09",
@@ -4662,7 +5508,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_rd_gua_o_10",
@@ -4671,46 +5518,53 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "Supplies"
       }
     ],
     "road.rattled.open": [
       {
         "id": "x9_rd_rat_o_01",
         "text": "Walls! Hurry up and get inside {town}'s gate!",
-        "stance": "Reassuring"
+        "stance": "Wary",
+        "subject": "ShelterRest"
       },
       {
         "id": "x9_rd_rat_o_02",
         "text": "Are {town}'s guards doing bag checks today...?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_rat_o_03",
         "text": "Thank god... thought that road would never end.",
-        "stance": "Reassuring"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_rat_o_04",
         "text": "Don't wander off yet, open ground makes me nervous...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_rat_o_05",
         "text": "Thought my legs were gonna give out back there...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "pride": "Low",
           "robot": false
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "x9_rd_rat_o_06",
-        "text": "I kept up fine! Still glad we stopped, though.",
+        "text": "Didn't even slow down... still glad we stopped, though.",
         "stance": "Neutral",
         "when": {
           "pride": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_rat_o_07",
@@ -4718,7 +5572,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_rat_o_08",
@@ -4726,7 +5581,8 @@
         "stance": "Wary",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "x9_rd_rat_o_09",
@@ -4735,7 +5591,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_rd_rat_o_10",
@@ -4744,14 +5601,16 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.blunt.open": [
       {
         "id": "x9_rd_blu_o_01",
         "text": "{town}'s gate is right there.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_blu_o_02",
@@ -4759,12 +5618,14 @@
         "stance": "Neutral",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_blu_o_03",
         "text": "Made {town}. Trade quick.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_blu_o_04",
@@ -4772,15 +5633,17 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_blu_o_05",
-        "text": "We stopped. Carry your own bag.",
+        "text": "We're here. Unload your own bag.",
         "stance": "Neutral",
         "when": {
           "personalWarmth": "Low"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "x9_rd_blu_o_06",
@@ -4788,7 +5651,8 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "NotLow"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_blu_o_07",
@@ -4796,7 +5660,8 @@
         "stance": "Neutral",
         "when": {
           "boldness": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_blu_o_08",
@@ -4805,7 +5670,8 @@
         "when": {
           "boldness": "NotHigh",
           "robot": false
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_blu_o_09",
@@ -4814,7 +5680,8 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_blu_o_10",
@@ -4823,14 +5690,16 @@
         "when": {
           "warmth": "High",
           "respect": "Low"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.brash.open": [
       {
         "id": "x9_rd_bra_o_01",
         "text": "Here at last! Let's go sell this loot!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_bra_o_02",
@@ -4838,17 +5707,20 @@
         "stance": "Reassuring",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_03",
         "text": "Hope {town}'s shopkeepers brought enough cats for our haul.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "subject": "Supplies"
       },
       {
         "id": "x9_rd_bra_o_04",
         "text": "Barely broke a stride. Everybody keeping up?",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_05",
@@ -4856,7 +5728,8 @@
         "stance": "Reassuring",
         "when": {
           "personalWarmth": "High"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "x9_rd_bra_o_06",
@@ -4864,7 +5737,8 @@
         "stance": "Bragging",
         "when": {
           "personalWarmth": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_07",
@@ -4872,7 +5746,8 @@
         "stance": "Reassuring",
         "when": {
           "cadence": "NotHigh"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_08",
@@ -4880,7 +5755,8 @@
         "stance": "Bragging",
         "when": {
           "cadence": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_09",
@@ -4889,16 +5765,20 @@
         "when": {
           "warmth": "Low",
           "respect": "High"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "x9_rd_bra_o_10",
-        "text": "Got you into {town} in one piece, {listener}! Stick by me at the bar.",
+        "text": "Got you into {town} in one piece, {listener}! First round's on me.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "respect": "Low"
-        }
+          "respect": "Low",
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "road.stoic.reply": [
@@ -4907,7 +5787,8 @@
         "text": "Watch the gate guards till we're past.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
@@ -4915,35 +5796,44 @@
         "text": "Grab supplies, then rest.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Neutral"
+          "prevStance": "Reassuring,Neutral",
+          "prevSubject": "Supplies,RoadAndTown,ShelterRest"
         }
       },
       {
         "id": "x9_rd_sto_r_03",
-        "text": "In quiet, out quiet.",
-        "stance": "Neutral"
+        "text": "Resupply quick and don't linger.",
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "RoadAndTown,Danger,Supplies"
+        }
       }
     ],
     "road.drywit.reply": [
       {
         "id": "x9_rd_dry_r_01",
-        "text": "Smile nicely at the turret gunners...",
+        "text": "Smile nicely at the guards...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
         "id": "x9_rd_dry_r_02",
         "text": "Try not blowing every cat at the first shop in {town}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_rd_dry_r_03",
         "text": "Miraculously intact, despite our best efforts.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring"
+          "prevStance": "Reassuring",
+          "prevSubject": "RoadAndTown,ShelterRest,Aftermath,Praise"
         }
       }
     ],
@@ -4953,20 +5843,26 @@
         "text": "Let a guard touch my bag and see what happens.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,Supplies,RoadAndTown"
         }
       },
       {
         "id": "x9_rd_pri_r_02",
         "text": "Quit gawking at {town} and find a trader.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "when": {
+          "prevSubject": "RoadAndTown,Supplies,ShelterRest"
+        }
       },
       {
         "id": "x9_rd_pri_r_03",
         "text": "Yeah, walls are great... still smells like {town}.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Reassuring"
+          "prevStance": "Reassuring",
+          "robot": false,
+          "prevSubject": "ShelterRest,RoadAndTown"
         }
       }
     ],
@@ -4976,7 +5872,8 @@
         "text": "Just walk together past the gate, we'll be fine.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
@@ -4990,7 +5887,11 @@
       {
         "id": "x9_rd_war_r_03",
         "text": "Med kits first, then rest.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "prevSubject": "Supplies,RoadAndTown,ShelterRest"
+        }
       }
     ],
     "road.guarded.reply": [
@@ -5019,10 +5920,11 @@
     "road.rattled.reply": [
       {
         "id": "x9_rd_rat_r_01",
-        "text": "Don't even joke about bag checks... just act normal!",
+        "text": "Don't give the guards any excuse to stop us... just act normal!",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "prevSubject": "Danger,RoadAndTown,Supplies"
         }
       },
       {
@@ -5051,14 +5953,19 @@
       {
         "id": "x9_rd_blu_r_02",
         "text": "Let's hit {town}'s shops.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "night": false,
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_rd_blu_r_03",
         "text": "Sit down a minute.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring"
+          "prevStance": "Reassuring",
+          "prevSubject": "ShelterRest,RoadAndTown,SelfCondition"
         }
       }
     ],
@@ -5073,8 +5980,12 @@
       },
       {
         "id": "x9_rd_bra_r_02",
-        "text": "Weapon shop first! Let's spend some cats!",
-        "stance": "Neutral"
+        "text": "Shops first! Let's spend some cats!",
+        "stance": "Neutral",
+        "when": {
+          "night": false,
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "x9_rd_bra_r_03",

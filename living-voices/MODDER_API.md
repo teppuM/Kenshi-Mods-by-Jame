@@ -47,7 +47,7 @@ Kinship and romance rules are data-driven rather than hardcoding Kenshi race nam
 
 - `model`: `"lineage"` (full blood, adoptive, marriage, and in-law family tree within the same `id` group), `"clutch"` (hive/brood `natalTerm` ties instead of biological parents/uncles/cousins, plus adoptive/sworn/mentor ties), `"synthetic"` (robots: zero blood ties and zero romance, while supporting adoptive, sworn-sibling, and mentor/apprentice ties), or `"none"` (excluded).
 - Unlisted modded races infer automatically from engine race flags (`Race.IsRobot` -> `synthetic`, single-gender -> `clutch`, two-sex organic -> `lineage` per race).
-- Line `when` conditions also support boolean `"speakerLeader"`, `"listenerLeader"`, `"adoptive"`, `"vendetta"`, `"overprotective"`, and comma-separated list conditions `"kin"` (`Parent`, `Child`, `Sibling`, `Clutchmate`, `ExtendedKin`, `Spouse`, `SwornSibling`, `Mentor`, `Apprentice`) and `"romance"` (`Courting`, `Partners`, `Spouses`, `ExAmicable`, `ExBitter`).
+- Line `when` conditions also support boolean `"speakerLeader"`, `"listenerLeader"`, `"listenerHuman"`, `"listenerProsthetic"`, `"listenerFemale"`, `"adoptive"`, `"vendetta"`, `"overprotective"`, and comma-separated list conditions `"kin"` (`Parent`, `Child`, `Sibling`, `Clutchmate`, `ExtendedKin`, `Spouse`, `SwornSibling`, `Mentor`, `Apprentice`) and `"romance"` (`Courting`, `Partners`, `Spouses`, `ExAmicable`, `ExBitter`).
 
 ## Dialogue packs and voices
 

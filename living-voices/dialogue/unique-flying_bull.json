@@ -11,8 +11,7 @@
     "Kral",
     "Kralia",
     "Shager",
-    "Shek",
-    "Stenn"
+    "Shek"
   ],
   "characterSets": [
     {
@@ -31,88 +30,98 @@
     "character.flying_bull.tavern.open": [
       {
         "id": "uniq_flying_bull_tav_o_01",
-        "text": "Disgust. Peace rots Shek bone hollow.",
-        "stance": "Bragging",
+        "text": "Disgust. This peace makes Shek soft.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_02",
         "text": "A true child of Kral lives to die in battle.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_03",
-        "text": "Cowardice. Esata traded Kral's glory for Bayan's tame truce...",
-        "stance": "Accusing",
+        "text": "Cowardice. Esata threw away Kral's war for Bayan's truce...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_04",
-        "text": "Look at {town}, cowering behind tax gates like flatskins.",
+        "text": "Look at {town}, hiding behind high walls like flatskins.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_05",
-        "text": "Soft beams overhead insult warriors meant for open dirt.",
+        "text": "Sitting under a roof too long makes a warrior soft.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_flying_bull_tav_o_06",
-        "text": "Out on Stenn stone, Kral's Chosen bow to zero envoys.",
+        "text": "Out in the open, Kral's Chosen bow to no one.",
         "stance": "Bragging",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_07",
-        "text": "Kral took a hundred cuts standing outnumbered.",
+        "text": "Kral stood alone against a hundred swords.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_08",
-        "text": "The Stone Golem sits fat in Admag while Kral's fire cools...",
-        "stance": "Bragging",
+        "text": "The Stone Golem hides behind Admag's walls while the old war dies...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_09",
-        "text": "Drink quick and whet your axe, comfort breeds servants.",
+        "text": "Check your gear and keep moving before this roof makes you soft.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_flying_bull_tav_o_10",
-        "text": "Let Admag's dogs hunt us across the scrub!",
+        "text": "Let Admag's guards come looking for us out here.",
         "stance": "Bragging",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_11",
@@ -122,44 +131,48 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_12",
-        "text": "Night raids remind tame townsfolk why they built walls.",
+        "text": "Night raids remind soft townsfolk why they hide behind walls.",
         "stance": "Bragging",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_13",
-        "text": "Dust wind hides our charge till the axes bite.",
+        "text": "This dust hides a charge until you're already on top of them.",
         "stance": "Bragging",
         "when": {
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_tav_o_14",
-        "text": "Stand beside Flying Bull, {listener}, or step aside.",
+        "text": "You don't flinch when it counts, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       }
     ],
     "character.flying_bull.tavern.reply": [
       {
         "id": "uniq_flying_bull_tav_r_01",
-        "text": "Hmph. Real spine in your words.",
+        "text": "Hmph. See that your weapon backs it up.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Bragging,Reassuring"
@@ -169,7 +182,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_02",
-        "text": "Noise. Quit whining like a flatskin merchant!",
+        "text": "Noise. Quit whining like a flatskin merchant.",
         "stance": "Accusing",
         "when": {
           "prevStance": "Grumbling"
@@ -179,7 +192,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_03",
-        "text": "Shove the mug aside if indoor chatter bores you.",
+        "text": "Then stop sitting around indoors and let's move.",
         "stance": "Bragging",
         "when": {
           "indoors": true,
@@ -190,7 +203,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_04",
-        "text": "Got the iron to back that snarl up?",
+        "text": "Can your weapon back that mouth up?",
         "stance": "Accusing",
         "when": {
           "prevStance": "Accusing"
@@ -200,7 +213,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_05",
-        "text": "Enemies ahead? Good, saves tracking them.",
+        "text": "Trouble ahead? Saves us looking for a fight.",
         "stance": "Bragging",
         "when": {
           "inSettlement": false,
@@ -211,7 +224,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_06",
-        "text": "Heavy iron decides truth; the rest is wind...",
+        "text": "Only a fight settles anything, and the rest is wind.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
@@ -221,9 +234,10 @@
         "text": "Worthy of New Kralia.",
         "stance": "Reassuring",
         "when": {
-          "respect": "High"
+          "respect": "High",
+          "prevStance": "Bragging,Reassuring"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Honor"
       },
       {
@@ -239,17 +253,18 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_09",
-        "text": "Tavern drunks staring at our horns...?",
+        "text": "Let them stare at my horns if they have the guts.",
         "stance": "Bragging",
         "when": {
-          "indoors": true
+          "prevSubject": "Danger,RoadAndTown",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_r_10",
-        "text": "Save tears for flatskins, answer blood with blood.",
+        "text": "Save tears for flatskins and answer blood with blood.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Somber"
@@ -259,7 +274,7 @@
       },
       {
         "id": "uniq_flying_bull_tav_r_11",
-        "text": "Where are their heaviest fighters?",
+        "text": "Save your breath for a real fight.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -268,8 +283,11 @@
         "id": "uniq_flying_bull_tav_r_12",
         "text": "For Kral...",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging,Reassuring,Somber"
+        }
       }
     ],
     "character.flying_bull.road.open": [
@@ -277,94 +295,115 @@
         "id": "uniq_flying_bull_rd_o_01",
         "text": "{town}. Let their guards see Kral's Chosen walk unbowed.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_flying_bull_rd_o_02",
-        "text": "Someday Chosen banners burn every tame hall like {town}...",
+        "text": "One day Kral's Chosen will burn every soft town like {town}...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_rd_o_03",
-        "text": "Eyes on {town}'s guards, {listener}, Esata's hall-dogs fear Shager's kin.",
+        "text": "Watch {town}'s guards, {listener}, because they know what Kral's Chosen are.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_flying_bull_rd_o_04",
         "text": "Too quiet reaching {town}... hoped someone would bar the road.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_rd_o_05",
-        "text": "Hard march. Weak lungs belong in graves.",
+        "text": "A hard march weeds out the weak.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_rd_o_06",
-        "text": "My Bull Horn Axe grows restless on empty trails...",
+        "text": "Too many empty miles without swinging my Bull Horn Axe...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_rd_o_07",
-        "text": "Stand in plain sight and dare any squad to charge!",
+        "text": "Walk in the open and let anyone who wants a fight come find us.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_rd_o_08",
-        "text": "I take first shift. Let skulkers meet my horns.",
+        "text": "I'll take first watch in case anyone tries sneaking up.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_flying_bull_rd_o_09",
-        "text": "Dark camp. Only cowards creep by night...",
+        "text": "Cowards like sneaking around after dark, so stay sharp.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_flying_bull_rd_o_10",
-        "text": "Sharpen weapons first, bandages come second.",
+        "text": "Sharpen your weapon first and worry about bandages second.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_flying_bull_rd_o_11",
-        "text": "Wild stone breeds harder bone than Admag's halls.",
+        "text": "The road makes harder warriors than Admag's halls ever will.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_flying_bull_rd_o_12",
-        "text": "Halting here?",
-        "stance": "Bragging",
+        "text": "Stopping here?",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.flying_bull.road.reply": [
       {
         "id": "uniq_flying_bull_rd_r_01",
-        "text": "Walking point.",
+        "text": "I'll take the front.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -381,7 +420,7 @@
       },
       {
         "id": "uniq_flying_bull_rd_r_03",
-        "text": "Wind. Quit bellyaching about dust!",
+        "text": "Wind. Quit whining and keep marching.",
         "stance": "Accusing",
         "when": {
           "prevStance": "Grumbling,Accusing"
@@ -391,17 +430,18 @@
       },
       {
         "id": "uniq_flying_bull_rd_r_04",
-        "text": "Open rock with room to swing.",
+        "text": "Good ground with room to swing.",
         "stance": "Bragging",
         "when": {
-          "prevStance": "Reassuring,Bragging,Neutral"
+          "prevStance": "Reassuring,Bragging,Neutral",
+          "inSettlement": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_05",
-        "text": "Heavy iron weighs nothing.",
+        "text": "Let's not linger here long.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -417,93 +457,105 @@
     "character.flying_bull.afterbattle.open": [
       {
         "id": "uniq_flying_bull_ab_o_01",
-        "text": "{enemy} split in two under my Bull Horn Axe!",
+        "text": "My Bull Horn Axe tore right through {enemy}.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_02",
         "text": "Disdain. {enemy} folded far too easily.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_03",
         "text": "Tell the coward Golem how {enemy} bled here!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_04",
-        "text": "Kral took a hundred cuts; {enemy} dropped after three.",
+        "text": "{enemy} didn't even give us a real fight.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_05",
-        "text": "Is that every fighter {enemy} could muster?",
+        "text": "Is that all {enemy} had?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_06",
-        "text": "Fierce work against {enemy}, {listener}. Battle Born spine.",
+        "text": "You fought well against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_07",
-        "text": "Tie off deep cuts quick so nobody misses the next clash.",
+        "text": "Patch up quick so we don't miss the next fight.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_08",
-        "text": "Take weapons and rations off {enemy} as tribute.",
+        "text": "Take what's worth taking off {enemy} and let's move.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_09",
-        "text": "Check the dirt, cravens from {enemy} stab ankles...",
+        "text": "Check the ground so {enemy} can't get back up behind us.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_10",
-        "text": "Tame truce never tasted half this clean.",
+        "text": "Beats sitting around under Esata's truce.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_11",
-        "text": "{enemy} learned what happens crossing New Kralia.",
+        "text": "{enemy} just learned not to cross Kral's Chosen.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_flying_bull_ab_o_12",
         "text": "Glory to Kral.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       }
     ],
     "character.flying_bull.afterbattle.reply": [
       {
         "id": "uniq_flying_bull_ab_r_01",
-        "text": "Enemies flattened.",
+        "text": "Hmph. Barely even a warm-up.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Bragging,Reassuring"
@@ -524,7 +576,7 @@
       },
       {
         "id": "uniq_flying_bull_ab_r_03",
-        "text": "Axe ready if {enemy} sends more.",
+        "text": "My axe is ready if {enemy} brought more.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -534,21 +586,24 @@
       },
       {
         "id": "uniq_flying_bull_ab_r_04",
-        "text": "You carved {enemy} cleanly.",
+        "text": "You held your own against {enemy}.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging,Reassuring,Neutral"
+        }
       },
       {
         "id": "uniq_flying_bull_ab_r_05",
-        "text": "{enemy} had all mouth and zero spine.",
+        "text": "{enemy} broke faster than I expected.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_06",
-        "text": "Quit snarling at allies when victory sits at our boots.",
+        "text": "Stop snapping at your own side after a win.",
         "stance": "Accusing",
         "when": {
           "prevStance": "Accusing,Grumbling"
@@ -558,7 +613,7 @@
       },
       {
         "id": "uniq_flying_bull_ab_r_07",
-        "text": "Mourn nothing when warriors win.",
+        "text": "We won, so drop the long face.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Somber"
@@ -568,7 +623,7 @@
       },
       {
         "id": "uniq_flying_bull_ab_r_08",
-        "text": "Wrap cuts rough and hunt the next fight.",
+        "text": "Bandage up and let's find the next fight.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -577,21 +632,21 @@
     "character.flying_bull.patching.open": [
       {
         "id": "uniq_flying_bull_pat_o_01",
-        "text": "Tie it rough, {listener}, Kral fought through a hundred worse.",
+        "text": "Just wrap it tight, {listener}, because Kral fought through worse than this.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_o_02",
-        "text": "Do not coddle me like a hall clerk...",
+        "text": "Do not coddle me like a soft flatskin...",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_03",
-        "text": "Firm pull, leaves my swing loose.",
+        "text": "Pull it tight, as long as my sword arm can still swing.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -605,7 +660,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_o_05",
-        "text": "Eyes on the rocks, cravens rush wounded bulls.",
+        "text": "Keep your eyes up while you wrap that, because cowards love rushing the wounded.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Honor"
@@ -619,14 +674,14 @@
       },
       {
         "id": "uniq_flying_bull_pat_o_07",
-        "text": "Pain proves we stood where iron flew.",
+        "text": "Hmph. A cut like this just means I was in the thick of it.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_08",
-        "text": "Solid grip.",
+        "text": "That'll hold fine.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -640,7 +695,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_o_10",
-        "text": "Fit to cleave skulls again?",
+        "text": "Done yet, or do you mean to fuss over that cut?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -649,7 +704,7 @@
     "character.flying_bull.patching.reply": [
       {
         "id": "uniq_flying_bull_pat_r_01",
-        "text": "Hold still, binding your wounds so we march.",
+        "text": "Hold still so I can bind your wounds and get us moving.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -669,7 +724,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_r_03",
-        "text": "Bleeding out quiet cheats you of a warrior's death!",
+        "text": "Bleeding out in the dirt cheats you of a warrior's death.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -689,7 +744,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_r_05",
-        "text": "Kral's Chosen keep fierce kin standing, bandage holds.",
+        "text": "That bandage will hold, and you're not done fighting yet.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -699,7 +754,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_r_06",
-        "text": "Bolts locked tight on your iron plating.",
+        "text": "Your plating is bolted back down.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -709,7 +764,7 @@
       },
       {
         "id": "uniq_flying_bull_pat_r_07",
-        "text": "Bear the sting and stand tall.",
+        "text": "Take the sting and get on your feet.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -738,48 +793,45 @@
         "id": "uniq_flying_bull_pat_r_10",
         "text": "Good enough for battle?",
         "stance": "Bragging",
-        "specificity": 1,
-        "domain": "Honor",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.grief.open": [
       {
         "id": "uniq_flying_bull_grf_o_01",
-        "text": "{dead} fell in battle as Kral intended, never old in bed.",
+        "text": "{dead} died in battle as Kral intended, not old in a bed.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_02",
-        "text": "King Shager walked into fire first; now {dead} joins him.",
+        "text": "King Shager chose death over cowardice, and {dead} did the same.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_03",
-        "text": "No flatskin weeping... roar {dead}'s name.",
+        "text": "No flatskin weeping... remember how {dead} fought.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_04",
-        "text": "Empty ground where {dead} swung iron...",
+        "text": "Hard to fill the gap {dead} left behind...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_05",
-        "text": "Enemy spines will pay blood tribute for {dead}!",
+        "text": "Someone is going to pay in blood for {dead}.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_grf_o_06",
@@ -792,14 +844,14 @@
     "character.flying_bull.grief.reply": [
       {
         "id": "uniq_flying_bull_grf_r_01",
-        "text": "Honor a warrior's death, avenge {dead} in blood.",
+        "text": "Honor {dead}'s death and pay it back in blood.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_02",
-        "text": "{dead} died standing. Kral remembers blood like that.",
+        "text": "{dead} died fighting. Kral remembers warriors like that.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -813,14 +865,14 @@
       },
       {
         "id": "uniq_flying_bull_grf_r_04",
-        "text": "Cowards rot forgotten; {dead} lives in war cries.",
+        "text": "Cowards die forgotten, while {dead} went out like a warrior.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_05",
-        "text": "Lay {dead}'s weapon across their chest.",
+        "text": "{dead} earned a warrior's rest.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -836,7 +888,7 @@
     "character.flying_bull.crime.open": [
       {
         "id": "uniq_flying_bull_crm_o_01",
-        "text": "Disgust. Cutpurse rat tricks! Take spoils by axe or starve!",
+        "text": "Disgust. Sneaking around like a thief when you could take it in a fight.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -846,7 +898,7 @@
       },
       {
         "id": "uniq_flying_bull_crm_o_02",
-        "text": "Slaver chains? Gutless dogs caging fighters instead of dueling!",
+        "text": "Slaver chains? Only cowards cage fighters instead of facing them.",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -867,7 +919,7 @@
       },
       {
         "id": "uniq_flying_bull_crm_o_04",
-        "text": "Draw your weapon, mutt, answer to Flying Bull for {crime}!",
+        "text": "Draw your weapon and answer to me for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -877,7 +929,7 @@
       },
       {
         "id": "uniq_flying_bull_crm_o_05",
-        "text": "Creeping around for {crime} reeks of flatskin cowardice.",
+        "text": "Getting caught for {crime} is sloppy, so you'd better be ready to fight.",
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
@@ -887,44 +939,48 @@
       },
       {
         "id": "uniq_flying_bull_crm_o_06",
-        "text": "Smashing cages open? Put iron in their hands!",
+        "text": "Smashing cages open? Hand them weapons so they can fight.",
         "stance": "Bragging",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_crm_o_07",
-        "text": "Horns blowing over {crime}, axes out.",
+        "text": "Guards are shouting over {crime}, so get your weapon out.",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_o_08",
-        "text": "Skulking in alleys for {crime}?",
+        "text": "Hiding in alleys after {crime}?",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.flying_bull.crime.reply": [
       {
         "id": "uniq_flying_bull_crm_r_01",
-        "text": "Backing out of {town} over {crime} tastes foul...",
+        "text": "Running out of {town} over {crime} is beneath us...",
         "stance": "Grumbling",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -932,14 +988,15 @@
         "text": "Weaklings whine about {crime}. Let their captain challenge me.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_03",
-        "text": "Bar my path over {crime} and get split in two, flatskin!",
+        "text": "Bar my path over {crime} and I'll split you in two!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -949,27 +1006,35 @@
       },
       {
         "id": "uniq_flying_bull_crm_r_04",
-        "text": "My axe answers any guard whining about {crime}.",
+        "text": "My axe will answer any guard who complains about {crime}.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_flying_bull_crm_r_05",
-        "text": "Flying Bull does not crouch in alleys, walk straight.",
+        "text": "I don't crouch in alleys, so stand up and walk straight.",
         "stance": "Bragging",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_06",
         "text": "Weapons out if they press close.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.flying_bull.combat.taunt": [
@@ -982,7 +1047,7 @@
       },
       {
         "id": "uniq_flying_bull_taunt_02",
-        "text": "Esata cowers behind stones; we die standing!",
+        "text": "Esata hides behind walls while we die fighting!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -996,7 +1061,7 @@
       },
       {
         "id": "uniq_flying_bull_taunt_04",
-        "text": "Taste my Bull Horn Axe!",
+        "text": "Try stopping my Bull Horn Axe!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1010,35 +1075,35 @@
       },
       {
         "id": "uniq_flying_bull_taunt_06",
-        "text": "{enemy} squealed like tame clerks!",
+        "text": "{enemy} won't last long!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_07",
-        "text": "All wind and zero spine!",
+        "text": "All wind and no guts!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_08",
-        "text": "I'll tear your spine out!",
+        "text": "I'll cut you in half!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_09",
-        "text": "{enemy} folded like flatskins!",
+        "text": "{enemy} will bleed for Kral!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_10",
-        "text": "Unworthy of holding iron!",
+        "text": "Unworthy of a weapon!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
@@ -1052,7 +1117,7 @@
       },
       {
         "id": "uniq_flying_bull_taunt_12",
-        "text": "For Kral!!",
+        "text": "For Kral!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
@@ -1061,21 +1126,21 @@
     "character.flying_bull.combat.ally_down": [
       {
         "id": "uniq_flying_bull_ad_01",
-        "text": "{subject} went down swinging! Stand over {subject}!",
+        "text": "{subject} went down fighting! Cover them!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_02",
-        "text": "Face Flying Bull before touching {subject}!",
+        "text": "Get through me before you touch {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_03",
-        "text": "{subject} lost a limb! Bandage {subject} while I cleave them!",
+        "text": "{subject} lost a limb! Get bandages on them while I hold these bastards off!",
         "stance": "Bragging",
         "when": {
           "subjectLostLimb": true,
@@ -1086,7 +1151,7 @@
       },
       {
         "id": "uniq_flying_bull_ad_04",
-        "text": "{subject} dropped! Wrenches on {subject}!",
+        "text": "{subject}'s down! Get a repair kit over here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1104,7 +1169,7 @@
       {
         "id": "uniq_flying_bull_ad_06",
         "text": "Bandages on {subject} quick!",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
@@ -1120,14 +1185,14 @@
       },
       {
         "id": "uniq_flying_bull_ad_08",
-        "text": "Haul {subject} clear for the next war!",
+        "text": "Haul {subject} clear of the fight!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_09",
-        "text": "Tie off {subject}'s bleeding!",
+        "text": "Stop {subject}'s bleeding!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1137,7 +1202,7 @@
       },
       {
         "id": "uniq_flying_bull_ad_10",
-        "text": "Rise and fight, {subject}!",
+        "text": "Get up and fight, {subject}!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1146,28 +1211,28 @@
     "character.flying_bull.intro.give": [
       {
         "id": "uniq_flying_bull_int_g_01",
-        "text": "Flying Bull, Kral's Chosen. Speak cleanly.",
+        "text": "Flying Bull, Kral's Chosen. Don't waste my time.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_02",
-        "text": "Flying Bull of New Kralia. Esata's tame truce disgusts me.",
+        "text": "Flying Bull of New Kralia. Keep your weapon ready if you walk with us.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_03",
-        "text": "Ida the Flying Bull. Let's see whether you have spine.",
+        "text": "Ida the Flying Bull. Let's see if you can actually fight.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_int_g_04",
-        "text": "Flying Bull. Do you live by iron, or crawl like a merchant?",
+        "text": "Flying Bull. Do you fight, or do you crawl like a flatskin merchant?",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Honor"
@@ -1190,21 +1255,21 @@
     "character.flying_bull.intro.reply": [
       {
         "id": "uniq_flying_bull_int_r_01",
-        "text": "Bold gaze. Battle will prove if it's real.",
+        "text": "Hmph. Battle will prove what you're worth.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_r_02",
-        "text": "Never kneel to the coward Golem's clerks.",
+        "text": "Hmph. As long as you don't bow to the Stone Golem, we'll get along.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_int_r_03",
-        "text": "Keep your axe wet and pride unbroken.",
+        "text": "Keep your weapon sharp and don't slow me down.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -1218,14 +1283,14 @@
       },
       {
         "id": "uniq_flying_bull_int_r_05",
-        "text": "Die standing when your day comes.",
+        "text": "Good. Stand your ground when the fighting starts.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_int_r_06",
-        "text": "Walk fierce, {listener}.",
+        "text": "Try to keep up, {listener}.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1234,51 +1299,57 @@
     "character.flying_bull.any": [
       {
         "id": "uniq_flying_bull_any_01",
-        "text": "For Shager I'd fight a hundred; for Kral, a thousand.",
+        "text": "For Shager I would have fought a thousand men, and died a thousand deaths.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_any_02",
-        "text": "Esata's peace dulls every horn in Admag...",
-        "stance": "Bragging",
+        "text": "Esata's peace dulls every sword in Admag...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_any_03",
-        "text": "My Bull Horn Axe rides too quiet...",
+        "text": "Been too long since my Bull Horn Axe saw blood...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_any_04",
-        "text": "Vigilance. Checking the scrub for a worthy fight...",
+        "text": "Vigilance. Watching for a real fight...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_flying_bull_any_05",
-        "text": "One glorious last stand beats eighty years counting grain.",
+        "text": "One real last stand beats growing old counting grain.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_flying_bull_any_06",
         "text": "Hmph. Too much wind, not enough blood.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.flying_bull.mask_strain.compliance": [
       {
         "id": "uniq_flying_bull_msc_01",
-        "text": "Kch... Kral's blood hates a leash.",
+        "text": "Kch... Kral's Chosen do not wear a leash.",
         "stance": "Grumbling",
         "when": {
           "maskStrain": true,
@@ -1302,7 +1373,7 @@
     "character.flying_bull.mask_strain.defiance": [
       {
         "id": "uniq_flying_bull_msd_01",
-        "text": "Insult! Flying Bull takes zero orders from barking mouths!",
+        "text": "Insult! I take no orders from you!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1312,7 +1383,7 @@
       },
       {
         "id": "uniq_flying_bull_msd_02",
-        "text": "Speak like that again, and draw your weapon!",
+        "text": "Speak like that again and draw your weapon!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1340,7 +1411,7 @@
     "character.flying_bull.memory.snapped_at_ally": [
       {
         "id": "uniq_flying_bull_snp_01",
-        "text": "Roared hot earlier, idle roads sour my blood...",
+        "text": "I snapped too fast earlier because idle roads sour my temper...",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -1350,7 +1421,7 @@
       },
       {
         "id": "uniq_flying_bull_snp_02",
-        "text": "You showed spine back there. Forget my snarl.",
+        "text": "You stood your ground back there, so forget what I said earlier.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1359,23 +1430,25 @@
     "character.flying_bull.stress": [
       {
         "id": "uniq_flying_bull_str_01",
-        "text": "Outnumbered, just like Kral's last stand! Glorious!",
+        "text": "Let the odds stack against us, just like they did for Kral.",
         "stance": "Bragging",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_flying_bull_str_02",
-        "text": "Easy marches rot bone; hard odds wake Shek blood...",
+        "text": "Easy roads make you soft, while hard odds keep a warrior awake...",
         "stance": "Bragging",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ]
   }

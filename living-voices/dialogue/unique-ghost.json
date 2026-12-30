@@ -32,122 +32,136 @@
     "character.ghost.tavern.open": [
       {
         "id": "uniq_ghost_tav_o_01",
-        "text": "Tame Shek hate facing me, reminds them what they traded away!",
+        "text": "Tame Shek hate facing me because it reminds them what they threw away.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_02",
-        "text": "Walls, shopkeepers, tax clerks... towns cage you worse than chains.",
-        "stance": "Accusing",
+        "text": "Stone walls and shopkeepers... towns cage you worse than chains.",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_03",
-        "text": "Hate low ceilings, feels like a grave lid...",
+        "text": "Hate low ceilings... feels like being boxed in.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ghost_tav_o_04",
-        "text": "Empty gut keeps the swing mean!",
+        "text": "Empty gut keeps my swing mean.",
         "stance": "Bragging",
         "when": {
           "hungry": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ghost_tav_o_05",
-        "text": "The coward Golem puts bounties on us while hiding behind Admag's stones!",
-        "stance": "Bragging",
+        "text": "The coward Golem puts bounties on us while hiding behind Admag's stones.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_06",
-        "text": "Out here, iron belongs to whoever pries it from dead fingers.",
+        "text": "Out here, you take your gear off whoever you drop.",
         "stance": "Bragging",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_07",
-        "text": "Disgust. Berserkers don't smith and don't haggle!",
-        "stance": "Bragging",
+        "text": "Disgust. Berserkers don't smith or haggle.",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_08",
-        "text": "Penned flatskins in {town}, terrified of dying...",
-        "stance": "Accusing",
+        "text": "Penned folk in {town}, all terrified of dying...",
+        "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_09",
-        "text": "No horns, no Bayan lecturing, no master.",
+        "text": "No truce and no Bayan lecturing me.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_10",
-        "text": "Does that night wind sound like Gateway calling?",
+        "text": "Hear anything out in the dark? Hoping something wants a fight.",
         "stance": "Neutral",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Danger"
       },
       {
         "id": "uniq_ghost_tav_o_11",
-        "text": "Soft chairs make soft corpses, {listener}. Ready to move?",
+        "text": "Sitting inside makes you soft, {listener}. Ready to move?",
         "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ghost_tav_o_12",
         "text": "Sandstorm tearing skin raw... good!",
         "stance": "Bragging",
         "when": {
-          "weather": "Dust"
+          "weather": "Dust",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_tav_o_13",
-        "text": "You hit vicious enough to run with Berserkers.",
+        "text": "You hit hard enough to run with the Berserkers.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_ghost_tav_o_14",
@@ -157,23 +171,24 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.ghost.tavern.reply": [
       {
         "id": "uniq_ghost_tav_r_01",
-        "text": "Teeth in those words!",
+        "text": "Hmph. Let's see you back that up.",
         "stance": "Bragging",
         "when": {
-          "prevStance": "Bragging,Reassuring"
+          "prevStance": "Bragging"
         },
         "specificity": 1,
         "domain": "Truth"
       },
       {
         "id": "uniq_ghost_tav_r_02",
-        "text": "Scars mean you aren't tame yet, quit whining!",
+        "text": "Quit whining and save your breath for the next fight.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Grumbling"
@@ -194,7 +209,7 @@
       },
       {
         "id": "uniq_ghost_tav_r_04",
-        "text": "Offering a duel with that snarl?",
+        "text": "You looking for a duel?",
         "stance": "Accusing",
         "when": {
           "prevStance": "Accusing"
@@ -204,7 +219,7 @@
       },
       {
         "id": "uniq_ghost_tav_r_05",
-        "text": "Something moving in the brush?",
+        "text": "Something moving out there, or are you jumping at shadows?",
         "stance": "Bragging",
         "when": {
           "inSettlement": false,
@@ -217,19 +232,22 @@
         "id": "uniq_ghost_tav_r_06",
         "text": "Esata's halls rotted the day Bayan talked her into truces.",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "prevSubject": "RoadAndTown"
+        }
       },
       {
         "id": "uniq_ghost_tav_r_07",
-        "text": "Travel ragged, hit hard.",
+        "text": "You don't need soft gear to hit hard.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_08",
-        "text": "Zero flinching from you.",
+        "text": "At least you've got spine.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -239,7 +257,7 @@
       },
       {
         "id": "uniq_ghost_tav_r_09",
-        "text": "Something's trailing us out there...",
+        "text": "Something's trailing us... let them come.",
         "stance": "Wary",
         "when": {
           "inSettlement": false,
@@ -250,7 +268,7 @@
       },
       {
         "id": "uniq_ghost_tav_r_10",
-        "text": "Save tears, the dead wait in Gateway.",
+        "text": "Save your tears... the dead wait in Gateway.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Somber"
@@ -260,14 +278,17 @@
       },
       {
         "id": "uniq_ghost_tav_r_11",
-        "text": "Any hour under bare sky is a good hour to bleed!",
+        "text": "Better out here under open sky than rotting behind walls.",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "uniq_ghost_tav_r_12",
-        "text": "Prove that big mouth next fight!",
+        "text": "Back that big mouth up next fight!",
         "stance": "Bragging",
         "when": {
           "prevStance": "Bragging"
@@ -279,99 +300,139 @@
     "character.ghost.road.open": [
       {
         "id": "uniq_ghost_rd_o_01",
-        "text": "Hate the smell of {town}'s stone pens already...",
+        "text": "Already hate the smell of {town}...",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_ghost_rd_o_02",
-        "text": "Bounty hunters in {town} know my scars, {listener}.",
+        "text": "Bounty hunters in {town} know my face, {listener}.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "subject": "Danger",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_ghost_rd_o_03",
         "text": "Grab med kits in {town} and get right back out.",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Supplies",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_ghost_rd_o_04",
-        "text": "See how {town}'s guards clutch their spears when we walk up?",
+        "text": "See how {town}'s guards grip their weapons when we walk up?",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "RoadAndTown",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "uniq_ghost_rd_o_05",
-        "text": "Open rock, no clerks, no truces!",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "text": "Open ground and nobody trying to preach a truce.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_ghost_rd_o_06",
-        "text": "Hungry run keeps your eyes sharp.",
+        "text": "Running hungry keeps your eyes sharp.",
         "stance": "Bragging",
         "when": {
           "hungry": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ghost_rd_o_07",
-        "text": "Smells like strong prey ahead, weapons ready?",
+        "text": "Could be strong prey ahead... got your weapon ready?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Honor"
+        "specificity": 1,
+        "domain": "Honor",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_ghost_rd_o_08",
         "text": "Bare stone beats a town bed.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "ShelterRest",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_ghost_rd_o_09",
-        "text": "Kick that fire dead.",
+        "text": "Light a fire if you want... might draw someone worth fighting.",
         "stance": "Bragging",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_ghost_rd_o_10",
-        "text": "Check your iron for notches.",
+        "text": "Check your weapon before we move on.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_rd_o_11",
-        "text": "Every mile away from Esata's walls breathes cleaner...",
+        "text": "Air gets cleaner the further we get from Esata's walls...",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Truth"
+        "specificity": 1,
+        "domain": "Truth",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_ghost_rd_o_12",
-        "text": "Crouch low and listen.",
+        "text": "Quiet... hear boots up ahead?",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.ghost.road.reply": [
       {
         "id": "uniq_ghost_rd_r_01",
-        "text": "Right off your shoulder.",
+        "text": "I'm right behind you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -381,17 +442,18 @@
         "text": "Dust moving downwind...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary",
+          "inSettlement": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_r_03",
-        "text": "Drop the merchant junk if it's heavy!",
+        "text": "Drop that merchant junk if it's weighing you down.",
         "stance": "Grumbling",
         "when": {
-          "prevStance": "Grumbling,Accusing"
+          "prevStance": "Grumbling"
         },
         "specificity": 1,
         "domain": "Honor"
@@ -401,9 +463,10 @@
         "text": "Bare rock. Good enough.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Neutral,Reassuring,Bragging"
+          "inSettlement": false,
+          "prevSubject": "ShelterRest"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -415,10 +478,13 @@
       },
       {
         "id": "uniq_ghost_rd_r_06",
-        "text": "No walls out here, feel that?",
+        "text": "No walls out here... feel that?",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.ghost.afterbattle.open": [
@@ -427,84 +493,96 @@
         "text": "{enemy} couldn't send me to Gateway!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_02",
-        "text": "{enemy} folded like flatskins!",
+        "text": "{enemy} folded like soft townies!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_03",
-        "text": "Strip rations and weapons off {enemy}!",
+        "text": "Strip the good gear off {enemy}!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_04",
-        "text": "Half a decent scrap before {enemy} snapped!",
+        "text": "Almost a decent fight before {enemy} broke!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_05",
         "text": "Who's bleeding?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_06",
-        "text": "Savage cutting against {enemy}, {listener}!",
+        "text": "You tore right through {enemy}, {listener}!",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_07",
-        "text": "Keep weapons out, scavengers smell blood...",
+        "text": "Keep your weapons out... scavengers smell blood.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_08",
-        "text": "Bloodied rags beat shiny Admag guards hiding behind gates!",
+        "text": "Rather bleed in rags out here than hide behind Admag's gates!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_09",
         "text": "{enemy} learned what untamed Shek hit like!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_10",
-        "text": "Check {enemy} for crawlers reaching for dropped iron.",
+        "text": "Watch {enemy} for crawlers reaching for their weapons.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_11",
-        "text": "Hall guards fight for pay while we fight for blood!",
+        "text": "Mercs fight for cats while we fight for blood!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_ghost_ab_o_12",
         "text": "Is that all?!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.ghost.afterbattle.reply": [
@@ -520,7 +598,7 @@
       },
       {
         "id": "uniq_ghost_ab_r_02",
-        "text": "Deep cut, still haven't met my match!",
+        "text": "Deep cut, but I still haven't met my match!",
         "stance": "Bragging",
         "when": {
           "wounded": true,
@@ -531,7 +609,7 @@
       },
       {
         "id": "uniq_ghost_ab_r_03",
-        "text": "Watching the rocks while you strip {enemy}.",
+        "text": "I'll keep my eyes open while you strip {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -555,8 +633,8 @@
       },
       {
         "id": "uniq_ghost_ab_r_06",
-        "text": "Save the rage for stronger prey, these ones are dead.",
-        "stance": "Accusing",
+        "text": "Save your rage for stronger prey because these ones are done.",
+        "stance": "Grumbling",
         "when": {
           "prevStance": "Accusing,Grumbling"
         },
@@ -565,7 +643,7 @@
       },
       {
         "id": "uniq_ghost_ab_r_07",
-        "text": "Wrap the leaks quick so we don't drag a blood trail.",
+        "text": "Patch up quick so we don't leave a blood trail.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Neutral,Somber"
@@ -584,7 +662,7 @@
     "character.ghost.patching.open": [
       {
         "id": "uniq_ghost_pat_o_01",
-        "text": "Rough bandage is fine, don't coddle me, {listener}!",
+        "text": "Just wrap it rough and don't coddle me, {listener}.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -598,36 +676,36 @@
       },
       {
         "id": "uniq_ghost_pat_o_03",
-        "text": "Spiders bite deeper than that, pull it tight!",
+        "text": "Spiders bite deeper than that, so pull it tight!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_04",
-        "text": "Leave the scar ugly, pretty skin's for flatskin nobles.",
+        "text": "Leave the scar ugly... pretty skin is for flatskin nobles.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_05",
-        "text": "Eyes on the scrub while tying this...",
+        "text": "Keep an eye out while you wrap that...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_06",
-        "text": "Stop that bleed so my arm swings right.",
+        "text": "Stop the bleeding so my arm swings right.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_07",
-        "text": "Harder pull on that bandage.",
-        "stance": "Reassuring",
+        "text": "Pull that bandage tighter.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -641,7 +719,7 @@
       {
         "id": "uniq_ghost_pat_o_09",
         "text": "Tied tight?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -656,7 +734,7 @@
     "character.ghost.patching.reply": [
       {
         "id": "uniq_ghost_pat_r_01",
-        "text": "Not letting you bleed out cheap, hold still!",
+        "text": "Not letting you bleed out cheap, so hold still.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -676,7 +754,7 @@
       },
       {
         "id": "uniq_ghost_pat_r_03",
-        "text": "Dying in dirt afterward is humiliating, snarl through it!",
+        "text": "Dying after the fight is humiliating, so grit your teeth.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -696,7 +774,7 @@
       },
       {
         "id": "uniq_ghost_pat_r_05",
-        "text": "Rough bandage, tight pull!",
+        "text": "Rough wrap, but it'll hold.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -706,7 +784,7 @@
       },
       {
         "id": "uniq_ghost_pat_r_06",
-        "text": "Joint's pinned solid, test it.",
+        "text": "Joint's pinned solid... try moving it.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -769,14 +847,14 @@
       },
       {
         "id": "uniq_ghost_grf_o_03",
-        "text": "No walls or clerks over {dead} out here.",
+        "text": "At least {dead} didn't rot away behind town walls.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_o_04",
-        "text": "Tame folk make speeches while I owe {dead} blood.",
+        "text": "Tame folk make speeches, but somebody's paying for {dead} in blood.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -799,21 +877,21 @@
     "character.ghost.grief.reply": [
       {
         "id": "uniq_ghost_grf_r_01",
-        "text": "{dead} crossed unchained.",
+        "text": "{dead} went down fighting.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_grf_r_02",
-        "text": "Let losing {dead} sharpen your swing.",
+        "text": "Remember {dead} next time you swing.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_r_03",
-        "text": "Your time isn't today, not after {dead}...",
+        "text": "Don't go soft on me after losing {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -827,7 +905,7 @@
       },
       {
         "id": "uniq_ghost_grf_r_05",
-        "text": "Leave {dead} under open sky, never town dirt.",
+        "text": "No grave needed... {dead} earned a warrior's end.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -843,7 +921,7 @@
     "character.ghost.crime.open": [
       {
         "id": "uniq_ghost_crm_o_01",
-        "text": "Slaver chains?! Rip their throats out!",
+        "text": "Putting people in chains?! Fight like a warrior or bleed!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -853,12 +931,13 @@
       },
       {
         "id": "uniq_ghost_crm_o_02",
-        "text": "Nobody pens warriors, smash every cage open!",
+        "text": "Nobody pens warriors, so smash every cage open!",
         "stance": "Bragging",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
@@ -866,14 +945,15 @@
         "text": "Break the cell bars and gut the wardens!",
         "stance": "Bragging",
         "when": {
-          "crime": "Jailbreak"
+          "crime": "Jailbreak",
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_04",
-        "text": "Picking pockets like a rat? Take gear off dead guards!",
+        "text": "Stealing like a rat? Earn your gear off corpses!",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -900,12 +980,12 @@
           "factionRel": "neutral,hostile",
           "crime": "Stealing,Trespassing,Smuggling"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_07",
-        "text": "Flatskin clerks calling everything {crime}...",
+        "text": "Tame folk whining about {crime}...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -918,27 +998,29 @@
         "text": "Guards closing in over {crime}!",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
     "character.ghost.crime.reply": [
       {
         "id": "uniq_ghost_crm_r_01",
-        "text": "Flatskin laws in {town} mean nothing, call it {crime} and bleed!",
-        "stance": "Wary",
+        "text": "Laws in {town} mean nothing... howl about {crime} and bleed!",
+        "stance": "Accusing",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "neutral,hostile"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_r_02",
         "text": "Whining to me about {crime}?",
-        "stance": "Wary",
+        "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
         },
@@ -947,7 +1029,7 @@
       },
       {
         "id": "uniq_ghost_crm_r_03",
-        "text": "Try caging Ghost for {crime} and lose your arm at the shoulder!",
+        "text": "Try caging me for {crime} and lose your arm at the shoulder!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -959,24 +1041,33 @@
         "id": "uniq_ghost_crm_r_04",
         "text": "Town laws are for cowards! Cry about {crime} or fight me!",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "neutral,hostile"
+        }
       },
       {
         "id": "uniq_ghost_crm_r_05",
-        "text": "Out past the gates, no cages...",
+        "text": "Head for the gates... I'm not getting thrown in a cage.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_ghost_crm_r_06",
-        "text": "Past their walls, move!",
+        "text": "Let's get past their walls!",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -997,7 +1088,7 @@
       },
       {
         "id": "uniq_ghost_taunt_03",
-        "text": "{enemy} fought tame and terrified!",
+        "text": "{enemy} can't even swing straight!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1018,7 +1109,7 @@
       },
       {
         "id": "uniq_ghost_taunt_06",
-        "text": "{enemy} shook like penned cattle!",
+        "text": "{enemy} won't last three swings!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
@@ -1079,14 +1170,14 @@
       },
       {
         "id": "uniq_ghost_ad_02",
-        "text": "Fight Ghost before touching {subject}!",
+        "text": "Get through me before you touch {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_03",
-        "text": "{subject} lost a limb, bandage {subject} quick!",
+        "text": "{subject} lost a limb, so bandage them quick!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1107,14 +1198,14 @@
       },
       {
         "id": "uniq_ghost_ad_05",
-        "text": "No chains touch {subject}!",
+        "text": "Nobody finishes {subject} while I'm standing!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_ad_06",
-        "text": "Bandages on {subject}, I'll carve them back!",
+        "text": "Patch {subject} up while I hack them back!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1124,7 +1215,7 @@
       },
       {
         "id": "uniq_ghost_ad_07",
-        "text": "Touch {subject} and die first!",
+        "text": "Touch {subject} and you're dead!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1157,14 +1248,14 @@
     "character.ghost.intro.give": [
       {
         "id": "uniq_ghost_int_g_01",
-        "text": "Suchon died when I left tame halls, call me Ghost.",
+        "text": "Suchon died long ago, so call me Ghost.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_g_02",
-        "text": "Ghost of the Berserkers, no kings and no truces.",
+        "text": "Ghost of the Berserkers... no Golem and no truces.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
@@ -1178,14 +1269,14 @@
       },
       {
         "id": "uniq_ghost_int_g_04",
-        "text": "Serve slavers or Bayan's clerks, and you bleed right here!",
+        "text": "Name's Ghost, and if you work for the Golem you'll bleed right here.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_int_g_05",
-        "text": "Every piece of iron on me came off a corpse... I'm Ghost.",
+        "text": "Every piece of gear on me came off a corpse... I'm Ghost.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1222,14 +1313,14 @@
       },
       {
         "id": "uniq_ghost_int_r_04",
-        "text": "Kill the Bugmaster sometime, and Berserkers will test you!",
+        "text": "Kill the Bugmaster sometime, and the Berserkers will come test you!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_r_05",
-        "text": "Walk unchained.",
+        "text": "Don't die tame.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1245,45 +1336,54 @@
     "character.ghost.any": [
       {
         "id": "uniq_ghost_any_01",
-        "text": "Walking free under bare sky until someone strong enough drops me...",
+        "text": "I'll keep walking free until someone strong enough puts me down...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_any_02",
-        "text": "Empty gut, stolen iron.",
+        "text": "Don't need much besides a weapon and something to swing it at.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_any_03",
         "text": "Town walls rot a Shek from the inside out.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_any_04",
-        "text": "The coward Golem sits on stone while Kral's blood goes cold...",
-        "stance": "Wary",
+        "text": "The coward Golem hides behind stone while Kral's blood goes cold...",
+        "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_any_05",
-        "text": "No slavers, no taxmen, no Bayan.",
+        "text": "No masters and no truces... just how it should be.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_ghost_any_06",
         "text": "Too quiet out here...",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       }
     ],
     "character.ghost.mask_strain.compliance": [
@@ -1311,7 +1411,7 @@
     "character.ghost.mask_strain.defiance": [
       {
         "id": "uniq_ghost_msd_01",
-        "text": "Bark at Ghost again and draw your weapon!",
+        "text": "Bark at me again and draw your weapon!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1355,14 +1455,14 @@
     "character.ghost.memory.snapped_at_ally": [
       {
         "id": "uniq_ghost_snp_01",
-        "text": "Quiet stretches make me twitchy, snarled too quick earlier...",
+        "text": "Quiet stretches make me twitchy, so I snarled too quick earlier...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_ghost_snp_02",
-        "text": "You fight untamed, forget my bark back there.",
+        "text": "You fight mean enough, so forget my barking back there.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1371,24 +1471,26 @@
     "character.ghost.stress": [
       {
         "id": "uniq_ghost_str_01",
-        "text": "Closer death gets, louder Gateway calls!",
+        "text": "Worn down to the bone, and Gateway still won't take me...",
         "stance": "Bragging",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_ghost_str_02",
-        "text": "Outnumbered and bleeding... this is what Berserkers live for!",
+        "text": "Too much pressure and not enough blood spilled... I need a real fight.",
         "stance": "Bragging",
         "when": {
           "underStress": true,
           "robot": false
         },
         "specificity": 2,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

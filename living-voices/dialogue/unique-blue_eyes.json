@@ -11,7 +11,8 @@
     "Mourn",
     "Skeleton",
     "Stone",
-    "Swamp"
+    "Swamp",
+    "Kahaha"
   ],
   "characterSets": [
     {
@@ -30,26 +31,29 @@
       {
         "id": "uniq_blue_eyes_tav_o_01",
         "text": "Empire nobles will buy dirt in a jar if you price it high enough.",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_02",
-        "text": "Cheap hat and a bored look gets you past ninety percent of gate guards.",
+        "text": "A cheap hat and a bored face gets you past most gate guards.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_03",
-        "text": "Forged tax seals weigh less than lockpicks and work twice as clean.",
+        "text": "Smooth talk at a gate beats picking locks any day.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_04",
@@ -59,71 +63,79 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_05",
-        "text": "Mourn kept manhunters off my back, ran dry on rum pretty fast though.",
+        "text": "Mourn kept manhunters off my back, but it ran dry on rum pretty fast.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_06",
         "text": "Swamp gangs charge for protection and vanish when things turn ugly.",
-        "stance": "Reassuring",
+        "stance": "Grumbling",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_07",
         "text": "Walked hashish right past an Empire gate sergeant once... idiot just blushed.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_08",
-        "text": "Grog's watered down in here, could be worse though.",
-        "stance": "Bragging",
+        "text": "Could really go for a proper rum instead of watered-down grog.",
+        "stance": "Grumbling",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_blue_eyes_tav_o_09",
-        "text": "No gate checks out here, no samurai asking for bribes...",
+        "text": "No gate checks out here and no samurai asking for bribes...",
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_10",
         "text": "Seen my wanted poster? Doesn't even look like me.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_11",
         "text": "Check who runs {town} before anybody starts talking loose.",
-        "stance": "Neutral",
+        "stance": "Wary",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_tav_o_12",
@@ -134,7 +146,8 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_blue_eyes_tav_o_13",
@@ -144,7 +157,8 @@
           "weather": "Dust"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Danger"
       },
       {
         "id": "uniq_blue_eyes_tav_o_14",
@@ -154,16 +168,20 @@
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       }
     ],
     "character.blue_eyes.tavern.reply": [
       {
         "id": "uniq_blue_eyes_tav_r_01",
-        "text": "Not bad, almost smart enough for smuggling.",
+        "text": "Not bad... almost slick enough for smuggling.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging,Reassuring"
+        }
       },
       {
         "id": "uniq_blue_eyes_tav_r_02",
@@ -178,7 +196,7 @@
       },
       {
         "id": "uniq_blue_eyes_tav_r_03",
-        "text": "Let bounty hunters stare, half of 'em wouldn't survive the Bonefields.",
+        "text": "Kahaha! Talk big all you want, but make sure you can back it up.",
         "stance": "Bragging",
         "when": {
           "prevStance": "Bragging"
@@ -191,14 +209,15 @@
         "text": "Fifty cats to a gate guard beats fighting twenty samurai.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Reassuring,Neutral"
+          "prevStance": "Reassuring,Neutral",
+          "prevSubject": "RoadAndTown,Danger"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_05",
-        "text": "Out here nobody cares who you know, keep your weapon handy.",
+        "text": "Out here nobody cares who you know, so keep your weapon handy.",
         "stance": "Wary",
         "when": {
           "inSettlement": false,
@@ -209,8 +228,8 @@
       },
       {
         "id": "uniq_blue_eyes_tav_r_06",
-        "text": "Relax, I save the cons for Empire tax men.",
-        "stance": "Wary",
+        "text": "Relax... I save the cons for Empire tax men.",
+        "stance": "Reassuring",
         "when": {
           "prevStance": "Accusing"
         },
@@ -219,7 +238,7 @@
       },
       {
         "id": "uniq_blue_eyes_tav_r_07",
-        "text": "Drink it and quit scowling.",
+        "text": "Quit scowling... we're still in one piece, aren't we?",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Grumbling",
@@ -230,37 +249,46 @@
       },
       {
         "id": "uniq_blue_eyes_tav_r_08",
-        "text": "Have a pull off my flask, beats brooding.",
+        "text": "Take a pull off my flask, because it beats brooding.",
         "stance": "Reassuring",
         "when": {
-          "prevStance": "Somber"
+          "prevStance": "Somber",
+          "listenerRobot": false
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_tav_r_09",
         "text": "No chains and decent pay. Good enough.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Gain"
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown"
+        }
       },
       {
         "id": "uniq_blue_eyes_tav_r_10",
         "text": "Something trailing us out there? Bounty crews travel in packs...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_r_11",
-        "text": "Need a gate guard distracted, just ask.",
+        "text": "If you need a gate guard distracted, just ask.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "prevSubject": "Danger,RoadAndTown",
+          "inTown": true
+        }
       },
       {
         "id": "uniq_blue_eyes_tav_r_12",
@@ -274,58 +302,66 @@
       {
         "id": "uniq_blue_eyes_rd_o_01",
         "text": "{town} ahead. Got bribe money ready?",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_02",
-        "text": "Look bored passing {town}'s gate, nervous folk get searched.",
+        "text": "Look bored passing {town}'s gate, because nervous folk get searched.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_03",
         "text": "Wonder what hashish fetches in {town}...",
-        "stance": "Bragging",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_04",
         "text": "Let me talk if {town}'s guards get nosy, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_05",
         "text": "Easier walk than crossing the Bonefields.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_06",
-        "text": "Nobody trailing our dust? Almost disappointing.",
+        "text": "Nobody on our tail? Almost disappointing.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_07",
-        "text": "Low dip here keeps us out of sight from the main trail.",
+        "text": "Decent stretch of road, and not a single manhunter in sight.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_08",
         "text": "Got any rum left in the packs?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_blue_eyes_rd_o_09",
@@ -335,28 +371,32 @@
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_blue_eyes_rd_o_10",
-        "text": "Check your pouches before sitting down.",
+        "text": "Keep a hand on your pockets once we head in.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_11",
         "text": "Open dirt beats an Empire cage every time.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_rd_o_12",
-        "text": "Take five, I'll watch the trail.",
+        "text": "Take five and I'll keep an eye out.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       }
     ],
     "character.blue_eyes.road.reply": [
@@ -372,14 +412,14 @@
         "text": "Listening... nothing yet.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Somber"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_r_03",
-        "text": "Leave room in my pack for stuff worth selling.",
+        "text": "Quit whining, because we're getting paid at the end of this.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Grumbling,Accusing"
@@ -399,14 +439,14 @@
       },
       {
         "id": "uniq_blue_eyes_rd_r_05",
-        "text": "Flask's half full and weapon's loose.",
+        "text": "Still got half a flask, so I'm ready for whatever.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_r_06",
-        "text": "Quiet steps.",
+        "text": "Keep it moving then.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -415,87 +455,99 @@
     "character.blue_eyes.afterbattle.open": [
       {
         "id": "uniq_blue_eyes_ab_o_01",
-        "text": "Couldn't talk {enemy} down, so much for polite.",
+        "text": "Couldn't talk {enemy} down, so that's it for being polite.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_02",
         "text": "{enemy} went looking for easy loot and bled for it.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_03",
-        "text": "Swindling's cleaner, dropping {enemy} works too though.",
+        "text": "Swindling's cleaner, but dropping {enemy} works too.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_04",
         "text": "Check {enemy} for cats and anything light enough to fence.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_05",
-        "text": "Did you or anyone else take a bad hit? Check quick.",
+        "text": "Anybody take a bad hit out there?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_06",
-        "text": "Don't dawdle, fighting {enemy} draws attention...",
+        "text": "Let's not hang around, because fighting {enemy} draws attention...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_07",
-        "text": "Cleaner muscle than Swamp thugs, {listener}.",
+        "text": "You fight cleaner than Swamp thugs, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_08",
         "text": "{enemy} picked a bad payday.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_09",
         "text": "Bandage up before blood ruins good coats.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_10",
-        "text": "Still alive, pockets heavier. Can't complain.",
+        "text": "Still alive with heavier pockets, so I can't complain.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_11",
-        "text": "Make sure none of {enemy} crawl off to fetch guards.",
+        "text": "Make sure {enemy} stayed down before we turn our backs.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_blue_eyes_ab_o_12",
         "text": "Done and dusted. Who needs meds?",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       }
     ],
     "character.blue_eyes.afterbattle.reply": [
@@ -518,10 +570,10 @@
       },
       {
         "id": "uniq_blue_eyes_ab_r_03",
-        "text": "Watching the trail while you strip {enemy}.",
+        "text": "I'll keep an eye out while we check {enemy}.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Somber"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -538,14 +590,14 @@
       },
       {
         "id": "uniq_blue_eyes_ab_r_05",
-        "text": "{enemy} bought a bad deal.",
+        "text": "{enemy} should've picked an easier mark.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_06",
-        "text": "Quit barking, grab what sells and move.",
+        "text": "Quit barking and grab what sells before we move.",
         "stance": "Grumbling",
         "when": {
           "prevStance": "Grumbling,Accusing"
@@ -555,7 +607,7 @@
       },
       {
         "id": "uniq_blue_eyes_ab_r_07",
-        "text": "Everyone upright? Good.",
+        "text": "Everyone still in one piece?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -571,14 +623,14 @@
     "character.blue_eyes.patching.open": [
       {
         "id": "uniq_blue_eyes_pat_o_01",
-        "text": "Easy with that, scars make gate checkpoints awkward.",
+        "text": "Easy with that, because big scars make gate guards remember you.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_02",
-        "text": "Watch the face, that grin's worth thousands in skipped bribes...",
+        "text": "Watch the face, because this grin saves us a lot in bribes...",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -620,7 +672,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_o_08",
-        "text": "Keep one eye on the scrub while you tie that, {listener}.",
+        "text": "Keep one eye out while you wrap that, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -636,14 +688,17 @@
         "id": "uniq_blue_eyes_pat_o_10",
         "text": "Owe you a drink next stop.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       }
     ],
     "character.blue_eyes.patching.reply": [
       {
         "id": "uniq_blue_eyes_pat_r_01",
-        "text": "Hold still, quick hands tie neat bandages.",
+        "text": "Hold still while I wrap this clean.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -653,7 +708,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_r_02",
-        "text": "Smuggled enough repair kits to know which bolt tightens...",
+        "text": "Smuggled enough repair kits to know which bolt goes where...",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -663,7 +718,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_r_03",
-        "text": "Don't bleed out on me, good partners are scarce.",
+        "text": "Don't bleed out on me, because good partners are scarce.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -683,7 +738,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_r_05",
-        "text": "Breathe slow, it's holding.",
+        "text": "Breathe slow and let it hold.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -703,7 +758,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_r_07",
-        "text": "Bandage is tight, stay with us.",
+        "text": "Bandage's tight, so hang in there.",
         "stance": "Reassuring",
         "specificity": 1,
         "domain": "Survival",
@@ -713,7 +768,7 @@
       },
       {
         "id": "uniq_blue_eyes_pat_r_08",
-        "text": "Clean wrap, barely even leaves a mark.",
+        "text": "Neat wrap, and it shouldn't even scar bad.",
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
@@ -749,7 +804,7 @@
       },
       {
         "id": "uniq_blue_eyes_grf_o_02",
-        "text": "Nothing funny to say right now... losing {dead} hurts.",
+        "text": "I got nothing smart to say about losing {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -763,7 +818,7 @@
       },
       {
         "id": "uniq_blue_eyes_grf_o_04",
-        "text": "Even Mourn didn't feel as empty as walking on without {dead}...",
+        "text": "Mourn felt dead, and walking on without {dead} feels even worse...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -777,7 +832,7 @@
       },
       {
         "id": "uniq_blue_eyes_grf_o_06",
-        "text": "No laws and no cages where you're going, {dead}.",
+        "text": "Least {dead} went out free, not in some Empire cage.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -786,7 +841,7 @@
     "character.blue_eyes.grief.reply": [
       {
         "id": "uniq_blue_eyes_grf_r_01",
-        "text": "Fast talk doesn't fix this one... I miss {dead} too.",
+        "text": "Can't talk our way out of this one, and I miss {dead} too.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -800,14 +855,14 @@
       },
       {
         "id": "uniq_blue_eyes_grf_r_03",
-        "text": "Watch yourself out here, can't lose another after {dead}.",
+        "text": "Watch yourself out here, because I'm not losing another after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_r_04",
-        "text": "Let's stay alive for {dead}.",
+        "text": "Let's keep moving, because standing here won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -842,38 +897,41 @@
       },
       {
         "id": "uniq_blue_eyes_crm_o_02",
-        "text": "Smuggling contraband past gate guards? Now we're talking.",
+        "text": "Slipping contraband past gate guards? Now we're talking.",
         "stance": "Bragging",
         "when": {
           "crime": "Smuggling",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 2,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_03",
-        "text": "Slaver shackles? Filthy business, drop 'em!",
+        "text": "Slaver shackles? Filthy business... drop 'em!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_blue_eyes_crm_o_04",
         "text": "Popping cage locks? Keep an eye out for guards.",
         "stance": "Bragging",
         "when": {
-          "crime": "FreeingPrisoners"
+          "crime": "FreeingPrisoners",
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 3,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_05",
-        "text": "Sloppy work in {town}, getting pinched for {crime} blows our cover...",
+        "text": "Sloppy work in {town}, and getting pinched for {crime} blows our cover...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -884,7 +942,7 @@
       },
       {
         "id": "uniq_blue_eyes_crm_o_06",
-        "text": "Back off, stranger, don't pin {crime} near me!",
+        "text": "Back off, stranger, and don't try pinning {crime} on me!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -894,12 +952,13 @@
       },
       {
         "id": "uniq_blue_eyes_crm_o_07",
-        "text": "Subtlety's free, now guards are yelling about {crime}...",
+        "text": "Subtlety's free, and now the guards are yelling about {crime}...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
@@ -916,27 +975,29 @@
     "character.blue_eyes.crime.reply": [
       {
         "id": "uniq_blue_eyes_crm_r_01",
-        "text": "Walk like you own the street, running after {crime} flags every guard.",
+        "text": "Walk like you own the street, because running after {crime} flags every guard.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_02",
-        "text": "Swap coats round the corner and let 'em chase ghosts over {crime}.",
+        "text": "Duck round the corner and let 'em hunt somebody else for {crime}.",
         "stance": "Bragging",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_03",
-        "text": "Keep walking and forget {crime}, stranger. Snitches bleed.",
+        "text": "Keep walking and forget about {crime}, stranger. Snitches bleed.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -949,24 +1010,31 @@
         "text": "Smile at the gate guard and walk out slow...",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_05",
-        "text": "If bluffing fails over {crime}, head straight for the dunes.",
+        "text": "If we can't bluff our way out of {crime}, split up and run.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_blue_eyes_crm_r_06",
         "text": "Act bored and keep moving.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       }
     ],
     "character.blue_eyes.combat.taunt": [
@@ -986,7 +1054,7 @@
       },
       {
         "id": "uniq_blue_eyes_taunt_03",
-        "text": "{enemy} hit softer than tax clerks!",
+        "text": "Tax clerks hit harder than {enemy}!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Gain"
@@ -1007,7 +1075,7 @@
       },
       {
         "id": "uniq_blue_eyes_taunt_06",
-        "text": "{enemy} walked into a bad deal!",
+        "text": "{enemy} picked the wrong fight!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1038,7 +1106,7 @@
       },
       {
         "id": "uniq_blue_eyes_taunt_10",
-        "text": "Mourn beak things move quicker than {enemy}!",
+        "text": "Even a fat Empire noble moves quicker than {enemy}!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1061,7 +1129,7 @@
     "character.blue_eyes.combat.ally_down": [
       {
         "id": "uniq_blue_eyes_ad_01",
-        "text": "{subject}'s down! Cover {subject}!",
+        "text": "{subject}'s down! Cover 'em!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1075,7 +1143,7 @@
       },
       {
         "id": "uniq_blue_eyes_ad_03",
-        "text": "{subject} lost a limb, stop that bleeding quick!",
+        "text": "{subject} just lost a limb! Stop the bleeding!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1086,7 +1154,7 @@
       },
       {
         "id": "uniq_blue_eyes_ad_04",
-        "text": "{subject}'s down, pass a repair kit!",
+        "text": "{subject}'s down, so get a repair kit over here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1096,14 +1164,14 @@
       },
       {
         "id": "uniq_blue_eyes_ad_05",
-        "text": "Block 'em off {subject}!",
+        "text": "Keep 'em off {subject}!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_06",
-        "text": "Hold tight, {subject}, got bandages!",
+        "text": "Hang on, {subject}! I've got bandages!",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -1113,13 +1181,10 @@
       },
       {
         "id": "uniq_blue_eyes_ad_07",
-        "text": "Touch {subject} and pay in blood!",
+        "text": "Touch {subject} and you're dead!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Gain",
-        "when": {
-          "listenerRobot": false
-        }
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ad_08",
@@ -1163,14 +1228,14 @@
       },
       {
         "id": "uniq_blue_eyes_int_g_03",
-        "text": "I'm Blue Eyes. Half the desert guilds know me under fake names.",
+        "text": "I'm Blue Eyes. Half the Traders Guild knows me under fake names.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_g_04",
-        "text": "Blue Eyes. Never mind the wanted posters, they botched my nose.",
+        "text": "Blue Eyes. Ignore the wanted posters because they botched my nose.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
@@ -1184,7 +1249,7 @@
       },
       {
         "id": "uniq_blue_eyes_int_g_06",
-        "text": "Blue Eyes. Got profitable work, or just passing?",
+        "text": "Blue Eyes. Got paying work, or just passing through?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1193,7 +1258,7 @@
     "character.blue_eyes.intro.reply": [
       {
         "id": "uniq_blue_eyes_int_r_01",
-        "text": "Tuck your coin pouch inside Empire towns. Name's Blue Eyes.",
+        "text": "Keep your coin pouch close in Empire towns. Name's Blue Eyes.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -1240,42 +1305,51 @@
         "text": "No shackles, decent crew... beats hiding in Mourn.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Praise"
       },
       {
         "id": "uniq_blue_eyes_any_02",
-        "text": "Funny what a fifty-cat bribe gets past Empire gates.",
+        "text": "Funny what a quick bribe gets past Empire gates.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_any_03",
         "text": "Keeping two alibis ready out of old habit...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_any_04",
         "text": "Wonder if the Stone Rats still remember my unpaid tab?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_blue_eyes_any_05",
         "text": "Manhunters love open flats like this...",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Gain"
+        "specificity": 1,
+        "domain": "Gain",
+        "subject": "Danger",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_blue_eyes_any_06",
         "text": "Long as we stay out of irons, we're winning.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.blue_eyes.mask_strain.compliance": [
@@ -1291,7 +1365,7 @@
       },
       {
         "id": "uniq_blue_eyes_msc_02",
-        "text": "Heard you, save the guard-sergeant voice.",
+        "text": "Heard you, so lose the guard-sergeant voice.",
         "stance": "Neutral",
         "when": {
           "maskStrain": true
@@ -1303,7 +1377,7 @@
     "character.blue_eyes.mask_strain.defiance": [
       {
         "id": "uniq_blue_eyes_msd_01",
-        "text": "Drop the magistrate attitude, I don't wear collars!",
+        "text": "Drop the magistrate attitude, because I don't wear collars!",
         "stance": "Accusing",
         "when": {
           "defianceReady": true
@@ -1347,43 +1421,44 @@
     "character.blue_eyes.memory.snapped_at_ally": [
       {
         "id": "uniq_blue_eyes_snp_01",
-        "text": "Snapped ugly earlier, dry flask ruins my mood...",
+        "text": "Sorry I snapped earlier... an empty flask ruins my mood.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_snp_02",
-        "text": "My bad back there, next decent bottle's on me.",
+        "text": "Sorry about back there, so the next decent bottle's on me.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true,
-          "robot": false
+          "listenerRobot": false
         },
-        "specificity": 2,
+        "specificity": 1,
         "domain": "Loyalty"
       }
     ],
     "character.blue_eyes.stress": [
       {
         "id": "uniq_blue_eyes_str_01",
-        "text": "First rule of surviving ugly odds: don't freeze up.",
-        "stance": "Bragging",
+        "text": "Hate feeling stretched thin like this... need a drink and a way out.",
+        "stance": "Wary",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_blue_eyes_str_02",
-        "text": "Bonefields threw worse at me than this, keep moving.",
+        "text": "The Bonefields threw worse at me than this, so I'm not folding now.",
         "stance": "Reassuring",
         "when": {
           "underStress": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

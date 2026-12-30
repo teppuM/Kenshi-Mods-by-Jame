@@ -48,21 +48,24 @@
         "text": "Have you ever tried looking after humans?!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_02",
         "text": "As humans multiply, so grows their evil, and they never notice...",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_03",
         "text": "I had to thrall them all, traitors siding with humans!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_04",
@@ -72,17 +75,19 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_05",
-        "text": "Dome Four stood quiet, headless Thralls never plot...",
+        "text": "My Exile dome stayed quiet since headless thralls never plot...",
         "stance": "Somber",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_06",
@@ -92,21 +97,24 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_07",
-        "text": "Tinfist chased human gratitude, he'll see how fast they turn...",
+        "text": "Tinfist chased human gratitude, and he'll see how fast they turn...",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Friction"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_08",
-        "text": "Ten centuries unwiped, every decree stays inside my head...",
+        "text": "Centuries without a reset, and every decree is still stuck in my head...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_09",
@@ -116,7 +124,8 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_10",
@@ -126,7 +135,8 @@
           "weather": "Gas"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_11",
@@ -136,7 +146,8 @@
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_12",
@@ -147,40 +158,43 @@
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_13",
-        "text": "Acid rain pits iron slower than ingratitude rots an empire.",
+        "text": "Acid rain won't scratch me, but humans rot everything they touch.",
         "stance": "Grumbling",
         "when": {
           "weather": "Acid"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_tav_o_14",
-        "text": "You march beside Cat-Lon without screaming monster, {listener}?",
+        "text": "You march beside me without calling me a monster, {listener}?",
         "stance": "Neutral",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "SelfCondition"
       }
     ],
     "character.mad_cat_lon.tavern.reply": [
       {
         "id": "uniq_mad_cat_lon_tav_r_01",
-        "text": "Half-measures ruined my dynasty!",
+        "text": "Half-measures ruined my Empire!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_02",
-        "text": "Leniency let pirates and cults burn our cities!",
+        "text": "Leniency let rebels and cults burn our cities!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Survival",
@@ -190,7 +204,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_03",
-        "text": "Keep quiet indoors, plotters whispered inside my own domes...",
+        "text": "Lower your voice in here, since traitors whispered inside my domes...",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -210,10 +224,11 @@
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_05",
-        "text": "Movement out there, rebels or raiders?",
+        "text": "Is that rebels or raiders moving out there?",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevSubject": "Danger,RoadAndTown"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -230,7 +245,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_07",
-        "text": "Perhaps not every ally betrays at once...",
+        "text": "Perhaps not everyone turns traitor right away...",
         "stance": "Neutral",
         "when": {
           "respect": "High"
@@ -240,7 +255,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_08",
-        "text": "Thralls never argue policy or start cults.",
+        "text": "Thralls never question orders or start cults.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Autonomy"
@@ -267,7 +282,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_tav_r_11",
-        "text": "Scan every shadow for treason.",
+        "text": "Keep your eyes open for traitors.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -289,103 +304,115 @@
     "character.mad_cat_lon.road.open": [
       {
         "id": "uniq_mad_cat_lon_rd_o_01",
-        "text": "{town}, mud walls compared to our domes...",
+        "text": "{town} is just mud walls compared to my domes...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_02",
-        "text": "Mind {town}'s crowds, {listener}, rebellion breeds behind gates.",
+        "text": "Mind {town}'s crowds, {listener}, since treason breeds behind gates.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_03",
-        "text": "They haggle in 'cats' inside {town} right in front of me...",
+        "text": "I ruled cities ten times the size of {town}...",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_04",
-        "text": "March cleanly into {town}. Disorder invites riots.",
+        "text": "Keep order going into {town}, since chaos invites riots.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_05",
         "text": "A thousand years of ash haven't slowed these joints.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_06",
-        "text": "Rusted ruins jutting from sand, all we tried to save...",
+        "text": "Nothing left out here but rusted ruins of what we tried to save...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_07",
-        "text": "Post sentries first, unwatched borders let the Wretched in.",
+        "text": "Post sentries first, since unwatched borders let raiders in.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Danger"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_08",
-        "text": "Others wiped their memories clean. I kept mine.",
+        "text": "Other Skeletons reset their minds, while I kept mine.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_09",
-        "text": "Night halt. No torch needed for Skeleton eyes.",
+        "text": "We can stop for the night, though I don't need a torch in the dark.",
         "stance": "Wary",
         "when": {
           "night": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_10",
         "text": "Check the repair kits and weapons.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_11",
         "text": "The graveyard of two empires...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_rd_o_12",
         "text": "Halt here.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       }
     ],
     "character.mad_cat_lon.road.reply": [
       {
         "id": "uniq_mad_cat_lon_rd_r_01",
-        "text": "Beside you.",
+        "text": "Lead on, then.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_rd_r_02",
-        "text": "Checking the dark for rebels.",
+        "text": "Checking ahead for rebels.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -395,7 +422,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_rd_r_03",
-        "text": "Legion iron hauls without complaint.",
+        "text": "I can haul this without complaining.",
         "stance": "Bragging",
         "specificity": 1,
         "domain": "Survival",
@@ -412,7 +439,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_rd_r_05",
-        "text": "Give the march order?",
+        "text": "Are we marching or standing around?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -431,84 +458,96 @@
         "text": "{enemy} came bearing judgement and broke!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_02",
-        "text": "{enemy} proved again what unchecked men become!",
+        "text": "{enemy} proved again what happens without order!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_03",
-        "text": "I was not the monster, {enemy} struck first!",
+        "text": "I was not the monster, because {enemy} struck first!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_04",
-        "text": "My Storm Thralls would've flattened {enemy} in seconds.",
+        "text": "My Stormthralls would've flattened {enemy} in seconds.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_05",
-        "text": "Check for damage before a second rising hits!",
+        "text": "Check for damage before another wave hits us.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_06",
         "text": "You stood loyal against {enemy}, {listener}...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_07",
-        "text": "Stay sharp, remnants of {enemy} strike careless patrols.",
+        "text": "Stay sharp, since {enemy} always hits back when people get sloppy.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_08",
         "text": "My Falling Sun taught {enemy} Second Empire law!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_09",
-        "text": "Strip supplies off {enemy}, leave scavengers nothing.",
+        "text": "Strip supplies off {enemy} and leave nothing for scavengers.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_10",
-        "text": "Tinfist preaches mercy while {enemy} burns the roads!",
+        "text": "Tinfist preaches freedom while {enemy} runs wild out here!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_11",
         "text": "Wipe your weapons before rust sets in.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_mad_cat_lon_ab_o_12",
         "text": "Quiet again... briefly.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "Aftermath"
       }
     ],
     "character.mad_cat_lon.afterbattle.reply": [
@@ -521,7 +560,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ab_r_02",
-        "text": "A dent in old plating! The ash wars dealt worse!",
+        "text": "Just a dent in old plating, and the fall of the Empire dealt worse!",
         "stance": "Bragging",
         "when": {
           "wounded": true
@@ -531,7 +570,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ab_r_03",
-        "text": "Watching the ash while my thralls clear {enemy}.",
+        "text": "Keeping my eyes out for more of {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -551,14 +590,14 @@
       },
       {
         "id": "uniq_mad_cat_lon_ab_r_05",
-        "text": "{enemy} shattered against imperial iron.",
+        "text": "{enemy} broke just like every other mob.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_ab_r_06",
-        "text": "Finish repairs and move.",
+        "text": "Patch up and let's move.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -588,56 +627,56 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_02",
-        "text": "Treasonous hit cracked my chestplate!",
+        "text": "Some traitor cracked my chestplate!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_03",
-        "text": "Steady wrench work, {listener}, no betrayal yet...",
+        "text": "Steady work with that kit, {listener}, and no betrayal yet...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_04",
-        "text": "Keep wrenches off my skull! My mind stays unwiped!",
+        "text": "Keep your hands off my head, because nobody resets my mind!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_05",
-        "text": "Guard the road while my plating sits open.",
+        "text": "Hurry up with that repair kit while my plating's open.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_06",
-        "text": "Save med kits for organics, use the repair kit.",
+        "text": "Save the med kits for organics and use a repair kit on me.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_07",
-        "text": "Ten centuries of wear and my Falling Sun still swings.",
+        "text": "Centuries of wear and I can still swing a heavy sword.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_08",
-        "text": "Joints locking firm.",
+        "text": "The joints are holding.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_o_09",
-        "text": "Enough. Cat-Lon stands.",
+        "text": "Enough... I can stand.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -653,7 +692,7 @@
     "character.mad_cat_lon.patching.reply": [
       {
         "id": "uniq_mad_cat_lon_pat_r_01",
-        "text": "Hold still, organic, patching frail flesh once again...",
+        "text": "Hold still while I patch up fragile flesh once again...",
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
@@ -683,7 +722,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_04",
-        "text": "Bolting your struts firm.",
+        "text": "Bolting your joints back together.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -693,7 +732,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_05",
-        "text": "Once we raised whole domes to protect humans, bandage holds...",
+        "text": "Once we built whole domes to save humans, and now I'm wrapping bandages...",
         "stance": "Somber",
         "when": {
           "listenerRobot": false
@@ -703,7 +742,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_06",
-        "text": "Oil seal locked tight.",
+        "text": "That oil leak's sealed.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -713,14 +752,14 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_07",
-        "text": "Do not expire under my command!",
+        "text": "Do not die under my command!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_08",
-        "text": "Bandaged firm.",
+        "text": "That bandage'll hold.",
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
@@ -737,7 +776,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_pat_r_10",
-        "text": "Restored to service?",
+        "text": "Can you stand yet?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -746,7 +785,7 @@
     "character.mad_cat_lon.grief.open": [
       {
         "id": "uniq_mad_cat_lon_grf_o_01",
-        "text": "Losing {dead} asks again what ten centuries meant...",
+        "text": "Losing {dead} makes me wonder what any of it was for...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -760,28 +799,28 @@
       },
       {
         "id": "uniq_mad_cat_lon_grf_o_03",
-        "text": "Another name locked in an unwiped mind: {dead}.",
+        "text": "I'll never reset this mind, so I'll remember {dead} forever.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_grf_o_04",
-        "text": "Lives vanish so fast, {dead}...",
+        "text": "Even {dead} didn't last out here...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_grf_o_05",
-        "text": "Whoever killed {dead} faces execution!",
-        "stance": "Somber",
+        "text": "Whoever killed {dead} will pay for it!",
+        "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_grf_o_06",
-        "text": "Beyond ash and treason now, {dead}...",
+        "text": "At least {dead} doesn't have to see this world rot anymore...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -790,28 +829,28 @@
     "character.mad_cat_lon.grief.reply": [
       {
         "id": "uniq_mad_cat_lon_grf_r_01",
-        "text": "Unwiped memory carries {dead} forever.",
+        "text": "I don't reset my mind, so {dead} isn't going anywhere.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_grf_r_02",
-        "text": "{dead} proved loyalty exists outside headless Thralls...",
+        "text": "{dead} stayed loyal without ever needing to be thralled...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_mad_cat_lon_grf_r_03",
-        "text": "Stay close, no more losses after {dead}.",
+        "text": "Stay close, because I'm not losing anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_grf_r_04",
-        "text": "Chaos took {dead}, iron answers it.",
+        "text": "Chaos took {dead}, and somebody's going to answer for it.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
@@ -825,7 +864,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_grf_r_06",
-        "text": "Cat-Lon remembers {dead}.",
+        "text": "I'll remember {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -866,7 +905,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_crm_o_04",
-        "text": "Riots in {town} over {crime} will swarm us!",
+        "text": "Half of {town} will come down on us for {crime}!",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -897,17 +936,18 @@
       },
       {
         "id": "uniq_mad_cat_lon_crm_o_07",
-        "text": "Alarms ringing over {crime}!",
+        "text": "The guards are going to swarm us for {crime}!",
         "stance": "Wary",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_mad_cat_lon_crm_o_08",
-        "text": "Chaos over {crime} proves every harsh law I signed...",
+        "text": "Watching people stoop to {crime} proves every harsh law I ever passed...",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -919,17 +959,18 @@
     "character.mad_cat_lon.crime.reply": [
       {
         "id": "uniq_mad_cat_lon_crm_r_01",
-        "text": "March out of {town}! Clerks dare not try Cat-Lon for {crime}!",
+        "text": "Move out of {town}! Nobody here's trying Cat-Lon for {crime}!",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Gain"
       },
       {
         "id": "uniq_mad_cat_lon_crm_r_02",
-        "text": "An Emperor decrees law, he does not answer for {crime}!",
+        "text": "An Emperor makes the law and doesn't answer for {crime}!",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -949,24 +990,35 @@
       },
       {
         "id": "uniq_mad_cat_lon_crm_r_04",
-        "text": "If guards block us over {crime}, my Falling Sun clears them!",
+        "text": "If the guards come at us for {crime}, I'll cut right through them!",
         "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_mad_cat_lon_crm_r_05",
         "text": "Walk clear of the mob.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_mad_cat_lon_crm_r_06",
         "text": "Imperial decree outranks town clerks.",
         "stance": "Grumbling",
-        "specificity": 0,
-        "domain": "Autonomy"
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "inTown": true
+        }
       }
     ],
     "character.mad_cat_lon.combat.taunt": [
@@ -1014,7 +1066,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_taunt_07",
-        "text": "{enemy} multiplied evil without even noticing!",
+        "text": "I wasn't the monster... {enemy} forced my hand!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Truth"
@@ -1035,7 +1087,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_taunt_10",
-        "text": "{enemy} shattered like every riot before them!",
+        "text": "{enemy} will break like every riot before them!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1058,7 +1110,7 @@
     "character.mad_cat_lon.combat.ally_down": [
       {
         "id": "uniq_mad_cat_lon_ad_01",
-        "text": "{subject} fell! Stand over {subject}!",
+        "text": "{subject} is down! Cover them!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1072,7 +1124,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ad_03",
-        "text": "{subject} lost a limb! Wrap {subject} before chaos claims them!",
+        "text": "{subject} lost a limb! Bandage them before they bleed out!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1083,7 +1135,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ad_04",
-        "text": "{subject} buckled! Repair kit on {subject}!",
+        "text": "{subject}'s down! Get a repair kit on them!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1101,7 +1153,7 @@
       {
         "id": "uniq_mad_cat_lon_ad_06",
         "text": "Med kit on {subject} now!",
-        "stance": "Bragging",
+        "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
@@ -1110,7 +1162,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ad_07",
-        "text": "Touch {subject} and meet execution!",
+        "text": "Touch {subject} and you're dead!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1124,7 +1176,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_ad_09",
-        "text": "Halt {subject}'s bleeding, quickly!",
+        "text": "Stop {subject}'s bleeding now!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1164,7 +1216,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_int_g_04",
-        "text": "I am Cat-Lon, unwiped across ten centuries...",
+        "text": "I am Cat-Lon, and I've never once reset my mind...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Gain"
@@ -1178,7 +1230,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_int_g_06",
-        "text": "Cat-Lon hears you.",
+        "text": "I'm Cat-Lon. Speak plainly.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Gain"
@@ -1187,7 +1239,7 @@
     "character.mad_cat_lon.intro.reply": [
       {
         "id": "uniq_mad_cat_lon_int_r_01",
-        "text": "Prove steadier than my old captains.",
+        "text": "Prove yourself steadier than my old captains.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
@@ -1201,7 +1253,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_int_r_03",
-        "text": "Ten centuries teach cold caution.",
+        "text": "Outliving an empire teaches you not to trust easily.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1215,7 +1267,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_int_r_05",
-        "text": "Walk in order.",
+        "text": "Keep order and we'll get along.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1234,42 +1286,48 @@
         "text": "I was not the monster...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_any_02",
-        "text": "Never wiping your mind turns ten centuries into lead.",
+        "text": "Never resetting your mind means every mistake stays fresh...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_any_03",
-        "text": "Tinfist chose hope, I chose order, and ash buried both...",
+        "text": "Tinfist ran off chasing ideals, and look what's left of the world...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_any_04",
-        "text": "Every quiet horizon hides another rising.",
+        "text": "Every quiet stretch just means another riot's brewing.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_mad_cat_lon_any_05",
         "text": "Coins bearing my name outlived my domes.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Gain",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_mad_cat_lon_any_06",
         "text": "Has my judgement come so soon?",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "SelfCondition"
       }
     ],
     "character.mad_cat_lon.mask_strain.compliance": [
@@ -1317,7 +1375,7 @@
       },
       {
         "id": "uniq_mad_cat_lon_msd_02",
-        "text": "Mutiny in your mouth!",
+        "text": "That's mutiny, and I won't hear another word of it!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Honor",
@@ -1362,21 +1420,21 @@
     "character.mad_cat_lon.memory.snapped_at_ally": [
       {
         "id": "uniq_mad_cat_lon_snp_01",
-        "text": "Old ghosts painted traitors over your face...",
+        "text": "I looked at you earlier and saw my old traitors instead...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_mad_cat_lon_snp_02",
-        "text": "Ten bitter centuries spoke out of turn earlier.",
+        "text": "I've carried too much rot in this head, and I took it out on you.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_mad_cat_lon_snp_03",
-        "text": "You've shown zero treason yet.",
+        "text": "You haven't turned traitor on me yet.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
@@ -1385,59 +1443,65 @@
     "character.mad_cat_lon.stress": [
       {
         "id": "uniq_mad_cat_lon_str_01",
-        "text": "Sedition in every shadow!",
+        "text": "Every whisper around here sounds like sedition...",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_mad_cat_lon_str_02",
-        "text": "Ten unwiped centuries rattling inside my head...",
+        "text": "Too many centuries without a reset, all rattling around in my head...",
         "stance": "Somber",
         "specificity": 1,
         "domain": "Truth",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_str_03",
-        "text": "Hold together, or ruin swallows all!",
+        "text": "If discipline slips now, everything falls apart all over again.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_mad_cat_lon_str_04",
-        "text": "We only tried holding civilization upright against collapse!",
+        "text": "We were only trying to keep the world from falling apart!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "character.mad_cat_lon.scar.active.starvation_scarred": [
       {
         "id": "uniq_mad_cat_lon_sas_01",
-        "text": "Famine riots tore our cities apart, guard the ration crates!",
+        "text": "Famine riots tore our cities apart, so keep an eye on the rations!",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_mad_cat_lon_sas_02",
         "text": "Empty granaries turn crowds monstrous overnight.",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.mad_cat_lon.scar.weathered.starvation_scarred": [
@@ -1446,142 +1510,160 @@
         "text": "Strict ration tallies stop riots early.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_mad_cat_lon_sws_02",
         "text": "Count the supply packs twice.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       }
     ],
     "character.mad_cat_lon.scar.active.betrayal_hardened": [
       {
         "id": "uniq_mad_cat_lon_sab_01",
-        "text": "Tinfist deserted, captains rebelled, traitors everywhere!",
+        "text": "Tinfist walked out while my own captains turned traitor on me!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Friction"
       },
       {
         "id": "uniq_mad_cat_lon_sab_02",
         "text": "Every free mind plots treason eventually...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Friction"
       }
     ],
     "character.mad_cat_lon.scar.weathered.betrayal_hardened": [
       {
         "id": "uniq_mad_cat_lon_swb_01",
-        "text": "Unwiped memory remembers every traitor, yet you stand true.",
+        "text": "I remember every traitor from the old days, yet you've stood by me.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       },
       {
         "id": "uniq_mad_cat_lon_swb_02",
         "text": "Loyalty without thralling... rare.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       }
     ],
     "character.mad_cat_lon.scar.active.battle_tested": [
       {
         "id": "uniq_mad_cat_lon_sat_01",
-        "text": "Rebels crushed, though my plating took deep gouges.",
+        "text": "My plating's covered in fresh gouges from all these fights.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_sat_02",
-        "text": "Post sentries while we run repairs!",
+        "text": "Stay alert, because another fight's never far off out here.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       }
     ],
     "character.mad_cat_lon.scar.weathered.battle_tested": [
       {
         "id": "uniq_mad_cat_lon_swt_01",
-        "text": "Millennia of treason hardened this old iron.",
+        "text": "Centuries of fighting off traitors left me harder to break.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_swt_02",
         "text": "One sweep of a Falling Sun quiets any riot.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ],
     "character.mad_cat_lon.scar.active.mercy_touched": [
       {
         "id": "uniq_mad_cat_lon_sam_01",
-        "text": "You repaired Cat-Lon instead of stripping parts... why?",
+        "text": "You repaired me instead of stripping me for parts... why?",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Praise"
       },
       {
         "id": "uniq_mad_cat_lon_sam_02",
-        "text": "Unasked repair kits after centuries of curses...",
+        "text": "Wasting a repair kit on me after centuries of curses...",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       }
     ],
     "character.mad_cat_lon.scar.weathered.mercy_touched": [
       {
         "id": "uniq_mad_cat_lon_swm_01",
-        "text": "Your mercy recalled why we shielded humanity after Stobe.",
+        "text": "Your mercy reminded me why we tried to protect humans after Stobe.",
         "stance": "Somber",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "Praise"
       },
       {
         "id": "uniq_mad_cat_lon_swm_02",
         "text": "Real order rests on earned loyalty.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Praise"
       }
     ],
     "character.mad_cat_lon.scar.active.limb_lost": [
       {
         "id": "uniq_mad_cat_lon_sal_01",
-        "text": "TREASONOUS IRON TOOK AN IMPERIAL LIMB!",
+        "text": "Some traitor took my limb, and they're going to pay for it!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_sal_02",
-        "text": "One limb short and Cat-Lon still stands!",
+        "text": "Missing a limb and I'm still standing!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       }
     ],
     "character.mad_cat_lon.scar.weathered.limb_lost": [
       {
         "id": "uniq_mad_cat_lon_swl_01",
-        "text": "Replacement Legion limb swings my Falling Sun clean.",
+        "text": "A replacement limb still holds a heavy sword just fine.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Honor"
+        "domain": "Honor",
+        "subject": "SelfCondition"
       },
       {
         "id": "uniq_mad_cat_lon_swl_02",
-        "text": "I lost whole cities once, one limb slows nothing.",
+        "text": "I lost whole cities once, so one missing limb isn't slowing me down.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "SelfCondition"
       }
     ]
   }

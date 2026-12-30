@@ -5,29 +5,38 @@
     "situation.twr.town_wanted": [
       {
         "id": "twr_wanted_01",
-        "text": "Keep your head down, {town}'s guards are staring...",
+        "text": "Keep your head down. The guards in {town} are staring...",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_02",
-        "text": "Buy quick and clear {town}.",
-        "stance": "Wary"
+        "text": "Grab what we need and leave {town}.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_03",
-        "text": "Did {town}'s street just go quiet?",
-        "stance": "Wary"
+        "text": "Did the street in {town} just go quiet?",
+        "stance": "Wary",
+        "subject": "Danger",
+        "when": {
+          "indoors": false
+        }
       },
       {
         "id": "twr_wanted_04",
         "text": "Lovely stroll through {town} when half the guards want us locked up...",
         "stance": "Neutral",
         "when": {
-          "voice": "DryWit,Brash"
-        }
+          "voice": "DryWit",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_05",
@@ -35,25 +44,30 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_06",
-        "text": "Hah, {town}'s guards remember us and they're still hesitating!",
+        "text": "Hah, the guards in {town} remember us and they're still hesitating!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt"
-        }
+          "voice": "Brash",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_07",
         "text": "Why'd we even stop in {town}?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_08",
         "text": "{town}'s got a long memory, so stick close.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_09",
@@ -61,7 +75,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_10",
@@ -69,8 +84,10 @@
         "stance": "Wary",
         "when": {
           "robot": false,
-          "voice": "Rattled"
-        }
+          "voice": "Rattled",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_11",
@@ -78,23 +95,27 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Warmhearted"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_12",
-        "text": "Let {town} scowl. Buy our gear and piss off.",
+        "text": "Let 'em stare. Buy our gear and get out of {town}.",
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_13",
-        "text": "Keep {town}'s gate in sight.",
+        "text": "Keep the gate out of {town} in sight.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded"
-        }
+          "voice": "Guarded",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_14",
@@ -102,15 +123,18 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_wanted_15",
-        "text": "Walk easy past {town}'s guards.",
+        "text": "Walk easy past the guards in {town}.",
         "stance": "Wary",
         "when": {
-          "voice": "Warmhearted,Stoic"
-        }
+          "voice": "Warmhearted,Stoic",
+          "indoors": false
+        },
+        "subject": "Danger"
       }
     ],
     "situation.twr.town_hunted": [
@@ -120,63 +144,73 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_02",
         "text": "Stay out of {town}'s back alleys with bounty hunters looking for us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_03",
         "text": "Walking straight into {town} with hunters after us? Bloody brilliant.",
         "stance": "Grumbling",
         "when": {
-          "voice": "DryWit,Prickly,Blunt"
-        }
+          "voice": "DryWit,Prickly"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_04",
-        "text": "Mercs in here are sizing up our bounty...",
+        "text": "Keep your voice down. Don't need anyone in here tipping off the hunters...",
         "stance": "Wary",
         "when": {
           "indoors": true,
           "roomGuarded": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_05",
         "text": "Want {town}'s bounty on us? Come collect it!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt,Stoic"
-        }
+          "voice": "Brash",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_06",
-        "text": "Can we get out of {town} before paid hunters spot us?",
+        "text": "Can we get out of {town} before bounty hunters spot us?",
         "stance": "Wary",
         "when": {
           "voice": "Rattled,Guarded,Warmhearted"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_07",
-        "text": "Half the drifters in {town} are eyeing our bounty too...",
-        "stance": "Wary"
+        "text": "Half the drifters in {town} are eyeing our bounty...",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_08",
-        "text": "Don't get cornered. {town} paid good cats for our heads.",
+        "text": "Don't get cornered. {town} put good cats on our heads.",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_09",
-        "text": "{town} hired hunters after us.",
-        "stance": "Wary"
+        "text": "{town} sent hunters after us.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_10",
@@ -184,7 +218,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_11",
@@ -192,7 +227,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_12",
@@ -201,7 +237,8 @@
         "when": {
           "robot": false,
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_13",
@@ -209,15 +246,17 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_14",
         "text": "First hunter in {town} who reaches for a weapon loses an arm.",
-        "stance": "Grumbling",
+        "stance": "Wary",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_hunted_15",
@@ -226,77 +265,91 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.twr.bounty_hunt": [
       {
         "id": "twr_bounty_01",
         "text": "Bounty hunters from {hunter} are on our trail.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_02",
         "text": "Don't go slack while trackers from {hunter} are still on the payroll.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_03",
         "text": "Let that bounty crew from {hunter} catch up and see what it buys 'em!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt,Stoic"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_04",
-        "text": "Nothing keeps the pace brisk like {hunter} sending trackers behind us...",
+        "text": "Nothing keeps us moving like {hunter} sending trackers after us...",
         "stance": "Neutral",
         "when": {
-          "voice": "DryWit"
-        }
+          "voice": "DryWit",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_05",
-        "text": "Keep sharp on watch. Don't let trackers from {hunter} catch us flat.",
+        "text": "Stay sharp. Don't let trackers from {hunter} catch us off guard.",
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_06",
         "text": "Trackers sent by {hunter} haven't given up.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_07",
         "text": "Think that dust cloud is the bounty crew from {hunter}...?",
         "stance": "Wary",
         "when": {
-          "voice": "Rattled,Guarded"
-        }
+          "voice": "Rattled,Guarded",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_08",
-        "text": "Come on then! Let {hunter} send more dogs, saves walking back!",
+        "text": "Let {hunter} send more dogs, saves us looking for 'em!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Prickly"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_09",
-        "text": "Cut over bare rock so the trackers {hunter} sent lose our sign.",
+        "text": "Keep moving and don't leave an easy trail for {hunter}.",
         "stance": "Wary",
         "when": {
-          "voice": "Guarded,Stoic"
-        }
+          "voice": "Guarded,Stoic",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_10",
-        "text": "Bounty cats from {hunter} draw stubborn trackers.",
-        "stance": "Wary"
+        "text": "Enough cats from {hunter} and those trackers won't quit easy.",
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_11",
@@ -304,7 +357,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "DryWit,Brash"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_12",
@@ -312,15 +366,17 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_13",
         "text": "Stick together till we shake {hunter}.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_14",
@@ -328,7 +384,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_bounty_15",
@@ -336,14 +393,16 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.twr.reprisal_hunt": [
       {
         "id": "twr_reprisal_01",
         "text": "{hunter} sent a hit squad after us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_02",
@@ -351,15 +410,17 @@
         "stance": "Wary",
         "when": {
           "robot": false
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_03",
         "text": "When that hit squad from {hunter} shows up, we bury 'em!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt,Stoic"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_04",
@@ -367,65 +428,77 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_05",
-        "text": "Check our backtrail. {hunter} isn't taking prisoners.",
+        "text": "Watch behind us. That squad from {hunter} won't take prisoners.",
         "stance": "Wary",
         "when": {
-          "robot": false
-        }
+          "robot": false,
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_06",
         "text": "Killers sent by {hunter} are still tracking us...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_07",
-        "text": "Did something move back there, or is {hunter} catching up?",
+        "text": "Did something move back there, or did that crew from {hunter} catch up?",
         "stance": "Wary",
         "when": {
-          "voice": "Rattled,Guarded"
-        }
+          "voice": "Rattled,Guarded",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_08",
-        "text": "Let that payback crew from {hunter} try their luck!",
+        "text": "Let that payback crew from {hunter} come get some!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Prickly"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_09",
         "text": "Pick decent ground before the squad from {hunter} catches up.",
         "stance": "Wary",
         "when": {
-          "voice": "Stoic,Guarded"
-        }
+          "voice": "Stoic,Guarded",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_10",
         "text": "Hit squads sent by {hunter} don't stop to talk.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_11",
         "text": "{hunter} started a fight they can't finish.",
-        "stance": "Grumbling",
+        "stance": "Wary",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_12",
         "text": "Nobody wanders off while killers from {hunter} are trailing us.",
-        "stance": "Reassuring",
+        "stance": "Wary",
         "when": {
           "voice": "Warmhearted,Stoic"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_13",
@@ -433,7 +506,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_14",
@@ -441,35 +515,40 @@
         "stance": "Neutral",
         "when": {
           "robot": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_reprisal_15",
-        "text": "Does {hunter} ever let a grudge go?!",
+        "text": "Won't {hunter} ever let a grudge go?!",
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       }
     ],
     "situation.twr.rival_known": [
       {
         "id": "twr_rival_01",
         "text": "Keep an eye out for {rival}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_02",
         "text": "{rival}'s still out there nursing a grudge...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_03",
         "text": "Next time {rival} turns up, we finish it!",
         "stance": "Bragging",
         "when": {
-          "voice": "Brash,Blunt,Stoic"
-        }
+          "voice": "Brash"
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_04",
@@ -477,7 +556,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit,Warmhearted"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_05",
@@ -485,25 +565,29 @@
         "stance": "Wary",
         "when": {
           "voice": "Guarded,Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_06",
         "text": "Next time {rival} drops, make sure they stay down.",
-        "stance": "Grumbling",
+        "stance": "Wary",
         "when": {
           "voice": "Prickly,Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_07",
         "text": "Word travels quick, and {rival}'s asking after us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_08",
         "text": "Made a real enemy in {rival}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_09",
@@ -511,7 +595,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Stoic,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_10",
@@ -520,7 +605,8 @@
         "when": {
           "robot": false,
           "voice": "Warmhearted,Guarded"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_11",
@@ -528,7 +614,8 @@
         "stance": "Bragging",
         "when": {
           "voice": "Brash"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_12",
@@ -536,7 +623,8 @@
         "stance": "Wary",
         "when": {
           "voice": "Rattled"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_13",
@@ -544,7 +632,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "DryWit"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_14",
@@ -552,7 +641,8 @@
         "stance": "Neutral",
         "when": {
           "voice": "Blunt"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "twr_rival_15",
@@ -560,7 +650,8 @@
         "stance": "Grumbling",
         "when": {
           "voice": "Prickly"
-        }
+        },
+        "subject": "Danger"
       }
     ]
   }

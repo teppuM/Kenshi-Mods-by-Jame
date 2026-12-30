@@ -28,48 +28,54 @@
         "text": "Adults act so smart right up until a generator shorts out.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_tav_o_02",
-        "text": "Still glad you paid off that shopkeeper, it really was an accident... mostly.",
+        "text": "At least out here nobody tells me to sweep floors instead of reading.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_tav_o_03",
-        "text": "This little sword's strictly for show, keep brawlers away from me.",
+        "text": "I'm no brawler, so keep the frontline fights away from me.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_tav_o_04",
-        "text": "Got a quiet table in {town} where I can spread my notes out?",
-        "stance": "Reassuring",
+        "text": "Got a quiet corner in {town} where I can spread my notes out?",
+        "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_tav_o_05",
         "text": "Keep my pack stocked with med kits and I'll handle the black eyes.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_izumi_tav_o_06",
         "text": "Real ruins beat moldy books.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_tav_o_07",
@@ -79,24 +85,27 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_izumi_tav_o_08",
         "text": "Half the desert dies from dirty bandages and nobody even boils water.",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_izumi_tav_o_09",
-        "text": "Why do shopkeepers in {town} stare like I'm gonna break a jar? Happened once.",
+        "text": "Why do shopkeepers in {town} always talk over my head like I'm ten?",
         "stance": "Grumbling",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Autonomy"
+        "domain": "Autonomy",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_tav_o_10",
@@ -106,7 +115,8 @@
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_tav_o_11",
@@ -116,44 +126,49 @@
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "ShelterRest"
       },
       {
         "id": "uniq_izumi_tav_o_12",
         "text": "Acid rain's gonna dissolve my notebooks if we don't find cover...",
         "stance": "Wary",
         "when": {
-          "weather": "Acid"
+          "weather": "Acid",
+          "indoors": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_tav_o_13",
-        "text": "Pitch dark out here, easy way to walk straight into a nest.",
+        "text": "Pitch dark out here... easy way to walk straight into a nest.",
         "stance": "Wary",
         "when": {
           "night": true,
           "inSettlement": false
         },
         "specificity": 2,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_tav_o_14",
-        "text": "You pay for my brains and keep me alive, fair deal.",
+        "text": "Keep me alive and you get my brains.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       }
     ],
     "character.izumi.tavern.reply": [
       {
         "id": "uniq_izumi_tav_r_01",
-        "text": "Actually makes sense, not bad.",
+        "text": "That actually makes sense for once.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Neutral,Reassuring"
@@ -164,26 +179,33 @@
       {
         "id": "uniq_izumi_tav_r_02",
         "text": "Fine, long as I stay in back.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Loyalty"
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "prevStance": "Neutral,Wary,Bragging"
+        }
       },
       {
         "id": "uniq_izumi_tav_r_03",
         "text": "Smarter talk than the merchants I used to argue with.",
         "stance": "Reassuring",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevStance": "Neutral,Reassuring"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Truth"
       },
       {
         "id": "uniq_izumi_tav_r_04",
-        "text": "Putting your medic up front is how everybody dies, just saying.",
+        "text": "Putting the medic up front is how everybody dies.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "prevStance": "Bragging,Wary,Accusing"
+        }
       },
       {
         "id": "uniq_izumi_tav_r_05",
@@ -200,12 +222,15 @@
         "id": "uniq_izumi_tav_r_06",
         "text": "Save old books for me.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Truth"
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "prevSubject": "RoadAndTown,Supplies"
+        }
       },
       {
         "id": "uniq_izumi_tav_r_07",
-        "text": "Don't look at me like that, I didn't touch anything.",
+        "text": "Don't look at me because I didn't touch anything.",
         "stance": "Wary",
         "when": {
           "prevStance": "Accusing"
@@ -215,7 +240,7 @@
       },
       {
         "id": "uniq_izumi_tav_r_08",
-        "text": "I fix cuts and wiring, you handle the ugly stuff.",
+        "text": "I fix cuts and wiring while you handle the ugly stuff.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -242,7 +267,7 @@
       },
       {
         "id": "uniq_izumi_tav_r_11",
-        "text": "Big bragging usually ends with me stitching somebody's forehead.",
+        "text": "Big talk usually ends with me stitching somebody's forehead.",
         "stance": "Neutral",
         "when": {
           "prevStance": "Bragging"
@@ -252,7 +277,7 @@
       },
       {
         "id": "uniq_izumi_tav_r_12",
-        "text": "Stick near the heavy armor if trouble starts...",
+        "text": "Stay close if trouble starts... I'm not fighting anything alone.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -264,97 +289,116 @@
     "character.izumi.road.open": [
       {
         "id": "uniq_izumi_rd_o_01",
-        "text": "Made {town}, think they sell blueprints or med kits here?",
-        "stance": "Reassuring",
+        "text": "Made it to {town}... think they sell blueprints or med kits here?",
+        "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_izumi_rd_o_02",
         "text": "Guards in {town} look twitchy...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_rd_o_03",
-        "text": "Thank goodness, {town}... wooden sandals weren't made for hiking.",
+        "text": "Thank goodness, {town}... my feet weren't made for this much hiking.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_rd_o_04",
-        "text": "Look at {town}'s wind generators, somebody wired those right.",
+        "text": "Wonder if anyone in {town} sells half-decent books or scrap tech.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_rd_o_05",
         "text": "Didn't trip once.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_rd_o_06",
-        "text": "Don't leave me standing on the edge by myself, {listener}.",
+        "text": "Don't leave me trailing at the back by myself, {listener}.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_rd_o_07",
         "text": "See the rust streaks in that rock? Old ruin iron underneath.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Truth"
+        "specificity": 1,
+        "domain": "Truth",
+        "subject": "RoadAndTown",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_izumi_rd_o_08",
         "text": "Sorting splints and bandages...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_izumi_rd_o_09",
-        "text": "Keep the light low, hungry things spot fires from miles off.",
+        "text": "Keep the light low so hungry things don't spot us from miles off.",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": false
         },
-        "specificity": 1,
-        "domain": "Survival"
+        "specificity": 2,
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_rd_o_10",
-        "text": "Nobody passed out from heat on that stretch. Good.",
+        "text": "Nobody collapsed on that stretch. Good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_rd_o_11",
         "text": "Drink some water first.",
         "stance": "Neutral",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Supplies",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_izumi_rd_o_12",
         "text": "Give me two minutes to sit on my pack...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "ShelterRest"
       }
     ],
     "character.izumi.road.reply": [
       {
         "id": "uniq_izumi_rd_r_01",
         "text": "Staying right behind the fighters.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
@@ -363,7 +407,7 @@
         "text": "Peeking past your shoulder just in case...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Accusing"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
@@ -373,7 +417,10 @@
         "text": "Leave room in my bag for books and med kits, please.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "when": {
+          "prevSubject": "Supplies,RoadAndTown"
+        }
       },
       {
         "id": "uniq_izumi_rd_r_04",
@@ -397,7 +444,7 @@
       },
       {
         "id": "uniq_izumi_rd_r_06",
-        "text": "Yell right away if scouts run into something.",
+        "text": "Yell right away if you spot trouble.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -408,91 +455,106 @@
         "id": "uniq_izumi_ab_o_01",
         "text": "Is it over? Hold still and let me check for bleeding.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "subject": "Aftermath",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_izumi_ab_o_02",
-        "text": "{enemy} charged straight in.",
+        "text": "{enemy} charged straight in without a single thought.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_03",
-        "text": "Keep an eye on the scrub, my hands shake if things sneak up...",
+        "text": "Keep an eye out because my hands shake if something sneaks up...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_04",
         "text": "Clean. Pressure. Bandage... getting way too much practice.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_05",
         "text": "Thanks for stopping {enemy} before they reached me.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_06",
-        "text": "Worst bleeders sit down first, don't crowd me.",
+        "text": "Worst bleeders sit down first and quit crowding me.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_07",
         "text": "Check {enemy} for unused med kits or splints.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_08",
         "text": "Did {enemy} drop anything worth studying, or just junk?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_09",
         "text": "Nobody caught anything fatal, {listener}. Good.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_10",
-        "text": "Don't yank stuck metal out yourself, let me see it first.",
+        "text": "Don't yank anything stuck in you until I look at it.",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_11",
         "text": "Bet {enemy} didn't expect an actual doctor patching us up.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Aftermath"
       },
       {
         "id": "uniq_izumi_ab_o_12",
         "text": "Whew... everyone's still breathing.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "Aftermath"
       }
     ],
     "character.izumi.afterbattle.reply": [
       {
         "id": "uniq_izumi_ab_r_01",
-        "text": "You did the hitting, I did the bandages.",
+        "text": "You did the hitting, so I'll handle the bandages.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -512,14 +574,14 @@
         "text": "Keep looking out while I tie this splint.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary,Accusing"
+          "prevStance": "Wary"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_ab_r_04",
-        "text": "Stopped {enemy} cold, saved me a ton of stitching.",
+        "text": "Stopping {enemy} cold saved me a lot of stitching.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Bragging,Reassuring"
@@ -543,7 +605,7 @@
       },
       {
         "id": "uniq_izumi_ab_r_07",
-        "text": "Quit fidgeting, stitches itch while they dry.",
+        "text": "Quit fidgeting or you're gonna pop those stitches.",
         "stance": "Reassuring",
         "when": {
           "prevStance": "Grumbling",
@@ -566,21 +628,21 @@
     "character.izumi.patching.open": [
       {
         "id": "uniq_izumi_pat_o_01",
-        "text": "Ow, press two fingers higher, right over the vein.",
+        "text": "Ow... press two fingers higher, right over the vein.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_pat_o_02",
-        "text": "Thin clothes stop nothing.",
+        "text": "Ugh... remind me to stay further back next time.",
         "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_pat_o_03",
-        "text": "Thanks, bandaging my own arm one-handed never holds.",
+        "text": "Thanks, since bandaging my own arm one-handed never holds.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -594,7 +656,7 @@
       },
       {
         "id": "uniq_izumi_pat_o_05",
-        "text": "Snug on the splint, don't cut off my fingers though.",
+        "text": "Keep the splint snug without cutting off my circulation.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -638,7 +700,7 @@
     "character.izumi.patching.reply": [
       {
         "id": "uniq_izumi_pat_r_01",
-        "text": "Hold still, I've been patching cuts since I was ten.",
+        "text": "I've been patching cuts since I was ten, so hold still.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -658,7 +720,7 @@
       },
       {
         "id": "uniq_izumi_pat_r_03",
-        "text": "Don't squirm, pressing down on that bleeding!",
+        "text": "Stop squirming while I get pressure on this bleeding.",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -668,7 +730,7 @@
       },
       {
         "id": "uniq_izumi_pat_r_04",
-        "text": "Straightening your bent strut, not much harder than a hinge.",
+        "text": "Straightening your bent strut... not much harder than a hinge.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -698,7 +760,7 @@
       },
       {
         "id": "uniq_izumi_pat_r_07",
-        "text": "Splint's straight, don't twist it.",
+        "text": "Splint's straight, so don't twist it.",
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
@@ -748,7 +810,7 @@
       },
       {
         "id": "uniq_izumi_grf_o_03",
-        "text": "Nobles throw lives away for nothing, losing {dead} makes me sick.",
+        "text": "Everything out here kills people for nothing... losing {dead} makes me sick.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -792,21 +854,21 @@
       },
       {
         "id": "uniq_izumi_grf_r_03",
-        "text": "Don't run out past medic reach, not after {dead}...",
+        "text": "Don't run off where I can't reach you... not after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_izumi_grf_r_04",
-        "text": "Let's use our heads and keep everyone else alive for {dead}.",
+        "text": "Let's use our heads so we don't lose anyone else after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_izumi_grf_r_05",
-        "text": "Let's bury {dead} before we move.",
+        "text": "Still doesn't feel right moving on without {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -822,7 +884,7 @@
     "character.izumi.crime.open": [
       {
         "id": "uniq_izumi_crm_o_01",
-        "text": "Slaver shackles? Disgusting, drop those!",
+        "text": "Slaver shackles? Disgusting. Drop those!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -832,7 +894,7 @@
       },
       {
         "id": "uniq_izumi_crm_o_02",
-        "text": "Getting {town}'s guards mad over {crime} locks us out of the tech shops...",
+        "text": "Getting {town}'s guards mad over {crime} locks us out of every shop here...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -863,7 +925,7 @@
       },
       {
         "id": "uniq_izumi_crm_o_05",
-        "text": "Lifting rare blueprints? Tempting... don't let the guards see.",
+        "text": "If that's blueprints or books, fine... just don't get caught.",
         "stance": "Wary",
         "when": {
           "crime": "Stealing",
@@ -874,7 +936,7 @@
       },
       {
         "id": "uniq_izumi_crm_o_06",
-        "text": "Unlocking cages? Watch the wall crossbows.",
+        "text": "Unlocking cages? Keep an eye on the guards.",
         "stance": "Wary",
         "when": {
           "crime": "FreeingPrisoners"
@@ -884,7 +946,7 @@
       },
       {
         "id": "uniq_izumi_crm_o_07",
-        "text": "Wanted posters for {crime} ruin every library stop.",
+        "text": "A bounty for {crime} ruins every shop stop we try to make.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -894,7 +956,7 @@
       },
       {
         "id": "uniq_izumi_crm_o_08",
-        "text": "Uh oh, guards are yelling about {crime}...",
+        "text": "Great, somebody's already yelling about {crime}...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -906,17 +968,18 @@
     "character.izumi.crime.reply": [
       {
         "id": "uniq_izumi_crm_r_01",
-        "text": "Walk normal, running after {crime} draws crossbow bolts...",
+        "text": "Walk normal because running after {crime} just draws the guards...",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_crm_r_02",
-        "text": "Jail cells don't have workbenches, keep quiet about {crime}...",
+        "text": "Jail cells don't have workbenches, so keep quiet about {crime}...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -927,7 +990,7 @@
       {
         "id": "uniq_izumi_crm_r_03",
         "text": "Wait, it's field research, not {crime}! Don't call the guards!",
-        "stance": "Accusing",
+        "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile",
           "crime": "Stealing,Trespassing,Smuggling"
@@ -939,8 +1002,11 @@
         "id": "uniq_izumi_crm_r_04",
         "text": "Keep me out of turret range if they shoot over {crime}.",
         "stance": "Wary",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "factionRel": "allied"
+        }
       },
       {
         "id": "uniq_izumi_crm_r_05",
@@ -957,9 +1023,10 @@
         "text": "Duck behind that wall quick.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "factionRel": "allied"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       }
     ],
@@ -980,7 +1047,7 @@
       },
       {
         "id": "uniq_izumi_taunt_03",
-        "text": "I fix black eyes, I don't make them! Help!",
+        "text": "I fix black eyes, not make them! Help!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
@@ -1069,7 +1136,7 @@
       },
       {
         "id": "uniq_izumi_ad_03",
-        "text": "{subject} lost a limb, stopping that bleeding now!",
+        "text": "{subject} lost a limb! I need to stop the bleeding!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1080,7 +1147,7 @@
       },
       {
         "id": "uniq_izumi_ad_04",
-        "text": "{subject} dropped, cover me while I grab a repair kit!",
+        "text": "Cover me while I grab a repair kit for {subject}!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1100,7 +1167,7 @@
       },
       {
         "id": "uniq_izumi_ad_06",
-        "text": "Stay awake, {subject}, coming with bandages!",
+        "text": "Stay awake, {subject}! I'm coming with bandages!",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -1124,7 +1191,7 @@
       },
       {
         "id": "uniq_izumi_ad_09",
-        "text": "{subject}'s bleeding bad, cover my back!",
+        "text": "Cover my back while I stop {subject}'s bleeding!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1143,42 +1210,42 @@
     "character.izumi.intro.give": [
       {
         "id": "uniq_izumi_int_g_01",
-        "text": "Izumi. Doctor, researcher, and stellar interpersonal skills.",
+        "text": "Izumi. Doctor, researcher... plus stellar interpersonal skills.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_izumi_int_g_02",
-        "text": "I'm Izumi, I fix wiring and hemorrhages, not sword fights.",
+        "text": "I'm Izumi. I fix cuts and wiring, so leave the fighting to someone else.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_izumi_int_g_03",
-        "text": "Name's Izumi. Keep me behind your fighters and you get my brain.",
-        "stance": "Reassuring",
+        "text": "Name's Izumi. I do medicine and tech, not brawling.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_int_g_04",
-        "text": "Izumi. Don't judge by height, adults make dumber calls every day.",
+        "text": "Izumi. Don't judge by age, because adults make dumber calls every day.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_izumi_int_g_05",
-        "text": "I'm Izumi. Clean bandages and ruin notes.",
+        "text": "I'm Izumi. Mostly bandages and old ruin notes.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_izumi_int_g_06",
-        "text": "Call me Izumi. Nice meeting adults who aren't hopeless.",
+        "text": "Call me Izumi. Nice meeting someone who isn't hopeless.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Truth"
@@ -1197,7 +1264,7 @@
       },
       {
         "id": "uniq_izumi_int_r_02",
-        "text": "Nice meeting you, brains are scarce out here.",
+        "text": "Good to meet somebody with actual brains out here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Truth"
@@ -1211,7 +1278,7 @@
       },
       {
         "id": "uniq_izumi_int_r_04",
-        "text": "Don't bump glass shelves in Empire shops... trust me.",
+        "text": "Izumi. If you run into old tech manuals, don't toss them.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1237,48 +1304,54 @@
         "text": "Nobles are fickle as fish...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_any_02",
-        "text": "Med kits counted, splints packed.",
+        "text": "Counted the med kits and packed the splints.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Supplies"
       },
       {
         "id": "uniq_izumi_any_03",
         "text": "Wonder if the next ruin still has intact cores?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_any_04",
-        "text": "Staying ten paces behind the heavy armor...",
+        "text": "Staying ten paces behind the fighters...",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_any_05",
         "text": "Beats getting lectured by stuffy shopkeepers.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Loyalty",
+        "subject": "RoadAndTown"
       },
       {
         "id": "uniq_izumi_any_06",
         "text": "Need fresh ink soon.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Truth"
+        "domain": "Truth",
+        "subject": "Supplies"
       }
     ],
     "character.izumi.mask_strain.compliance": [
       {
         "id": "uniq_izumi_msc_01",
-        "text": "Heard you, yelling at the kid doesn't make you smarter.",
+        "text": "Heard you, and yelling at me doesn't make you smarter.",
         "stance": "Grumbling",
         "specificity": 1,
         "domain": "Truth",
@@ -1310,7 +1383,7 @@
       },
       {
         "id": "uniq_izumi_msd_02",
-        "text": "Talk to me like I'm stupid again, and bandage yourself!",
+        "text": "Talk to me like I'm stupid again and you can patch yourself up!",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Honor",
@@ -1338,14 +1411,14 @@
     "character.izumi.memory.snapped_at_ally": [
       {
         "id": "uniq_izumi_snp_01",
-        "text": "Sorry I snapped earlier, ugly fights rattle me...",
+        "text": "Sorry I snapped earlier... I get jumpy when things go sideways.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_izumi_snp_02",
-        "text": "Sounded bratty back there, sorry.",
+        "text": "Sorry for mouthing off back there.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1354,23 +1427,25 @@
     "character.izumi.stress": [
       {
         "id": "uniq_izumi_str_01",
-        "text": "Keep 'em away from the back, I can't patch anyone if I'm flat!",
+        "text": "Just keep me out of the next scrap... I can't patch anyone if I'm down.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "uniq_izumi_str_02",
-        "text": "This looks bad... don't get surrounded.",
+        "text": "I'm worn thin... please don't pick any dumb fights right now.",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "subject": "SelfCondition"
       }
     ]
   }

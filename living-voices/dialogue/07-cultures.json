@@ -6,20 +6,23 @@
       {
         "id": "cul_shek_01",
         "text": "Hmph. Too much talking.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "TavernChatter"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_02",
         "text": "Stand straight, you slouch like a trader.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
           "robot": false,
           "pride": "High",
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "listenerLeader": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_shek_03",
@@ -27,15 +30,17 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_04",
-        "text": "Words are wind.",
-        "stance": "Neutral",
+        "text": "Hmph. Save your breath for the next fight.",
+        "stance": "Grumbling",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "TavernChatter"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_05",
@@ -43,7 +48,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_06",
@@ -51,8 +57,9 @@
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "topic": "AfterBattle,PatchingUp"
-        }
+          "topic": "PatchingUp"
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_shek_07",
@@ -62,15 +69,18 @@
           "indoors": true,
           "robot": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "cul_shek_08",
         "text": "Flatskins haggle over three cats like it matters...",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "inTown": true
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_shek_09",
@@ -79,7 +89,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_10",
@@ -88,24 +99,28 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_shek_11",
         "text": "A warrior does not die with scars on their back.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_shek_12",
-        "text": "Do you actually believe trader promises?",
+        "text": "Never trust a trader's word. Check the gear yourself.",
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_13",
@@ -113,8 +128,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "topic": "TavernChatter,AfterBattle"
-        }
+          "topic": "AfterBattle"
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_shek_14",
@@ -123,7 +139,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_shek_15",
@@ -131,17 +148,20 @@
         "stance": "Wary",
         "when": {
           "night": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_shek_16",
-        "text": "Sneaking around for {crime}? Fight face to face!",
+        "text": "Sneaking around like a rat? Fight face to face!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
           "crime": "Stealing,Burglary,Trespassing"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_shek_17",
@@ -149,16 +169,18 @@
         "stance": "Bragging",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_shek_18",
         "text": "Do not coddle me.",
-        "stance": "Neutral",
+        "stance": "Grumbling",
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_shek_19",
@@ -168,7 +190,8 @@
           "inTown": true,
           "voice": "Prickly,Blunt,Brash",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_shek_20",
@@ -177,7 +200,8 @@
         "when": {
           "voice": "Stoic,Guarded,Blunt",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.hive": [
@@ -188,7 +212,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_02",
@@ -196,7 +221,8 @@
         "stance": "Reassuring",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_03",
@@ -205,7 +231,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_04",
@@ -214,44 +241,51 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_05",
-        "text": "Why pay extra for clean meat when foul scraps eat fine?",
+        "text": "No-hives pay extra for clean meat when foul meat eats fine.",
         "stance": "Neutral",
         "when": {
           "robot": false,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "inTown": true
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_06",
-        "text": "Safer with you lot than Hiveless.",
+        "text": "Safer with you lot than running solo.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_hive_07",
         "text": "No-hives throw out good parts in {town}'s junk stalls.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_hive_08",
-        "text": "Plain water from the sky? Beats Vain's acid...",
+        "text": "Plain water from the sky? Barely feels like weather after Vain.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "weather": "Rain",
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_09",
@@ -259,7 +293,8 @@
         "stance": "Bragging",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_hive_10",
@@ -268,7 +303,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_hive_11",
@@ -277,7 +313,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_12",
@@ -285,7 +322,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_hive_13",
@@ -293,8 +331,10 @@
         "stance": "Wary",
         "when": {
           "night": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_hive_14",
@@ -303,7 +343,8 @@
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_hive_15",
@@ -313,7 +354,8 @@
           "inTown": true,
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_hive_16",
@@ -321,7 +363,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_hive_17",
@@ -331,7 +374,8 @@
           "robot": false,
           "voice": "DryWit,Warmhearted,Brash",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hive_18",
@@ -340,7 +384,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Praise"
       }
     ],
     "culture.skeleton": [
@@ -349,8 +394,10 @@
         "text": "Great. Rocks, ruins, and more rocks...",
         "stance": "Neutral",
         "when": {
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "inSettlement": false,
+          "topic": "TavernChatter"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_02",
@@ -358,7 +405,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_03",
@@ -367,7 +415,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_04",
@@ -376,7 +425,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_05",
@@ -384,15 +434,17 @@
         "stance": "Wary",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_skel_06",
-        "text": "Different century, exact same bandits as {enemy}...",
+        "text": "Different century, nothing new about {enemy}...",
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_skel_07",
@@ -400,7 +452,8 @@
         "stance": "Somber",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_08",
@@ -408,8 +461,9 @@
         "stance": "Neutral",
         "when": {
           "robot": true,
-          "topic": "PatchingUp,AfterBattle"
-        }
+          "topic": "PatchingUp"
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_skel_09",
@@ -419,7 +473,8 @@
           "robot": true,
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_skel_10",
@@ -428,8 +483,10 @@
         "when": {
           "robot": true,
           "night": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_11",
@@ -438,7 +495,8 @@
         "when": {
           "robot": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_skel_12",
@@ -447,7 +505,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_skel_13",
@@ -457,7 +516,8 @@
           "robot": true,
           "warmth": "High",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_skel_14",
@@ -466,16 +526,20 @@
         "when": {
           "robot": true,
           "weather": "Acid",
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "indoors": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_15",
         "text": "Hunted over {crime}... is this really how you spend your short lives?",
         "stance": "Accusing",
         "when": {
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_skel_16",
@@ -484,7 +548,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_17",
@@ -493,16 +558,18 @@
         "when": {
           "voice": "Stoic,DryWit,Warmhearted",
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_skel_18",
-        "text": "Clamp that crack shut. Spare limbs are hard to find now.",
+        "text": "Just clamp that crack shut. Spare limbs are hard to find now.",
         "stance": "Neutral",
         "when": {
           "robot": true,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_swamp_16",
@@ -510,27 +577,33 @@
         "stance": "Neutral",
         "when": {
           "robot": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "weather": "Rain",
+          "indoors": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_uc_16",
-        "text": "Fresh paint never hides the rot underneath.",
+        "text": "New walls over old rust. Same story in every town.",
         "stance": "Neutral",
         "when": {
           "robot": true,
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_15",
-        "text": "Spare the speeches and check the repair kits.",
+        "text": "Check the repair kits before we head out.",
         "stance": "Neutral",
         "when": {
           "robot": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "listenerLeader": false
+        },
+        "subject": "Supplies"
       }
     ],
     "culture.holynation": [
@@ -540,8 +613,14 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        },
+        "subject": "RoadAndTown",
+        "specificity": 6
       },
       {
         "id": "cul_hn_02",
@@ -550,7 +629,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_03",
@@ -560,7 +640,8 @@
           "robot": false,
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "cul_hn_04",
@@ -569,7 +650,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_05",
@@ -579,7 +661,8 @@
           "robot": false,
           "morning": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_06",
@@ -588,8 +671,10 @@
         "when": {
           "robot": false,
           "night": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_hn_07",
@@ -598,25 +683,29 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_hn_08",
-        "text": "Plain bread and honest toil.",
+        "text": "Nothing wrong with plain bread and an honest day's work.",
         "stance": "Neutral",
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_09",
-        "text": "Lowering yourself to {crime}? Have you forgotten Okran's sight?!",
+        "text": "Have you lost your mind? Okran sees everything you do!",
         "stance": "Accusing",
         "when": {
           "robot": false,
-          "topic": "CrimeReaction"
-        }
+          "topic": "CrimeReaction",
+          "listenerRobot": false
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_hn_10",
@@ -626,17 +715,24 @@
           "robot": false,
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_11",
-        "text": "A steadfast comrade is Okran's mercy out here.",
+        "text": "Good company is Okran's mercy out here.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "warmth": "High",
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        },
+        "subject": "Praise",
+        "specificity": 7
       },
       {
         "id": "cul_hn_12",
@@ -644,8 +740,14 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        },
+        "subject": "SelfCondition",
+        "specificity": 6
       },
       {
         "id": "cul_hn_13",
@@ -656,7 +758,8 @@
           "inTown": true,
           "voice": "Prickly,Stoic,Blunt",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_hn_14",
@@ -664,8 +767,14 @@
         "stance": "Reassuring",
         "when": {
           "robot": false,
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "listenerRobot": false,
+          "listenerHuman": true,
+          "listenerProsthetic": false,
+          "listenerFemale": false
+        },
+        "subject": "SelfCondition",
+        "specificity": 6
       },
       {
         "id": "cul_hn_15",
@@ -674,7 +783,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_hn_16",
@@ -684,7 +794,8 @@
           "robot": false,
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.swamp": [
@@ -695,7 +806,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_02",
@@ -703,7 +815,8 @@
         "stance": "Wary",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_03",
@@ -712,7 +825,8 @@
         "when": {
           "robot": false,
           "topic": "AfterBattle,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_04",
@@ -722,7 +836,8 @@
           "robot": false,
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_05",
@@ -730,7 +845,8 @@
         "stance": "Wary",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_06",
@@ -738,16 +854,20 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Rain",
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "indoors": false,
+          "robot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_07",
-        "text": "Wipe your weapon down or the damp'll rust it.",
+        "text": "Old Swamp habit, I still wipe my weapon down before it rusts.",
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_08",
@@ -755,35 +875,40 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_09",
-        "text": "Stay close once the mist rises...",
+        "text": "Stay close after dark. You never hear what's coming till it's on you.",
         "stance": "Wary",
         "when": {
           "night": true,
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "topic": "TavernChatter,RoadArrival",
+          "indoors": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_swamp_10",
         "text": "What I wouldn't give for hot gohan and bloodrum...",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
           "robot": false,
           "indoors": true,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "ShelterRest"
       },
       {
         "id": "cul_swamp_11",
-        "text": "Keep your purse intact in Shark and {town}'s easy.",
-        "stance": "Bragging",
+        "text": "Watch your pockets in {town}. Pickpockets love travelers.",
+        "stance": "Wary",
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_swamp_12",
@@ -792,7 +917,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_swamp_13",
@@ -800,25 +926,28 @@
         "stance": "Bragging",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_swamp_14",
-        "text": "Wrap that cut tight before flies and bog grit get in it.",
+        "text": "Wrap that cut tight before dirt and flies get in it.",
         "stance": "Wary",
         "when": {
           "robot": false,
           "topic": "PatchingUp"
-        }
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_swamp_15",
-        "text": "Getting spotted for {crime} in front of witnesses?! Trying to get us gutted?!",
+        "text": "Caught for {crime} in front of witnesses? Trying to get us gutted?!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       }
     ],
     "culture.unitedcities": [
@@ -828,7 +957,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_uc_02",
@@ -837,7 +967,8 @@
         "when": {
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_uc_03",
@@ -848,7 +979,8 @@
           "inTown": true,
           "pride": "NotHigh",
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_04",
@@ -856,7 +988,8 @@
         "stance": "Wary",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_05",
@@ -864,8 +997,11 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false,
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "robot": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_06",
@@ -875,7 +1011,8 @@
           "robot": false,
           "inTown": true,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_07",
@@ -884,7 +1021,8 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_08",
@@ -893,24 +1031,31 @@
         "when": {
           "robot": false,
           "weather": "Dust",
-          "topic": "TavernChatter"
-        }
+          "topic": "TavernChatter",
+          "indoors": false,
+          "listenerRobot": false
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_09",
         "text": "Pay the gate and move on.",
-        "stance": "Reassuring",
+        "stance": "Neutral",
         "when": {
-          "topic": "TavernChatter,RoadArrival"
-        }
+          "inTown": true,
+          "listenerLeader": false,
+          "topic": "RoadArrival"
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_10",
-        "text": "Not bad against {enemy}. Even samurai'd think twice.",
+        "text": "Not bad against {enemy}. Even the samurai would think twice.",
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_uc_11",
@@ -919,15 +1064,19 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_uc_12",
         "text": "Patch up quick before manhunters smell easy slaves!",
         "stance": "Wary",
         "when": {
-          "topic": "AfterBattle,PatchingUp"
-        }
+          "topic": "AfterBattle,PatchingUp",
+          "robot": false,
+          "inSettlement": false
+        },
+        "subject": "Danger"
       },
       {
         "id": "cul_uc_13",
@@ -935,27 +1084,30 @@
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction"
-        }
+        },
+        "subject": "Friction"
       },
       {
         "id": "cul_uc_14",
-        "text": "Watch soft sand... skimmers bury right beside the road.",
-        "stance": "Wary",
+        "text": "Back in the Desert, skimmers bury right beside the road. Makes you watch every step.",
+        "stance": "Neutral",
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_uc_15",
-        "text": "Bet {town}'s rich quarter drinks fine sake while the alleys starve.",
+        "text": "Nobles drink fine sake behind high walls while places like {town} scrape by.",
         "stance": "Grumbling",
         "when": {
           "robot": false,
           "inTown": true,
           "pride": "NotHigh",
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       }
     ],
     "culture.neutral": [
@@ -966,7 +1118,8 @@
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_wast_02",
@@ -974,16 +1127,18 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_03",
-        "text": "Supplies in the pack, med kits handy...",
+        "text": "Packs are stocked and the med kits are handy. Good enough for me.",
         "stance": "Reassuring",
         "when": {
           "robot": false,
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_wast_04",
@@ -992,15 +1147,17 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_05",
-        "text": "Know when to fight or bolt.",
+        "text": "Out here you learn quick when to fight and when to run.",
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,AfterBattle"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_06",
@@ -1008,7 +1165,8 @@
         "stance": "Reassuring",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_07",
@@ -1016,7 +1174,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_08",
@@ -1024,7 +1183,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "TavernChatter,RoadArrival"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_09",
@@ -1033,7 +1193,8 @@
         "when": {
           "inSettlement": false,
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "RoadAndTown"
       },
       {
         "id": "cul_wast_10",
@@ -1042,7 +1203,8 @@
         "when": {
           "warmth": "High",
           "topic": "TavernChatter"
-        }
+        },
+        "subject": "Praise"
       },
       {
         "id": "cul_wast_11",
@@ -1050,7 +1212,8 @@
         "stance": "Neutral",
         "when": {
           "topic": "AfterBattle"
-        }
+        },
+        "subject": "Aftermath"
       },
       {
         "id": "cul_wast_12",
@@ -1059,25 +1222,29 @@
         "when": {
           "inTown": true,
           "topic": "RoadArrival,TavernChatter"
-        }
+        },
+        "subject": "Supplies"
       },
       {
         "id": "cul_wast_13",
         "text": "Good thing we patch our own... nobody else is coming.",
         "stance": "Neutral",
         "when": {
-          "topic": "PatchingUp"
-        }
+          "topic": "PatchingUp",
+          "robot": false
+        },
+        "subject": "SelfCondition"
       },
       {
         "id": "cul_wast_14",
-        "text": "Getting flagged for {crime} in {town}? Way to burn a safe stop.",
+        "text": "Getting pinched for {crime} in {town}? Way to burn a safe stop.",
         "stance": "Accusing",
         "when": {
           "inTown": true,
           "topic": "CrimeReaction",
           "factionRel": "allied"
-        }
+        },
+        "subject": "Friction"
       }
     ]
   }
