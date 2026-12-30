@@ -6030,3 +6030,15 @@ msgid "{1} automatic machine has no Porter assigned"
 msgid_plural "{1} automatic machines have no Porter assigned"
 msgstr[0] "{1} máquina automática sin porteador asignado"
 msgstr[1] "{1} máquinas automáticas sin porteador asignado"
+
+msgid "Follow captain muster calls"
+msgstr "Acudir a las llamadas de reunión"
+
+msgid "When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead."
+msgstr "Activado, los guardias de esta puerta dejan su puesto para acudir a la reunión del capitán en un asalto. Desactivado, mantienen esta puerta."
+
+msgid "{1} guards now follow raid muster calls"
+msgstr "Los guardias de {1} ahora acuden a las reuniones de asalto"
+
+msgid "{1} guards now hold their gate during raid musters"
+msgstr "Los guardias de {1} ahora mantienen su puerta durante las reuniones"

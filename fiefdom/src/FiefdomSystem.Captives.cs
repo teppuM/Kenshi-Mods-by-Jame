@@ -375,10 +375,11 @@ public sealed partial class FiefdomSystem
             float r2 = town.Radius * town.Radius;
             float reach = town.Radius + CaptiveReach, reach2 = reach * reach;
 
-            // Who is fighting: the town's guards, anyone near fighting one of the player's people, any enemy still standing within reach.
+            // Who is fighting: the town's guards, anyone near fighting one of the player's people, any enemy actively threatening the town.
             bool fighting = false;
             string? heldBy = null;   // who keeps the fight going, for the log
             var downed = new List<(CharacterId Id, Vector3 Pos, string Name, bool Inside, bool MayCarryOut)>();
+            CollectThreatAnchors(world, town, _fightAnchors);
             for (int s = 0; s < table.HighWater; s++)
             {
                 if (!table.Next[s].Alive || table.Cold(s) is not { IsImprisoned: false } cold || cold.Faction == playerFaction || cold.Medical is { Dead: true }) continue;
@@ -401,9 +402,9 @@ public sealed partial class FiefdomSystem
                     }
                     else if (_foughtTown.ContainsKey(id)
                         || (_aggro is not null && AggroSystem.IsEnemy(_aggro.Relations, playerFaction, cold.Faction)
-                            && IsEnemyThreatening(world, state.Key, id, d2, r2)))
+                            && IsEnemyThreatening(world, state.Key, id, pos, _fightAnchors, MathF.Sqrt(d2))))
                     {
-                        fighting = true;   // an enemy on its feet in town, or just arrived beside it: not over yet
+                        fighting = true;   // an enemy on its feet near the town's structures, or actively closing in: not over yet
                         heldBy ??= $"{cold.Name} {(_foughtTown.ContainsKey(id) ? "fought the town lately" : d2 <= r2 ? "in town" : "just arrived beside the town")}";
                     }
                     continue;

@@ -1417,6 +1417,9 @@ sealed partial class FiefdomUi : IUiExtension
             case "patrol-defend" when town is not null && ActiveLine(town) is { } dline:
                 Send(new SetPatrolsDefend(town.Number, !dline.PatrolsDefend) { Tick = 0 });
                 break;
+            case "gate-muster" when town is not null && ActiveLine(town) is { Kind: PostKind.GateGuard } gline && gline.Sites.Count > 0:
+                Send(new SetGateMuster(town.Number, gline.Sites[0], !gline.GateFollowsMuster) { Tick = 0 });
+                break;
             case "trader-dest" when town is not null:
                 string nextDest = NextTradeDestination(town);
                 Send(new SetTraderDestination(town.Number, nextDest) { Tick = 0 });

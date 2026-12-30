@@ -773,6 +773,11 @@ public sealed partial class FiefdomSystem
 
         if (def.EffectiveGuardClass)
             MoveCustomWorkerToGuardSquad(world, town, id);
+        if (GateGuardIgnoresMuster(id))
+        {
+            var gc = world.LastingIds.Find(new LastingId(id));
+            if (!gc.IsNone) ReleaseFromMuster(world, gc);
+        }
 
         TownOf(def.Town).Tell(world.GameHours, $"{res.Name} started as {def.Name}");
         RebuildTitles(world);
@@ -2628,7 +2633,7 @@ public sealed partial class FiefdomSystem
         }
         if (!hasGate && !hasPatrol && !def.EffectiveGuardClass) return;
 
-        if (!_mustered.ContainsKey(res.Town) && !IsCityProperty(town) && !StoppedUnpaid(id, PayOf(id).Unpaid)
+        if (!(_musterActive.ContainsKey(c) || HasRow(cold, MusterRow)) && !IsCityProperty(town) && !StoppedUnpaid(id, PayOf(id).Unpaid)
             && _bedHealing.ContainsKey(id) && !TooHurtToMuster(cold))
         {
             if (!_customFightCache.TryGetValue(res.Town, out bool inFight))

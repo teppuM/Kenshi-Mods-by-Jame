@@ -154,6 +154,36 @@ public sealed class FiefdomMod : IMod
         AddRow(context, "Fiefdom: add a road patrol guard (testing)", context => AddToLineNow(context, PostKind.RoadGuard));
         AddRow(context, "Fiefdom: add a jailor (testing)", context => AddToLineNow(context, PostKind.Jailor));
         AddRow(context, "Fiefdom: add a gate guard (testing)", context => AddToLineNow(context, PostKind.GateGuard));
+        AddRow(context, "Fiefdom: toggle gate muster (testing)", context =>
+        {
+            string filter = context.Field.Trim();
+            foreach (var town in FiefdomSystem.View.Details.Values.OrderBy(t => t.Number))
+            {
+                var line = string.IsNullOrEmpty(filter)
+                    ? town.Lines.FirstOrDefault(l => l.Kind == PostKind.GateGuard && l.Sites.Count > 0)
+                    : town.Lines.FirstOrDefault(l => l.Kind == PostKind.GateGuard && l.Sites.Count > 0
+                        && (l.Sites[0].Equals(filter, StringComparison.OrdinalIgnoreCase)
+                            || l.Where.Contains(filter, StringComparison.OrdinalIgnoreCase)));
+                if (line is null) continue;
+                bool next = !line.GateFollowsMuster;
+                context.Enqueue(new SetGateMuster(town.Number, line.Sites[0], next) { Tick = context.Tick });
+                return $"{town.Name}: {line.Where} ({line.Sites[0]}) muster {(next ? "ON" : "OFF")}.";
+            }
+            return "No matching Fiefdom gate.";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: gate muster status (testing)", _ =>
+        {
+            var parts = new List<string>();
+            foreach (var town in FiefdomSystem.View.Details.Values.OrderBy(t => t.Number))
+            {
+                foreach (var line in town.Lines)
+                {
+                    if (line.Kind != PostKind.GateGuard || line.Sites.Count == 0) continue;
+                    parts.Add($"{town.Name}/{line.Where}({line.Sites[0]})={(line.GateFollowsMuster ? "ON" : "OFF")}[{line.Holders.Count}]");
+                }
+            }
+            return parts.Count == 0 ? "No Fiefdom gates." : string.Join("; ", parts);
+        });
         AddRow(context, "Fiefdom: add a guard to the first guardhouse, by name (testing)", context =>
         {
             string name = context.Field.Trim();

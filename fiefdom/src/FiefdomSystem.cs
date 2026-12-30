@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 49;
+    internal const int SaveVersion = 50;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).
@@ -804,6 +804,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             MigrateHomelessRobots(world);
             ClearStrayRestOrders(world);
             KeepPackages(world);
+            SyncAllGateGuardsOnLoad(world);
         }
         BuildStores(world, rebuildBoxes: true);
         RebuildBedFilter();
@@ -1064,6 +1065,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         foreach (string ns in _neverSellBoxes) w.Write(ns);
         WriteReleaseAmnesty(w);
         WriteFarmers(w);
+        WriteGateMuster(w);
     }
 
     /// <summary>
@@ -1106,6 +1108,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         _jailors.Clear();
         _patrolGuards.Clear();
         _gateGuards.Clear();
+        _gateFollowsMuster.Clear();
         _slaves.Clear();
         _townSlaveOwners = [];
         _publishedView = FiefdomView.Empty;
@@ -1332,6 +1335,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             ReadReleaseAmnesty(r);
         if (version >= 49)
             ReadFarmers(r);
+        if (version >= 50)
+            ReadGateMuster(r);
         _dirty = true;
     }
 

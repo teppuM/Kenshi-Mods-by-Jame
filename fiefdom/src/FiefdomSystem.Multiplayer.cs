@@ -482,6 +482,7 @@ public sealed partial class FiefdomSystem
             case SetRoadGuardPatrol c: return TownManageableBySeat(world, c.Town, seat);
             case ArrangePatrols c: return TownManageableBySeat(world, c.Town, seat);
             case SetPatrolsDefend c: return TownManageableBySeat(world, c.Town, seat);
+            case SetGateMuster c: return TownManageableBySeat(world, c.Town, seat);
             case AddWorker c: return TownManageableBySeat(world, c.Town, seat);
             case RemoveWorker c: return TownManageableBySeat(world, c.Town, seat);
             case SetLineHours c: return TownManageableBySeat(world, c.Town, seat);

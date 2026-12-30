@@ -437,6 +437,11 @@ public sealed record WorkLine(string Key, string Name, string Where, PostKind Ki
     public bool PatrolsDefend { get; init; }
 
     /// <summary>
+    /// For a Gate guards line: whether guards assigned to this gate leave their post to answer a guard captain's raid muster call.
+    /// </summary>
+    public bool GateFollowsMuster { get; init; }
+
+    /// <summary>
     /// For a player-defined custom job line: its full settings and ordered priority duty list.
     /// </summary>
     public CustomJobView? CustomJob { get; init; }
@@ -1883,6 +1888,7 @@ public sealed partial class FiefdomSystem
                     AllPlaces = GuardsPerGate,
                     Limited = gateLim is not null,
                     Gate = true,
+                    GateFollowsMuster = GateFollowsMuster(gate.Id),
                     TitleKey = GuardGateTitleKey,
                     UniformKey = GateGuardUniformKey,
                     Uniform = gateUniformText,

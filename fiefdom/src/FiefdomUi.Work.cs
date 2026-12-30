@@ -601,6 +601,24 @@ sealed partial class FiefdomUi
         {
             into.Children.Add(MakeShiftRow(keys, line.Hours, inspW));
             if (line.AllPlaces >= 0) into.Children.Add(MakePlacesRow(keys, line, inspW));
+            if (line.Kind == PostKind.GateGuard)
+            {
+                var musterRow = new UiNode(keys.Node("insp-gate-muster")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
+                string musterFull = FiefdomText.T("Follow captain muster calls");
+                string musterFit = FitText(musterFull, inspW - 74f, 0.90f);
+                string musterTip = FiefdomText.T("When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead.");
+                musterRow.Children.Add(new UiNode(keys.Node("insp-gate-muster-lbl"), UiNodeKind.Label)
+                {
+                    Placement = P(new UiLength(-72f, 1f), 22f, 0f, 1f), Style = keys.Text,
+                    Text = musterFit, Tooltip = musterFit != musterFull ? musterFull + "\n" + musterTip : musterTip,
+                });
+                musterRow.Children.Add(new UiNode(keys.Node("people-gate-muster"), UiNodeKind.Button)
+                {
+                    Placement = P(66f, 22f, Right: 0f, Top: 1f), Style = line.GateFollowsMuster ? keys.SmallChosen : keys.Small,
+                    Text = line.GateFollowsMuster ? "On" : "Off", Tooltip = musterTip, Action = keys.Do, Argument = "gate-muster",
+                });
+                into.Children.Add(musterRow);
+            }
             string dutyHow = line.Kind == PostKind.GateGuard
                 ? "Flanks the inside of the gate facing out; sleeps in barracks first, else resident beds."
                 : "Patrols buildings on shift; sleeps in barracks first, else resident beds.";

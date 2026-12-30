@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 14;
+    const byte WireVersion = 15;
 
     readonly object _encodeLock = new();
     FiefdomView? _lastEncodedView;
@@ -99,7 +99,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -479,7 +479,7 @@ public sealed class FiefdomViewCodec
             posts.Add(new PostLine(r.ReadString(), r.ReadString(), (PostKind)r.ReadByte(), r.ReadInt32(), ReadHolders(r), r.ReadBoolean(), r.ReadBoolean(), (Goods)r.ReadInt32()));
         var unposted = ReadPeople(r, ver);
         n = r.ReadInt32(); var lines = new List<WorkLine>(n);
-        for (int i = 0; i < n; i++) lines.Add(ReadWorkLine(r));
+        for (int i = 0; i < n; i++) lines.Add(ReadWorkLine(r, ver));
         var people = ReadPeople(r, ver);
         long lastPaid = r.ReadInt64(); int lastUnpaid = r.ReadInt32();
         n = r.ReadInt32(); var policies = new List<PolicyLine>(n);
@@ -635,9 +635,10 @@ public sealed class FiefdomViewCodec
         w.Write(l.CustomJob is not null);
         if (l.CustomJob is { } cj) WriteCustomJobView(w, cj);
         w.Write(l.AllPlaces); w.Write(l.Limited); w.Write(l.Hidden); w.Write((byte)l.SexRule);
+        w.Write(l.GateFollowsMuster);
     }
 
-    static WorkLine ReadWorkLine(BinaryReader r)
+    static WorkLine ReadWorkLine(BinaryReader r, byte ver)
     {
         string key = r.ReadString(); string name = r.ReadString(); string where = r.ReadString();
         var kind = (PostKind)r.ReadByte(); int places = r.ReadInt32(); var hours = (Hours)r.ReadByte();
@@ -661,10 +662,11 @@ public sealed class FiefdomViewCodec
         bool defend = r.ReadBoolean();
         CustomJobView? customJob = r.ReadBoolean() ? ReadCustomJobView(r) : null;
         int allPlaces = r.ReadInt32(); bool limited = r.ReadBoolean(); bool hidden = r.ReadBoolean(); var sexRule = (WorkSexRule)r.ReadByte();
+        bool gateFollowsMuster = ver >= 15 && r.ReadBoolean();
         return new WorkLine(key, name, where, kind, places, hours, holders, sites, sells)
         {
             AllPlaces = allPlaces, Limited = limited, Hidden = hidden, SexRule = sexRule,
-            Gate = gate, BuySurplus = buy, UniformKey = uniformKey, Uniform = uniform, Purse = purse, StockCount = stockCount,
+            Gate = gate, GateFollowsMuster = gateFollowsMuster, BuySurplus = buy, UniformKey = uniformKey, Uniform = uniform, Purse = purse, StockCount = stockCount,
             CustomWage = customWage, TitleKey = titleKey, Caravans = caravans, Patrols = patrols, PatrolsDefend = defend, CustomJob = customJob,
         };
     }

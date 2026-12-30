@@ -6057,3 +6057,15 @@ msgid_plural "{1} automatic machines have no Porter assigned"
 msgstr[0] "{1} автоматическая машина без носильщика"
 msgstr[1] "{1} автоматические машины без носильщика"
 msgstr[2] "{1} автоматических машин без носильщика"
+
+msgid "Follow captain muster calls"
+msgstr "Откликаться на сбор капитана"
+
+msgid "When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead."
+msgstr "Если включено, стражники этих ворот покидают пост по призыву капитана на сбор при набеге. Если выключено, они удерживают свои ворота."
+
+msgid "{1} guards now follow raid muster calls"
+msgstr "Стража {1} теперь откликается на сбор при набегах"
+
+msgid "{1} guards now hold their gate during raid musters"
+msgstr "Стража {1} теперь удерживает свои ворота во время сбора"

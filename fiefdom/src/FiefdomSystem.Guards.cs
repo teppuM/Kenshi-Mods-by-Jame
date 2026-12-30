@@ -45,6 +45,12 @@ public sealed record SetLiving(string Site, Living Living) : SimCommand, IPaused
 public sealed record SetDuty(string Site, bool Gate) : SettlerCommand, IPausedCommand;
 
 /// <summary>
+/// Sets whether gate guards assigned to <paramref name="Site"/> leave their gate to answer a guard captain's raid muster call
+/// (<paramref name="Follow"/> true) or hold their own assigned gate (<paramref name="Follow"/> false, default).
+/// </summary>
+public sealed record SetGateMuster(int Town, string Site, bool Follow) : SettlerCommand, IPausedCommand;
+
+/// <summary>
 /// Sends one guard back to live as a resident (in a home with a free bed).
 /// </summary>
 public sealed record ReleaseGuard(CharacterId Character) : SettlerCommand, IPausedCommand
@@ -159,6 +165,44 @@ public sealed partial class FiefdomSystem
     /// Gate guards by lasting id -> (town key, gate site id) (saved from format 29).
     /// </summary>
     readonly SortedDictionary<ulong, (string Town, string Gate)> _gateGuards = [];
+
+    /// <summary>
+    /// Finished wall gate site ids whose gate guards follow a guard captain's raid muster calls (off by default: gates hold their own assigned
+    /// post unless opted in; saved from format 50).
+    /// </summary>
+    readonly SortedSet<string> _gateFollowsMuster = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Whether gate guards assigned to <paramref name="gateId"/> leave their post to answer a guard captain's raid muster call.
+    /// </summary>
+    internal bool GateFollowsMuster(string gateId) => !string.IsNullOrEmpty(gateId) && _gateFollowsMuster.Contains(gateId);
+
+    /// <summary>
+    /// The primary gate site id assigned to custom-job holder <paramref name="id"/> (matching <see cref="StepCustomGuardDuties"/>), or null.
+    /// </summary>
+    string? CustomGateSiteOf(ulong id)
+    {
+        if (_customJobHolders.TryGetValue(id, out string? jobId) && _customJobs.TryGetValue(jobId, out var def))
+        {
+            foreach (var d in def.Duties)
+                if (d.Kind == CustomDutyKind.GuardGate && !string.IsNullOrEmpty(d.Site))
+                    return d.Site;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// Whether resident <paramref name="id"/> is assigned to guard a specific gate that ignores captain raid-muster calls (either as a built-in
+    /// <see cref="TownRole.GateGuard"/> or via a Custom Job's primary <see cref="CustomDutyKind.GuardGate"/> duty).
+    /// </summary>
+    bool GateGuardIgnoresMuster(ulong id)
+    {
+        if (_gateGuards.TryGetValue(id, out var gg))
+            return !GateFollowsMuster(gg.Gate);
+        if (CustomGateSiteOf(id) is { } gateSite)
+            return !GateFollowsMuster(gateSite);
+        return false;
+    }
 
     /// <summary>
     /// Whether a resident is a town guard (patrol guard or gate guard).
@@ -851,6 +895,9 @@ public sealed partial class FiefdomSystem
             case SetDuty duty:
                 SetGuardDuty(world, duty);
                 return true;
+            case SetGateMuster gateMuster:
+                ApplySetGateMuster(world, gateMuster);
+                return true;
             case ReleaseGuard release:
                 if (ResidentLasting(world, release.Character, release.LastingId) is var rid and not 0 && IsGuard(rid) && FindTown(world, _residents[rid].Town) is { } rtown)
                     Release(world, rtown, rid);
@@ -992,6 +1039,12 @@ public sealed partial class FiefdomSystem
         if (gateId is not null) _gateGuards[id] = (key, gateId);
         else _patrolGuards[id] = key;
         _residents[id] = r with { Home = robot ? "" : homeSite!.Id };
+
+        if (gateId is not null)
+        {
+            if (!GateFollowsMuster(gateId)) ReleaseFromMuster(world, c);
+            SyncTownGateGuardsNow(world, town, TownOf(key), onlyGateId: gateId);
+        }
 
         string roleLabel = gateId is not null
             ? $"the gate guards at {NameOfSite(world, gateId)}"
@@ -1579,9 +1632,14 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
+    /// Reusable list of active town structure positions for <see cref="TownInActiveFight"/> so distant wandering enemies in empty fringes of a
+    /// large outpost never freeze off-shift sleep or weather shelter.
+    /// </summary>
+    readonly List<Vector3> _fightAnchors = [];
+
+    /// <summary>
     /// Every five seconds: drives building-based patrol rounds for patrol guards and flanking formation posts for gate guards (turrets stay
     /// dedicated Work posts). Off-shift guards return to their home building (barracks if assigned, else their resident home) and sleep.
-    /// Skips towns currently in an active raid muster.
     /// </summary>
     bool TownInActiveFight(World world, PlayerTown town, TownState state)
     {
@@ -1591,6 +1649,7 @@ public sealed partial class FiefdomSystem
         float r2 = town.Radius * town.Radius;
         float threatR = town.Radius + 150f;
         float threatR2 = threatR * threatR;
+        CollectThreatAnchors(world, town, _fightAnchors);
         for (int s = 0; s < table.HighWater; s++)
         {
             if (!table.Next[s].Alive || table.Cold(s) is not { Medical: { Dead: false, Incapacitated: false }, IsImprisoned: false, CarriedBy.IsNone: true } c) continue;
@@ -1605,7 +1664,11 @@ public sealed partial class FiefdomSystem
             if (c.SlaveState == 1 && c.SlaveOwner == town.Owner) continue;
             if (HasReleaseAmnesty(c, town.Owner)) continue;
             var cid = table.IdOf(s);
-            if (IsLiveEnemy(town.Owner, c.Faction) || MarkedOnSight(state, c) || _foughtTown.ContainsKey(cid))
+            if (_foughtTown.ContainsKey(cid) || FightingTownSide(world, town.Owner, s))
+                return true;
+            if (IsLiveEnemy(town.Owner, c.Faction) && IsEnemyThreatening(world, state.Key, cid, pos, _fightAnchors, MathF.Sqrt(d2)))
+                return true;
+            if (MarkedOnSight(state, c) && MinAnchorDist(pos, _fightAnchors, MathF.Sqrt(d2)) <= ActiveThreatReach)
                 return true;
         }
         return false;
@@ -1814,11 +1877,10 @@ public sealed partial class FiefdomSystem
         foreach (var (town, state) in LiveTowns(world))
         {
             if (IsCityProperty(town)) continue;
-            if (_mustered.ContainsKey(state.Key)) continue;
             var bedCache = new Dictionary<string, List<Fixture>>(StringComparer.Ordinal);
             bool? activeFight = null;
 
-            // 1. Patrol guards (town-wide Patrol guards line + lent guard squads).
+            // 1. Patrol guards (town-wide Patrol guards line + lent guard squads); skip individuals currently on a raid muster.
             var patrolHours = HoursOf(state.Key, PatrolGuardLine + state.Key);
             int patrolIdx = 0;
             foreach (var (id, tKey) in _patrolGuards)
@@ -1829,6 +1891,7 @@ public sealed partial class FiefdomSystem
                 var m = world.LastingIds.Find(new LastingId(id));
                 if (m.IsNone || !table.TryResolveNext(m, out int slot) || !table.Next[slot].Alive) continue;
                 if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
+                if (_musterActive.ContainsKey(m) || HasRow(cold, MusterRow)) continue;
                 bool unpaid = _pay.TryGetValue(id, out var pay) && pay.Unpaid > 0;
                 if (!unpaid && _bedHealing.ContainsKey(id) && !TooHurtToMuster(cold) && (activeFight ??= TownInActiveFight(world, town, state)))
                     WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true, allowWakeHealing: true);
@@ -1861,79 +1924,167 @@ public sealed partial class FiefdomSystem
             }
 
             // 2. Gate guards: hold GateGuardRow in a 2-left / 2-right flanking formation on the inside of their assigned gate, facing out.
-            var activeGateIds = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var gate in FinishedGates(world, town))
-            {
-                activeGateIds.Add(gate.Id);
-                var assigned = new List<ulong>(GuardsPerGate);
-                foreach (var (id, info) in _gateGuards)
-                    if (info.Town == state.Key && info.Gate == gate.Id) assigned.Add(id);
-                if (assigned.Count == 0) continue;
+            StepTownGateGuards(world, town, state, isDay, bedCache, ref activeFight, onlyGateId: null, runMaintenance: true);
+        }
+    }
 
-                var gateHours = HoursOf(state.Key, GateGuardLine + gate.Id);
-                int gateCap = EffectiveGatePlaces(state.Key, gate.Id);
-                var (spots, outDir) = GateFlankSpots(world, town, gate);
-                float outYaw = MathF.Atan2(outDir.X, outDir.Y);
-                int onShiftSlot = 0;
+    /// <summary>
+    /// Updates gate-guard flanking posts for <paramref name="town"/> (or one gate when <paramref name="onlyGateId"/> is set), skipping any guard
+    /// actively on a raid muster so gate guards holding their own gate keep working through a muster and newly loaded/assigned/stood-down gate
+    /// guards take <see cref="GateGuardRow"/> immediately without falling back to <c>Patrolling town</c>.
+    /// </summary>
+    void StepTownGateGuards(World world, PlayerTown town, TownState state, bool isDay, Dictionary<string, List<Fixture>> bedCache,
+        ref bool? activeFight, string? onlyGateId, bool runMaintenance)
+    {
+        var table = world.Characters;
+        var activeGateIds = onlyGateId is null ? new HashSet<string>(StringComparer.Ordinal) : null;
+        foreach (var gate in FinishedGates(world, town))
+        {
+            activeGateIds?.Add(gate.Id);
+            if (onlyGateId is not null && gate.Id != onlyGateId) continue;
 
-                for (int idx = 0; idx < assigned.Count; idx++)
-                {
-                    ulong id = assigned[idx];
-                    if (!_residents.TryGetValue(id, out var res)) continue;
-                    var m = world.LastingIds.Find(new LastingId(id));
-                    if (m.IsNone || !table.TryResolveNext(m, out int slot) || !table.Next[slot].Alive) continue;
-                    if (IsResidentAwayCaptured(world, id, state.Key))
-                    {
-                        _gatePostActive.Remove(id);
-                        continue;
-                    }
-                    if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
-                    bool unpaid = _pay.TryGetValue(id, out var pay) && pay.Unpaid > 0;
-                    if (!unpaid && _bedHealing.ContainsKey(id) && !TooHurtToMuster(cold) && (activeFight ??= TownInActiveFight(world, town, state)))
-                        WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true, allowWakeHealing: true);
-                    if (!CanStartAssignedDuty(world, state.Key, id, m, slot, cold, allowWakeFromBedOrder: true) || unpaid)
-                    {
-                        _gatePostActive.Remove(id);
-                        _patrolWalks.Remove(id);
-                        if (cold.Running is { Row: (TaskType)GateGuardRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
-                        continue;
-                    }
-
-                    bool onShift = gateHours switch
-                    {
-                        Hours.Day => isDay,
-                        Hours.Night => !isDay,
-                        Hours.TwoShifts => (idx % 2 == 0) == isDay,
-                        _ => true,
-                    };
-                    if (!PlayerOrders.Holds(world, slot)) _patrolWalks.Remove(id);
-                    if (!onShift || onShiftSlot >= gateCap)
-                    {
-                        _gatePostActive.Remove(id);
-                        if (cold.Running is { Row: (TaskType)GateGuardRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
-                        if (!onShift) StepUnifiedGuardOffShift(world, town, state, id, m, slot, cold, res.Home, bedCache, ref activeFight);
-                        continue;
-                    }
-
-                    bool woke = WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true);
-                    if (TryUnstuckGuard(world, town, id, m, slot, cold, res.Home, gate.Id)) continue;
-                    if (HandleGuardWeatherShelter(world, town, state, id, m, slot, cold, res.Home, ref activeFight, isGateGuard: true)) continue;
-                    var target = spots[onShiftSlot++ % GuardsPerGate];
-                    StepUnifiedGateGuardPost(world, id, slot, cold, gate.Id, target, outYaw, insertAtTop: true, woke: woke);
-                }
-            }
-
-            // Pause gate-post jobs for gate guards whose gate is currently not complete (for example while upgrading).
+            var assigned = new List<ulong>(GuardsPerGate);
             foreach (var (id, info) in _gateGuards)
+                if (info.Town == state.Key && info.Gate == gate.Id) assigned.Add(id);
+            if (assigned.Count == 0) continue;
+
+            var gateHours = HoursOf(state.Key, GateGuardLine + gate.Id);
+            int gateCap = EffectiveGatePlaces(state.Key, gate.Id);
+            var (spots, outDir) = GateFlankSpots(world, town, gate);
+            float outYaw = MathF.Atan2(outDir.X, outDir.Y);
+            int onShiftSlot = 0;
+
+            for (int idx = 0; idx < assigned.Count; idx++)
             {
-                if (info.Town != state.Key || activeGateIds.Contains(info.Gate)) continue;
-                _gatePostActive.Remove(id);
-                _gateRetry.Remove(id);
+                ulong id = assigned[idx];
+                if (!_residents.TryGetValue(id, out var res)) continue;
                 var m = world.LastingIds.Find(new LastingId(id));
-                if (!m.IsNone && table.TryResolveNext(m, out int slot) && table.Cold(slot) is { } cold && HasRow(cold, GateGuardRow))
-                    DropGateGuardJob(world, slot, cold);
+                if (m.IsNone || !table.TryResolveNext(m, out int slot) || !table.Next[slot].Alive) continue;
+                if (IsResidentAwayCaptured(world, id, state.Key))
+                {
+                    _gatePostActive.Remove(id);
+                    continue;
+                }
+                if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
+                if (_musterActive.ContainsKey(m) || HasRow(cold, MusterRow)) continue;
+
+                bool unpaid = _pay.TryGetValue(id, out var pay) && pay.Unpaid > 0;
+                if (runMaintenance && !unpaid && _bedHealing.ContainsKey(id) && !TooHurtToMuster(cold) && (activeFight ??= TownInActiveFight(world, town, state)))
+                    WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true, allowWakeHealing: true);
+                if (!CanStartAssignedDuty(world, state.Key, id, m, slot, cold, allowWakeFromBedOrder: true) || unpaid)
+                {
+                    _gatePostActive.Remove(id);
+                    _patrolWalks.Remove(id);
+                    if (cold.Running is { Row: (TaskType)GateGuardRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
+                    continue;
+                }
+
+                bool onShift = gateHours switch
+                {
+                    Hours.Day => isDay,
+                    Hours.Night => !isDay,
+                    Hours.TwoShifts => (idx % 2 == 0) == isDay,
+                    _ => true,
+                };
+                if (!PlayerOrders.Holds(world, slot)) _patrolWalks.Remove(id);
+                if (!onShift || onShiftSlot >= gateCap)
+                {
+                    _gatePostActive.Remove(id);
+                    if (cold.Running is { Row: (TaskType)GateGuardRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
+                    if (runMaintenance && !onShift) StepUnifiedGuardOffShift(world, town, state, id, m, slot, cold, res.Home, bedCache, ref activeFight);
+                    continue;
+                }
+
+                bool woke = WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true);
+                if (runMaintenance && TryUnstuckGuard(world, town, id, m, slot, cold, res.Home, gate.Id)) continue;
+                if (HandleGuardWeatherShelter(world, town, state, id, m, slot, cold, res.Home, ref activeFight, isGateGuard: true)) continue;
+                var target = spots[onShiftSlot++ % GuardsPerGate];
+                StepUnifiedGateGuardPost(world, id, slot, cold, gate.Id, target, outYaw, insertAtTop: true, woke: woke);
             }
         }
+
+        if (activeGateIds is null) return;
+        // Pause gate-post jobs for gate guards whose gate is currently not complete (for example while upgrading).
+        foreach (var (id, info) in _gateGuards)
+        {
+            if (info.Town != state.Key || activeGateIds.Contains(info.Gate)) continue;
+            _gatePostActive.Remove(id);
+            _gateRetry.Remove(id);
+            var m = world.LastingIds.Find(new LastingId(id));
+            if (!m.IsNone && table.TryResolveNext(m, out int slot) && table.Cold(slot) is { } cold && HasRow(cold, GateGuardRow))
+                DropGateGuardJob(world, slot, cold);
+        }
+    }
+
+    /// <summary>
+    /// Immediately rebuilds <see cref="_gatePostActive"/> and <see cref="GateGuardRow"/> for on-shift gate guards in <paramref name="town"/>
+    /// (on save load, gate assignment, muster stand-down, or turning gate muster off) so they never drop into <c>Patrolling town</c> between ticks.
+    /// </summary>
+    void SyncTownGateGuardsNow(World world, PlayerTown town, TownState state, string? onlyGateId = null)
+    {
+        if (!IsFiefdom(world, town) || IsCityProperty(town)) return;
+        bool isDay = OnShift(Shift.Day, world.GameHours);
+        var bedCache = new Dictionary<string, List<Fixture>>(StringComparer.Ordinal);
+        bool? activeFight = null;
+        StepTownGateGuards(world, town, state, isDay, bedCache, ref activeFight, onlyGateId, runMaintenance: false);
+    }
+
+    /// <summary>
+    /// Rebuilds active gate-guard posts for every Fiefdom town immediately on save load.
+    /// </summary>
+    void SyncAllGateGuardsOnLoad(World world)
+    {
+        if (_gateGuards.Count == 0) return;
+        foreach (var (town, state) in LiveTowns(world))
+            SyncTownGateGuardsNow(world, town, state);
+    }
+
+    /// <summary>
+    /// Applies <see cref="SetGateMuster"/> for a finished wall gate in a Fiefdom outpost. When switched off during an active muster, immediately
+    /// releases any mustered guards assigned to that gate and restores their gate-guard post.
+    /// </summary>
+    void ApplySetGateMuster(World world, SetGateMuster cmd)
+    {
+        if (world.Buildings.FindTown(cmd.Town) is not { } town || !IsFiefdom(world, town) || IsCityProperty(town) || KeyOf(town) is not { } key)
+            return;
+        if (string.IsNullOrEmpty(cmd.Site) || world.Buildings.Find(cmd.Site) is not { } gate
+            || !IsGateValidForAssignment(gate, GateRecords) || TownOf(world, gate) != town.Number)
+            return;
+        if (cmd.Follow == GateFollowsMuster(gate.Id)) return;
+
+        if (cmd.Follow) _gateFollowsMuster.Add(gate.Id);
+        else _gateFollowsMuster.Remove(gate.Id);
+
+        string gateLabel = EngineHooks.SiteDisplayName(gate);
+        var state = TownOf(key);
+        state.Tell(world.GameHours, cmd.Follow
+            ? $"{gateLabel} guards now follow raid muster calls"
+            : $"{gateLabel} guards now hold their gate during raid musters");
+        Log($"{town.Name}: {gateLabel} ({gate.Id}) {(cmd.Follow ? "follows" : "ignores")} captain muster calls");
+
+        if (!cmd.Follow && _mustered.TryGetValue(key, out var active))
+        {
+            foreach (var (gid, info) in _gateGuards)
+            {
+                if (info.Town != key || info.Gate != gate.Id) continue;
+                var cid = world.LastingIds.Find(new LastingId(gid));
+                if (!cid.IsNone && (_musterActive.ContainsKey(cid) || active.Guards.Contains(cid)))
+                    ReleaseFromMuster(world, cid);
+            }
+            foreach (var (cid, _) in _customJobHolders)
+            {
+                if (!_residents.TryGetValue(cid, out var res) || res.Town != key) continue;
+                if (CustomGateSiteOf(cid) != gate.Id) continue;
+                var ch = world.LastingIds.Find(new LastingId(cid));
+                if (!ch.IsNone && (_musterActive.ContainsKey(ch) || active.Guards.Contains(ch)))
+                    ReleaseFromMuster(world, ch);
+            }
+            if (active.Guards.Count == 0)
+                StandDownMuster(world, town, key, active);
+            else
+                SyncTownGateGuardsNow(world, town, state, onlyGateId: gate.Id);
+        }
+        _dirty = true;
     }
 
     /// <summary>
@@ -2030,6 +2181,10 @@ public sealed partial class FiefdomSystem
     /// </summary>
     void PruneDemolishedGateGuards(World world)
     {
+        if (_gateFollowsMuster.Count > 0)
+            foreach (string gateId in _gateFollowsMuster.ToList())
+                if (!IsGateValidForAssignment(world.Buildings.Find(gateId), GateRecords))
+                    _gateFollowsMuster.Remove(gateId);
         if (_gateGuards.Count == 0) return;
         var table = world.Characters;
         foreach (var (id, info) in _gateGuards.ToList())
@@ -2198,6 +2353,17 @@ public sealed partial class FiefdomSystem
         }
     }
 
+    void WriteGateMuster(BinaryWriter w)
+    {
+        w.Write(_gateFollowsMuster.Count);
+        foreach (string gateId in _gateFollowsMuster) w.Write(gateId);
+    }
+
+    void ReadGateMuster(BinaryReader r)
+    {
+        for (int n = r.ReadInt32(); n > 0; n--) _gateFollowsMuster.Add(r.ReadString());
+    }
+
     void HashGuards(ref StateHasher hasher)
     {
         foreach (var (id, town) in _patrolGuards)
@@ -2211,6 +2377,9 @@ public sealed partial class FiefdomSystem
             hasher.Add(Rng.StableHash(info.Town) + 920);
             hasher.Add(Rng.StableHash(info.Gate) + 930);
         }
+        hasher.Add(_gateFollowsMuster.Count + 935);
+        foreach (string gateId in _gateFollowsMuster)
+            hasher.Add(Rng.StableHash(gateId) + 937);
     }
 
     #region Corpse disposal (caged dead and bodies in town)

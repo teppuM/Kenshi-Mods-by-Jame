@@ -72,7 +72,34 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// How near an enemy must be to an inhabited town building, gate, turret, or machine to hold a muster without timing out as a distant loiterer.
     /// </summary>
-    const float ActiveThreatReach = 450f;
+    internal const float ActiveThreatReach = 450f;
+
+    /// <summary>
+    /// Maximum distance from a real town building, gate, turret, or machine at which a non-fighting enemy enters the captain's early-warning watch
+    /// band (and times out after <see cref="LoiterTicks"/> if it lingers without closing in). Keeps enemies wandering thousands of units away inside
+    /// a sprawling outpost radius from triggering or holding musters indefinitely.
+    /// </summary>
+    internal const float ApproachWatchReach = 900f;
+
+    /// <summary>
+    /// Effective early-warning distance from real town structures, preserving any extension-mod adjustment applied via <see cref="DecideWatchRange"/>.
+    /// </summary>
+    internal static float EffectiveApproachWatchReach(float baseNear, float watchNear) =>
+        MathF.Max(ActiveThreatReach, ApproachWatchReach + (watchNear - baseNear));
+
+    /// <summary>
+    /// Pure classification of whether a tracked enemy at <paramref name="anchorDist"/> from the nearest active town structure counts as a live threat
+    /// for captain musters and fight-over checks.
+    /// </summary>
+    internal static bool IsEnemyThreatActive(float anchorDist, float approachReach, bool fightingUs, bool inCombatMarked, bool insideRadius,
+        long sinceTick, long nowTick, long loiterTicks)
+    {
+        if (fightingUs) return true;
+        if (inCombatMarked && insideRadius && anchorDist <= ActiveThreatReach) return true;
+        if (anchorDist <= ActiveThreatReach) return true;
+        if (anchorDist <= approachReach && nowTick - sinceTick < loiterTicks) return true;
+        return false;
+    }
 
     /// <summary>
     /// Distance reduction toward town buildings that counts a distant enemy as actively approaching and refreshes their loiter timer.
@@ -120,9 +147,10 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Enemies tracked near each town, by (town key, character): the tick first seen (or last advanced closer by <see cref="ApproachStep"/>),
     /// the tick last seen, their anchor distance when <c>Since</c> was set (so steady marches accumulate to <see cref="ApproachStep"/> while pacing
-    /// in place never resets the timer), and whether they are within <see cref="ActiveThreatReach"/> of an active town structure. Not saved.
+    /// in place never resets the timer), whether they are within <see cref="ActiveThreatReach"/> of an active town structure, and whether they are
+    /// inside the capped early-warning <see cref="ApproachWatchReach"/> band. Not saved.
     /// </summary>
-    readonly Dictionary<(string Town, CharacterId Who), (long Since, long Last, float BestDist, bool Close)> _nearSince = [];
+    readonly Dictionary<(string Town, CharacterId Who), (long Since, long Last, float BestDist, bool Close, bool InApproach)> _nearSince = [];
 
     /// <summary>
     /// Entries of <see cref="_nearSince"/> to drop this step (reused).
@@ -229,13 +257,14 @@ public sealed partial class FiefdomSystem
             bool captain = _aggro is not null && CaptainHere(world, town, state) is not null;
             float baseNear = town.Radius + 500;
             float watchNear = captain ? DecideWatchRange(world, state.Key, town.Radius, baseNear) : baseNear;
+            float approachReach = EffectiveApproachWatchReach(baseNear, watchNear);
             float huntLimit = town.Radius + HuntBeyond;
             float scanNear = MathF.Max(watchNear, huntLimit);
             float r2 = town.Radius * town.Radius, near2 = watchNear * watchNear, scan2 = scanNear * scanNear, hunt2 = huntLimit * huntLimit;
             var table = world.Characters;
             var outsiders = new List<(int Slot, float D2)>();
             var runaways = new List<(int Slot, float D2)>();
-            var hostiles = new List<(int Slot, Vector3 At, int Faction)>();
+            var hostiles = new List<(int Slot, Vector3 At, int Faction, bool Urgent)>();
             var mine = new List<Vector3>();
             // A threat for the muster: a faction the game treats as the player's enemy (hostile and not coexisting) near the town, or anyone not
             // of the player's faction fighting inside it. Raiders often come of factions that are not hostile at all (the Black Dragon Ninjas
@@ -278,11 +307,19 @@ public sealed partial class FiefdomSystem
                     bool fightingUs = FightingTownSide(world, playerFaction, i);
                     float anchorDist = (enemy || cold.InCombat) ? MinAnchorDist(at, _threatAnchors, MathF.Sqrt(d2)) : float.MaxValue;
                     bool closeToTown = anchorDist <= ActiveThreatReach;
+                    bool inApproachBand = anchorDist <= approachReach;
                     long since = world.Tick;
                     if (enemy)
                     {
                         var nearKey = (state.Key, table.IdOf(i));
-                        if (!closeToTown)
+                        if (!inApproachBand)
+                        {
+                            // Keep an existing timer inactive rather than dropping it immediately so an enemy pacing back and forth across the
+                            // outer approach contour cannot reset its loiter timer; the stale-entry sweep drops it once it leaves watchNear.
+                            if (_nearSince.TryGetValue(nearKey, out var prev))
+                                _nearSince[nearKey] = (prev.Since, world.Tick, prev.BestDist, Close: false, InApproach: false);
+                        }
+                        else if (!closeToTown)
                         {
                             float bestDist = anchorDist;
                             if (_nearSince.TryGetValue(nearKey, out var seen) && !seen.Close)
@@ -298,19 +335,22 @@ public sealed partial class FiefdomSystem
                                     bestDist = seen.BestDist;
                                 }
                             }
-                            _nearSince[nearKey] = (since, world.Tick, bestDist, Close: false);
+                            _nearSince[nearKey] = (since, world.Tick, bestDist, Close: false, InApproach: true);
                         }
                         else
                         {
-                            _nearSince[nearKey] = (world.Tick, world.Tick, anchorDist, Close: true);
+                            _nearSince[nearKey] = (world.Tick, world.Tick, anchorDist, Close: true, InApproach: true);
                         }
                     }
                     if (watch)
                     {
-                        if (fightingUs) hostiles.Add((i, at, cold.Faction));
-                        else if (cold.InCombat && closeToTown && d2 <= r2 && (enemy || MarkedOnSight(state, cold))) hostiles.Add((i, at, cold.Faction));
-                        else if (enemy && (closeToTown || world.Tick - since < LoiterTicks))
-                            hostiles.Add((i, at, cold.Faction));
+                        bool inCombatMarked = cold.InCombat && (enemy || MarkedOnSight(state, cold));
+                        if (fightingUs)
+                            hostiles.Add((i, at, cold.Faction, Urgent: true));
+                        else if (inCombatMarked && closeToTown && d2 <= r2)
+                            hostiles.Add((i, at, cold.Faction, Urgent: true));
+                        else if (enemy && IsEnemyThreatActive(anchorDist, approachReach, fightingUs: false, inCombatMarked: false, insideRadius: d2 <= r2, since, world.Tick, LoiterTicks))
+                            hostiles.Add((i, at, cold.Faction, Urgent: closeToTown));
                     }
                 }
             }
@@ -445,12 +485,14 @@ public sealed partial class FiefdomSystem
 
     /// <summary>
     /// Whether an enemy character is currently an active threat to <paramref name="townKey"/> (close to its active structures, or newly
-    /// arrived / actively closing in).
+    /// arrived / actively closing in within the capped early-warning watch band).
     /// </summary>
-    bool IsEnemyThreatening(World world, string townKey, CharacterId id, float d2, float r2) =>
-        _nearSince.TryGetValue((townKey, id), out var seen)
-            ? (seen.Close || world.Tick - seen.Since < LoiterTicks)
-            : d2 <= r2;
+    bool IsEnemyThreatening(World world, string townKey, CharacterId id, Vector3 at, List<Vector3> anchors, float fallbackDist)
+    {
+        if (_nearSince.TryGetValue((townKey, id), out var seen))
+            return seen.Close || (seen.InApproach && world.Tick - seen.Since < LoiterTicks);
+        return MinAnchorDist(at, anchors, fallbackDist) <= ActiveThreatReach;
+    }
 
     /// <summary>
     /// Whether the character in <paramref name="slot"/> is fighting one of the player's people. Outsiders fighting each other beside a town (a
@@ -564,9 +606,10 @@ public sealed partial class FiefdomSystem
         if (!table.TryResolveNext(c, out int slot) || table.Cold(slot) is not { } cold) return;
         bool hadRow = HasRow(cold, MusterRow);
         if (hadRow) DropRow(world, slot, cold, MusterRow);
-        if (cold.Running is { Row: (TaskType)MusterRow })
+        bool wasRunning = cold.Running is { Row: (TaskType)MusterRow };
+        if (wasRunning)
             TaskStart.End(world, slot, TaskEnd.Stopped);
-        if (hadRow) DecisionSystem.Request(world, slot);
+        if (hadRow || wasRunning) DecisionSystem.Request(world, slot);
     }
 
     /// <summary>
@@ -579,6 +622,8 @@ public sealed partial class FiefdomSystem
         active.Guards.Clear();
         active.Residents.Clear();
         foreach (var g in guards) ReleaseFromMuster(world, g);
+        if (town is not null && IsFiefdom(world, town) && _towns.TryGetValue(townKey, out var tstate))
+            SyncTownGateGuardsNow(world, town, tstate);
         Log($"{town?.Name ?? townKey}: raid muster stood down (perimeter clear)");
     }
 
@@ -603,7 +648,7 @@ public sealed partial class FiefdomSystem
     /// (waking sleeping and off-shift guards) onto <see cref="MusterRow"/> at the nearest wall gate (or a defensive rally point facing the threat
     /// when the town has no gates). Calls off the muster once the perimeter has been clear for 30 seconds.
     /// </summary>
-    void StepCaptainMuster(World world, PlayerTown town, TownState state, List<(int Slot, Vector3 At, int Faction)> hostiles)
+    void StepCaptainMuster(World world, PlayerTown town, TownState state, List<(int Slot, Vector3 At, int Faction, bool Urgent)> hostiles)
     {
         if (hostiles.Count == 0)
         {
@@ -618,7 +663,7 @@ public sealed partial class FiefdomSystem
             if (!_musterHeldLogged.TryGetValue(state.Key, out double heldAt) || world.GameHours - heldAt >= 1.0)
             {
                 _musterHeldLogged[state.Key] = world.GameHours;
-                var (hs, hat, _) = hostiles[0];
+                var (hs, hat, _, _) = hostiles[0];
                 var c0 = Centre(town);
                 Log($"{town.Name}: muster held by {hostiles.Count} hostile(s), such as {world.Characters.Cold(hs)?.Name} "
                     + $"{(int)Vector2.Distance(new(hat.X, hat.Z), c0)} from the centre (town radius {(int)town.Radius})");
@@ -638,7 +683,10 @@ public sealed partial class FiefdomSystem
                 int s = -1;
                 bool stillValid = (currentGuards.Contains(g) || muster.Residents.Contains(g))
                     && held.TryResolveNext(g, out s) && held.Next[s].Alive
-                    && held.Cold(s) is { Medical.Dead: false } hcold && hcold.Faction == town.Owner;
+                    && held.Cold(s) is { Medical.Dead: false } hcold && hcold.Faction == town.Owner
+                    && (muster.Residents.Contains(g) || hcold.LastingId.IsNone
+                        || ((IsGuard(hcold.LastingId.Value) || IsGuardClassCustomHolder(hcold.LastingId.Value) || InLentSquad(hcold))
+                            && !GateGuardIgnoresMuster(hcold.LastingId.Value)));
                 if (!stillValid)
                 {
                     ReleaseFromMuster(world, g);
@@ -672,6 +720,8 @@ public sealed partial class FiefdomSystem
                     continue;
                 ulong glid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
                 if (!cold.CarriedBy.IsNone || held.Next[s].Task == (byte)CharacterTask.Treat || _hunts.ContainsKey(m)
+                    || (glid != 0 && !IsGuard(glid) && !IsGuardClassCustomHolder(glid) && !InLentSquad(cold))
+                    || (glid != 0 && GateGuardIgnoresMuster(glid))
                     || (glid != 0 && IsInPrisonerConvoy(glid))
                     || (glid != 0 && HasActiveBodyguardDuty(world, glid, out _))
                     || (glid != 0 && _bedHealing.ContainsKey(glid) && TooHurtToMuster(cold)))
@@ -699,10 +749,14 @@ public sealed partial class FiefdomSystem
         }
         if (CaptainHere(world, town, state) is not { } captain) return;
 
-        // Average hostile position to pick the threatened gate or defensive rally point.
+        // Average hostile position (preferring actively fighting or close-to-structure threats) to pick the threatened gate or rally point.
         Vector3 sum = Vector3.Zero;
-        foreach (var h in hostiles) sum += h.At;
-        Vector3 threat = sum / hostiles.Count;
+        int urgentCount = 0;
+        foreach (var h in hostiles)
+            if (h.Urgent) { sum += h.At; urgentCount++; }
+        if (urgentCount == 0)
+            foreach (var h in hostiles) sum += h.At;
+        Vector3 threat = sum / (urgentCount > 0 ? urgentCount : hostiles.Count);
 
         BuildSite? gate = null;
         float bestD2 = float.MaxValue;
@@ -755,6 +809,8 @@ public sealed partial class FiefdomSystem
                     continue;
                 }
                 ulong glid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
+                if (glid != 0 && !IsGuard(glid) && !IsGuardClassCustomHolder(glid) && !InLentSquad(cold)) continue;
+                if (glid != 0 && GateGuardIgnoresMuster(glid)) continue;
                 bool onConvoy = glid != 0 && IsInPrisonerConvoy(glid);
                 bool onBodyguard = glid != 0 && HasActiveBodyguardDuty(world, glid, out _);
                 bool tooHurtInBed = glid != 0 && _bedHealing.ContainsKey(glid) && TooHurtToMuster(cold);
@@ -828,16 +884,17 @@ public sealed partial class FiefdomSystem
             LastSeen = world.Tick,
             NextSlot = nextSlot,
         };
+        string gateDisplay = gate is not null ? EngineHooks.SiteDisplayName(gate) : "";
         world.Bark(captain.Id, FiefdomText.T(gate is not null ? "To arms! Muster at the gates!" : "To arms! Defend the town!"));
         if (!_lastMusterNews.TryGetValue(state.Key, out double lastNews) || world.GameHours - lastNews >= 1.0)
         {
             _lastMusterNews[state.Key] = world.GameHours;
-            string where = gate is not null ? $"the {gate.Name}" : "the perimeter";
+            string where = gate is not null ? $"the {gateDisplay}" : "the perimeter";
             state.Tell(world.GameHours, mustered.Count == 1, $"Guard Captain {captain.Name} mustered 1 guard to {where}", $"Guard Captain {captain.Name} mustered {mustered.Count} guards to {where}");
             EmitTownEvent(world, FiefdomTownEventKind.RaidMuster, state.Key, town.Name, actorLastingId: state.Captain, detail: where);
             _dirty = true;
         }
-        Log($"{town.Name}: Guard Captain {captain.Name} mustered {mustered.Count} guard(s) toward {(gate is not null ? gate.Name : "perimeter")} against {hostiles.Count} hostile(s)"
+        Log($"{town.Name}: Guard Captain {captain.Name} mustered {mustered.Count} guard(s) toward {(gate is not null ? gateDisplay : "perimeter")} against {hostiles.Count} hostile(s)"
             + (left is null ? "" : $"; left to it: {string.Join(", ", left)}"));
     }
 

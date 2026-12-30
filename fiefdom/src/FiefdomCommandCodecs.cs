@@ -29,6 +29,7 @@ static class FiefdomCommandCodecs
         Reg<SetMark>(ctx, "set-mark", (w, c) => { w.Write(c.Site); w.Write((byte)c.Mark); }, (r, t) => new SetMark(r.ReadString(), (StorageMark)r.ReadByte()) { Tick = t });
         Reg<SetLiving>(ctx, "set-living", (w, c) => { w.Write(c.Site); w.Write((byte)c.Living); }, (r, t) => new SetLiving(r.ReadString(), (Living)r.ReadByte()) { Tick = t });
         Reg<SetDuty>(ctx, "set-duty", (w, c) => { w.Write(c.Site); w.Write(c.Gate); }, (r, t) => new SetDuty(r.ReadString(), r.ReadBoolean()) { Tick = t });
+        Reg<SetGateMuster>(ctx, "set-gate-muster", (w, c) => { w.Write(c.Town); w.Write(c.Site ?? ""); w.Write(c.Follow); }, (r, t) => new SetGateMuster(r.ReadInt32(), r.ReadString(), r.ReadBoolean()) { Tick = t });
         Reg<SetSells>(ctx, "set-sells", (w, c) => { w.Write(c.Site); w.Write((int)c.Goods); }, (r, t) => new SetSells(r.ReadString(), (Goods)r.ReadInt32()) { Tick = t });
         Reg<SetBuySurplus>(ctx, "set-buy-surplus", (w, c) => { w.Write(c.Site); w.Write(c.On); }, (r, t) => new SetBuySurplus(r.ReadString(), r.ReadBoolean()) { Tick = t });
         Reg<SetCosmeticPost>(ctx, "set-cosmetic-post", (w, c) => { w.Write(c.Site); w.Write(c.On); }, (r, t) => new SetCosmeticPost(r.ReadString(), r.ReadBoolean()) { Tick = t });

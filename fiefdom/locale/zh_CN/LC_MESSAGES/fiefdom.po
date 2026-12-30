@@ -6003,3 +6003,15 @@ msgstr "农民"
 msgid "{1} automatic machine has no Porter assigned"
 msgid_plural "{1} automatic machines have no Porter assigned"
 msgstr[0] "{1} 台自动机器未指派搬运工"
+
+msgid "Follow captain muster calls"
+msgstr "响应卫队长集结"
+
+msgid "When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead."
+msgstr "开启后，该城门的守卫会离开岗位响应卫队长的袭击集结号令；关闭后，他们会留守本城门。"
+
+msgid "{1} guards now follow raid muster calls"
+msgstr "{1}的守卫现会响应袭击集结"
+
+msgid "{1} guards now hold their gate during raid musters"
+msgstr "{1}的守卫现会在集结期间留守本门"

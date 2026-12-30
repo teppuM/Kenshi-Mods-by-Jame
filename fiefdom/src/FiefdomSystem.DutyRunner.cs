@@ -290,6 +290,25 @@ public sealed partial class FiefdomSystem
         bool jobsOff = (cold.Orders & CharacterOrders.Jobs) == 0;
         if (jobsOff) cold.Orders |= CharacterOrders.Jobs;
 
+        // If the shared guard AI package started Patrolling town before GateGuardRow took over (e.g., on load, gate assignment, or muster stand-down),
+        // stop the patrol goal right away so the guard switches to Guarding the gate immediately.
+        bool stoppedPatrol = false;
+        if (!cold.InCombat && cold.Carrying.IsNone && !cold.IsImprisoned
+            && (cold.Running is { Source: TaskSource.Goal, Row: TaskType.PatrolTown }
+                || cold.Ai is { Goal.Task.Type: TaskType.PatrolTown }))
+        {
+            if (cold.Running is { Source: TaskSource.Goal, Row: TaskType.PatrolTown })
+                TaskStart.End(world, slot, TaskEnd.Stopped);
+            if (cold.Ai is { Goal.Task.Type: TaskType.PatrolTown } mind)
+            {
+                mind.Goal = null;
+                mind.Plan.Clear();
+                mind.CommitUntil = 0;
+                mind.TaskCommitUntil = 0;
+            }
+            stoppedPatrol = true;
+        }
+
         int jobIdx = cold.Jobs.FindIndex(j => j.Type == (TaskType)GateGuardRow);
         if (jobIdx < 0)
         {
@@ -309,7 +328,7 @@ public sealed partial class FiefdomSystem
         {
             if (cold.Jobs[jobIdx].Site != gateSiteId)
                 cold.Jobs[jobIdx] = new PermaJob((TaskType)GateGuardRow, gateSiteId);
-            if ((jobsOff || newlyActive) && !woke)
+            if ((jobsOff || newlyActive || stoppedPatrol) && !woke)
                 DecisionSystem.Request(world, slot);
         }
 
