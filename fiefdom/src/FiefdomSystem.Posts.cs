@@ -2749,6 +2749,16 @@ public sealed partial class FiefdomSystem
                 }
             }
         }
+        else if (string.IsNullOrEmpty(job.Site) && PermaJobs.JobOf(order) is null)
+        {
+            // A town-wide job kind on a mod's own row: the game's AddOrderJob takes only its own job types and would drop it without a word.
+            if (!Has(world, cold, job))
+            {
+                cold.Jobs.Add(new PermaJob(order, ""));
+                cold.Orders |= Meitou.Simulation.Player.CharacterOrders.Jobs;
+                DecisionSystem.Request(cold);
+            }
+        }
         else if (string.IsNullOrEmpty(job.Site))
             SendProductionForChar(world, c, new AddOrderJob([c], order, CharacterId.None) { Tick = world.Tick });
         else
