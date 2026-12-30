@@ -523,6 +523,36 @@ public static partial class FiefdomApi
     }
 
     /// <summary>
+    /// Whether <paramref name="who"/> is currently participating in an active Fiefdom town sparring bout.
+    /// Lock-free and safe to call from any thread.
+    /// </summary>
+    public static bool IsSparring(World world, CharacterId who)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        return SystemOf(world) is { } sys && sys.IsInActiveSpar(who);
+    }
+
+    /// <summary>
+    /// True when <paramref name="attacker"/> and <paramref name="victim"/> are opposing fighters in the same active Fiefdom town sparring bout.
+    /// Companion mods can query this to treat town sparring hits as friendly practice rather than real combat. Lock-free and thread-safe.
+    /// </summary>
+    public static bool IsSparHit(World world, CharacterId attacker, CharacterId victim)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        return SystemOf(world) is { } sys && sys.IsActiveSparHit(attacker, victim);
+    }
+
+    /// <summary>
+    /// Returns the sparring partner of <paramref name="who"/> in an active Fiefdom town spar, or <see cref="CharacterId.None"/>.
+    /// Lock-free and safe to call from any thread.
+    /// </summary>
+    public static CharacterId SparOpponentOf(World world, CharacterId who)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        return SystemOf(world) is { } sys ? sys.SparOpponentOf(who) : CharacterId.None;
+    }
+
+    /// <summary>
     /// Returns a read-only summary of the Fiefdom resident with <paramref name="lastingId"/>, or null if not a town resident.
     /// Call on the simulation thread.
     /// </summary>

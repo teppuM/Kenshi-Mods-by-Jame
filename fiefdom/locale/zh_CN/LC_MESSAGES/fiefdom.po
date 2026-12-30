@@ -6015,3 +6015,400 @@ msgstr "{1}的守卫现会响应袭击集结"
 
 msgid "{1} guards now hold their gate during raid musters"
 msgstr "{1}的守卫现会在集结期间留守本门"
+
+msgid "Sparring partner"
+msgstr "切磋搭档"
+
+msgid "Combat Instructor"
+msgstr "战斗教官"
+
+msgid "Guard Trainee"
+msgstr "守卫学徒"
+
+msgid "Sparring"
+msgstr "切磋训练"
+
+msgid "Small (4m)"
+msgstr "小型 (4米)"
+
+msgid "Medium (7m)"
+msgstr "中型 (7米)"
+
+msgid "Large (11m)"
+msgstr "大型 (11米)"
+
+msgid "Any open guard"
+msgstr "任意空缺守卫"
+
+msgid "Patrol Guards"
+msgstr "巡逻守卫"
+
+msgid "Gate Guards"
+msgstr "门岗守卫"
+
+msgid "Combat Instructor (Train + Patrol + Aid)"
+msgstr "战斗教官 (训练 + 巡逻 + 急救)"
+
+msgid "Guard Trainee (Train + Rest)"
+msgstr "守卫学徒 (训练 + 休息)"
+
+msgid "Sparring: damage (%)"
+msgstr "切磋: 伤害比例 (%)"
+
+msgid "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely."
+msgstr "城镇切磋时普通攻击实际生效的伤害比例。轻度演练还会将每次击打限制为轻伤，让老兵可以安全训练新兵。"
+
+msgid "Sparring: combat experience (%)"
+msgstr "切磋: 战斗经验 (%)"
+
+msgid "How much of the usual combat and toughness experience townspeople earn during town sparring."
+msgstr "城镇居民在城镇切磋中获得常规战斗与韧性经验的比例。"
+
+msgid "{1}: sparring spot was dismantled; switched to free brawling in town"
+msgstr "{1}: 切磋地点已拆除，已切换为城内自由切磋"
+
+msgid "{1} finished combat training (skill {2}) and joined Town guards"
+msgstr "{1} 完成了战斗训练 (技能 {2}) 并加入了城镇巡逻守卫"
+
+msgid "{1} finished combat training (skill {2}) and joined Gate guards ({3})"
+msgstr "{1} 完成了战斗训练 (技能 {2}) 并加入了门岗守卫 ({3})"
+
+msgid "Choose Sparring Spot"
+msgstr "选择切磋地点"
+
+msgid "Free brawling in town"
+msgstr "城内自由切磋"
+
+msgid "No fixed ring"
+msgstr "不限定场地"
+
+msgid "Fighters pair up and spar wherever they meet inside town."
+msgstr "参训者配对后会在城内相遇处直接切磋。"
+
+msgid "Town buildings, training & posts"
+msgstr "城镇建筑、训练设施与岗位"
+
+msgid "Fighters walk to this spot (exact floor or yard) and spar inside a ring around it."
+msgstr "参训者会走到该位置（精确楼层或院落），并在周围的圆圈内切磋。"
+
+msgid "Spar: Light drill"
+msgstr "切磋: 轻度演练"
+
+msgid "Spar: Full spar"
+msgstr "切磋: 全力切磋"
+
+msgid "Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar."
+msgstr "轻度演练: 限制单次击打伤害，生命值降至约55%或满50秒即停手，让战士保持随时应战状态且少占床位。点击切换为全力切磋。"
+
+msgid "Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill."
+msgstr "全力切磋: 持续至击倒或安全伤势底线（不会断肢或死亡），以卧床休养为代价换取更高的韧性训练。点击切换为轻度演练。"
+
+msgid "Spot: Free brawl"
+msgstr "地点: 自由切磋"
+
+msgid "Spot: {1}"
+msgstr "地点: {1}"
+
+msgid "Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town."
+msgstr "选择城内任意建筑、训练假人、火把或岗位以在周围划定切磋圈，或保留为自由切磋在城内随处对练。"
+
+msgid "Ring size: {1}"
+msgstr "场地半径: {1}"
+
+msgid "Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."
+msgstr "切换所选地点周围切磋圈的半径（小型4米、中型7米、大型11米）。"
+
+msgid "Graduate: Off"
+msgstr "结业晋升: 关闭"
+
+msgid "Graduate: Skill {1}"
+msgstr "结业晋升: 技能 {1}"
+
+msgid "Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full)."
+msgstr "当守卫学徒的近战攻击与近战防御平均值达到该等级时，自动晋升至空缺的守卫岗位（若已满则等待空位）。"
+
+msgid "Into: {1}"
+msgstr "晋升至: {1}"
+
+msgid "Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."
+msgstr "选择达标学徒自动晋升的目标守卫岗位（任意空缺守卫、巡逻守卫或门岗守卫）。"
+
+msgid "Bandages injured townspeople, guards, and allies using first aid kits."
+msgstr "使用急救包为受伤的居民、守卫与盟友包扎。"
+
+msgid "Repairs damaged skeletons and robotic limbs using skeleton repair kits."
+msgstr "使用骨人修理包修理受损的骨人与机械义肢。"
+
+msgid "Carries downed allies to open beds or repair beds in town."
+msgstr "将倒地的盟友背送到城内空床或骨人修理床。"
+
+msgid "Constructs planned buildings and repairs damaged walls, gates, and structures."
+msgstr "建造已规划的建筑并修理受损的城墙、城门与设施。"
+
+msgid "Carries spare meals from Town Stock to hungry residents, guards, and caged prisoners."
+msgstr "从城镇库存中搬运多余食物送给饥饿的居民、守卫和关押的囚犯。"
+
+msgid "Picks up loose items on the ground in town and stores them in Town Stock boxes."
+msgstr "拾取城内散落在地上的物品并存入城镇库存箱。"
+
+msgid "Carries downed hostiles to cages, feeds captives, and handles enslaving or recruiting per Policies."
+msgstr "将倒地敌人关进囚笼、喂养俘虏，并按城镇政策处理奴役或招募。"
+
+msgid "Carries dead bodies out of town or burns them in an item furnace."
+msgstr "将尸体搬离城镇或投入物品熔炉焚毁。"
+
+msgid "Patrols between town buildings and gates and answers guard captain muster calls."
+msgstr "在城镇建筑与城门之间巡逻，并响应守卫队长的集结号令。"
+
+msgid "Calls town guards to rally behind threatened gates when hostiles approach."
+msgstr "在敌人逼近时号召城镇守卫集结到受威胁的城门后方。"
+
+msgid "Feeds, tends, heals, and coaches town animals up to the Beast handler training cap."
+msgstr "喂养、照料、治疗并训练城镇动物，直至达到驯兽师训练上限。"
+
+msgid "Interviews arriving settlers, fills open posts, and sentences caged prisoners."
+msgstr "面试新来的定居者、安排空缺岗位，并宣判笼中囚犯的处置方式。"
+
+msgid "Hauls finished items and loose goods into matching Town Stock storage boxes."
+msgstr "将成品和散装物资搬运至对应的城镇库存箱。"
+
+msgid "Empties automatic machine outputs and keeps town workstations stocked with raw materials."
+msgstr "清空自动机器的产出并持续为城镇工作台补充原料。"
+
+msgid "Works at any open research bench in town to advance queued technologies."
+msgstr "在城内任意空研究台工作以推进队列中的科技研发。"
+
+msgid "Mines the highest-yield iron, copper, or stone deposit available to the town."
+msgstr "开采城镇范围内产量最高的铁矿、铜矿或石矿。"
+
+msgid "Tends, waters, and harvests all farm plots and hydroponics belonging to the town."
+msgstr "照料、灌溉并收割属于城镇的所有农田与水培架。"
+
+msgid "Sits on a free chair or bench when higher-priority duties have no active work."
+msgstr "当更高优先级的职责暂时无事可做时，在空椅或长凳上休息。"
+
+msgid "Loots meat, skins, and pelts from downed or dead wild and hostile animals."
+msgstr "从倒地或死亡的野生及敌对动物身上采集肉类与毛皮。"
+
+msgid "Burns loose raid clutter and items placed in Disposal boxes inside a town item furnace."
+msgstr "将突袭残留杂物和废弃物箱中的物品投入城镇物品熔炉销毁。"
+
+msgid "Follows and protects one specific person, packing road meals and staying exempt from town musters."
+msgstr "跟随并保护指定人物，自备行军口粮且不受城镇集结号令调离。"
+
+msgid "Holds a flanking post just inside the chosen wall gate (honors that gate's muster call setting)."
+msgstr "守在所选城门内侧两翼岗位（遵循该城门的集结号令设置）。"
+
+msgid "Stands or sits on duty at the chosen decorative seat, table, or lamp post."
+msgstr "在所选的装饰座椅、桌子或灯柱旁站岗或就坐值守。"
+
+msgid "Mans the chosen mounted turret and defends town approaches."
+msgstr "操纵所选的架设炮塔并守卫城镇外围通道。"
+
+msgid "Fills, empties, or hauls items for the chosen specific machine or storage container."
+msgstr "为指定的机器或存储容器填充原料、清空产出或搬运物品。"
+
+msgid "Runs the chosen modded furniture or building job offer."
+msgstr "执行所选的模组家具或建筑提供的岗位工作。"
+
+msgid "Pairs with: any other ready Sparring partner in town for safe combat training. Optional spot: choose a Sparring spot on this job for a ring, or leave unset for free brawling in town."
+msgstr "配对对象: 城内任意其他就绪的切磋搭档进行安全实战训练。可选地点: 可在本职务中指定切磋地点划定场地，留空则在城内自由切磋。"
+
+msgid "Pairs with: Guard Trainee. Drills ready trainees first (teaching fast via stronger-opponent combat), then falls through to lower duties like Town guard patrol when no trainee is ready. Optional spot: choose a Sparring spot on this job."
+msgstr "配对对象: 守卫学徒。优先训练就绪的学徒（借助强敌机制快速提升技能），无学徒就绪时自动转入下级职责（如城镇巡逻）。可选地点: 可在本职务中指定切磋地点。"
+
+msgid "Pairs with: Combat Instructor (or another ready Guard Trainee when no instructor is free). Trains combat skills, falls through to lower duties while resting, and can auto-graduate into open Patrol or Gate Guard posts. Optional spot: choose a Sparring spot on this job."
+msgstr "配对对象: 战斗教官（无空闲教官时与其他就绪学徒对练）。训练战斗技能，休整间隙自动转入下级职责，并可自动晋升至空缺的巡逻或门岗守卫岗位。可选地点: 可在本职务中指定切磋地点。"
+
+msgid "Gladiator"
+msgstr "角斗士"
+
+msgid "Pairs with: opted-in slave gladiators or other free townsperson gladiators inside the town's Arena ring. Uses the town's Arena lethality rule (Safe knockout, Brutal knockout, or To the death) from the Law & Defense tab."
+msgstr "配对对象：城内已启用的奴隶角斗士或其他自由居民角斗士，在城镇竞技场圈内决斗。遵循「法律与防御」标签中的竞技场致命度规则（安全击倒、残酷击倒或生死决斗）。"
+
+msgid "Gladiator (Arena + Rest)"
+msgstr "角斗士（竞技场 + 休息）"
+
+msgid "Safe knockout"
+msgstr "安全击倒"
+
+msgid "Brutal knockout"
+msgstr "残酷击倒"
+
+msgid "To the death"
+msgstr "生死决斗"
+
+msgid "Set free"
+msgstr "恢复自由"
+
+msgid "Recruit into town"
+msgstr "招募入城"
+
+msgid "fighting in arena"
+msgstr "正在竞技场决斗"
+
+msgid "gladiator (in cage)"
+msgstr "角斗士（在笼中）"
+
+msgid "gladiator (returning to cage)"
+msgstr "角斗士（返回囚笼）"
+
+msgid " [Gladiator]"
+msgstr " [角斗士]"
+
+msgid "Gladiator: On"
+msgstr "角斗士：开"
+
+msgid "Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor."
+msgstr "已启用为竞技场角斗士（已解除脚镣，所有护甲和靴子栏位均可用，可通过管理物品栏为其装备）。点击恢复为普通奴隶劳工。"
+
+msgid "Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."
+msgstr "将该奴隶启用为竞技场角斗士（解除脚镣以开放全部装备栏位，可通过管理物品栏为其装备）。"
+
+msgid "None (Off)"
+msgstr "无（关闭）"
+
+msgid "Arena ring spot"
+msgstr "竞技场地点"
+
+msgid "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators)."
+msgstr "选择城内任意建筑、训练假人、火把或装饰岗位作为角斗士竞技场中心（奴隶角斗士与自由角斗士决斗必备）。"
+
+msgid "Arena ring size"
+msgstr "竞技场圆环大小"
+
+msgid "Radius around the arena spot that holds gladiator fighters inside the pit."
+msgstr "围绕竞技场地点将角斗士限制在场地内的圆环半径。"
+
+msgid "Arena lethality"
+msgstr "竞技场致命度"
+
+msgid "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers."
+msgstr "安全击倒避免断肢与死亡；残酷击倒造成全额真实伤害直至击倒；生死决斗会由胜者处决倒地败者。"
+
+msgid "Gladiator freedom"
+msgstr "角斗士获释条件"
+
+msgid "Optional win count at which an opted-in slave gladiator earns their freedom."
+msgstr "可选规则：奴隶角斗士累计达到指定胜场数后赢得自由。"
+
+msgid "After {1} wins"
+msgstr "{1} 胜后"
+
+msgid "Freedom outcome"
+msgstr "获释方式"
+
+msgid "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard."
+msgstr "「恢复自由」会给予冠军安全离城通行；「招募入城」会将其接纳为自由居民或直接补入空缺守卫。"
+
+msgid "Choose Arena Ring Spot"
+msgstr "选择竞技场地点"
+
+msgid "None (arena off)"
+msgstr "无（关闭竞技场）"
+
+msgid "Disables gladiator bouts in this town"
+msgstr "在此城镇禁用角斗士决斗"
+
+msgid "Gladiator bouts take place inside a contained ring around this spot."
+msgstr "角斗士决斗将在此地点周围的封闭圆环内进行。"
+
+msgid "Arena Ring Size"
+msgstr "竞技场圆环大小"
+
+msgid "Tight pit"
+msgstr "紧凑角斗坑"
+
+msgid "Standard arena ring"
+msgstr "标准竞技场圆环"
+
+msgid "Wide courtyard ring"
+msgstr "宽敞庭院圆环"
+
+msgid "Arena Lethality"
+msgstr "竞技场致命度"
+
+msgid "Blows held back before limb loss or death; ends at knockout"
+msgstr "在断肢或致死前收力，首次击倒即结束"
+
+msgid "Full unheld damage with limb-loss and bleed risk; ends at knockout"
+msgstr "全额无保留伤害，伴随断肢与流血风险，击倒后结束"
+
+msgid "Full unheld damage; winner finishes downed loser"
+msgstr "全额无保留伤害，胜者处决倒地败者"
+
+msgid "Gladiator Freedom After Wins"
+msgstr "角斗士胜场获释规则"
+
+msgid "Gladiator slaves stay enslaved regardless of wins"
+msgstr "无论获胜多少场，奴隶角斗士均保持奴隶身份"
+
+msgid "After 3 wins"
+msgstr "3 胜后"
+
+msgid "After 5 wins"
+msgstr "5 胜后"
+
+msgid "After 10 wins"
+msgstr "10 胜后"
+
+msgid "Earn freedom after 3 arena victories"
+msgstr "赢得 3 场竞技场胜利后重获自由"
+
+msgid "Earn freedom after 5 arena victories"
+msgstr "赢得 5 场竞技场胜利后重获自由"
+
+msgid "Earn freedom after 10 arena victories"
+msgstr "赢得 10 场竞技场胜利后重获自由"
+
+msgid "Gladiator Freedom Outcome"
+msgstr "角斗士获释去向"
+
+msgid "Clear slavery and grant safe exit passage out the gate"
+msgstr "解除奴隶身份并给予安全离城通行"
+
+msgid "Join as a free town resident or straight into an open guard post"
+msgstr "作为自由居民加入城镇，若有空缺则直接成为守卫"
+
+msgid "Arena active at {1} ({2}, {3}). Pairs with slave gladiators and other free gladiators."
+msgstr "竞技场已在 {1} 启用（{2}，{3}）。将与奴隶角斗士及其他自由角斗士配对决斗。"
+
+msgid "No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts."
+msgstr "尚未设置竞技场地点：请在「法律与防御」标签中选择竞技场地点以开启角斗士决斗。"
+
+msgid "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers)."
+msgstr "暂无（开设备货的公共商店、旅馆或角斗士竞技场以吸引旅人）。"
+
+msgid "active arena"
+msgstr "活跃竞技场"
+
+msgid "about every {1} hours, {2} ({3}, {4}, {5}). Specialty shops add more draw."
+msgstr "大约每 {1} 小时，{2}（{3}，{4}，{5}）。专营商店能进一步提高客流。"
+
+msgid "{1} was designated as a gladiator slave (unshackled)"
+msgstr "{1} 已被指定为角斗士奴隶（已解除脚镣）"
+
+msgid "{1} is no longer a gladiator slave"
+msgstr "{1} 不再是角斗士奴隶"
+
+msgid "{1} defeated {2} in the arena ({3} {4})"
+msgstr "{1} 在竞技场击败了 {2}（{3} {4}）"
+
+msgid "{1} defeated {2} in the arena"
+msgstr "{1} 在竞技场击败了 {2}"
+
+msgid "{1} earned freedom after {2} arena wins"
+msgstr "{1} 在赢得 {2} 场竞技场胜利后重获自由"
+
+msgid "{1} earned freedom after {2} arena wins (set free: no free town bed or resident space)"
+msgstr "{1} 在赢得 {2} 场竞技场胜利后重获自由（已释放：城内暂无空床位或居民名额）"
+
+msgid "{1} won {2} arena bouts and joined the town guard"
+msgstr "{1} 赢得 {2} 场竞技场决斗并加入了城镇守卫"
+
+msgid "{1} won {2} arena bouts and joined the town as a free resident"
+msgstr "{1} 赢得 {2} 场竞技场决斗并成为自由城镇居民"
+
+msgid " · {1} win"
+msgid_plural " · {1} wins"
+msgstr[0] " · {1} 胜"

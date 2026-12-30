@@ -239,6 +239,24 @@ public sealed class TownState
     /// </summary>
     public bool RecruitPrisoners { get; set; }
 
+    /// <summary>Designated arena ring anchor building/object ID for gladiator bouts (empty = arena inactive; saved in format 51).</summary>
+    public string ArenaRingSite { get; set; } = "";
+
+    /// <summary>Radius size of the town's gladiator arena ring (saved in format 51).</summary>
+    public SparRingSize ArenaRingSize { get; set; } = SparRingSize.Medium;
+
+    /// <summary>Lethality rule for gladiator arena bouts in this town (saved in format 51).</summary>
+    public ArenaLethality ArenaLethality { get; set; } = ArenaLethality.SafeKnockout;
+
+    /// <summary>Optional win target at which a slave gladiator earns freedom (0 = Off, 3, 5, or 10; saved in format 51).</summary>
+    public int ArenaFreedomWins { get; set; }
+
+    /// <summary>Outcome when a slave gladiator hits <see cref="ArenaFreedomWins"/> (SetFree or RecruitIntoTown; saved in format 51).</summary>
+    public ArenaFreedomReward ArenaFreedomReward { get; set; } = ArenaFreedomReward.SetFree;
+
+    /// <summary>Game hour when an arena bout last ran in this town (NaN = none yet; boosts visitor draw while active; saved in format 51).</summary>
+    public double LastArenaBoutHours { get; set; } = double.NaN;
+
     /// <summary>
     /// Destination NPC town id for town traders (empty: nearest friendly town; saved in format 18).
     /// </summary>
@@ -793,6 +811,12 @@ public sealed class TownState
         h.Add(PrisonerConvoyMinBatch + 163);
         h.Add(ForwardAllPrisoners ? 167 : 169);
         h.Add(PublicTownJobs ? 173 : 179);
+        h.Add(Meitou.Simulation.Rng.StableHash(ArenaRingSite) + 181);
+        h.Add((int)ArenaRingSize + 191);
+        h.Add((int)ArenaLethality + 193);
+        h.Add(ArenaFreedomWins + 197);
+        h.Add((int)ArenaFreedomReward + 199);
+        h.Add(double.IsNaN(LastArenaBoutHours) ? -1L : (long)(LastArenaBoutHours * 10.0));
     }
 }
 

@@ -300,6 +300,9 @@ public sealed record TownView(
     /// <summary>Storage containers eligible to be marked as disposal boxes (with current toggle state).</summary>
     public IReadOnlyList<DisposalBoxOption> DisposalBoxes { get; init; } = [];
 
+    /// <summary>Buildings, training dummies, and cosmetic posts eligible to anchor a sparring ring in this town.</summary>
+    public IReadOnlyList<SparRingOption> SparRingOptions { get; init; } = [];
+
     /// <summary>Custom per-pool/category minimum reserve floors in Town Stock.</summary>
     public IReadOnlyDictionary<string, int> CategoryReserveFloors { get; init; } = new Dictionary<string, int>(StringComparer.Ordinal);
 
@@ -314,6 +317,24 @@ public sealed record TownView(
 
     /// <summary>When true and an overflow prison camp is set, forward all eligible captives instead of waiting for cages to fill.</summary>
     public bool ForwardAllPrisoners { get; init; }
+
+    /// <summary>Designated town arena ring anchor ID for gladiator bouts (empty = arena inactive).</summary>
+    public string ArenaRingSite { get; init; } = "";
+
+    /// <summary>Display label of <see cref="ArenaRingSite"/>, or empty when none.</summary>
+    public string ArenaRingLabel { get; init; } = "";
+
+    /// <summary>Arena ring size (Small / Medium / Large).</summary>
+    public SparRingSize ArenaRingSize { get; init; } = SparRingSize.Medium;
+
+    /// <summary>Arena bout lethality tier (Safe knockout / Brutal knockout / To the death).</summary>
+    public ArenaLethality ArenaLethality { get; init; } = ArenaLethality.SafeKnockout;
+
+    /// <summary>Arena win count required for slave gladiators to earn freedom (0 = Off).</summary>
+    public int ArenaFreedomWins { get; init; }
+
+    /// <summary>Freedom outcome once a slave gladiator reaches <see cref="ArenaFreedomWins"/>.</summary>
+    public ArenaFreedomReward ArenaFreedomReward { get; init; } = ArenaFreedomReward.SetFree;
 }
 
 /// <summary>One storage container in town selectable as an Item Furnace disposal box.</summary>
@@ -337,9 +358,10 @@ public sealed record PrisonerLine(CharacterId Id, string Name, string Faction, b
 public sealed record AnimalLine(CharacterId Id, string Name, string Race, string Role, bool Robot, bool HasBackpack, bool FromPlayer);
 
 /// <summary>
-/// One enslaved town worker: who they are and what they are currently doing (working a machine, returning to cage, caged, or escaped).
+/// One enslaved town worker: who they are, what they are currently doing, and whether they are opted into gladiator arena bouts (with win count).
 /// </summary>
-public sealed record SlaveLine(CharacterId Id, string Name, string Status, string TransferTo = "", ulong LastingId = 0);
+public sealed record SlaveLine(CharacterId Id, string Name, string Status, string TransferTo = "", ulong LastingId = 0,
+    bool Gladiator = false, int ArenaWins = 0);
 
 /// <summary>
 /// A race (people or animals) or a faction for the Policies tab: its string id and name, whether the guards attack it on sight, when it was last
@@ -1057,6 +1079,14 @@ public sealed partial class FiefdomSystem
             TraderMaxArmourGrade = state.TraderMaxArmourGrade,
             PrisonerConvoyMinBatch = Math.Clamp(state.PrisonerConvoyMinBatch, 1, 16),
             ForwardAllPrisoners = !isCity && state.ForwardAllPrisoners,
+            SparRingOptions = BuildSparRingOptions(world, town),
+            ArenaRingSite = isCity ? "" : state.ArenaRingSite,
+            ArenaRingLabel = !isCity && state.ArenaRingSite.Length > 0 && FindSiteOrShell(world, state.ArenaRingSite) is { } aSite
+                ? EngineHooks.SiteDisplayName(aSite) : "",
+            ArenaRingSize = state.ArenaRingSize,
+            ArenaLethality = state.ArenaLethality,
+            ArenaFreedomWins = state.ArenaFreedomWins,
+            ArenaFreedomReward = state.ArenaFreedomReward,
         };
     }
 
@@ -1066,8 +1096,12 @@ public sealed partial class FiefdomSystem
         var duties = new List<CustomDutyView>(def.Duties.Count);
         foreach (var d in def.Duties)
             duties.Add(new CustomDutyView(d.Kind, d.Site, d.Offer, DutyLabel(world, d, ownerFaction)));
+        string ringLabel = def.SparRingSite.Length > 0 && FindSiteOrShell(world, def.SparRingSite) is { } rs
+            ? EngineHooks.SiteDisplayName(rs)
+            : "";
         return new CustomJobView(def.Id, def.Name, def.Capacity, def.GuardClass, def.EffectiveGuardClass,
-            def.StewardFills, CustomJobDailyWage(def), duties);
+            def.StewardFills, CustomJobDailyWage(def), duties,
+            def.SparMode, def.SparRingSite, ringLabel, def.SparRingSize, def.GraduateSkill, def.GraduateTarget);
     }
 
     List<CustomJobView> TownCustomJobViews(World world, TownState state)
@@ -1178,6 +1212,9 @@ public sealed partial class FiefdomSystem
             : new List<CustomJobBaseline>
             {
                 new("", "Blank (no duties)"),
+                new("instructor", "Combat Instructor (Train + Patrol + Aid)"),
+                new("trainee", "Guard Trainee (Train + Rest)"),
+                new("gladiator", "Gladiator (Arena + Rest)"),
                 new("bodyguard", "Bodyguard (First Aid + Rescue)"),
                 new("warden", "Prison Warden (Captain + Jailor + Town Guard)"),
                 new("porter", "Copy: Town Porter"),
@@ -2302,11 +2339,13 @@ public sealed partial class FiefdomSystem
             if (c.IsNone || !table.TryResolveNext(c, out int s) || table.Cold(s) is not { Medical.Dead: false } cold) continue;
             string status = IsCaptiveInTransit(id) ? "in prisoner convoy"
                 : cold.SlaveState >= 2 ? "escaped"
-                : cold.IsImprisoned ? "in cage"
+                : IsInActiveSparById(id) ? "fighting in arena"
+                : cold.IsImprisoned ? (rec.Gladiator ? "gladiator (in cage)" : "in cage")
+                : rec.Gladiator ? "gladiator (returning to cage)"
                 : rec.WorkSite.Length > 0 && (world.Buildings.Find(rec.WorkSite) is not null || (Meitou.Simulation.Production.ProductionSystem.IsNatural(rec.WorkSite) && world.Machines.Find(rec.WorkSite) is not null))
                     ? FiefdomText.T($"working at {NameOfSite(world, rec.WorkSite)} (unpaid)")
                 : "returning to cage";
-            list.Add(new SlaveLine(c, cold.Name, status, CaptiveTransferDestLabel(world, id), id));
+            list.Add(new SlaveLine(c, cold.Name, status, CaptiveTransferDestLabel(world, id), id, rec.Gladiator, rec.ArenaWins));
         }
         return list;
     }

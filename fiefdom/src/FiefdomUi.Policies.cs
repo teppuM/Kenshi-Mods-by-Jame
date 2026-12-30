@@ -208,6 +208,47 @@ sealed partial class FiefdomUi
                 _ => "Off",
             }) + " v", town.Loot != LootRule.Off, "dd:loot", 128f);
 
+        // Gladiator Arena section (outpost policies)
+        {
+            string ringLbl = town.ArenaRingSite.Length > 0
+                ? (town.ArenaRingLabel.Length > 0 ? town.ArenaRingLabel : town.ArenaRingSite)
+                : "None (Off)";
+            AddTogglePolicyRow("pol-arena-ring", "policy-arena-ring-lbl", "policy-arena-ring",
+                "Arena ring spot",
+                "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators).",
+                FitText(ringLbl + " v", 128f, SmallButtonScale), town.ArenaRingSite.Length > 0, "dd:arena-ring", 136f);
+
+            if (town.ArenaRingSite.Length > 0)
+            {
+                AddTogglePolicyRow("pol-arena-size", "policy-arena-size-lbl", "policy-arena-size",
+                    "Arena ring size",
+                    "Radius around the arena spot that holds gladiator fighters inside the pit.",
+                    FiefdomSystem.RingSizeLabel(town.ArenaRingSize) + " v", town.ArenaRingSize != SparRingSize.Medium, "dd:arena-size", 136f);
+
+                AddTogglePolicyRow("pol-arena-lethality", "policy-arena-lethality-lbl", "policy-arena-lethality",
+                    "Arena lethality",
+                    "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers.",
+                    FiefdomSystem.ArenaLethalityLabel(town.ArenaLethality) + " v", town.ArenaLethality != ArenaLethality.SafeKnockout, "dd:arena-lethality", 136f);
+
+                string freeWinsText = town.ArenaFreedomWins > 0
+                    ? FiefdomText.T($"After {town.ArenaFreedomWins} wins")
+                    : "Off";
+                AddTogglePolicyRow("pol-arena-wins", "policy-arena-wins-lbl", "policy-arena-wins",
+                    "Gladiator freedom",
+                    "Optional win count at which an opted-in slave gladiator earns their freedom.",
+                    freeWinsText + " v", town.ArenaFreedomWins > 0, "dd:arena-freedom-wins", 136f);
+
+                if (town.ArenaFreedomWins > 0)
+                {
+                    AddTogglePolicyRow("pol-arena-reward", "policy-arena-reward-lbl", "policy-arena-reward",
+                        "Freedom outcome",
+                        "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard.",
+                        FiefdomSystem.ArenaFreedomRewardLabel(town.ArenaFreedomReward) + " v",
+                        town.ArenaFreedomReward != ArenaFreedomReward.SetFree, "dd:arena-freedom-reward", 136f);
+                }
+            }
+        }
+
         if (town.SisterTowns.Count > 0 || town.OverflowPrisonerTown.Length > 0)
         {
             string ovLabel = town.OverflowPrisonerTownName.Length > 0 ? town.OverflowPrisonerTownName : "None";

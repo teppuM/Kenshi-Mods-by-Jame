@@ -125,6 +125,8 @@ public sealed partial class FiefdomSystem
     /// </summary>
     public bool Allows(World world, in EngageAsk ask)
     {
+        if (!SparAllowsEngage(world, ask)) return false;
+
         var snap = Volatile.Read(ref _amnestyOwnerSnapshot);
         if (snap is null || snap.Count == 0) return true;
 
@@ -305,7 +307,7 @@ public sealed partial class FiefdomSystem
         {
             foreach (var (jailorId, round) in _jailorRounds.ToList())
             {
-                if (round.Task != JailorTask.CageHostile || round.Target != target) continue;
+                if (round.Task is not (JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage) || round.Target != target) continue;
                 var jc = world.LastingIds.Find(new LastingId(jailorId));
                 if (!jc.IsNone && table.TryResolveNext(jc, out int js) && table.Cold(js) is { } jcold)
                 {

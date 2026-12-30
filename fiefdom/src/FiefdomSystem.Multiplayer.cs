@@ -420,6 +420,10 @@ public sealed partial class FiefdomSystem
                 return CustomJobManageableBySeat(world, scjg.JobId, seat);
             case SetCustomJobStewardFills scjs:
                 return CustomJobManageableBySeat(world, scjs.JobId, seat);
+            case SetCustomJobSparOptions scjsp:
+                return CustomJobManageableBySeat(world, scjsp.JobId, seat);
+            case SetCustomJobGraduation scjgr:
+                return CustomJobManageableBySeat(world, scjgr.JobId, seat);
             case AddCustomJobDuty acjd:
                 return CustomJobManageableBySeat(world, acjd.JobId, seat);
             case RemoveCustomJobDuty rcjd:
@@ -449,6 +453,8 @@ public sealed partial class FiefdomSystem
             case SetTownEconomy c: return TownManageableBySeat(world, c.Town, seat);
             case SetTownPolicy c: return TownManageableBySeat(world, c.Town, seat);
             case FreeTownSlave c: return TownManageableBySeat(world, c.Town, seat);
+            case SetSlaveGladiator c: return c.Town > 0 && TownManageableBySeat(world, c.Town, seat);
+            case SetTownArenaPolicy c: return c.Town > 0 && TownManageableBySeat(world, c.Town, seat);
             case SetSentence c: return TownManageableBySeat(world, c.Town, seat);
             case SetLawPolicy c: return TownManageableBySeat(world, c.Town, seat);
             case ResolveCrime c: return TownManageableBySeat(world, c.Town, seat);

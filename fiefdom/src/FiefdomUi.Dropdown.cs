@@ -15,7 +15,8 @@ sealed partial class FiefdomUi
         string Group = "",
         bool Selected = false,
         bool Alert = false,
-        string SearchExtra = "");
+        string SearchExtra = "",
+        string Tooltip = "");
 
     sealed class DropdownState
     {
@@ -283,12 +284,15 @@ sealed partial class FiefdomUi
                     Placement = P(UiLength.Fill, 26f),
                     Style = opt.Selected ? keys.RowSelected : (i % 2 == 0 ? keys.RowEven : keys.RowOdd),
                 };
+                string optTip = opt.Tooltip.Length > 0
+                    ? (fit != rawFull ? $"{Esc(rawFull)}\n{Esc(opt.Tooltip)}" : Esc(opt.Tooltip))
+                    : Esc(rawFull);
                 row.Children.Add(new UiNode(keys.Node($"dd-opt-{i}"), UiNodeKind.Button)
                 {
                     Placement = P(UiLength.Fill, 24f, 0f, 1f),
                     Style = opt.Selected ? keys.RowBtnSelected : keys.RowBtn,
                     Text = styled,
-                    Tooltip = Esc(rawFull),
+                    Tooltip = optTip,
                     Action = keys.Do,
                     Argument = $"dd-pick:{opt.Key}",
                 });
@@ -767,21 +771,24 @@ sealed partial class FiefdomUi
                     {
                         if (tv.IsCityProperty && !FiefdomSystem.IsAllowedCityCustomDuty(k)) continue;
                         bool has = cj.Duties.Any(d => d.Kind == k);
-                        list.Add(new DropdownOption($"tw:{(int)k}", CustomDuty.TownWideLabel(k), has ? "Already added" : "", Group: "Town-wide duties", Selected: has));
+                        string tip = CustomDuty.DutyTooltip(k);
+                        list.Add(new DropdownOption($"tw:{(int)k}", CustomDuty.TownWideLabel(k), has ? "Already added" : "", Group: "Town-wide duties", Selected: has, Tooltip: tip.Length > 0 ? FiefdomText.T(tip) : ""));
                     }
                     for (int i = 0; i < tv.CustomDutyOptions.Count; i++)
                     {
                         var opt = tv.CustomDutyOptions[i];
                         if (opt.Kind != CustomDutyKind.Bodyguard) continue;
                         bool has = cj.Duties.Any(d => d.Kind == opt.Kind && d.Site == opt.Site && d.Offer == opt.Offer);
-                        list.Add(new DropdownOption($"opt:{i}", opt.Label, has ? "Already added" : "", Group: "Bodyguard (specific person)", Selected: has));
+                        string tip = CustomDuty.DutyTooltip(opt.Kind);
+                        list.Add(new DropdownOption($"opt:{i}", opt.Label, has ? "Already added" : "", Group: "Bodyguard (specific person)", Selected: has, Tooltip: tip.Length > 0 ? FiefdomText.T(tip) : ""));
                     }
                     for (int i = 0; i < tv.CustomDutyOptions.Count; i++)
                     {
                         var opt = tv.CustomDutyOptions[i];
                         if (opt.Kind == CustomDutyKind.Bodyguard) continue;
                         bool has = cj.Duties.Any(d => d.Kind == opt.Kind && d.Site == opt.Site && d.Offer == opt.Offer);
-                        list.Add(new DropdownOption($"opt:{i}", opt.Label, has ? "Already added" : "", Group: "Town buildings & posts", Selected: has));
+                        string tip = CustomDuty.DutyTooltip(opt.Kind);
+                        list.Add(new DropdownOption($"opt:{i}", opt.Label, has ? "Already added" : "", Group: "Town buildings & posts", Selected: has, Tooltip: tip.Length > 0 ? FiefdomText.T(tip) : ""));
                     }
                     return list;
                 }, (tv, picked) =>
@@ -793,6 +800,99 @@ sealed partial class FiefdomUi
                     else if (picked.StartsWith("opt:", StringComparison.Ordinal) && Pick(tv.CustomDutyOptions, Number(picked[4..])) is { } opt)
                         Send(new AddCustomJobDuty(cj.Id, opt.Kind, opt.Site, opt.Offer) { Tick = 0 });
                 }, showSearch: true, keepOpenOnPick: true, requiresManage: true);
+                break;
+
+            case "arena-ring":
+                OpenDropdown("arena-ring", "Choose Arena Ring Spot", 420f, tv =>
+                {
+                    var list = new List<DropdownOption>(tv.SparRingOptions.Count + 1)
+                    {
+                        new("", "None (arena off)", "Disables gladiator bouts in this town", Selected: string.IsNullOrEmpty(tv.ArenaRingSite)),
+                    };
+                    foreach (var spot in tv.SparRingOptions)
+                    {
+                        list.Add(new DropdownOption(spot.SiteId, spot.Label, "", Group: "Town buildings, training & posts",
+                            Selected: string.Equals(tv.ArenaRingSite, spot.SiteId, StringComparison.Ordinal),
+                            Tooltip: FiefdomText.T("Gladiator bouts take place inside a contained ring around this spot.")));
+                    }
+                    return list;
+                }, (tv, picked) =>
+                {
+                    Send(new SetTownArenaPolicy(tv.Number, picked, tv.ArenaRingSize, tv.ArenaLethality, tv.ArenaFreedomWins, tv.ArenaFreedomReward) { Tick = 0 });
+                }, showSearch: true, requiresManage: true);
+                break;
+
+            case "arena-size":
+                OpenDropdown("arena-size", "Arena Ring Size", 280f, tv =>
+                [
+                    new("0", "Small (4m)", "Tight pit", Selected: tv.ArenaRingSize == SparRingSize.Small),
+                    new("1", "Medium (7m)", "Standard arena ring", Selected: tv.ArenaRingSize == SparRingSize.Medium),
+                    new("2", "Large (11m)", "Wide courtyard ring", Selected: tv.ArenaRingSize == SparRingSize.Large),
+                ], (tv, picked) =>
+                {
+                    Send(new SetTownArenaPolicy(tv.Number, tv.ArenaRingSite, (SparRingSize)Number(picked), tv.ArenaLethality, tv.ArenaFreedomWins, tv.ArenaFreedomReward) { Tick = 0 });
+                }, showSearch: false, requiresManage: true);
+                break;
+
+            case "arena-lethality":
+                OpenDropdown("arena-lethality", "Arena Lethality", 340f, tv =>
+                [
+                    new("0", "Safe knockout", "Blows held back before limb loss or death; ends at knockout", Selected: tv.ArenaLethality == ArenaLethality.SafeKnockout),
+                    new("1", "Brutal knockout", "Full unheld damage with limb-loss and bleed risk; ends at knockout", Selected: tv.ArenaLethality == ArenaLethality.BrutalKnockout),
+                    new("2", "To the death", "Full unheld damage; winner finishes downed loser", Selected: tv.ArenaLethality == ArenaLethality.ToTheDeath, Alert: true),
+                ], (tv, picked) =>
+                {
+                    Send(new SetTownArenaPolicy(tv.Number, tv.ArenaRingSite, tv.ArenaRingSize, (ArenaLethality)Number(picked), tv.ArenaFreedomWins, tv.ArenaFreedomReward) { Tick = 0 });
+                }, showSearch: false, requiresManage: true);
+                break;
+
+            case "arena-freedom-wins":
+                OpenDropdown("arena-freedom-wins", "Gladiator Freedom After Wins", 300f, tv =>
+                [
+                    new("0", "Off", "Gladiator slaves stay enslaved regardless of wins", Selected: tv.ArenaFreedomWins == 0),
+                    new("3", "After 3 wins", "Earn freedom after 3 arena victories", Selected: tv.ArenaFreedomWins == 3),
+                    new("5", "After 5 wins", "Earn freedom after 5 arena victories", Selected: tv.ArenaFreedomWins == 5),
+                    new("10", "After 10 wins", "Earn freedom after 10 arena victories", Selected: tv.ArenaFreedomWins == 10),
+                ], (tv, picked) =>
+                {
+                    Send(new SetTownArenaPolicy(tv.Number, tv.ArenaRingSite, tv.ArenaRingSize, tv.ArenaLethality, Number(picked), tv.ArenaFreedomReward) { Tick = 0 });
+                }, showSearch: false, requiresManage: true);
+                break;
+
+            case "arena-freedom-reward":
+                OpenDropdown("arena-freedom-reward", "Gladiator Freedom Outcome", 320f, tv =>
+                [
+                    new("0", "Set free", "Clear slavery and grant safe exit passage out the gate", Selected: tv.ArenaFreedomReward == ArenaFreedomReward.SetFree),
+                    new("1", "Recruit into town", "Join as a free town resident or straight into an open guard post", Selected: tv.ArenaFreedomReward == ArenaFreedomReward.RecruitIntoTown),
+                ], (tv, picked) =>
+                {
+                    Send(new SetTownArenaPolicy(tv.Number, tv.ArenaRingSite, tv.ArenaRingSize, tv.ArenaLethality, tv.ArenaFreedomWins, (ArenaFreedomReward)Number(picked)) { Tick = 0 });
+                }, showSearch: false, requiresManage: true);
+                break;
+
+            case "cj-spar-ring":
+                OpenDropdown("cj-spar-ring", "Choose Sparring Spot", 420f, tv =>
+                {
+                    var cj = ActiveLine(tv)?.CustomJob;
+                    if (cj is null) return [];
+                    var list = new List<DropdownOption>(tv.SparRingOptions.Count + 1)
+                    {
+                        new("", "Free brawling in town", "No fixed ring", Selected: string.IsNullOrEmpty(cj.SparRingSite),
+                            Tooltip: FiefdomText.T("Fighters pair up and spar wherever they meet inside town.")),
+                    };
+                    foreach (var spot in tv.SparRingOptions)
+                    {
+                        list.Add(new DropdownOption(spot.SiteId, spot.Label, "", Group: "Town buildings, training & posts",
+                            Selected: string.Equals(cj.SparRingSite, spot.SiteId, StringComparison.Ordinal),
+                            Tooltip: FiefdomText.T("Fighters walk to this spot (exact floor or yard) and spar inside a ring around it.")));
+                    }
+                    return list;
+                }, (tv, picked) =>
+                {
+                    var cj = ActiveLine(tv)?.CustomJob;
+                    if (cj is null) return;
+                    Send(new SetCustomJobSparOptions(cj.Id, cj.SparMode, picked, cj.SparRingSize) { Tick = 0 });
+                }, showSearch: true, requiresManage: true);
                 break;
 
             case "cj-load-preset":

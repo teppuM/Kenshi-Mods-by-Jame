@@ -40,7 +40,7 @@ public sealed record SetMark(string Site, StorageMark Mark) : SimCommand, IPause
 /// their way, and the residents (keyed by lasting id), all in the mod's own save data. It takes the interface's commands in its serial input
 /// step, checks each against the world, runs the settlers in its slow step, and publishes <see cref="View"/> for the interface.
 /// </summary>
-public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, IModSaveData, IWorldReady, IStateHashed, ICharacterDeathObserver, ISnapshotSource, Meitou.Simulation.Carrying.IInventoryAccessFilter, Meitou.Simulation.Combat.ICombatEngageFilter, Meitou.Simulation.Locks.IHeldStateObserver
+public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, IModSaveData, IWorldReady, IStateHashed, ICharacterDeathObserver, ISnapshotSource, Meitou.Simulation.Carrying.IInventoryAccessFilter, Meitou.Simulation.Combat.ICombatEngageFilter, Meitou.Simulation.Combat.ICombatHitFilter, Meitou.Simulation.Combat.ICombatHitObserver, Meitou.Simulation.Bodies.IExperienceFilter, Meitou.Simulation.Locks.IHeldStateObserver
 {
     #region State
 
@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 50;
+    internal const int SaveVersion = 51;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).
@@ -424,6 +424,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         town.ModTags[ModId] = (on ? OnPrefix : OffPrefix) + key;
         if (!on && was)
         {
+            CancelTownSpars(world, key, "town turned off");
             if (_mustered.TryGetValue(key, out var activeMuster))
                 StandDownMuster(world, town, key, activeMuster);
             ReturnLentForTown(world, key, "town turned off");
@@ -626,6 +627,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         if (_corpseJobs.Count > 0) CatchCorpsePickups(world);
         if (_hauls.Count > 0) StepHaulEnds(world);
         if (_executions.Count > 0) StepExecutions(world);
+        StepSparringEveryTick(world);
         if (settle)
         {
             KeyOldTowns(world);
@@ -647,6 +649,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             StepCrimes(world);
             StepBeds(world);
             StepCustomJobs(world);
+            StepSparringPairing(world);
         }
         else if (phase == 10)
         {
@@ -799,6 +802,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             CleanNonGateGuards(world);
             PruneDemolishedGateGuards(world);
             ClearMusterRowsOnLoad(world);
+            ClearSparringOnLoad(world);
             AdoptReloadedBedHealers(world, clearPending: false);
             AdoptReloadedCityInnGuests(world, clearPending: false);
             RecoverOrphanedTownAnimals(world);
@@ -1068,6 +1072,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         WriteReleaseAmnesty(w);
         WriteFarmers(w);
         WriteGateMuster(w);
+        WriteSparring(w);
     }
 
     /// <summary>
@@ -1079,6 +1084,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         using var r = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);
         ClearTransientRuntimeState();
         ClearReleaseAmnesty();
+        ClearSparringState();
         _hijackedHaulRecords.Clear();
         _visitorShopPlans.Clear();
         _disposalBoxes.Clear();
@@ -1339,6 +1345,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             ReadFarmers(r);
         if (version >= 50)
             ReadGateMuster(r);
+        if (version >= 51)
+            ReadSparring(r);
         _dirty = true;
     }
 
@@ -1378,6 +1386,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         HashCrimes(ref hasher);
         HashBeds(ref hasher);
         HashCustomJobs(ref hasher);
+        HashSparring(ref hasher);
         foreach (var (id, rules) in _rules)
         {
             hasher.Add(Rng.StableHash(id));

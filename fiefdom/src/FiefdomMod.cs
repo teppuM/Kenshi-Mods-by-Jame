@@ -49,6 +49,7 @@ public sealed class FiefdomMod : IMod
         context.AddJobType((Meitou.Data.Gameplay.Ai.TaskType)FiefdomSystem.ButcherRow, "Butchering animals");
         context.AddJobType((Meitou.Data.Gameplay.Ai.TaskType)FiefdomSystem.MusterRow, "Holding muster post");
         context.AddJobType((Meitou.Data.Gameplay.Ai.TaskType)FiefdomSystem.IncinerateRow, "Incinerating items");
+        context.AddJobType((Meitou.Data.Gameplay.Ai.TaskType)FiefdomSystem.SparRow, "Sparring");
         context.AddSystem(FiefdomSystem.ModId, FiefdomSystem.Create, SystemAnchor.End);
         var viewCodec = new FiefdomViewCodec();
         if (MpBridge.Available)
@@ -869,12 +870,45 @@ public sealed class FiefdomMod : IMod
                 => w[0] == "hire" ? new AddCustomJobWorker(town.Number, job.Id, who.Id) { Tick = context.Tick }
                     : new RemoveCustomJobWorker(town.Number, job.Id, who.Id) { Tick = context.Tick },
             "title" => new SetJobTitle(FiefdomSystem.CustomJobLine + job.Id, arg, "") { Tick = context.Tick },
+            "spar" => ParseSparCommand(job, town, arg, context.Tick),
+            "grad" => ParseGradCommand(job, arg, context.Tick),
             "delete" => new DeleteCustomJob(job.Id) { Tick = context.Tick },
             _ => null,
         };
+        if (w[0] == "status")
+        {
+            return string.Join(" | ", town.CustomJobs.Select(j =>
+                $"{j.Id}:{j.Name}(spar={j.SparMode},ring={(j.SparRingSite.Length > 0 ? j.SparRingSite : "free")},size={j.SparRingSize},grad={j.GraduateSkill}:{j.GraduateTarget},duties={string.Join(",", j.Duties.Select(d => d.Kind))})"));
+        }
         if (cmd is null) return "Unknown action or name.";
         context.Enqueue(cmd);
         return $"{town.Name}: {job.Name}: {context.Field} (duties now: {string.Join(", ", job.Duties.Select(d => d.Kind))})";
+    }
+
+    static SimCommand? ParseSparCommand(CustomJobView job, TownView town, string arg, long tick)
+    {
+        var p = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (p.Length == 0) return null;
+        var mode = p[0].Equals("full", StringComparison.OrdinalIgnoreCase) ? SparIntensity.FullSpar
+            : p[0].Equals("light", StringComparison.OrdinalIgnoreCase) ? SparIntensity.LightDrill
+            : job.SparMode;
+        string ring = job.SparRingSite;
+        if (p.Length >= 2)
+        {
+            ring = p[1].Equals("free", StringComparison.OrdinalIgnoreCase) ? ""
+                : p[1].Equals("first", StringComparison.OrdinalIgnoreCase) && town.SparRingOptions.Count > 0 ? town.SparRingOptions[0].SiteId
+                : p[1];
+        }
+        var size = p.Length >= 3 && Enum.TryParse<SparRingSize>(p[2], true, out var sz) ? sz : job.SparRingSize;
+        return new SetCustomJobSparOptions(job.Id, mode, ring, size) { Tick = tick };
+    }
+
+    static SimCommand? ParseGradCommand(CustomJobView job, string arg, long tick)
+    {
+        var p = arg.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (p.Length == 0 || !int.TryParse(p[0], out int skill)) return null;
+        var target = p.Length >= 2 && Enum.TryParse<GraduationTarget>(p[1], true, out var gt) ? gt : job.GraduateTarget;
+        return new SetCustomJobGraduation(job.Id, skill, target) { Tick = tick };
     }
 
     /// <summary>
@@ -899,6 +933,54 @@ public sealed class FiefdomMod : IMod
             FiefdomSystem.Log($"{town.Name} policy-status people=[{ppl}]");
             FiefdomSystem.Log($"{town.Name} policy-status lines=[{wl}]");
             return $"{town.Name}: {town.Races.Count} races, {town.Policies.Count(p => !p.Faction)} race policies, {town.Groups.Count} groups, {town.People.Count} people.";
+        }
+        if (w.Length >= 2 && w[0].Equals("arena", StringComparison.OrdinalIgnoreCase) && w[1].Equals("status", StringComparison.OrdinalIgnoreCase))
+        {
+            string sl = string.Join("; ", town.Slaves.Select(s => $"{s.Name}(glad={s.Gladiator},wins={s.ArenaWins},st={s.Status})"));
+            return $"{town.Name}: arena ring={(town.ArenaRingSite.Length > 0 ? town.ArenaRingSite : "off")}, size={town.ArenaRingSize}, lethality={town.ArenaLethality}, freedom={town.ArenaFreedomWins}:{town.ArenaFreedomReward}, draw={town.VisitorDrawNote}, slaves=[{sl}]";
+        }
+        if (w.Length >= 2 && w[0].Equals("arena", StringComparison.OrdinalIgnoreCase))
+        {
+            string ring = w[1].Equals("off", StringComparison.OrdinalIgnoreCase) ? ""
+                : w[1].Equals("first", StringComparison.OrdinalIgnoreCase) && town.SparRingOptions.Count > 0 ? town.SparRingOptions[0].SiteId
+                : w[1];
+            var size = w.Length >= 3 ? w[2].ToLowerInvariant() switch
+            {
+                "small" => SparRingSize.Small,
+                "large" => SparRingSize.Large,
+                _ => SparRingSize.Medium,
+            } : town.ArenaRingSize;
+            var lethality = w.Length >= 4 ? w[3].ToLowerInvariant() switch
+            {
+                "brutal" => ArenaLethality.BrutalKnockout,
+                "death" => ArenaLethality.ToTheDeath,
+                _ => ArenaLethality.SafeKnockout,
+            } : town.ArenaLethality;
+            int freeWins = w.Length >= 5 && int.TryParse(w[4], out int fw) ? fw : town.ArenaFreedomWins;
+            var reward = w.Length >= 6 ? w[5].ToLowerInvariant() switch
+            {
+                "recruit" => ArenaFreedomReward.RecruitIntoTown,
+                _ => ArenaFreedomReward.SetFree,
+            } : town.ArenaFreedomReward;
+            context.Enqueue(new SetTownArenaPolicy(town.Number, ring, size, lethality, freeWins, reward) { Tick = context.Tick });
+            return $"{town.Name}: arena ring='{(ring.Length > 0 ? ring : "off")}', size={size}, lethality={lethality}, freedom={freeWins} ({reward})";
+        }
+        if (w.Length >= 3 && w[0].Equals("gladiator", StringComparison.OrdinalIgnoreCase))
+        {
+            bool on = w[2].Equals("on", StringComparison.OrdinalIgnoreCase);
+            if (w[1].Equals("all", StringComparison.OrdinalIgnoreCase))
+            {
+                foreach (var sl in town.Slaves)
+                    context.Enqueue(new SetSlaveGladiator(town.Number, sl.Id, on) { Tick = context.Tick });
+                return $"{town.Name}: set {town.Slaves.Count} slave(s) gladiator={(on ? "on" : "off")}";
+            }
+            if (int.TryParse(w[1], out int sIdx) && sIdx >= 0 && sIdx < town.Slaves.Count)
+            {
+                var sl = town.Slaves[sIdx];
+                context.Enqueue(new SetSlaveGladiator(town.Number, sl.Id, on) { Tick = context.Tick });
+                return $"{town.Name}: set slave {sl.Name} gladiator={(on ? "on" : "off")}";
+            }
+            return $"{town.Name}: no slave at index {w[1]} (count {town.Slaves.Count})";
         }
         if (w.Length < 2) return "Give a policy and a value.";
         string v = w[^1].ToLowerInvariant();

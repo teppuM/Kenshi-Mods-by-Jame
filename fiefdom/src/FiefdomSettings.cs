@@ -152,6 +152,18 @@ public sealed class FiefdomSettings
     public int SettlerCombatStatCap { get; set; } = 20;
 
     /// <summary>
+    /// Share of normal weapon damage that lands during autonomous town sparring (Light drill also applies a low per-blow safety cap).
+    /// </summary>
+    [Setting("Sparring: damage (%)", Hint = "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely.", Min = 10, Max = 100, Step = 5)]
+    public int SparDamagePercent { get; set; } = 50;
+
+    /// <summary>
+    /// Share of normal combat and injury experience gained during autonomous town sparring.
+    /// </summary>
+    [Setting("Sparring: combat experience (%)", Hint = "How much of the usual combat and toughness experience townspeople earn during town sparring.", Min = 0, Max = 100, Step = 5)]
+    public int SparExperiencePercent { get; set; } = 100;
+
+    /// <summary>
     /// Whether to hide unselected Fiefdom town residents, guards, merchants, animals, and town slaves' blue dots on the world map (requires MeitouClient 0.24.4+).
     /// </summary>
     [Setting("Hide town residents on the world map", Hint = "Hides Fiefdom residents, guards, merchants, town animals, and town slaves on the world map (selected characters still show). Requires MeitouClient 0.24.4 or newer.")]

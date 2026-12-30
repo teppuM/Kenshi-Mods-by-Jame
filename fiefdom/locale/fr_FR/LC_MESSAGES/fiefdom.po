@@ -6042,3 +6042,401 @@ msgstr "Les gardes de {1} répondent désormais aux appels au rassemblement"
 
 msgid "{1} guards now hold their gate during raid musters"
 msgstr "Les gardes de {1} tiennent désormais leur porte pendant les rassemblements"
+
+msgid "Sparring partner"
+msgstr "Partenaire d'entrainement"
+
+msgid "Combat Instructor"
+msgstr "Instructeur de combat"
+
+msgid "Guard Trainee"
+msgstr "Recrue de la garde"
+
+msgid "Sparring"
+msgstr "Entrainement au combat"
+
+msgid "Small (4m)"
+msgstr "Petit (4 m)"
+
+msgid "Medium (7m)"
+msgstr "Moyen (7 m)"
+
+msgid "Large (11m)"
+msgstr "Grand (11 m)"
+
+msgid "Any open guard"
+msgstr "Tout poste de garde libre"
+
+msgid "Patrol Guards"
+msgstr "Gardes de patrouille"
+
+msgid "Gate Guards"
+msgstr "Gardes de porte"
+
+msgid "Combat Instructor (Train + Patrol + Aid)"
+msgstr "Instructeur de combat (Entrainement + Patrouille + Soins)"
+
+msgid "Guard Trainee (Train + Rest)"
+msgstr "Recrue de la garde (Entrainement + Repos)"
+
+msgid "Sparring: damage (%)"
+msgstr "Entrainement: degats (%)"
+
+msgid "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely."
+msgstr "Part d'un coup normal qui porte pendant un entrainement en ville. L'exercice leger limite aussi chaque coup a une legere contusion pour que les veterans forment les recrues sans danger."
+
+msgid "Sparring: combat experience (%)"
+msgstr "Entrainement: experience de combat (%)"
+
+msgid "How much of the usual combat and toughness experience townspeople earn during town sparring."
+msgstr "Part de l'experience habituelle de combat et de robustesse gagnee par les habitants en s'entrainant."
+
+msgid "{1}: sparring spot was dismantled; switched to free brawling in town"
+msgstr "{1}: le lieu d'entrainement a ete demantele; passage au combat libre en ville"
+
+msgid "{1} finished combat training (skill {2}) and joined Town guards"
+msgstr "{1} a termine son entrainement (competence {2}) et a rejoint la garde de la ville"
+
+msgid "{1} finished combat training (skill {2}) and joined Gate guards ({3})"
+msgstr "{1} a termine son entrainement (competence {2}) et a rejoint la garde de porte ({3})"
+
+msgid "Choose Sparring Spot"
+msgstr "Choisir un lieu d'entrainement"
+
+msgid "Free brawling in town"
+msgstr "Combat libre en ville"
+
+msgid "No fixed ring"
+msgstr "Sans ring fixe"
+
+msgid "Fighters pair up and spar wherever they meet inside town."
+msgstr "Les combattants forment des paires et s'entrainent la ou ils se rencontrent en ville."
+
+msgid "Town buildings, training & posts"
+msgstr "Batiments, entrainement et postes"
+
+msgid "Fighters walk to this spot (exact floor or yard) and spar inside a ring around it."
+msgstr "Les combattants se rendent a cet endroit (etage exact ou cour) et s'entrainent dans un cercle autour."
+
+msgid "Spar: Light drill"
+msgstr "Combat: exercice leger"
+
+msgid "Spar: Full spar"
+msgstr "Combat: entrainement complet"
+
+msgid "Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar."
+msgstr "Exercice leger: degats par coup plafonnes, arret vers 55 % de sante ou 50 s pour rester pret au combat avec peu de repos. Cliquez pour passer en entrainement complet."
+
+msgid "Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill."
+msgstr "Entrainement complet: jusqu'au KO ou au seuil de securite (sans perte de membre ni mort) pour mieux entrainer la robustesse au prix d'un temps de recuperation au lit. Cliquez pour passer en exercice leger."
+
+msgid "Spot: Free brawl"
+msgstr "Lieu: combat libre"
+
+msgid "Spot: {1}"
+msgstr "Lieu: {1}"
+
+msgid "Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town."
+msgstr "Choisissez un batiment, un mannequin, une torche ou un poste en ville pour combattre dans un cercle autour, ou laissez Combat libre pour toute la ville."
+
+msgid "Ring size: {1}"
+msgstr "Taille du ring: {1}"
+
+msgid "Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."
+msgstr "Changer le rayon du cercle d'entrainement autour du lieu choisi (Petit 4 m, Moyen 7 m, Grand 11 m)."
+
+msgid "Graduate: Off"
+msgstr "Promotion: Desactive"
+
+msgid "Graduate: Skill {1}"
+msgstr "Promotion: Comp. {1}"
+
+msgid "Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full)."
+msgstr "Promeut automatiquement les recrues de la garde vers un poste de garde libre des que leur moyenne d'attaque et de defense au corps a corps atteint ce niveau (attend si tout est plein)."
+
+msgid "Into: {1}"
+msgstr "Vers: {1}"
+
+msgid "Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."
+msgstr "Choisissez vers quel poste libre les recrues qualifiees sont promues (Tout poste libre, Gardes de patrouille ou Gardes de porte)."
+
+msgid "Bandages injured townspeople, guards, and allies using first aid kits."
+msgstr "Panse les habitants, gardes et allies blesses avec des trousses de soins."
+
+msgid "Repairs damaged skeletons and robotic limbs using skeleton repair kits."
+msgstr "Repare les squelettes et membres robotiques endommages avec des kits de reparation."
+
+msgid "Carries downed allies to open beds or repair beds in town."
+msgstr "Transporte les allies a terre vers des lits ou lits de reparation libres en ville."
+
+msgid "Constructs planned buildings and repairs damaged walls, gates, and structures."
+msgstr "Construit les batiments prevus et repare les murs, portes et structures endommages."
+
+msgid "Carries spare meals from Town Stock to hungry residents, guards, and caged prisoners."
+msgstr "Apporte les repas de reserve du stock de la ville aux habitants, gardes et prisonniers affames."
+
+msgid "Picks up loose items on the ground in town and stores them in Town Stock boxes."
+msgstr "Ramasse les objets poses au sol en ville et les range dans les coffres du stock de la ville."
+
+msgid "Carries downed hostiles to cages, feeds captives, and handles enslaving or recruiting per Policies."
+msgstr "Met les ennemis a terre en cage, nourrit les captifs et gere l'asservissement ou le recrutement selon les politiques."
+
+msgid "Carries dead bodies out of town or burns them in an item furnace."
+msgstr "Evacue les cadavres hors de la ville ou les brule dans un fourneau a objets."
+
+msgid "Patrols between town buildings and gates and answers guard captain muster calls."
+msgstr "Patrouille entre les batiments et les portes de la ville et repond aux appels de rassemblement du capitaine."
+
+msgid "Calls town guards to rally behind threatened gates when hostiles approach."
+msgstr "Rassemble la garde derriere les portes menacees a l'approche d'ennemis."
+
+msgid "Feeds, tends, heals, and coaches town animals up to the Beast handler training cap."
+msgstr "Nourrit, soigne et entraine les animaux de la ville jusqu'au plafond du maitre des betes."
+
+msgid "Interviews arriving settlers, fills open posts, and sentences caged prisoners."
+msgstr "Accueille les colons arrivants, pourvoit les postes libres et prononce les sentences des prisonniers."
+
+msgid "Hauls finished items and loose goods into matching Town Stock storage boxes."
+msgstr "Transporte les produits finis et biens libres vers les coffres correspondants du stock de la ville."
+
+msgid "Empties automatic machine outputs and keeps town workstations stocked with raw materials."
+msgstr "Vide les sorties des machines automatiques et approvisionne les postes de travail en matieres premieres."
+
+msgid "Works at any open research bench in town to advance queued technologies."
+msgstr "Travaille sur n'importe quel etabli de recherche libre en ville pour faire avancer les technologies."
+
+msgid "Mines the highest-yield iron, copper, or stone deposit available to the town."
+msgstr "Exploite le gisement de fer, de cuivre ou de pierre au meilleur rendement disponible pour la ville."
+
+msgid "Tends, waters, and harvests all farm plots and hydroponics belonging to the town."
+msgstr "Entretient, arrose et recolte toutes les parcelles agricoles et hydroponiques de la ville."
+
+msgid "Sits on a free chair or bench when higher-priority duties have no active work."
+msgstr "S'assoit sur une chaise ou un banc libre quand les taches prioritaires n'ont rien a faire."
+
+msgid "Loots meat, skins, and pelts from downed or dead wild and hostile animals."
+msgstr "Recupere viande, peaux et fourrures sur les animaux sauvages ou hostiles a terre ou morts."
+
+msgid "Burns loose raid clutter and items placed in Disposal boxes inside a town item furnace."
+msgstr "Brule les dechets de raid et les objets places dans les coffres d'elimination dans un fourneau."
+
+msgid "Follows and protects one specific person, packing road meals and staying exempt from town musters."
+msgstr "Suit et protege une personne precise, emporte des rations et reste dispense des rassemblements de la ville."
+
+msgid "Holds a flanking post just inside the chosen wall gate (honors that gate's muster call setting)."
+msgstr "Tient une position de flanc juste a l'interieur de la porte choisie (respecte le reglage de rassemblement de cette porte)."
+
+msgid "Stands or sits on duty at the chosen decorative seat, table, or lamp post."
+msgstr "Monte la garde debout ou assis au siege, a la table ou au lampadaire decoratif choisi."
+
+msgid "Mans the chosen mounted turret and defends town approaches."
+msgstr "Occupe la tourelle fixe choisie et defend les abords de la ville."
+
+msgid "Fills, empties, or hauls items for the chosen specific machine or storage container."
+msgstr "Remplit, vide ou transporte des objets pour la machine ou le conteneur precis choisi."
+
+msgid "Runs the chosen modded furniture or building job offer."
+msgstr "Execute l'offre de travail de meuble ou de batiment issu d'un mod choisi."
+
+msgid "Pairs with: any other ready Sparring partner in town for safe combat training. Optional spot: choose a Sparring spot on this job for a ring, or leave unset for free brawling in town."
+msgstr "S'associe avec: tout autre partenaire d'entrainement pret en ville pour un combat sur. Lieu optionnel: choisissez un lieu d'entrainement sur ce poste pour un ring, ou laissez vide pour combattre librement en ville."
+
+msgid "Pairs with: Guard Trainee. Drills ready trainees first (teaching fast via stronger-opponent combat), then falls through to lower duties like Town guard patrol when no trainee is ready. Optional spot: choose a Sparring spot on this job."
+msgstr "S'associe avec: Recrue de la garde. Entraine d'abord les recrues pretes (progression rapide contre un adversaire plus fort), puis passe aux taches suivantes comme la patrouille quand aucune recrue n'est prete. Lieu optionnel: choisissez un lieu d'entrainement."
+
+msgid "Pairs with: Combat Instructor (or another ready Guard Trainee when no instructor is free). Trains combat skills, falls through to lower duties while resting, and can auto-graduate into open Patrol or Gate Guard posts. Optional spot: choose a Sparring spot on this job."
+msgstr "S'associe avec: Instructeur de combat (ou une autre recrue prete si aucun instructeur n'est libre). Entraine les competences de combat, passe aux taches suivantes au repos et peut etre promu automatiquement vers un poste libre de patrouille ou de porte. Lieu optionnel: choisissez un lieu d'entrainement."
+
+msgid "Gladiator"
+msgstr "Gladiateur"
+
+msgid "Pairs with: opted-in slave gladiators or other free townsperson gladiators inside the town's Arena ring. Uses the town's Arena lethality rule (Safe knockout, Brutal knockout, or To the death) from the Law & Defense tab."
+msgstr "S'associe avec : les esclaves gladiateurs volontaires ou d'autres citoyens gladiateurs dans le cercle d'arene de la ville. Suit la regle de letalite de l'arene (KO sur, KO brutal ou A mort) de l'onglet Loi et defense."
+
+msgid "Gladiator (Arena + Rest)"
+msgstr "Gladiateur (arene + repos)"
+
+msgid "Safe knockout"
+msgstr "KO sur"
+
+msgid "Brutal knockout"
+msgstr "KO brutal"
+
+msgid "To the death"
+msgstr "A mort"
+
+msgid "Set free"
+msgstr "Liberer"
+
+msgid "Recruit into town"
+msgstr "Recruter en ville"
+
+msgid "fighting in arena"
+msgstr "combat dans l'arene"
+
+msgid "gladiator (in cage)"
+msgstr "gladiateur (en cage)"
+
+msgid "gladiator (returning to cage)"
+msgstr "gladiateur (retour en cage)"
+
+msgid " [Gladiator]"
+msgstr " [Gladiateur]"
+
+msgid "Gladiator: On"
+msgstr "Gladiateur : Oui"
+
+msgid "Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor."
+msgstr "Inscrit aux combats de gladiateurs (sans entraves pour liberer tous les emplacements d'armure et de bottes ; equipez via Gerer l'inventaire). Cliquez pour revenir au travail d'esclave ordinaire."
+
+msgid "Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."
+msgstr "Inscrire cet esclave aux combats d'arene (retire les entraves pour ouvrir tous les emplacements d'equipement ; equipez via Gerer l'inventaire)."
+
+msgid "None (Off)"
+msgstr "Aucun (desactive)"
+
+msgid "Arena ring spot"
+msgstr "Point de l'arene"
+
+msgid "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators)."
+msgstr "Choisissez n'importe quel batiment, mannequin d'entrainement, torche ou poste en ville pour organiser les combats d'arene (requis pour les esclaves gladiateurs et les gladiateurs libres)."
+
+msgid "Arena ring size"
+msgstr "Taille du cercle d'arene"
+
+msgid "Radius around the arena spot that holds gladiator fighters inside the pit."
+msgstr "Rayon autour du point d'arene qui maintient les gladiateurs dans la fosse."
+
+msgid "Arena lethality"
+msgstr "Letalite de l'arene"
+
+msgid "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers."
+msgstr "KO sur empeche la perte de membres et la mort ; KO brutal inflige tous les degats jusqu'au KO ; A mort acheve le perdant a terre."
+
+msgid "Gladiator freedom"
+msgstr "Liberte du gladiateur"
+
+msgid "Optional win count at which an opted-in slave gladiator earns their freedom."
+msgstr "Nombre facultatif de victoires permettant a un esclave gladiateur de gagner sa liberte."
+
+msgid "After {1} wins"
+msgstr "Apres {1} victoires"
+
+msgid "Freedom outcome"
+msgstr "Issue de la liberte"
+
+msgid "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard."
+msgstr "Liberer laisse le champion quitter la ville en toute securite ; Recruter en ville l'ajoute comme citoyen libre ou garde."
+
+msgid "Choose Arena Ring Spot"
+msgstr "Choisir le point de l'arene"
+
+msgid "None (arena off)"
+msgstr "Aucun (arene desactivee)"
+
+msgid "Disables gladiator bouts in this town"
+msgstr "Desactive les combats de gladiateurs dans cette ville"
+
+msgid "Gladiator bouts take place inside a contained ring around this spot."
+msgstr "Les combats de gladiateurs se deroulent dans un cercle delimite autour de ce point."
+
+msgid "Arena Ring Size"
+msgstr "Taille du cercle d'arene"
+
+msgid "Tight pit"
+msgstr "Fosse etroite"
+
+msgid "Standard arena ring"
+msgstr "Cercle d'arene standard"
+
+msgid "Wide courtyard ring"
+msgstr "Grand cercle de cour"
+
+msgid "Arena Lethality"
+msgstr "Letalite de l'arene"
+
+msgid "Blows held back before limb loss or death; ends at knockout"
+msgstr "Coups retenus avant perte de membre ou mort ; fin au KO"
+
+msgid "Full unheld damage with limb-loss and bleed risk; ends at knockout"
+msgstr "Degats complets avec risque de mutilation et d'hemorragie ; fin au KO"
+
+msgid "Full unheld damage; winner finishes downed loser"
+msgstr "Degats complets ; le vainqueur acheve le perdant a terre"
+
+msgid "Gladiator Freedom After Wins"
+msgstr "Liberte du gladiateur apres victoires"
+
+msgid "Gladiator slaves stay enslaved regardless of wins"
+msgstr "Les esclaves gladiateurs restent esclaves quel que soit le nombre de victoires"
+
+msgid "After 3 wins"
+msgstr "Apres 3 victoires"
+
+msgid "After 5 wins"
+msgstr "Apres 5 victoires"
+
+msgid "After 10 wins"
+msgstr "Apres 10 victoires"
+
+msgid "Earn freedom after 3 arena victories"
+msgstr "Gagner la liberte apres 3 victoires dans l'arene"
+
+msgid "Earn freedom after 5 arena victories"
+msgstr "Gagner la liberte apres 5 victoires dans l'arene"
+
+msgid "Earn freedom after 10 arena victories"
+msgstr "Gagner la liberte apres 10 victoires dans l'arene"
+
+msgid "Gladiator Freedom Outcome"
+msgstr "Issue de liberte du gladiateur"
+
+msgid "Clear slavery and grant safe exit passage out the gate"
+msgstr "Lever l'esclavage et accorder un passage sur hors de la porte"
+
+msgid "Join as a free town resident or straight into an open guard post"
+msgstr "Rejoindre la ville comme citoyen libre ou directement sur un poste de garde libre"
+
+msgid "Arena active at {1} ({2}, {3}). Pairs with slave gladiators and other free gladiators."
+msgstr "Arene active a {1} ({2}, {3}). S'associe avec les esclaves gladiateurs et les autres gladiateurs libres."
+
+msgid "No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts."
+msgstr "Aucun point d'arene defini : choisissez un point d'arene dans l'onglet Loi et defense pour lancer les combats."
+
+msgid "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers)."
+msgstr "aucun pour l'instant (ouvrez une boutique publique approvisionnee, une auberge ou une arene pour attirer des voyageurs)."
+
+msgid "active arena"
+msgstr "arene active"
+
+msgid "about every {1} hours, {2} ({3}, {4}, {5}). Specialty shops add more draw."
+msgstr "environ toutes les {1} heures, {2} ({3}, {4}, {5}). Les boutiques specialisees attirent davantage."
+
+msgid "{1} was designated as a gladiator slave (unshackled)"
+msgstr "{1} a ete designe comme esclave gladiateur (sans entraves)"
+
+msgid "{1} is no longer a gladiator slave"
+msgstr "{1} n'est plus esclave gladiateur"
+
+msgid "{1} defeated {2} in the arena ({3} {4})"
+msgstr "{1} a vaincu {2} dans l'arene ({3} {4})"
+
+msgid "{1} defeated {2} in the arena"
+msgstr "{1} a vaincu {2} dans l'arene"
+
+msgid "{1} earned freedom after {2} arena wins"
+msgstr "{1} a gagne sa liberte apres {2} victoires dans l'arene"
+
+msgid "{1} earned freedom after {2} arena wins (set free: no free town bed or resident space)"
+msgstr "{1} a gagne sa liberte apres {2} victoires dans l'arene (libere : aucun lit ni place de citoyen libre)"
+
+msgid "{1} won {2} arena bouts and joined the town guard"
+msgstr "{1} a remporte {2} combats d'arene et a rejoint la garde de la ville"
+
+msgid "{1} won {2} arena bouts and joined the town as a free resident"
+msgstr "{1} a remporte {2} combats d'arene et a rejoint la ville comme citoyen libre"
+
+msgid " · {1} win"
+msgid_plural " · {1} wins"
+msgstr[0] " · {1} victoire"
+msgstr[1] " · {1} victoires"

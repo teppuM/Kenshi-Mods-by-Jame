@@ -93,6 +93,25 @@ public sealed partial class FiefdomSystem
         CustomDutyKind.Rescue,
     ];
 
+    static readonly CustomDutyKind[] s_instructorBaselineDuties =
+    [
+        CustomDutyKind.CombatInstructor,
+        CustomDutyKind.TownPatrol,
+        CustomDutyKind.FirstAid,
+    ];
+
+    static readonly CustomDutyKind[] s_traineeBaselineDuties =
+    [
+        CustomDutyKind.GuardTrainee,
+        CustomDutyKind.Rest,
+    ];
+
+    static readonly CustomDutyKind[] s_gladiatorBaselineDuties =
+    [
+        CustomDutyKind.Gladiator,
+        CustomDutyKind.Rest,
+    ];
+
     static readonly CustomDutyKind[] s_gateGuardDuties =
     [
         CustomDutyKind.GuardGate,
@@ -164,6 +183,16 @@ public sealed partial class FiefdomSystem
             case "bodyguard":
                 duties = s_bodyguardBaselineDuties;
                 guardClass = true;
+                return true;
+            case "instructor":
+                duties = s_instructorBaselineDuties;
+                guardClass = true;
+                return true;
+            case "trainee":
+                duties = s_traineeBaselineDuties;
+                return true;
+            case "gladiator":
+                duties = s_gladiatorBaselineDuties;
                 return true;
             default:
                 duties = [];

@@ -359,7 +359,11 @@ public sealed partial class FiefdomSystem
             foreach (var faction in state.SeenFactions.Where(p => world.GameHours - p.Value > SeenFor && !state.AttackFactions.Contains(p.Key)).Select(p => p.Key).ToList())
                 state.SeenFactions.Remove(faction);
 
-            if (hostiles.Count > 0) _threatSeen[state.Key] = world.Tick;
+            if (hostiles.Count > 0)
+            {
+                _threatSeen[state.Key] = world.Tick;
+                CancelTownSpars(world, state.Key, "raid");
+            }
             SyncCivilianPassive(world, state.Key);
             StepCaptainMuster(world, town, state, hostiles);
             if (_hunts.Count > 0) CallOffHunts(world, town, state);
@@ -411,7 +415,7 @@ public sealed partial class FiefdomSystem
         var table = world.Characters;
         foreach (var (id, res) in _residents)
         {
-            if (res.Town != townKey) continue;
+            if (res.Town != townKey || IsInActiveSparById(id)) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
             if (table.Cold(slot) is not { } cold || !IsHumanMember(world, cold)) continue;
@@ -502,10 +506,12 @@ public sealed partial class FiefdomSystem
     {
         var table = world.Characters;
         if (_combat is null || table.Cold(slot) is not { InCombat: true }) return false;
-        return _combat.StateOf(table.IdOf(slot)) is { TargetSlot: >= 0 } cs
+        var me = table.IdOf(slot);
+        return _combat.StateOf(me) is { TargetSlot: >= 0 } cs
             && table.Next[cs.TargetSlot].Alive
             && table.Cold(cs.TargetSlot) is { } targetCold
-            && targetCold.Faction == townOwner;
+            && targetCold.Faction == townOwner
+            && !IsActiveSparHit(me, table.IdOf(cs.TargetSlot));
     }
 
     /// <summary>

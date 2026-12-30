@@ -979,16 +979,16 @@ public sealed partial class FiefdomSystem
     /// Makes a resident a patrol guard (<paramref name="gateId"/> null) or a gate guard at <paramref name="gateId"/>.
     /// Prefers a free bed in a <c>Lives here: Guards</c> building; otherwise keeps their existing <c>Residents</c> bed.
     /// </summary>
-    void EnlistGuard(World world, PlayerTown town, string key, ulong id, string? gateId)
+    bool EnlistGuard(World world, PlayerTown town, string key, ulong id, string? gateId, bool automatic = false, bool silentNews = false)
     {
-        if (_player is null || !_residents.TryGetValue(id, out var r)) return;
-        if (RefusesJobForLowWage(world, key, id, isGuard: true, isMerchant: false, automatic: false, out string? why))
+        if (_player is null || !_residents.TryGetValue(id, out var r)) return false;
+        if (RefusesJobForLowWage(world, key, id, isGuard: true, isMerchant: false, automatic, out string? why))
         {
-            if (why is not null) PostFactionMessage(world, town.Owner, why);
-            return;
+            if (!automatic && why is not null) PostFactionMessage(world, town.Owner, why);
+            return false;
         }
         var c = world.LastingIds.Find(new LastingId(id));
-        if (c.IsNone) return;
+        if (c.IsNone) return false;
         bool robot = world.Characters.TryResolveNext(c, out int slot) && world.Characters.Cold(slot) is { } cold && IsRobot(cold);
         BuildSite? homeSite = null;
         Squad? squad;
@@ -1009,8 +1009,8 @@ public sealed partial class FiefdomSystem
             homeSite = PickGuardHome(world, town, r.Home, robot: false);
             if (homeSite is null)
             {
-                PostFactionMessage(world, town.Owner, $"No home or guardhouse bed available for {r.Name}.");
-                return;
+                if (!automatic) PostFactionMessage(world, town.Owner, $"No home or guardhouse bed available for {r.Name}.");
+                return false;
             }
             squad = currentSquad is { Dead: false } && !IsLentSquad(currentSquad.Id)
                 && currentSquad.ModTags.TryGetValue(ModId, out string? gtag)
@@ -1018,13 +1018,14 @@ public sealed partial class FiefdomSystem
                 ? currentSquad
                 : GuardSquad(world, town, homeSite);
         }
-        if (squad is null) return;
+        if (squad is null) return false;
+        if (currentSquad?.Id != squad.Id && LivingIn(world, squad) >= MpBridge.MaxSquadSize(world, _data)) return false;
 
         ClearOtherRoles(world, id);
         if (world.Characters.TryResolveNext(c, out int curSlot) && world.Characters.Cold(curSlot)?.SquadId != squad.Id && !MoveTo(world, c, squad))
         {
             Log($"{town.Name}: {r.Name} could not join the guards (squad {squad.Id} full?)");
-            return;
+            return false;
         }
         if (_gateGuards.TryGetValue(id, out var prevGate) && prevGate.Gate != gateId)
         {
@@ -1049,9 +1050,11 @@ public sealed partial class FiefdomSystem
         string roleLabel = gateId is not null
             ? $"the gate guards at {NameOfSite(world, gateId)}"
             : "the town guards";
-        TownOf(key).Tell(world.GameHours, $"{r.Name} joined {roleLabel}");
+        if (!silentNews) TownOf(key).Tell(world.GameHours, $"{r.Name} joined {roleLabel}");
         Log($"{town.Name}: {r.Name} joined {roleLabel} ({(robot ? "robot guards" : $"housed at {homeSite!.Name} {homeSite.Id}")}, squad {squad.Id})");
+        RebuildTitles(world);
         _dirty = true;
+        return true;
     }
 
     /// <summary>
@@ -1657,7 +1660,7 @@ public sealed partial class FiefdomSystem
             float d2 = TownDist2(world, pos, town);
             if (c.Faction == town.Owner)
             {
-                if (c.InCombat && d2 <= r2) return true;
+                if (c.InCombat && d2 <= r2 && !IsInActiveSpar(table.IdOf(s))) return true;
                 continue;
             }
             if (d2 > threatR2) continue;
@@ -2429,7 +2432,7 @@ public sealed partial class FiefdomSystem
     bool HaulOn(ulong id, CharacterId body) =>
         (_corpseJobs.TryGetValue(id, out var corpse) && corpse.Corpse == body)
         || (_captiveJobs.TryGetValue(id, out var captive) && captive.Target == body)
-        || (_jailorRounds.TryGetValue(id, out var round) && round.Task == JailorTask.CageHostile && round.Target == body);
+        || (_jailorRounds.TryGetValue(id, out var round) && round.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && round.Target == body);
 
     /// <summary>
     /// Every tick while haulers are out: once a haul is over, however it ended (given up, mustered, hurt, unpaid, the body gone), the pick-up order

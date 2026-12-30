@@ -739,10 +739,15 @@ sealed partial class FiefdomUi
                         Placement = P(UiLength.Fill, 26f), Style = i % 2 == 0 ? keys.RowEven : keys.RowOdd,
                     };
                     bool canSendSlave = town.SisterTowns.Count > 0;
-                    float slBtnsW = canSendSlave ? 174f : 84f;
+                    const float gladBtnW = 86f;
+                    float slBtnsW = (canSendSlave ? 174f : 84f) + gladBtnW + 4f;
                     string slXfer = s.TransferTo.Length > 0 ? FiefdomText.T($" · Transfer: {s.TransferTo}") : "";
-                    string slFull = $"{s.Name} · {s.Status}{slXfer}";
-                    string slFit = FitText(slFull, rowW - slBtnsW - 4f, 0.90f);
+                    string slWins = s.ArenaWins > 0
+                        ? FiefdomText.Plural(" · {1} win", " · {1} wins", s.ArenaWins, s.ArenaWins)
+                        : "";
+                    string slBadge = s.Gladiator ? FiefdomText.T(" [Gladiator]") : "";
+                    string slFull = $"{s.Name}{slBadge}{slWins} · {s.Status}{slXfer}";
+                    string slFit = FitText(slFull, Math.Max(80f, rowW - slBtnsW - 4f), 0.90f);
                     int slDot = slFit.IndexOf(" · ", StringComparison.Ordinal);
                     string slStyled = slDot >= 0
                         ? $"{HexBright}{Esc(slFit[..slDot])} {HexDim}{Esc(slFit[(slDot + 1)..])}"
@@ -751,6 +756,17 @@ sealed partial class FiefdomUi
                     {
                         Placement = P(new UiLength(-slBtnsW, 1f), 24f, 8f, 1f), Style = keys.Text,
                         Text = slStyled, Tooltip = slFit != slFull ? slFull : "",
+                    });
+                    float gladRight = canSendSlave ? 166f : 76f;
+                    row.Children.Add(new UiNode(keys.Node($"res-slave-glad-{i}"), UiNodeKind.Button)
+                    {
+                        Placement = P(gladBtnW, 20f, Right: gladRight, Top: 3f),
+                        Style = s.Gladiator ? keys.SmallChosen : keys.Small,
+                        Text = s.Gladiator ? "Gladiator: On" : "Gladiator",
+                        Tooltip = s.Gladiator
+                            ? FiefdomText.T("Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor.")
+                            : FiefdomText.T("Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."),
+                        Action = keys.Do, Argument = $"toggle-slave-gladiator:{IdText(s.Id)}",
                     });
                     if (canSendSlave)
                     {

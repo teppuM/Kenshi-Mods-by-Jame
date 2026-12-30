@@ -492,6 +492,7 @@ public sealed partial class FiefdomSystem
                 var c = world.LastingIds.Find(new LastingId(id));
                 if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                 if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != playerFaction) continue;
+                if (IsInActiveSpar(c)) continue;
                 if (cold.InCombat) { fighting = true; continue; }
                 if (_captiveJobs.ContainsKey(id) || _corpseJobs.ContainsKey(id) || _treating.ContainsKey(id) || _kitTrips.ContainsKey(id)
                     || _bedHealing.ContainsKey(id) || _hunts.ContainsKey(c) || _executions.ContainsKey(id) || IsInPrisonerConvoy(id)) continue;

@@ -2563,6 +2563,12 @@ public sealed partial class FiefdomSystem
                 if (cold.Running is { Row: (TaskType)MusterRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
                 Log($"{cold.Name}: took off leftover muster row {MusterRow}");
             }
+            if (!_sparByResident.ContainsKey(id) && HasRow(cold, SparRow))
+            {
+                DropRow(world, slot, cold, SparRow);
+                if (cold.Running is { Row: (TaskType)SparRow }) TaskStart.End(world, slot, TaskEnd.Stopped);
+                Log($"{cold.Name}: took off leftover sparring row {SparRow}");
+            }
             if (_customJobHolders.ContainsKey(id) || InLentSquad(cold)) continue;
             foreach (int row in s_dutyRows)
             {
@@ -2618,7 +2624,7 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// The rows a custom job's duties share with a town role (or custom-only duty rows): porter, jailor, beast handler, steward, gate guard, and butcher.
     /// </summary>
-    static readonly int[] s_dutyRows = [RunnerRow, JailorRow, BeastHandlerRow, StewardRow, GateGuardRow, ButcherRow, IncinerateRow];
+    static readonly int[] s_dutyRows = [RunnerRow, JailorRow, BeastHandlerRow, StewardRow, GateGuardRow, ButcherRow, IncinerateRow, SparRow];
 
     /// <summary>
     /// Whether the job list holds one of Fiefdom's rows.
@@ -2643,6 +2649,7 @@ public sealed partial class FiefdomSystem
         ButcherRow => _handlers.ContainsKey(id),
         IncinerateRow => _holders.TryGetValue(id, out var ih) && ih.Offer == 0 && ih.CustomKind is null && ih.Site.Length > 0
             && world.Buildings.Find(ih.Site) is { } ihs && FurnaceRecords.Contains(ihs.Record),
+        SparRow => false,
         _ => true,
     };
 

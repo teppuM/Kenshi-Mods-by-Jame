@@ -6069,3 +6069,402 @@ msgstr "Стража {1} теперь откликается на сбор пр�
 
 msgid "{1} guards now hold their gate during raid musters"
 msgstr "Стража {1} теперь удерживает свои ворота во время сбора"
+
+msgid "Sparring partner"
+msgstr "Спарринг-партнер"
+
+msgid "Combat Instructor"
+msgstr "Боевой инструктор"
+
+msgid "Guard Trainee"
+msgstr "Стажер стражи"
+
+msgid "Sparring"
+msgstr "Спарринг"
+
+msgid "Small (4m)"
+msgstr "Малый (4 м)"
+
+msgid "Medium (7m)"
+msgstr "Средний (7 м)"
+
+msgid "Large (11m)"
+msgstr "Большой (11 м)"
+
+msgid "Any open guard"
+msgstr "Любой пост стражи"
+
+msgid "Patrol Guards"
+msgstr "Патрульная стража"
+
+msgid "Gate Guards"
+msgstr "Стража ворот"
+
+msgid "Combat Instructor (Train + Patrol + Aid)"
+msgstr "Боевой инструктор (тренировка + патруль + помощь)"
+
+msgid "Guard Trainee (Train + Rest)"
+msgstr "Стажер стражи (тренировка + отдых)"
+
+msgid "Sparring: damage (%)"
+msgstr "Спарринг: урон (%)"
+
+msgid "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely."
+msgstr "Какая доля обычного удара проходит во время городского спарринга. В легкой тренировке каждый удар дополнительно ограничен легким ушибом, чтобы ветераны безопасно тренировали новичков."
+
+msgid "Sparring: combat experience (%)"
+msgstr "Спарринг: боевой опыт (%)"
+
+msgid "How much of the usual combat and toughness experience townspeople earn during town sparring."
+msgstr "Какую долю обычного боевого опыта и стойкости получают горожане во время городского спарринга."
+
+msgid "{1}: sparring spot was dismantled; switched to free brawling in town"
+msgstr "{1}: место для спарринга разобрано; переключено на свободный спарринг в городе"
+
+msgid "{1} finished combat training (skill {2}) and joined Town guards"
+msgstr "{1} завершил боевую подготовку (навык {2}) и вступил в городскую стражу"
+
+msgid "{1} finished combat training (skill {2}) and joined Gate guards ({3})"
+msgstr "{1} завершил боевую подготовку (навык {2}) и вступил в стражу ворот ({3})"
+
+msgid "Choose Sparring Spot"
+msgstr "Выбрать место для спарринга"
+
+msgid "Free brawling in town"
+msgstr "Свободный спарринг в городе"
+
+msgid "No fixed ring"
+msgstr "Без закрепленного ринга"
+
+msgid "Fighters pair up and spar wherever they meet inside town."
+msgstr "Бойцы находят пару и тренируются там, где встретятся в пределах города."
+
+msgid "Town buildings, training & posts"
+msgstr "Здания, тренировки и посты города"
+
+msgid "Fighters walk to this spot (exact floor or yard) and spar inside a ring around it."
+msgstr "Бойцы приходят к этой точке (точный этаж или двор) и тренируются в круге вокруг нее."
+
+msgid "Spar: Light drill"
+msgstr "Спарринг: легкая тренировка"
+
+msgid "Spar: Full spar"
+msgstr "Спарринг: полный бой"
+
+msgid "Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar."
+msgstr "Легкая тренировка: низкий предел урона удара, остановка около 55% здоровья или через 50 с, чтобы бойцы оставались готовы к бою и не занимали койки. Нажмите, чтобы переключить на полный бой."
+
+msgid "Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill."
+msgstr "Полный бой: до нокаута или безопасного порога травмы (без потери конечностей и смерти) для усиленной тренировки стойкости ценой отдыха в койках. Нажмите, чтобы переключить на легкую тренировку."
+
+msgid "Spot: Free brawl"
+msgstr "Место: свободный бой"
+
+msgid "Spot: {1}"
+msgstr "Место: {1}"
+
+msgid "Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town."
+msgstr "Выберите любое здание, тренировочный манекен, факел или пост в городе, чтобы тренироваться в круге вокруг него, либо оставьте свободный бой по всему городу."
+
+msgid "Ring size: {1}"
+msgstr "Размер ринга: {1}"
+
+msgid "Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."
+msgstr "Переключить радиус круга для спарринга вокруг выбранной точки (малый 4 м, средний 7 м, большой 11 м)."
+
+msgid "Graduate: Off"
+msgstr "Выпуск: выкл."
+
+msgid "Graduate: Skill {1}"
+msgstr "Выпуск: навык {1}"
+
+msgid "Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full)."
+msgstr "Автоматически переводит стажеров стражи на свободный пост стражи, когда их средний уровень атаки и защиты в ближнем бою достигает этого значения (ждет, если места заняты)."
+
+msgid "Into: {1}"
+msgstr "Куда: {1}"
+
+msgid "Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."
+msgstr "Выберите, на какой свободный пост стражи переходят готовые стажеры (любой свободный, патруль или стража ворот)."
+
+msgid "Bandages injured townspeople, guards, and allies using first aid kits."
+msgstr "Перевязывает раненых горожан, стражу и союзников с помощью аптечек."
+
+msgid "Repairs damaged skeletons and robotic limbs using skeleton repair kits."
+msgstr "Чинит поврежденных скелетов и протезы с помощью ремкомплектов скелетов."
+
+msgid "Carries downed allies to open beds or repair beds in town."
+msgstr "Относит потерявших сознание союзников на свободные койки или ремонтные кровати в городе."
+
+msgid "Constructs planned buildings and repairs damaged walls, gates, and structures."
+msgstr "Строит запланированные здания и чинит поврежденные стены, ворота и постройки."
+
+msgid "Carries spare meals from Town Stock to hungry residents, guards, and caged prisoners."
+msgstr "Разносит запасную еду со склада города голодным жителям, страже и пленникам в клетках."
+
+msgid "Picks up loose items on the ground in town and stores them in Town Stock boxes."
+msgstr "Подбирает лежащие на земле в городе предметы и складывает их в ящики городского склада."
+
+msgid "Carries downed hostiles to cages, feeds captives, and handles enslaving or recruiting per Policies."
+msgstr "Относит поверженных врагов в клетки, кормит пленников и выполняет порабощение или вербовку согласно политикам."
+
+msgid "Carries dead bodies out of town or burns them in an item furnace."
+msgstr "Уносит тела погибших за пределы города или сжигает их в печи для утилизации."
+
+msgid "Patrols between town buildings and gates and answers guard captain muster calls."
+msgstr "Патрулирует между зданиями и воротами города и откликается на сбор капитана стражи."
+
+msgid "Calls town guards to rally behind threatened gates when hostiles approach."
+msgstr "Созывает городскую стражу к угрожаемым воротам при приближении врагов."
+
+msgid "Feeds, tends, heals, and coaches town animals up to the Beast handler training cap."
+msgstr "Кормит, лечит и тренирует городских животных до предела обучения зверовода."
+
+msgid "Interviews arriving settlers, fills open posts, and sentences caged prisoners."
+msgstr "Собеседует прибывающих поселенцев, заполняет свободные посты и выносит приговоры пленникам в клетках."
+
+msgid "Hauls finished items and loose goods into matching Town Stock storage boxes."
+msgstr "Переносит готовую продукцию и свободные товары в подходящие ящики городского склада."
+
+msgid "Empties automatic machine outputs and keeps town workstations stocked with raw materials."
+msgstr "Забирает продукцию из автоматических станков и пополняет сырье в городских мастерских."
+
+msgid "Works at any open research bench in town to advance queued technologies."
+msgstr "Работает за любым свободным исследовательским столом в городе, изучая технологии в очереди."
+
+msgid "Mines the highest-yield iron, copper, or stone deposit available to the town."
+msgstr "Добывает самое богатое доступное городу месторождение железа, меди или камня."
+
+msgid "Tends, waters, and harvests all farm plots and hydroponics belonging to the town."
+msgstr "Ухаживает за всеми полями и гидропоникой города, поливает и собирает урожай."
+
+msgid "Sits on a free chair or bench when higher-priority duties have no active work."
+msgstr "Садится на свободный стул или скамью, когда по более важным обязанностям нет работы."
+
+msgid "Loots meat, skins, and pelts from downed or dead wild and hostile animals."
+msgstr "Собирает мясо, шкуры и меха с поверженных или мертвых диких и враждебных животных."
+
+msgid "Burns loose raid clutter and items placed in Disposal boxes inside a town item furnace."
+msgstr "Сжигает хлам после налетов и предметы из ящиков утилизации в городской печи."
+
+msgid "Follows and protects one specific person, packing road meals and staying exempt from town musters."
+msgstr "Сопровождает и защищает выбранного персонажа, берет еду в дорогу и не отвлекается на сборы стражи."
+
+msgid "Holds a flanking post just inside the chosen wall gate (honors that gate's muster call setting)."
+msgstr "Стоит на фланговой позиции сразу за выбранными воротами (учитывает настройку сбора этих ворот)."
+
+msgid "Stands or sits on duty at the chosen decorative seat, table, or lamp post."
+msgstr "Дежурит стоя или сидя у выбранного декоративного стула, стола или фонаря."
+
+msgid "Mans the chosen mounted turret and defends town approaches."
+msgstr "Занимает выбранную стационарную турель и прикрывает подступы к городу."
+
+msgid "Fills, empties, or hauls items for the chosen specific machine or storage container."
+msgstr "Загружает, разгружает или переносит предметы для выбранного станка или контейнера."
+
+msgid "Runs the chosen modded furniture or building job offer."
+msgstr "Выполняет выбранную задачу из сторонней модификации на мебели или здании."
+
+msgid "Pairs with: any other ready Sparring partner in town for safe combat training. Optional spot: choose a Sparring spot on this job for a ring, or leave unset for free brawling in town."
+msgstr "Пара: любой другой готовый спарринг-партнер в городе для безопасной боевой тренировки. Место (по желанию): выберите точку спарринга в настройках этой работы для ринга или оставьте пустым для свободного спарринга в городе."
+
+msgid "Pairs with: Guard Trainee. Drills ready trainees first (teaching fast via stronger-opponent combat), then falls through to lower duties like Town guard patrol when no trainee is ready. Optional spot: choose a Sparring spot on this job."
+msgstr "Пара: стажер стражи. Сначала тренирует готовых стажеров (быстрый рост навыков против сильного соперника), а когда стажеров нет, переходит к нижним обязанностям, например к патрулю города. Место (по желанию): выберите точку спарринга."
+
+msgid "Pairs with: Combat Instructor (or another ready Guard Trainee when no instructor is free). Trains combat skills, falls through to lower duties while resting, and can auto-graduate into open Patrol or Gate Guard posts. Optional spot: choose a Sparring spot on this job."
+msgstr "Пара: боевой инструктор (или другой готовый стажер, если инструктор занят). Тренирует боевые навыки, переходит к нижним обязанностям во время отдыха и может автоматически выпускаться на свободные посты патрульной или воротной стражи. Место (по желанию): выберите точку спарринга."
+
+msgid "Gladiator"
+msgstr "Гладиатор"
+
+msgid "Pairs with: opted-in slave gladiators or other free townsperson gladiators inside the town's Arena ring. Uses the town's Arena lethality rule (Safe knockout, Brutal knockout, or To the death) from the Law & Defense tab."
+msgstr "Пара: выбранные рабы-гладиаторы или другие свободные гладиаторы города на арене. Действует правило жесткости арены (безопасный нокаут, жестокий нокаут или до смерти) со вкладки «Закон и оборона»."
+
+msgid "Gladiator (Arena + Rest)"
+msgstr "Гладиатор (арена + отдых)"
+
+msgid "Safe knockout"
+msgstr "Безопасный нокаут"
+
+msgid "Brutal knockout"
+msgstr "Жестокий нокаут"
+
+msgid "To the death"
+msgstr "До смерти"
+
+msgid "Set free"
+msgstr "Отпустить на волю"
+
+msgid "Recruit into town"
+msgstr "Принять в город"
+
+msgid "fighting in arena"
+msgstr "бьется на арене"
+
+msgid "gladiator (in cage)"
+msgstr "гладиатор (в клетке)"
+
+msgid "gladiator (returning to cage)"
+msgstr "гладиатор (идет в клетку)"
+
+msgid " [Gladiator]"
+msgstr " [Гладиатор]"
+
+msgid "Gladiator: On"
+msgstr "Гладиатор: вкл."
+
+msgid "Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor."
+msgstr "Назначен на бои гладиаторов на арене (без кандалов, все слоты брони и обуви свободны; экипируйте через управление инвентарем). Нажмите, чтобы вернуть к обычной рабской работе."
+
+msgid "Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."
+msgstr "Назначить этого раба на бои гладиаторов на арене (снимает кандалы, открывая все слоты снаряжения; экипируйте через управление инвентарем)."
+
+msgid "None (Off)"
+msgstr "Нет (выкл.)"
+
+msgid "Arena ring spot"
+msgstr "Точка арены"
+
+msgid "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators)."
+msgstr "Выберите любое здание, тренировочный манекен, факел или пост в городе для проведения гладиаторских боев (требуется для рабов-гладиаторов и свободных гладиаторов)."
+
+msgid "Arena ring size"
+msgstr "Размер круга арены"
+
+msgid "Radius around the arena spot that holds gladiator fighters inside the pit."
+msgstr "Радиус вокруг точки арены, удерживающий гладиаторов внутри ринга."
+
+msgid "Arena lethality"
+msgstr "Жесткость арены"
+
+msgid "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers."
+msgstr "Безопасный нокаут исключает потерю конечностей и смерть; жестокий нокаут наносит полный урон до нокаута; до смерти добивает поверженного."
+
+msgid "Gladiator freedom"
+msgstr "Свобода гладиатора"
+
+msgid "Optional win count at which an opted-in slave gladiator earns their freedom."
+msgstr "Необязательное число побед на арене, после которого раб-гладиатор получает свободу."
+
+msgid "After {1} wins"
+msgstr "После {1} побед"
+
+msgid "Freedom outcome"
+msgstr "Исход освобождения"
+
+msgid "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard."
+msgstr "«Отпустить на волю» безопасно выводит чемпиона за ворота; «Принять в город» делает его свободным жителем или стражником."
+
+msgid "Choose Arena Ring Spot"
+msgstr "Выбрать точку арены"
+
+msgid "None (arena off)"
+msgstr "Нет (арена выкл.)"
+
+msgid "Disables gladiator bouts in this town"
+msgstr "Отключает гладиаторские бои в этом городе"
+
+msgid "Gladiator bouts take place inside a contained ring around this spot."
+msgstr "Гладиаторские бои проходят внутри замкнутого круга вокруг этой точки."
+
+msgid "Arena Ring Size"
+msgstr "Размер круга арены"
+
+msgid "Tight pit"
+msgstr "Тесная яма"
+
+msgid "Standard arena ring"
+msgstr "Стандартный круг арены"
+
+msgid "Wide courtyard ring"
+msgstr "Широкий дворовый круг"
+
+msgid "Arena Lethality"
+msgstr "Жесткость арены"
+
+msgid "Blows held back before limb loss or death; ends at knockout"
+msgstr "Удары сдерживаются до потери конечностей и смерти; бой идет до нокаута"
+
+msgid "Full unheld damage with limb-loss and bleed risk; ends at knockout"
+msgstr "Полный урон с риском потери конечностей и кровотечения; бой идет до нокаута"
+
+msgid "Full unheld damage; winner finishes downed loser"
+msgstr "Полный урон; победитель добивает поверженного соперника"
+
+msgid "Gladiator Freedom After Wins"
+msgstr "Свобода гладиатора за победы"
+
+msgid "Gladiator slaves stay enslaved regardless of wins"
+msgstr "Рабы-гладиаторы остаются в рабстве независимо от числа побед"
+
+msgid "After 3 wins"
+msgstr "После 3 побед"
+
+msgid "After 5 wins"
+msgstr "После 5 побед"
+
+msgid "After 10 wins"
+msgstr "После 10 побед"
+
+msgid "Earn freedom after 3 arena victories"
+msgstr "Получить свободу после 3 побед на арене"
+
+msgid "Earn freedom after 5 arena victories"
+msgstr "Получить свободу после 5 побед на арене"
+
+msgid "Earn freedom after 10 arena victories"
+msgstr "Получить свободу после 10 побед на арене"
+
+msgid "Gladiator Freedom Outcome"
+msgstr "Исход освобождения гладиатора"
+
+msgid "Clear slavery and grant safe exit passage out the gate"
+msgstr "Снять рабство и дать безопасный выход за ворота"
+
+msgid "Join as a free town resident or straight into an open guard post"
+msgstr "Принять как свободного жителя или сразу на свободный пост стражи"
+
+msgid "Arena active at {1} ({2}, {3}). Pairs with slave gladiators and other free gladiators."
+msgstr "Арена активна у «{1}» ({2}, {3}). Бои идут с рабами-гладиаторами и другими свободными гладиаторами."
+
+msgid "No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts."
+msgstr "Точка арены еще не выбрана: укажите точку арены на вкладке «Закон и оборона», чтобы начать гладиаторские бои."
+
+msgid "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers)."
+msgstr "пока нет (откройте общественный магазин с товарами, таверну или гладиаторскую арену, чтобы привлекать путников)."
+
+msgid "active arena"
+msgstr "действующая арена"
+
+msgid "about every {1} hours, {2} ({3}, {4}, {5}). Specialty shops add more draw."
+msgstr "примерно каждые {1} ч, {2} ({3}, {4}, {5}). Специализированные магазины привлекают больше гостей."
+
+msgid "{1} was designated as a gladiator slave (unshackled)"
+msgstr "{1} назначен рабом-гладиатором (без кандалов)"
+
+msgid "{1} is no longer a gladiator slave"
+msgstr "{1} больше не раб-гладиатор"
+
+msgid "{1} defeated {2} in the arena ({3} {4})"
+msgstr "{1} победил {2} на арене ({3} {4})"
+
+msgid "{1} defeated {2} in the arena"
+msgstr "{1} победил {2} на арене"
+
+msgid "{1} earned freedom after {2} arena wins"
+msgstr "{1} заслужил свободу после {2} побед на арене"
+
+msgid "{1} earned freedom after {2} arena wins (set free: no free town bed or resident space)"
+msgstr "{1} заслужил свободу после {2} побед на арене (отпущен: нет свободной койки или места для жителя)"
+
+msgid "{1} won {2} arena bouts and joined the town guard"
+msgstr "{1} выиграл {2} боев на арене и вступил в городскую стражу"
+
+msgid "{1} won {2} arena bouts and joined the town as a free resident"
+msgstr "{1} выиграл {2} боев на арене и стал свободным жителем города"
+
+msgid " · {1} win"
+msgid_plural " · {1} wins"
+msgstr[0] " · {1} победа"
+msgstr[1] " · {1} победы"
+msgstr[2] " · {1} побед"

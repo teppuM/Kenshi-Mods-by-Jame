@@ -138,9 +138,12 @@ public sealed partial class FiefdomSystem
         }
         bool hasInn = HasOpenInn(world, town);
         string? townKey = KeyOf(town);
+        bool hasArena = townKey is not null && HasActivePublicArena(world, town, TownOf(townKey));
         if (hasInn && townKey is not null)
             draw = Math.Max(0.0, draw + InnVisitorDrawDelta(world, town, TownOf(townKey)));
-        if ((stockedShops > 0 || hasInn) && townKey is not null)
+        if (hasArena)
+            draw += ArenaVisitorDrawBonus;
+        if ((stockedShops > 0 || hasInn || hasArena) && townKey is not null)
             draw += SettlementTierVisitorBonus(SettlementTierOfCounts(townKey, stockedShops, hasInn));
         return draw;
     }
@@ -166,19 +169,24 @@ public sealed partial class FiefdomSystem
             return "none (outpost is closed to the public; switch the outpost panel to Public to welcome visitors).";
         var (every, maxConcurrent, stocked) = VisitorCadenceOf(world, town);
         bool inn = HasOpenInn(world, town);
+        bool arena = KeyOf(town) is { } akey && HasActivePublicArena(world, town, TownOf(akey));
         bool playerCounter = PublicCounters(world, town).Any(c => c.Stock.Items.Count > 0);
-        if (stocked == 0 && !inn && !playerCounter)
-            return "none yet (open a stocked public shop or inn to draw travelers).";
+        if (stocked == 0 && !inn && !playerCounter && !arena)
+            return "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers).";
         string hours = every.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
         string groupsText = maxConcurrent == 1 ? "1 group at a time" : FiefdomText.Sub($"up to {maxConcurrent} groups at once");
-        var parts = new List<string>(2);
+        var parts = new List<string>(3);
         if (stocked > 0) parts.Add(stocked == 1 ? "1 stocked shop" : FiefdomText.Sub($"{stocked} stocked shops"));
         else if (playerCounter) parts.Add("player counter");
         if (inn) parts.Add(KeyOf(town) is { } key ? InnDrawTag(world, town, TownOf(key)) : "open inn");
+        if (arena) parts.Add("active arena");
         // A Sub text, so each player's window shows it in their own language (the view is sent to multiplayer clients as it is).
-        return parts.Count == 2
-            ? FiefdomText.Sub($"about every {hours} hours, {groupsText} ({parts[0]}, {parts[1]}). Specialty shops add more draw.")
-            : FiefdomText.Sub($"about every {hours} hours, {groupsText} ({parts[0]}). Specialty shops add more draw.");
+        return parts.Count switch
+        {
+            3 => FiefdomText.Sub($"about every {hours} hours, {groupsText} ({parts[0]}, {parts[1]}, {parts[2]}). Specialty shops add more draw."),
+            2 => FiefdomText.Sub($"about every {hours} hours, {groupsText} ({parts[0]}, {parts[1]}). Specialty shops add more draw."),
+            _ => FiefdomText.Sub($"about every {hours} hours, {groupsText} ({parts[0]}). Specialty shops add more draw."),
+        };
     }
 
     /// <summary>

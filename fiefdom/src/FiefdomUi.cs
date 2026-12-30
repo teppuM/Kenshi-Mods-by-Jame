@@ -1205,6 +1205,36 @@ sealed partial class FiefdomUi : IUiExtension
             case "cj-steward" when town is not null && ActiveLine(town)?.CustomJob is { } cjStew:
                 Send(new SetCustomJobStewardFills(cjStew.Id, !cjStew.StewardFills) { Tick = 0 });
                 break;
+            case "cj-spar-mode" when town is not null && ActiveLine(town)?.CustomJob is { } cjSpar:
+                var nextMode = cjSpar.SparMode == SparIntensity.LightDrill ? SparIntensity.FullSpar : SparIntensity.LightDrill;
+                Send(new SetCustomJobSparOptions(cjSpar.Id, nextMode, cjSpar.SparRingSite, cjSpar.SparRingSize) { Tick = 0 });
+                break;
+            case "cj-spar-size" when town is not null && ActiveLine(town)?.CustomJob is { } cjSize:
+                var nextSize = cjSize.SparRingSize switch
+                {
+                    SparRingSize.Small => SparRingSize.Medium,
+                    SparRingSize.Medium => SparRingSize.Large,
+                    _ => SparRingSize.Small,
+                };
+                Send(new SetCustomJobSparOptions(cjSize.Id, cjSize.SparMode, cjSize.SparRingSite, nextSize) { Tick = 0 });
+                break;
+            case "cj-grad-skill" when town is not null && ActiveLine(town)?.CustomJob is { } cjGrad:
+            {
+                var steps = FiefdomSystem.GraduationSkillSteps;
+                int idx = Array.IndexOf(steps, cjGrad.GraduateSkill);
+                int nextSkill = steps[(idx + 1) % steps.Length];
+                Send(new SetCustomJobGraduation(cjGrad.Id, nextSkill, cjGrad.GraduateTarget) { Tick = 0 });
+                break;
+            }
+            case "cj-grad-target" when town is not null && ActiveLine(town)?.CustomJob is { } cjGTarget:
+                var nextTarget = cjGTarget.GraduateTarget switch
+                {
+                    GraduationTarget.Either => GraduationTarget.PatrolGuard,
+                    GraduationTarget.PatrolGuard => GraduationTarget.GateGuard,
+                    _ => GraduationTarget.Either,
+                };
+                Send(new SetCustomJobGraduation(cjGTarget.Id, cjGTarget.GraduateSkill, nextTarget) { Tick = 0 });
+                break;
             case "cj-delete" when town is not null && ActiveLine(town)?.CustomJob is { } cjDel:
                 Send(new DeleteCustomJob(cjDel.Id) { Tick = 0 });
                 s_line = null;
@@ -1386,6 +1416,9 @@ sealed partial class FiefdomUi : IUiExtension
                 break;
             case "free-slave" when town is not null && town.Slaves.FirstOrDefault(s => IdText(s.Id) == value) is { } freedSlave:
                 Send(new FreeTownSlave(town.Number, freedSlave.Id) { Tick = 0 });
+                break;
+            case "toggle-slave-gladiator" when town is not null && town.Slaves.FirstOrDefault(s => IdText(s.Id) == value) is { } gladSlave:
+                Send(new SetSlaveGladiator(town.Number, gladSlave.Id, !gladSlave.Gladiator) { Tick = 0 });
                 break;
             case "sentence" when town is not null && town.Prisoners.FirstOrDefault(p => IdText(p.Id) == value) is { } sentenced:
                 Send(new SetSentence(town.Number, sentenced.Id, NextSentence(sentenced)) { Tick = 0 });

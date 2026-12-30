@@ -1297,6 +1297,11 @@ public sealed partial class FiefdomSystem
                                 world.Fixtures.Release(world, cc, originTown!.Owner, jailer: true);
                                 if (ccold.Jobs.Count > 0) ClearSlaveJobs(world, cslot, ccold);
                                 EnsureSlaveSquadAndPackage(world, cslot, cc, ccold, originTown.Name);
+                                if (_slaves.TryGetValue(entry.CaptiveId, out var cGladRec) && cGladRec.Gladiator)
+                                {
+                                    CancelSparForResident(world, entry.CaptiveId, "prisoner convoy");
+                                    cGladRec.Gladiator = false;
+                                }
                                 EnsureSingleLockedSlaveShackles(world, originTown.Number, ccold);
                                 if (lead.Cold.SquadId >= 0) ccold.SlaveMaster = lead.Cold.SquadId;
                             }
@@ -1311,6 +1316,11 @@ public sealed partial class FiefdomSystem
                         {
                             if (ccold.Jobs.Count > 0) ClearSlaveJobs(world, cslot, ccold);
                             EnsureSlaveSquadAndPackage(world, cslot, cc, ccold, originTown!.Name);
+                            if (_slaves.TryGetValue(entry.CaptiveId, out var cGladRec2) && cGladRec2.Gladiator)
+                            {
+                                CancelSparForResident(world, entry.CaptiveId, "prisoner convoy");
+                                cGladRec2.Gladiator = false;
+                            }
                             EnsureSingleLockedSlaveShackles(world, originTown.Number, ccold);
                             if (lead.Cold.SquadId >= 0) ccold.SlaveMaster = lead.Cold.SquadId;
                             if (ccold.CarriedBy.IsNone && ccold.Medical is { Incapacitated: false })
@@ -1795,7 +1805,7 @@ public sealed partial class FiefdomSystem
                         {
                             if (entry.IsSlave && _slaves.TryGetValue(entry.CaptiveId, out var srec))
                             {
-                                EnsureSingleLockedSlaveShackles(world, destTown!.Number, ccold);
+                                if (!srec.Gladiator) EnsureSingleLockedSlaveShackles(world, destTown!.Number, ccold);
                                 srec.Town = convoy.DestTown;
                                 srec.CageId = cage.Id;
                                 srec.WorkSite = "";
@@ -2254,7 +2264,7 @@ public sealed partial class FiefdomSystem
                             ClearSlaveJobs(world, cslot, ccold);
                             if (world.Fixtures.Imprison(world, cc, homeCage, prisonTime: 100f))
                             {
-                                EnsureSingleLockedSlaveShackles(world, originTown.Number, ccold);
+                                if (!srec.Gladiator) EnsureSingleLockedSlaveShackles(world, originTown.Number, ccold);
                                 srec.CageId = homeCage.Id;
                                 break;
                             }

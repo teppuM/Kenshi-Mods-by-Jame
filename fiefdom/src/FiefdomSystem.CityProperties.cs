@@ -122,7 +122,8 @@ public sealed partial class FiefdomSystem
         or CustomDutyKind.StewardDuties
         or CustomDutyKind.Incinerate
         or CustomDutyKind.Rest
-        or CustomDutyKind.Bodyguard;
+        or CustomDutyKind.Bodyguard
+        or CustomDutyKind.Spar;
 
     void ClearCityPropertyRuntime()
     {

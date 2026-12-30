@@ -321,6 +321,7 @@ public sealed partial class FiefdomSystem
         var table = world.Characters;
         foreach (var (id, resident) in _residents)
         {
+            if (_sparByResident.ContainsKey(id)) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive
                 || table.Cold(slot) is not { Medical.Dead: false } cold || !IsHumanMember(world, cold)) continue;
@@ -553,7 +554,7 @@ public sealed partial class FiefdomSystem
             var tp = table.Next[s].Position;
             if (TownDist2(world, tp, town) > scanR2) continue;
             bool isThreat = tc.Faction == town.Owner
-                ? tc.InCombat
+                ? tc.InCombat && !IsInActiveSpar(table.IdOf(s))
                 : (tc.SlaveState != 1 || tc.SlaveOwner != town.Owner)
                     && !HasReleaseAmnesty(tc, town.Owner)
                     && (IsLiveEnemy(town.Owner, tc.Faction) || MarkedOnSight(state, tc) || _foughtTown.ContainsKey(table.IdOf(s)));
@@ -645,7 +646,7 @@ public sealed partial class FiefdomSystem
             }
             if (_treating.ContainsKey(id) || (abortedThisTick is not null && abortedThisTick.Contains(id))
                 || _kitTrips.ContainsKey(id) || _corpseJobs.ContainsKey(id) || _captiveJobs.ContainsKey(id)
-                || _executions.ContainsKey(id) || IsInPrisonerConvoy(id)) continue;
+                || _executions.ContainsKey(id) || IsInPrisonerConvoy(id) || _sparByResident.ContainsKey(id)) continue;
             if (guard && _pay.TryGetValue(id, out var pay) && pay.Unpaid > 0) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive
@@ -687,7 +688,7 @@ public sealed partial class FiefdomSystem
                 if (pc.LastingId.IsNone) continue;
                 ulong pid = pc.LastingId.Value;
                 var pp = table.Next[s].Position;
-                if (busy.Contains(pid) || _treatRetry.ContainsKey(pid) || !InTown(world, pp, town)) continue;
+                if (busy.Contains(pid) || _treatRetry.ContainsKey(pid) || IsInActiveSparById(pid) || !InTown(world, pp, town)) continue;
                 if (ThreatNear(combatSpots, pp, MedicCivilianDangerRange)) continue;
                 if (FirstAidSystem.NeedsFirstAid(world, pc))
                     patients.Add((pid, table.IdOf(s), pp, pc.Name, false));
@@ -705,6 +706,7 @@ public sealed partial class FiefdomSystem
                     && InTown(world, table.Next[s].Position, town);
                 if (!inTownCage && !townSlave) continue;
                 if (Condemned(pc)) continue;   // nobody bandages someone about to be executed
+                if (IsInActiveSpar(table.IdOf(s))) continue;   // never interrupt an active arena bout (especially To the death)
                 if (ThreatNear(combatSpots, table.Next[s].Position, MedicCivilianDangerRange)) continue;
                 bool needAid = FirstAidSystem.NeedsFirstAid(world, pc);
                 bool needRobot = !needAid && NeedsRobotRepair(world, pc);
@@ -1087,7 +1089,7 @@ public sealed partial class FiefdomSystem
             if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false }, InCombat: false, IsImprisoned: false, CarriedBy.IsNone: true, Carrying.IsNone: true } cold || cold.Faction != town.Owner) continue;
             if (!InTown(world, table.Next[slot].Position, town)) continue;
             if (_treating.ContainsKey(id) || _kitTrips.ContainsKey(id) || _hunts.ContainsKey(c) || _traderTrips.ContainsKey(id)
-                || _captiveJobs.ContainsKey(id) || _corpseJobs.ContainsKey(id) || _executions.ContainsKey(id) || IsInPrisonerConvoy(id)) continue;
+                || _captiveJobs.ContainsKey(id) || _corpseJobs.ContainsKey(id) || _executions.ContainsKey(id) || IsInPrisonerConvoy(id) || _sparByResident.ContainsKey(id)) continue;
             if (_caravanGuards.ContainsKey(id) && _traderTrips.Values.Any(t => t.Town == r.Town && t.Stage == TraderStage.Loading)) continue;
             if (table.Next[slot].Task == (byte)CharacterTask.Sleep || cold.InSomething == HeldState.Bed || HoldsOtherOrder(world, slot, id)) continue;
 

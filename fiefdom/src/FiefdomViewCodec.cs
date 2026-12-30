@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 15;
+    const byte WireVersion = 16;
 
     readonly object _encodeLock = new();
     FiefdomView? _lastEncodedView;
@@ -99,7 +99,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -387,7 +387,7 @@ public sealed class FiefdomViewCodec
         w.Write(t.TradeTowns.Count);
         foreach (var tt in t.TradeTowns) { w.Write(tt.Id); w.Write(tt.Name); w.Write(tt.Distance); w.Write(tt.Region); }
         w.Write(t.Slaves.Count);
-        foreach (var sl in t.Slaves) { WriteCharId(w, sl.Id); w.Write(sl.Name); w.Write(sl.Status); w.Write(sl.TransferTo); w.Write(sl.LastingId); }
+        foreach (var sl in t.Slaves) { WriteCharId(w, sl.Id); w.Write(sl.Name); w.Write(sl.Status); w.Write(sl.TransferTo); w.Write(sl.LastingId); w.Write(sl.Gladiator); w.Write(sl.ArenaWins); }
         w.Write(t.SlaveUniform); w.Write(t.AnimalCap);
         WriteAnimals(w, t.Animals);
         WriteAnimals(w, t.FreeAnimals);
@@ -456,6 +456,10 @@ public sealed class FiefdomViewCodec
         foreach (var (k, fv) in t.CategoryReserveFloors) { w.Write(k); w.Write(fv); }
         w.Write(t.TraderMaxWeaponGrade); w.Write(t.TraderMaxArmourGrade);
         w.Write(t.PrisonerConvoyMinBatch); w.Write(t.ForwardAllPrisoners);
+        w.Write(t.SparRingOptions.Count);
+        foreach (var sr in t.SparRingOptions) { w.Write(sr.SiteId); w.Write(sr.Label); }
+        w.Write(t.ArenaRingSite); w.Write(t.ArenaRingLabel); w.Write((byte)t.ArenaRingSize);
+        w.Write((byte)t.ArenaLethality); w.Write(t.ArenaFreedomWins); w.Write((byte)t.ArenaFreedomReward);
     }
 
     static TownView ReadTownView(BinaryReader r, byte ver)
@@ -490,7 +494,13 @@ public sealed class FiefdomViewCodec
         n = r.ReadInt32(); var tradeTowns = new List<TradeTownOption>(n);
         for (int i = 0; i < n; i++) tradeTowns.Add(new TradeTownOption(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadString()));
         n = r.ReadInt32(); var slaves = new List<SlaveLine>(n);
-        for (int i = 0; i < n; i++) slaves.Add(new SlaveLine(ReadCharId(r), r.ReadString(), r.ReadString(), r.ReadString(), r.ReadUInt64()));
+        for (int i = 0; i < n; i++)
+        {
+            var sid = ReadCharId(r); string sname = r.ReadString(); string sstat = r.ReadString(); string sxfer = r.ReadString(); ulong slid = r.ReadUInt64();
+            bool sglad = ver >= 16 && r.ReadBoolean();
+            int swins = ver >= 16 ? r.ReadInt32() : 0;
+            slaves.Add(new SlaveLine(sid, sname, sstat, sxfer, slid, sglad, swins));
+        }
         string slaveUniform = r.ReadString(); int animalCap = r.ReadInt32();
         var animals = ReadAnimals(r);
         var freeAnimals = ReadAnimals(r);
@@ -505,7 +515,7 @@ public sealed class FiefdomViewCodec
         n = r.ReadInt32(); var bedEligible = new List<(ulong, string)>(n);
         for (int i = 0; i < n; i++) bedEligible.Add((r.ReadUInt64(), r.ReadString()));
         n = r.ReadInt32(); var customJobs = new List<CustomJobView>(n);
-        for (int i = 0; i < n; i++) customJobs.Add(ReadCustomJobView(r));
+        for (int i = 0; i < n; i++) customJobs.Add(ReadCustomJobView(r, ver));
         n = r.ReadInt32(); var dutyOptions = new List<CustomDutyOption>(n);
         for (int i = 0; i < n; i++) dutyOptions.Add(new CustomDutyOption((CustomDutyKind)r.ReadByte(), r.ReadString(), r.ReadInt32(), r.ReadString()));
         n = r.ReadInt32(); var baselines = new List<CustomJobBaseline>(n);
@@ -552,6 +562,26 @@ public sealed class FiefdomViewCodec
         byte traderMaxArm = (byte)Math.Clamp((int)r.ReadByte(), 0, 5);
         int convictMinBatch = Math.Clamp(r.ReadInt32(), 1, 16);
         bool forwardAllPrisoners = r.ReadBoolean();
+        var sparRingOptions = new List<SparRingOption>();
+        string arenaRingSite = "", arenaRingLabel = "";
+        var arenaRingSize = SparRingSize.Medium;
+        var arenaLethality = ArenaLethality.SafeKnockout;
+        int arenaFreedomWins = 0;
+        var arenaFreedomReward = ArenaFreedomReward.SetFree;
+        if (ver >= 16)
+        {
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++) sparRingOptions.Add(new SparRingOption(r.ReadString(), r.ReadString()));
+            arenaRingSite = r.ReadString();
+            arenaRingLabel = r.ReadString();
+            var rawRingSize = (SparRingSize)r.ReadByte();
+            arenaRingSize = Enum.IsDefined(rawRingSize) ? rawRingSize : SparRingSize.Medium;
+            var rawLeth = (ArenaLethality)r.ReadByte();
+            arenaLethality = Enum.IsDefined(rawLeth) ? rawLeth : ArenaLethality.SafeKnockout;
+            arenaFreedomWins = Math.Clamp(r.ReadInt32(), 0, 100);
+            var rawRew = (ArenaFreedomReward)r.ReadByte();
+            arenaFreedomReward = Enum.IsDefined(rawRew) ? rawRew : ArenaFreedomReward.SetFree;
+        }
 
         return new TownView(number, name, region, open, cap, pace, allowHarmed, harms, races, steward, stewardNote, pull, pullReasons, nextGroup,
             residents, beds, freeBeds, homes, groups, news, stewardId, posts, unposted, lines, people, lastPaid, lastUnpaid, policies, captain,
@@ -594,6 +624,13 @@ public sealed class FiefdomViewCodec
             TraderMaxArmourGrade = traderMaxArm,
             PrisonerConvoyMinBatch = convictMinBatch,
             ForwardAllPrisoners = forwardAllPrisoners,
+            SparRingOptions = sparRingOptions,
+            ArenaRingSite = arenaRingSite,
+            ArenaRingLabel = arenaRingLabel,
+            ArenaRingSize = arenaRingSize,
+            ArenaLethality = arenaLethality,
+            ArenaFreedomWins = arenaFreedomWins,
+            ArenaFreedomReward = arenaFreedomReward,
         };
     }
 
@@ -660,7 +697,7 @@ public sealed class FiefdomViewCodec
         n = r.ReadInt32(); var patrols = new List<PatrolLine>(n);
         for (int i = 0; i < n; i++) patrols.Add(new PatrolLine(r.ReadInt32(), r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadString(), r.ReadString()) { Away = r.ReadBoolean(), RoadPos = new System.Numerics.Vector2(r.ReadSingle(), r.ReadSingle()), RoadRegion = r.ReadString() });
         bool defend = r.ReadBoolean();
-        CustomJobView? customJob = r.ReadBoolean() ? ReadCustomJobView(r) : null;
+        CustomJobView? customJob = r.ReadBoolean() ? ReadCustomJobView(r, ver) : null;
         int allPlaces = r.ReadInt32(); bool limited = r.ReadBoolean(); bool hidden = r.ReadBoolean(); var sexRule = (WorkSexRule)r.ReadByte();
         bool gateFollowsMuster = ver >= 15 && r.ReadBoolean();
         return new WorkLine(key, name, where, kind, places, hours, holders, sites, sells)
@@ -779,15 +816,23 @@ public sealed class FiefdomViewCodec
         w.Write(cj.StewardFills); w.Write(cj.DailyWageEstimate);
         w.Write(cj.Duties.Count);
         foreach (var d in cj.Duties) { w.Write((byte)d.Kind); w.Write(d.Site); w.Write(d.Offer); w.Write(d.Label); }
+        w.Write((byte)cj.SparMode); w.Write(cj.SparRingSite ?? ""); w.Write(cj.SparRingLabel ?? ""); w.Write((byte)cj.SparRingSize);
+        w.Write(cj.GraduateSkill); w.Write((byte)cj.GraduateTarget);
     }
 
-    static CustomJobView ReadCustomJobView(BinaryReader r)
+    static CustomJobView ReadCustomJobView(BinaryReader r, byte ver)
     {
         string id = r.ReadString(); string name = r.ReadString(); int cap = r.ReadInt32();
         bool gc = r.ReadBoolean(); bool egc = r.ReadBoolean(); bool sf = r.ReadBoolean(); long wage = r.ReadInt64();
         int n = r.ReadInt32(); var duties = new List<CustomDutyView>(n);
         for (int i = 0; i < n; i++) duties.Add(new CustomDutyView((CustomDutyKind)r.ReadByte(), r.ReadString(), r.ReadInt32(), r.ReadString()));
-        return new CustomJobView(id, name, cap, gc, egc, sf, wage, duties);
+        var sparMode = ver >= 16 ? (SparIntensity)r.ReadByte() : SparIntensity.LightDrill;
+        string sparSite = ver >= 16 ? r.ReadString() : "";
+        string sparLabel = ver >= 16 ? r.ReadString() : "";
+        var sparSize = ver >= 16 ? (SparRingSize)r.ReadByte() : SparRingSize.Medium;
+        int gradSkill = ver >= 16 ? r.ReadInt32() : 0;
+        var gradTarget = ver >= 16 ? (GraduationTarget)r.ReadByte() : GraduationTarget.Either;
+        return new CustomJobView(id, name, cap, gc, egc, sf, wage, duties, sparMode, sparSite, sparLabel, sparSize, gradSkill, gradTarget);
     }
 
     static void WriteStrings(BinaryWriter w, IReadOnlyList<string> items)

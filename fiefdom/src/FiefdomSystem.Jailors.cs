@@ -38,6 +38,23 @@ public sealed record SetRecruitPolicy(int Town, bool On) : SettlerCommand, IPaus
 public sealed record FreeTownSlave(int Town, CharacterId Character) : SettlerCommand, IPausedCommand;
 
 /// <summary>
+/// Opts an enslaved town worker into (or out of) gladiator arena bouts. Opted-in gladiator slaves are unshackled (freeing all equipment slots for
+/// player gear via Manage inventory) and wait in their cage for arena bouts instead of working farms or mines.
+/// </summary>
+public sealed record SetSlaveGladiator(int Town, CharacterId Character, bool Gladiator) : SettlerCommand, IPausedCommand;
+
+/// <summary>
+/// Configures a town's gladiator arena ring spot, ring size, bout lethality tier, and optional slave freedom-after-wins rule.
+/// </summary>
+public sealed record SetTownArenaPolicy(
+    int Town,
+    string RingSite,
+    SparRingSize RingSize,
+    ArenaLethality Lethality,
+    int FreedomWins,
+    ArenaFreedomReward FreedomReward) : SettlerCommand, IPausedCommand;
+
+/// <summary>
 /// For testing: spawns a non-player prisoner into a free player-owned cage in <paramref name="Town"/>.
 /// </summary>
 public sealed record SpawnTestPrisoner(int Town) : SettlerCommand;
@@ -91,7 +108,8 @@ public sealed partial class FiefdomSystem
     readonly SortedDictionary<ulong, string> _jailors = [];
 
     /// <summary>
-    /// One enslaved town worker: their town key, display name, home cage building id, and assigned machine building id (empty when not assigned).
+    /// One enslaved town worker: their town key, display name, home cage building id, assigned machine building id (empty when not assigned),
+    /// opt-in gladiator arena status, and arena win count.
     /// </summary>
     sealed class SlaveRecord
     {
@@ -99,6 +117,8 @@ public sealed partial class FiefdomSystem
         public string Name = "";
         public string CageId = "";
         public string WorkSite = "";
+        public bool Gladiator;
+        public int ArenaWins;
     }
 
     /// <summary>
@@ -203,6 +223,7 @@ public sealed partial class FiefdomSystem
         ReleaseSlaveToWork,
         FeedPrisoner,
         RecruitPrisoner,
+        ReturnGladiatorToCage,
     }
 
     readonly Dictionary<ulong, JailorRound> _jailorRounds = [];
@@ -270,6 +291,14 @@ public sealed partial class FiefdomSystem
                 ApplyFreeSlave(world, free);
                 return true;
 
+            case SetSlaveGladiator glad:
+                ApplySetSlaveGladiator(world, glad);
+                return true;
+
+            case SetTownArenaPolicy arena:
+                ApplySetTownArenaPolicy(world, arena);
+                return true;
+
             case SpawnTestPrisoner spawn:
                 ApplySpawnTestPrisoner(world, spawn);
                 return true;
@@ -327,6 +356,7 @@ public sealed partial class FiefdomSystem
         {
             townKey = rec.Town;
             _slaveUnwatchedSince.Remove(lid);
+            CancelSparForResident(world, lid, "freed");
         }
         else if (world.Buildings.FindTown(cmd.Town) is { } ft && KeyOf(ft) is { } fk)
         {
@@ -339,6 +369,7 @@ public sealed partial class FiefdomSystem
             world.Fixtures.Release(world, cmd.Character, ownerFaction, jailer: true);
         if (ownedByPlayer)
             FixtureRegistry.FreeSlave(world, slot, cold);
+        RemoveAllSlaveShackles(cold);
         RestoreReleasedSlaveAi(world, cold);
 
         if (grantExitAmnesty && townKey is not null && FindTown(world, townKey) is { } freeTown)
@@ -349,7 +380,104 @@ public sealed partial class FiefdomSystem
             TownOf(townKey).Tell(world.GameHours, $"{cold.Name} was freed from slavery");
             Log($"{FindTown(world, townKey)?.Name ?? townKey}: freed slave {cold.Name}");
         }
+        PublishSparSnapshots(world);
         _dirty = true;
+    }
+
+    /// <summary>
+    /// Removes all worn or carried shackle items from <paramref name="target"/> and refreshes equipment so boots and armor slots are immediately open.
+    /// </summary>
+    bool RemoveAllSlaveShackles(CharacterCold target)
+    {
+        bool changedEquip = RemoveAllSlaveShacklesCore(target);
+        if (changedEquip) RefreshCharacterEquipment(target);
+        return changedEquip;
+    }
+
+    internal static bool RemoveAllSlaveShacklesCore(CharacterCold target)
+    {
+        if (target.Inventory is not { } inv) return false;
+        bool changedEquip = false;
+        for (int i = inv.Items.Count - 1; i >= 0; i--)
+        {
+            var it = inv.Items[i];
+            if (!LockSystem.IsShackles(it)) continue;
+            if (InventoryCommands.IsEquipmentSection(it.Section)) changedEquip = true;
+            inv.Items.RemoveAt(i);
+        }
+        if (inv.Backpack?.Contents is { } bp)
+        {
+            for (int i = bp.Items.Count - 1; i >= 0; i--)
+            {
+                if (LockSystem.IsShackles(bp.Items[i]))
+                    bp.Items.RemoveAt(i);
+            }
+        }
+        return changedEquip;
+    }
+
+    void ApplySetSlaveGladiator(World world, SetSlaveGladiator cmd)
+    {
+        if (world.Buildings.FindTown(cmd.Town) is not { } town || IsCityProperty(town) || !IsFiefdom(world, town) || KeyOf(town) is not { } key)
+            return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(cmd.Character, out int slot) || table.Cold(slot) is not { Medical.Dead: false } cold) return;
+        ulong lid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
+        if (lid == 0 || !_slaves.TryGetValue(lid, out var rec) || rec.Town != key) return;
+        if (cold.SlaveState != 1 || cold.SlaveOwner != town.Owner) return;
+        if (rec.Gladiator == cmd.Gladiator) return;
+
+        rec.Gladiator = cmd.Gladiator;
+        if (cmd.Gladiator)
+        {
+            if (cold.IsImprisoned || InTown(world, table.Next[slot].Position, town))
+                rec.WorkSite = "";
+            ClearSlaveJobs(world, slot, cold);
+            RemoveAllSlaveShackles(cold);
+            // Cancel any in-flight jailor release-to-work round targeting this newly opted-in gladiator slave.
+            foreach (var (jid, jr) in _jailorRounds.ToList())
+            {
+                if (jr.Task != JailorTask.ReleaseSlaveToWork || jr.Target != cmd.Character) continue;
+                var jc = world.LastingIds.Find(new LastingId(jid));
+                if (!jc.IsNone && table.TryResolveNext(jc, out int js))
+                    FinishJailorRound(world, jid, js);
+                else
+                    _jailorRounds.Remove(jid);
+            }
+            TownOf(key).Tell(world.GameHours, $"{cold.Name} was designated as a gladiator slave (unshackled)");
+            Log($"{town.Name}: designated slave {cold.Name} as gladiator (shackles removed)");
+        }
+        else
+        {
+            CancelSparForResident(world, lid, "removed from gladiators");
+            EnsureSingleLockedSlaveShackles(world, town.Number, cold);
+            TownOf(key).Tell(world.GameHours, $"{cold.Name} is no longer a gladiator slave");
+            Log($"{town.Name}: removed gladiator status from slave {cold.Name} (shackles restored)");
+        }
+        PublishSparSnapshots(world);
+        _dirty = true;
+    }
+
+    void ApplySetTownArenaPolicy(World world, SetTownArenaPolicy cmd)
+    {
+        if (world.Buildings.FindTown(cmd.Town) is not { } town || IsCityProperty(town) || !IsFiefdom(world, town) || KeyOf(town) is not { } key)
+            return;
+        string site = cmd.RingSite ?? "";
+        if (site.Length > 0)
+        {
+            if (FindSiteOrShell(world, site) is not { Complete: true, Destroyed: false, Ruined: false } bsite) return;
+            if (TownOf(world, bsite) != town.Number) return;
+        }
+        var state = TownOf(key);
+        state.ArenaRingSite = site;
+        state.ArenaRingSize = Enum.IsDefined(cmd.RingSize) ? cmd.RingSize : SparRingSize.Medium;
+        state.ArenaLethality = Enum.IsDefined(cmd.Lethality) ? cmd.Lethality : ArenaLethality.SafeKnockout;
+        state.ArenaFreedomWins = cmd.FreedomWins is 3 or 5 or 10 ? cmd.FreedomWins : 0;
+        state.ArenaFreedomReward = Enum.IsDefined(cmd.FreedomReward) ? cmd.FreedomReward : ArenaFreedomReward.SetFree;
+        if (site.Length == 0)
+            CancelTownArenaBouts(world, key, "arena closed");
+        _dirty = true;
+        Log($"{town.Name}: arena policy ring='{(site.Length > 0 ? site : "none")}', size={state.ArenaRingSize}, lethality={state.ArenaLethality}, freedom={(state.ArenaFreedomWins == 0 ? "Off" : $"{state.ArenaFreedomWins} wins ({state.ArenaFreedomReward})")}");
     }
 
     /// <summary>
@@ -411,7 +539,7 @@ public sealed partial class FiefdomSystem
 
     void DropJailorCaptiveIfCarried(World world, CharacterId c, int slot, CharacterCold? cold, JailorRound? round)
     {
-        if (cold is null || round is not { Task: JailorTask.CageHostile } || cold.Carrying.IsNone || cold.Carrying != round.Target) return;
+        if (cold is null || round is not { Task: JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage } || cold.Carrying.IsNone || cold.Carrying != round.Target) return;
         PutCaptiveDown(world, c, slot, cold.Carrying);
     }
 
@@ -804,7 +932,7 @@ public sealed partial class FiefdomSystem
             else
             {
                 bool runningJailor = cold.Running is { Row: (TaskType)JailorRow }
-                    || (round.Task == JailorTask.CageHostile && (cold.Carrying == round.Target || round.Walking));
+                    || (round.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && (cold.Carrying == round.Target || round.Walking));
                 if (runningJailor && CanContinueAssignedDuty(world, key, id, c, slot, cold))
                 {
                     if (cold.OrderQueue.Front is { Row: TaskType.UseBed }) WakeForDuty(world, c, slot, cold, id);
@@ -880,11 +1008,11 @@ public sealed partial class FiefdomSystem
             }
 
             // Caged slave: still ensure they are detached from any campaign/assault squad (migrates older saves cleanly), keep a single locked
-            // shackle pair with zero duplicates, then wait for daytime release.
+            // shackle pair with zero duplicates (except unshackled gladiator slaves), then wait for daytime release or arena bouts.
             if (cold.IsImprisoned)
             {
                 EnsureSlaveSquadAndPackage(world, slot, c, cold, town.Name);
-                if (!cold.InCombat)
+                if (!cold.InCombat && !rec.Gladiator)
                     EnsureSingleLockedSlaveShackles(world, town.Number, cold);
                 if (cold.InWhat is { Length: > 0 } cageId && rec.CageId != cageId) rec.CageId = cageId;
                 ClearSlaveJobs(world, slot, cold);
@@ -893,8 +1021,15 @@ public sealed partial class FiefdomSystem
                 continue;
             }
 
+            // Actively fighting in an arena bout: bout engine owns containment, movement, and combat until it ends.
+            if (IsInActiveSparById(id))
+            {
+                _slaveUnwatchedSince.Remove(id);
+                continue;
+            }
+
             EnsureSlaveSquadAndPackage(world, slot, c, cold, town.Name);
-            if (!cold.InCombat)
+            if (!cold.InCombat && !rec.Gladiator)
                 EnsureSingleLockedSlaveShackles(world, town.Number, cold);
 
             // If an uncaged, uncarried slave somehow gets outside the town perimeter (e.g. fleeing), tag them escaped so guards pursue them.
@@ -929,7 +1064,7 @@ public sealed partial class FiefdomSystem
             var state = TownOf(rec.Town);
             bool daytime = OnShift(Shift.Day, world.GameHours);
             bool able = cold.Medical is { Incapacitated: false } && cold.CarriedBy.IsNone && (IsRobot(cold) || cold.Medical.Hunger >= Hungry);
-            bool wantWork = SlaveryAllowed(state) && daytime && able;
+            bool wantWork = !rec.Gladiator && SlaveryAllowed(state) && daytime && able;
 
             // Outside their cage: require a conscious jailor on duty during work hours, or legitimate watch continuity (an off-shift custom jailor
             // near town at sunset, or conscious home town guards covering for a convoy-away or raid-KO'd paid jailor) so slaves do not falsely mass-escape.
@@ -1226,7 +1361,8 @@ public sealed partial class FiefdomSystem
             TaskStart.Stand(table, slot);
             if (world.Fixtures.Imprison(world, c, cage, prisonTime: 100f))
             {
-                EnsureSingleLockedSlaveShackles(world, town.Number, cold);
+                if (!rec.Gladiator)
+                    EnsureSingleLockedSlaveShackles(world, town.Number, cold);
                 if (rec.WorkSite.Length > 0) rec.WorkSite = "";
                 Log($"{town.Name}: slave {cold.Name} returned to cage {cage.Id}");
                 _dirty = true;
@@ -1312,7 +1448,7 @@ public sealed partial class FiefdomSystem
                 || CageClaimedByGuard(cage.Id) || CageGivenUp(cage.Id) || reserved.Contains(cage.Id)) continue;
             bool jailorClaimed = false;
             foreach (var r in _jailorRounds.Values)
-                if (r.Task == JailorTask.CageHostile && r.CageId == cage.Id) { jailorClaimed = true; break; }
+                if (r.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && r.CageId == cage.Id) { jailorClaimed = true; break; }
             if (!jailorClaimed) return cage;
         }
         return null;
@@ -1393,7 +1529,7 @@ public sealed partial class FiefdomSystem
         var table = world.Characters;
         foreach (var (id, rec) in _slaves)
         {
-            if (rec.Town != state.Key) continue;
+            if (rec.Town != state.Key || rec.Gladiator) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int s) || table.Cold(s) is not { IsImprisoned: true, InWhat: { } cageId } cold) continue;
             if (cold.SlaveState != 1 || cold.SlaveOwner != TownOwnerIndex(world, state.Key)) continue;
@@ -1690,6 +1826,33 @@ public sealed partial class FiefdomSystem
     /// prisoners if policy is on, (4) release enslaved workers to open machines by day, (5) attempt recruitment on prisoners sentenced to Recruit,
     /// (6) routine feeding (&lt; BringFoodBelow).
     /// </summary>
+    (CharacterId Slave, string CageId)? FindDownedGladiatorSlaveToReturn(World world, PlayerTown town, TownState state)
+    {
+        var table = world.Characters;
+        foreach (var (id, rec) in _slaves)
+        {
+            if (rec.Town != state.Key || !rec.Gladiator || IsInActiveSparById(id) || IsCaptiveInTransit(id)) continue;
+            var c = world.LastingIds.Find(new LastingId(id));
+            if (c.IsNone || !table.TryResolveNext(c, out int s) || !table.Next[s].Alive) continue;
+            if (table.Cold(s) is not { IsImprisoned: false, CarriedBy.IsNone: true, SlaveState: 1, Medical: { Dead: false, Incapacitated: true } } cold)
+                continue;
+            if (cold.SlaveOwner != town.Owner || cold.Race is not { Carriable: true }) continue;
+            if (_captiveRetry.ContainsKey(c) || IsClaimedByOtherJailor(c) || ReachGivenUp(c, table.Next[s].Position)) continue;
+
+            Fixture? cage = rec.CageId.Length > 0 ? world.Fixtures.Find(rec.CageId) : null;
+            if (cage is null || cage.Kind != FixtureKind.Cage || !FixtureRegistry.IsFree(table, cage)
+                || !CageAllowed(world, cage.Id) || CageClaimedByGuard(cage.Id) || CageGivenUp(cage.Id)
+                || CageBuildingOf(world, cage.Id) is not { Complete: true, Destroyed: false } csite
+                || csite.Owner != town.Owner || TownOf(world, csite) != town.Number)
+            {
+                cage = FreeTownCage(world, town.Number, exceptSlaveId: id);
+            }
+            if (cage is null) continue;
+            return (c, cage.Id);
+        }
+        return null;
+    }
+
     JailorRound? PlanJailorRound(World world, PlayerTown town, TownState state, ulong jailorId = 0)
     {
         if (PlanJailorFeedRound(world, town, state, jailorId, 1.5f) is { } urgentFeed)
@@ -1698,6 +1861,9 @@ public sealed partial class FiefdomSystem
         bool raidActive = _mustered.ContainsKey(state.Key)
             || (_lastFight.TryGetValue(state.Key, out long lastF) && world.Tick - lastF < FightOverTicks)
             || TownInActiveFight(world, town, state);
+        if (!raidActive && FindDownedGladiatorSlaveToReturn(world, town, state) is { } downedGlad)
+            return new JailorRound { Task = JailorTask.ReturnGladiatorToCage, Target = downedGlad.Slave, CageId = downedGlad.CageId };
+
         if (!raidActive && AutoCagingAllowed(state) && FreeTownCage(world, town.Number) is { } freeCage)
         {
             var hostile = FindDownedHostile(world, town, state);
@@ -1734,6 +1900,78 @@ public sealed partial class FiefdomSystem
 
         switch (round.Task)
         {
+            case JailorTask.ReturnGladiatorToCage:
+                if (HasReleaseAmnesty(targetCold, town.Owner) || targetCold.SlaveState != 1 || targetCold.SlaveOwner != town.Owner)
+                {
+                    DropJailorCaptiveIfCarried(world, c, slot, cold, round);
+                    FinishJailorRound(world, id, slot);
+                    return;
+                }
+                if (targetCold.IsImprisoned)
+                {
+                    Log($"{town.Name}: jailor {cold.Name} returned gladiator {targetCold.Name} to cage");
+                    FinishJailorRound(world, id, slot);
+                    return;
+                }
+                if (!targetCold.LastingId.IsNone && IsInActiveSparById(targetCold.LastingId.Value))
+                {
+                    DropJailorCaptiveIfCarried(world, c, slot, cold, round);
+                    FinishJailorRound(world, id, slot);
+                    return;
+                }
+                if (cold.Carrying == round.Target)
+                {
+                    ulong glid = targetCold.LastingId.IsNone ? 0 : targetCold.LastingId.Value;
+                    var cage = round.CageId is not null ? world.Fixtures.Find(round.CageId) : null;
+                    if (cage is null || !FixtureRegistry.IsFree(table, cage))
+                    {
+                        cage = FreeTownCage(world, town.Number, exceptSlaveId: glid);
+                        if (cage is null)
+                        {
+                            PutCaptiveDown(world, c, slot, round.Target);
+                            FinishJailorRound(world, id, slot);
+                            return;
+                        }
+                        round.CageId = cage.Id;
+                        round.CagingSent = false;
+                    }
+                    if (!round.CagingSent)
+                    {
+                        world.Defer(new PutInCageOrder([c]) { Tick = world.Tick + 1, Cage = cage.Id });
+                        round.CagingSent = true;
+                        round.WalkStarted = world.Tick;
+                        float cageDist = Vector2.Distance(new(table.Next[slot].Position.X, table.Next[slot].Position.Z), new(cage.Position.X, cage.Position.Z));
+                        round.WalkLimit = world.Tick + TidyWalkTimeoutTicks + (long)(TidyTicksPerUnit * cageDist);
+                    }
+                    else if (world.Tick > round.WalkLimit)
+                    {
+                        if (round.CageId is { } failedCage) NoteCageFailure(world.Tick, failedCage, cold.Name);
+                        PutCaptiveDown(world, c, slot, round.Target);
+                        FinishJailorRound(world, id, slot);
+                    }
+                    return;
+                }
+                if (!targetCold.CarriedBy.IsNone || !targetCold.Medical.Incapacitated)
+                {
+                    FinishJailorRound(world, id, slot);
+                    return;
+                }
+                if (!round.Walking)
+                {
+                    SendToLift(world, id, c, round.Target);
+                    round.Walking = true;
+                    round.WalkStarted = world.Tick;
+                    float pd = Vector2.Distance(new(table.Next[slot].Position.X, table.Next[slot].Position.Z), new(table.Next[ts].Position.X, table.Next[ts].Position.Z));
+                    round.WalkLimit = world.Tick + TidyWalkTimeoutTicks + (long)(TidyTicksPerUnit * pd);
+                }
+                else if (HaulWalkStuck(world, id, slot, cold, round.Target) || world.Tick > round.WalkLimit)
+                {
+                    _captiveRetry[round.Target] = world.Tick + 900;
+                    NoteReachFailure(world.Tick, round.Target, table.Next[ts].Position, cold.Name, targetCold.Name);
+                    FinishJailorRound(world, id, slot);
+                }
+                break;
+
             case JailorTask.CageHostile:
                 if (HasReleaseAmnesty(targetCold, town.Owner))
                 {
@@ -1857,6 +2095,7 @@ public sealed partial class FiefdomSystem
             case JailorTask.ReleaseSlaveToWork:
                 if (!SlaveryAllowed(state) || !OnShift(Shift.Day, world.GameHours)
                     || !targetCold.IsImprisoned || targetCold.SlaveState != 1 || targetCold.SlaveOwner != town.Owner
+                    || (!targetCold.LastingId.IsNone && _slaves.TryGetValue(targetCold.LastingId.Value, out var relRec) && relRec.Gladiator)
                     || round.CageId is null || !CageAllowed(world, round.CageId) || CageBuildingOf(world, round.CageId) is not { Complete: true, Destroyed: false } relCage)
                 {
                     FinishJailorRound(world, id, slot);
@@ -2318,7 +2557,9 @@ public sealed partial class FiefdomSystem
         bool multiMember = squad.Members.Count > 1;
         bool inCampaign = platoon?.Campaign is not null || platoon?.CampaignGoal is not null;
         bool separated = platoon is { SeparatedFrom: >= 0 } or { SeparatedFromSquad: >= 0 };
-        bool wrongFlags = platoon is { CanRegenerate: true } or { Persistent: false }
+        bool wrongFlags = platoon is { CanRegenerate: true } or { Persistent: false } or { SlaveCreated: false }
+            || (squad.Town < 0 && platoon is { Saved: null, Origin: >= 0 })
+            || !squad.SlaveCreated
             || squad.War != WarTargets.None
             || target.PaceCap is not null
             || squad.Ai?.Contract is not null;
@@ -2336,7 +2577,7 @@ public sealed partial class FiefdomSystem
             var np = new Platoon
             {
                 Id = world.Platoons.NextId(),
-                Origin = platoon?.Origin ?? squad.Town,
+                Origin = squad.Town < 0 ? -1 : (platoon?.Origin ?? squad.Town),
                 TemplateId = platoon?.TemplateId ?? squad.TemplateId,
                 Faction = squad.Faction,
                 Key = (platoon?.Key ?? (ulong)squad.Id) ^ ((ulong)(squad.Members.Count + 1) * 0x9E3779B97F4A7C15UL),
@@ -2345,6 +2586,7 @@ public sealed partial class FiefdomSystem
                 State = PlatoonState.Loaded,
                 Persistent = true,
                 CanRegenerate = false,
+                SlaveCreated = true,
                 Package = hasPkg ? slavePkg : platoon?.Package,
             };
             var made = new Squad
@@ -2359,6 +2601,7 @@ public sealed partial class FiefdomSystem
                 HomeCentre = new Vector2(at.X, at.Z),
                 HomeRadius = squad.HomeRadius,
                 SpawnSize = 1,
+                SlaveCreated = true,
             };
             world.Saved?.Leave(target);
             squad.Members.Remove(cid);
@@ -2397,6 +2640,9 @@ public sealed partial class FiefdomSystem
             platoon.CampaignGoal = null;
             platoon.Persistent = true;
             platoon.CanRegenerate = false;
+            platoon.SlaveCreated = true;
+            if (squad.Town < 0 && platoon.Saved is null && platoon.Origin >= 0)
+                platoon.Origin = -1;
             if (separated)
             {
                 platoon.SeparatedFrom = -1;
@@ -2404,6 +2650,7 @@ public sealed partial class FiefdomSystem
             }
             if (hasPkg) platoon.Package = slavePkg;
         }
+        squad.SlaveCreated = true;
         squad.War = WarTargets.None;
         target.PaceCap = null;
         if (squad.Ai?.Contract is not null) squad.Ai.EndContract();

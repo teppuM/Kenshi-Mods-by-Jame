@@ -561,6 +561,7 @@ public sealed partial class FiefdomSystem
 
         ulong lid = cold.LastingId.Value;
         bool wasGuard = IsGuard(lid);
+        CancelSparForResident(world, lid, "evicted");
         cold.Orders &= ~CharacterOrders.Passive;
         DismissMember(world, character, ownerFaction, source is not null ? MpBridge.CommandSeat(source) : -1);
         if (cold.Faction == ownerFaction) return;
@@ -2942,6 +2943,7 @@ public sealed partial class FiefdomSystem
     public void Died(World world, in CharacterDeath death)
     {
         if (death.Victim.IsNone || !world.Characters.TryResolveNext(death.Victim, out int slot) || world.Characters.Cold(slot) is not { } cold) return;
+        bool diedInArena = NotifySparDeath(world, death.Victim);
         if (cold.LastingId.IsNone) return;
 
         ulong id = cold.LastingId.Value;
@@ -2968,7 +2970,7 @@ public sealed partial class FiefdomSystem
             }
             var state = TownOf(r.Town);
             state.Tell(now, wasSteward ? $"steward {r.Name} died" : $"{r.Name} died");
-            if (death.KillerFaction >= 0 && death.KillerFaction != TownOwnerIndex(world, r.Town)) state.Killings.Add(now);
+            if (!diedInArena && death.KillerFaction >= 0 && death.KillerFaction != TownOwnerIndex(world, r.Town)) state.Killings.Add(now);
             _dirty = true;
         }
         foreach (var state in _towns.Values)

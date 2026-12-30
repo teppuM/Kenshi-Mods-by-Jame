@@ -784,7 +784,7 @@ public sealed partial class FiefdomSystem
             {
                 foreach (var (slaveId, rec) in _slaves)
                 {
-                    if (rec.Town != state.Key) continue;
+                    if (rec.Town != state.Key || rec.Gladiator) continue;
                     var c = world.LastingIds.Find(new LastingId(slaveId));
                     if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                     if (table.Cold(slot) is not { Medical.Dead: false, Inventory: { } inv } cold || cold.Faction == town.Owner) continue;

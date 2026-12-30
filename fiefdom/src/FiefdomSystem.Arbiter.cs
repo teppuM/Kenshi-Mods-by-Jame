@@ -139,12 +139,17 @@ public sealed partial class FiefdomSystem
         bool isBedOrder = cold.OrderQueue.Front is { Row: TaskType.UseBed };
         bool isOwnJailorCageOrder = ignoreBand == ResidentPriorityBand.AssignedDuty
             && _jailorRounds.TryGetValue(id, out var activeJr)
-            && activeJr.Task == JailorTask.CageHostile
+            && activeJr.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage
             && cold.OrderQueue.Front is { Row: TaskType.LiftPersonPlayerOrder or TaskType.PutInCage };
         bool isOwnMealWalkOrder = ignoreBand == ResidentPriorityBand.SurvivalAndRecovery
             && _npcMealWalks.ContainsKey(id)
             && cold.OrderQueue.Front is { Row: TaskType.MoveCusOrdered };
-        bool blockingOrder = isOwnJailorCageOrder || isOwnMealWalkOrder
+        bool inOwnSpar = IsInActiveSparById(id);
+        bool isOwnSparOrder = inOwnSpar
+            && cold.OrderQueue.Front is { Row: TaskType.FocusedMeleeAttack or TaskType.UnprovokedFocusedMeleeAttack or TaskType.MoveCusOrdered };
+        bool isOwnSpectatorOrder = _arenaSpectators.ContainsKey(id)
+            && cold.OrderQueue.Front is { IsMove: true };
+        bool blockingOrder = isOwnJailorCageOrder || isOwnMealWalkOrder || isOwnSparOrder || isOwnSpectatorOrder
             ? false
             : allowWakeFromBedOrder
                 ? HoldsOtherOrder(world, slot, id) && !isBedOrder
@@ -158,16 +163,16 @@ public sealed partial class FiefdomSystem
             || blockingOrder
             || IsResidentAwayCaptured(world, id, townKey);
 
-        bool combatOrMuster = cold.InCombat
+        bool combatOrMuster = (cold.InCombat && !inOwnSpar)
             || cold.Fleeing
             || _musterActive.ContainsKey(c)
             || HasRow(cold, MusterRow)
             || _hunts.ContainsKey(c)
             || _executions.ContainsKey(id)
-            || task == CharacterTask.Attack;
+            || (task == CharacterTask.Attack && !inOwnSpar);
 
         bool carryingForOwnHaul = !cold.Carrying.IsNone
-            && ((_jailorRounds.TryGetValue(id, out var jrCarry) && jrCarry.Task == JailorTask.CageHostile && cold.Carrying == jrCarry.Target)
+            && ((_jailorRounds.TryGetValue(id, out var jrCarry) && jrCarry.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && cold.Carrying == jrCarry.Target)
                 || (_captiveJobs.TryGetValue(id, out var cjCarry) && cold.Carrying == cjCarry.Target)
                 || (_corpseJobs.TryGetValue(id, out var deadCarry) && cold.Carrying == deadCarry.Corpse)
                 || IsCarryingConvoyCaptive(world, id, cold.Carrying));
@@ -211,7 +216,8 @@ public sealed partial class FiefdomSystem
     bool HasActiveAssignedDuty(ulong id, CharacterCold cold, CharacterTask task, bool allowYieldRoutineForCleanup,
         bool exclusiveDutyRoundsOnly, CustomDutyKind? requestingCustomDuty)
     {
-        if (_stewardDuty.ContainsKey(id)
+        if (_sparByResident.ContainsKey(id)
+            || _stewardDuty.ContainsKey(id)
             || _corpseJobs.ContainsKey(id)
             || _captiveJobs.ContainsKey(id)
             || IsInPrisonerConvoy(id)
@@ -242,8 +248,8 @@ public sealed partial class FiefdomSystem
         }
         if (_jailorRounds.TryGetValue(id, out var jr))
         {
-            // Never preempt a jailor currently carrying a hostile captive mid-haul.
-            bool carryingCaptive = jr.Task == JailorTask.CageHostile && !cold.Carrying.IsNone && cold.Carrying == jr.Target;
+            // Never preempt a jailor currently carrying a captive or downed gladiator mid-haul.
+            bool carryingCaptive = jr.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && !cold.Carrying.IsNone && cold.Carrying == jr.Target;
             if (carryingCaptive || customDef is null || !CustomDutyOutranks(customDef, requestingCustomDuty!.Value, CustomDutyKind.Jailor))
                 return true;
         }
@@ -335,7 +341,7 @@ public sealed partial class FiefdomSystem
             EndHandlerRound(world, id, slot, cold);
         }
         if (_jailorRounds.TryGetValue(id, out var jr)
-            && !(jr.Task == JailorTask.CageHostile && !cold.Carrying.IsNone && cold.Carrying == jr.Target)
+            && !(jr.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && !cold.Carrying.IsNone && cold.Carrying == jr.Target)
             && CustomDutyOutranks(def, higherDuty, CustomDutyKind.Jailor))
         {
             FinishJailorRound(world, id, slot);

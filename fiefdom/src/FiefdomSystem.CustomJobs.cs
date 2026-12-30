@@ -368,6 +368,12 @@ public sealed partial class FiefdomSystem
             case SetCustomJobStewardFills sf:
                 ApplySetCustomJobStewardFills(world, sf);
                 return true;
+            case SetCustomJobSparOptions sp:
+                ApplySetCustomJobSparOptions(world, sp);
+                return true;
+            case SetCustomJobGraduation gr:
+                ApplySetCustomJobGraduation(world, gr);
+                return true;
             case AddCustomJobDuty ad:
                 ApplyAddCustomJobDuty(world, ad);
                 return true;
@@ -466,6 +472,11 @@ public sealed partial class FiefdomSystem
             def.Capacity = src.Capacity;
             def.GuardClass = src.GuardClass;
             def.StewardFills = src.StewardFills;
+            def.SparMode = src.SparMode;
+            def.SparRingSize = src.SparRingSize;
+            def.SparRingSite = src.Town == def.Town ? src.SparRingSite : "";
+            def.GraduateSkill = src.GraduateSkill;
+            def.GraduateTarget = src.GraduateTarget;
             foreach (var d in src.Duties)
             {
                 // Keep town-wide duties always; keep building duties only within the same town and character duties only within the same faction.
@@ -613,7 +624,7 @@ public sealed partial class FiefdomSystem
     static readonly CustomDutyKind[] s_rowDuties =
     [
         CustomDutyKind.BeastHandler, CustomDutyKind.DeliverMeals, CustomDutyKind.Butcher, CustomDutyKind.Incinerate, CustomDutyKind.Jailor, CustomDutyKind.GuardGate,
-        CustomDutyKind.StewardDuties, CustomDutyKind.StandPost,
+        CustomDutyKind.StewardDuties, CustomDutyKind.StandPost, CustomDutyKind.Spar, CustomDutyKind.CombatInstructor, CustomDutyKind.GuardTrainee, CustomDutyKind.Gladiator,
     ];
 
     /// <summary>
@@ -660,6 +671,10 @@ public sealed partial class FiefdomSystem
                 break;
             case CustomDutyKind.StandPost:
                 _cosmeticWalking.Remove(rid);
+                break;
+            case CustomDutyKind.Spar or CustomDutyKind.CombatInstructor or CustomDutyKind.GuardTrainee or CustomDutyKind.Gladiator:
+                CancelSparForResident(world, rid, "duty removed");
+                if (cold is not null) DropRow(world, slot, cold, SparRow);
                 break;
         }
     }
@@ -1088,6 +1103,7 @@ public sealed partial class FiefdomSystem
         CustomDutyKind.BeastHandler => BeastHandlerRow,
         CustomDutyKind.StewardDuties => StewardRow,
         CustomDutyKind.GuardGate => GateGuardRow,
+        CustomDutyKind.Spar or CustomDutyKind.CombatInstructor or CustomDutyKind.GuardTrainee or CustomDutyKind.Gladiator => SparRow,
         _ => 0,
     };
 
@@ -2208,7 +2224,7 @@ public sealed partial class FiefdomSystem
     static bool IsHigherPriorityThanUnload(TaskType type) => type is
         TaskType.JobMedic or TaskType.JobRepairRobot or TaskType.FindAndRescueIfTheresBeds or TaskType.FindBedAndPutIn
         or TaskType.Bodyguard or TaskType.StayCloseToTarget
-        or (TaskType)RunnerRow or (TaskType)JailorRow or (TaskType)BeastHandlerRow or (TaskType)ButcherRow or (TaskType)IncinerateRow or (TaskType)StewardRow;
+        or (TaskType)RunnerRow or (TaskType)JailorRow or (TaskType)BeastHandlerRow or (TaskType)ButcherRow or (TaskType)IncinerateRow or (TaskType)StewardRow or (TaskType)SparRow;
 
     /// <summary>
     /// Ensures <see cref="UnloadRow"/> sits in <paramref name="cold"/>'s job list ahead of routine work (after urgent/service duties only),
@@ -2797,6 +2813,14 @@ public sealed partial class FiefdomSystem
         foreach (var def in _customJobs.Values)
         {
             var defTown = FindTown(world, def.Town);
+            if (def.SparRingSite.Length > 0
+                && (FindSiteOrShell(world, def.SparRingSite) is not { Complete: true, Destroyed: false, Ruined: false, Dismantling: false }
+                    || (defTown is not null && FindSiteOrShell(world, def.SparRingSite) is { } ringSite && TownOf(world, ringSite) != defTown.Number)))
+            {
+                def.SparRingSite = "";
+                TownOf(def.Town).Tell(world.GameHours, $"{def.Name}: sparring spot was dismantled; switched to free brawling in town");
+                _dirty = true;
+            }
             _customDutyPruneScratch.Clear();
             for (int i = 0; i < def.Duties.Count; i++)
             {

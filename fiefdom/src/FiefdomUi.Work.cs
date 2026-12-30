@@ -492,6 +492,92 @@ sealed partial class FiefdomUi
         AddWrappedLines(into, keys, "cj-wage-note",
             FiefdomText.T($"Wage: {FiefdomView.FormatNum(cj.DailyWageEstimate)} cats/day (automatic from role and shift)"), inspW, keys.Note, 0.85f, 17f);
 
+        bool hasSpar = cj.Duties.Any(static d => d.Kind is CustomDutyKind.Spar or CustomDutyKind.CombatInstructor or CustomDutyKind.GuardTrainee);
+        if (hasSpar)
+        {
+            string modeLabel = cj.SparMode == SparIntensity.LightDrill ? "Spar: Light drill" : "Spar: Full spar";
+            string modeTip = cj.SparMode == SparIntensity.LightDrill
+                ? FiefdomText.T("Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar.")
+                : FiefdomText.T("Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill.");
+            string spotLabel = string.IsNullOrEmpty(cj.SparRingSite)
+                ? FiefdomText.T("Spot: Free brawl")
+                : FiefdomText.T($"Spot: {(cj.SparRingLabel.Length > 0 ? cj.SparRingLabel : cj.SparRingSite)}");
+            string spotTip = FiefdomText.T("Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town.");
+
+            var sparRow = new UiNode(keys.Node("cj-spar-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
+            float halfW = MathF.Floor((inspW - 4f) * 0.5f);
+            sparRow.Children.Add(new UiNode(keys.Node("cj-spar-mode-btn"), UiNodeKind.Button)
+            {
+                Placement = P(halfW, 22f, 0f, 0f), Style = cj.SparMode == SparIntensity.FullSpar ? keys.SmallChosen : keys.Small,
+                Text = FitText(FiefdomText.T(modeLabel), halfW - 10f, 0.88f), Tooltip = modeTip,
+                Action = keys.Do, Argument = "cj-spar-mode",
+            });
+            sparRow.Children.Add(new UiNode(keys.Node("cj-spar-spot-btn"), UiNodeKind.Button)
+            {
+                Placement = P(inspW - halfW - 4f, 22f, halfW + 4f, 0f),
+                Style = string.IsNullOrEmpty(cj.SparRingSite) ? keys.Small : keys.SmallChosen,
+                Text = Esc(FitText(spotLabel, inspW - halfW - 14f, 0.88f)), Tooltip = spotTip,
+                Action = keys.Do, Argument = "dd:cj-spar-ring",
+            });
+            into.Children.Add(sparRow);
+
+            if (!string.IsNullOrEmpty(cj.SparRingSite))
+            {
+                string sizeText = FiefdomText.T($"Ring size: {FiefdomSystem.RingSizeLabel(cj.SparRingSize)}");
+                into.Children.Add(new UiNode(keys.Node("cj-spar-size-btn"), UiNodeKind.Button)
+                {
+                    Placement = P(UiLength.Fill, 22f), Style = keys.Small,
+                    Text = sizeText, Tooltip = FiefdomText.T("Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."),
+                    Action = keys.Do, Argument = "cj-spar-size",
+                });
+            }
+        }
+
+        bool hasGladiator = !town.IsCityProperty && cj.Duties.Any(static d => d.Kind == CustomDutyKind.Gladiator);
+        if (hasGladiator)
+        {
+            string arenaNote = town.ArenaRingSite.Length > 0
+                ? FiefdomText.T($"Arena active at {(town.ArenaRingLabel.Length > 0 ? town.ArenaRingLabel : town.ArenaRingSite)} ({FiefdomText.T(FiefdomSystem.RingSizeLabel(town.ArenaRingSize))}, {FiefdomText.T(FiefdomSystem.ArenaLethalityLabel(town.ArenaLethality))}). Pairs with slave gladiators and other free gladiators.")
+                : FiefdomText.T("No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts.");
+            AddWrappedLines(into, keys, "cj-gladiator-note", arenaNote, inspW, town.ArenaRingSite.Length > 0 ? keys.Note : keys.Text, 0.85f, 17f);
+        }
+
+        bool hasTrainee = !town.IsCityProperty && cj.Duties.Any(static d => d.Kind == CustomDutyKind.GuardTrainee);
+        if (hasTrainee)
+        {
+            string gradText = cj.GraduateSkill <= 0 ? FiefdomText.T("Graduate: Off") : FiefdomText.T($"Graduate: Skill {cj.GraduateSkill}");
+            string gradTip = FiefdomText.T("Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full).");
+            var gradRow = new UiNode(keys.Node("cj-grad-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
+            if (cj.GraduateSkill > 0)
+            {
+                float halfW = MathF.Floor((inspW - 4f) * 0.5f);
+                gradRow.Children.Add(new UiNode(keys.Node("cj-grad-skill-btn"), UiNodeKind.Button)
+                {
+                    Placement = P(halfW, 22f, 0f, 0f), Style = keys.SmallChosen,
+                    Text = FitText(gradText, halfW - 10f, 0.88f), Tooltip = gradTip,
+                    Action = keys.Do, Argument = "cj-grad-skill",
+                });
+                string targetText = FiefdomText.T($"Into: {FiefdomSystem.GraduationTargetLabel(cj.GraduateTarget)}");
+                gradRow.Children.Add(new UiNode(keys.Node("cj-grad-target-btn"), UiNodeKind.Button)
+                {
+                    Placement = P(inspW - halfW - 4f, 22f, halfW + 4f, 0f), Style = keys.Small,
+                    Text = FitText(targetText, inspW - halfW - 14f, 0.88f),
+                    Tooltip = FiefdomText.T("Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."),
+                    Action = keys.Do, Argument = "cj-grad-target",
+                });
+            }
+            else
+            {
+                gradRow.Children.Add(new UiNode(keys.Node("cj-grad-skill-btn"), UiNodeKind.Button)
+                {
+                    Placement = P(UiLength.Fill, 22f), Style = keys.Small,
+                    Text = gradText, Tooltip = gradTip,
+                    Action = keys.Do, Argument = "cj-grad-skill",
+                });
+            }
+            into.Children.Add(gradRow);
+        }
+
         var dutyHdr = new UiNode(keys.Node("cj-duty-hdr")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
         dutyHdr.Children.Add(new UiNode(keys.Node("cj-duty-hdr-lbl"), UiNodeKind.Label)
         {
@@ -532,11 +618,15 @@ sealed partial class FiefdomUi
                 };
                 string numPrefix = $"{i + 1}. ";
                 string fitDuty = FitText(d.Label, dutyLabelW - numPrefix.Length * 7f, 0.90f);
+                string dutyTipRaw = CustomDuty.DutyTooltip(d.Kind);
+                string dutyTip = dutyTipRaw.Length > 0
+                    ? (fitDuty != d.Label ? $"{d.Label}\n{FiefdomText.T(dutyTipRaw)}" : FiefdomText.T(dutyTipRaw))
+                    : (fitDuty != d.Label ? d.Label : "");
                 drow.Children.Add(new UiNode(keys.Node($"cj-duty-lbl-{i}"), UiNodeKind.Label)
                 {
                     Placement = P(new UiLength(-86f, 1f), 22f, 6f, 1f), Style = keys.Text,
                     Text = $"{HexGold}{i + 1}.{HexBright} {Esc(fitDuty)}",
-                    Tooltip = fitDuty != d.Label ? d.Label : "",
+                    Tooltip = dutyTip,
                 });
                 drow.Children.Add(new UiNode(keys.Node($"cj-duty-up-{i}"), UiNodeKind.Button)
                 {

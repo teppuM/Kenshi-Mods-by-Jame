@@ -393,7 +393,7 @@ public sealed partial class FiefdomSystem
                 var c = world.LastingIds.Find(new LastingId(id));
                 if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                 if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false, Crawling: false } medical, Inventory: { } inv } cold) continue;
-                if (cold.Faction != town.Owner || cold.InCombat || cold.Fleeing || cold.IsImprisoned || cold.SlaveState != 0 || !cold.CarriedBy.IsNone) continue;
+                if (cold.Faction != town.Owner || cold.InCombat || cold.Fleeing || cold.IsImprisoned || cold.SlaveState != 0 || !cold.CarriedBy.IsNone || _sparByResident.ContainsKey(id)) continue;
                 var pos = table.Next[slot].Position;
                 if (!InTown(world, pos, town)) continue;
 
