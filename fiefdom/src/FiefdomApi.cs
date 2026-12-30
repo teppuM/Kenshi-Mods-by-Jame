@@ -91,6 +91,13 @@ public sealed record FiefdomJobKind
     /// <summary>Optional default title appended after a holder's name (blank by default; editable by the player in the Fiefdom window).</summary>
     public string? DefaultTitleAfter { get; init; }
 
+    /// <summary>
+    /// Whether the mod that registered this kind runs its holders' job lists itself (false by default). While a holder is on shift and fit to
+    /// work, Fiefdom then keeps only <see cref="Task"/> on their list and leaves every other job there alone. Off shift, too hungry to work,
+    /// unpaid or captured, <see cref="Task"/> goes and the list is cleaned up as anyone else's, so its presence tells the mod when to work.
+    /// </summary>
+    public bool RunsOwnJobList { get; init; }
+
     /// <summary>Whether this kind is a town-wide post with no furniture.</summary>
     public bool IsTownWide => TownPlaces is not null;
 }

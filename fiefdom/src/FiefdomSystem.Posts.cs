@@ -2331,10 +2331,11 @@ public sealed partial class FiefdomSystem
             }
 
         // Sweep any orphaned vanilla workstation/hauling/turret/bodyguard jobs on a Fiefdom resident not in _wanted
-        // (leaving other mods' offered jobs and Fiefdom's custom rows untouched).
+        // (leaving other mods' offered jobs and Fiefdom's custom rows untouched), unless another mod runs this one's list for now.
+        bool ownList = RunsOwnJobList(id);
         bool isIndependentBase = world.Squads.Find(cold.SquadId) is { Independent: true };
         HashSet<CharacterId>? keptFollowTargets = null;
-        for (int i = cold.Jobs.Count - 1; i >= 0; i--)
+        for (int i = cold.Jobs.Count - 1; i >= 0 && !ownList; i--)
         {
             var j = cold.Jobs[i];
             if (j.Type is TaskType.Bodyguard or TaskType.StayCloseToTarget && isIndependentBase)
@@ -2374,7 +2375,7 @@ public sealed partial class FiefdomSystem
             if (IsWanted(new GivenJob(j.Type, j.Site ?? ""))) continue;
             SendProductionForChar(world, c, new RemoveJob(c, i) { Tick = world.Tick });
         }
-        if (!InLentSquad(cold))
+        if (!ownList && !InLentSquad(cold))
         {
             bool rescueWanted = IsWanted(new GivenJob(TaskType.FindAndRescueIfTheresBeds, ""));
             bool isIndependent = world.Squads.Find(cold.SquadId) is { Independent: true };
@@ -2417,6 +2418,13 @@ public sealed partial class FiefdomSystem
         if (given is { Count: 0 }) _given.Remove(id);
         if (keepOrder) KeepOrder(world, c, cold, given);
     }
+
+    /// <summary>
+    /// Whether another mod runs the job list of this post holder for now: their job kind says so
+    /// (<see cref="FiefdomJobKind.RunsOwnJobList"/>) and they are to work (<see cref="_wanted"/> is filled).
+    /// </summary>
+    bool RunsOwnJobList(ulong id) => _wanted.Count > 0 && _holders.TryGetValue(id, out var holder)
+        && FiefdomApi.FindJobKind(holder.CustomKind) is { RunsOwnJobList: true };
 
     /// <summary>
     /// Where each of a custom job holder's duty rows belongs in their list (<see cref="RankRow"/>), filled with <see cref="_wanted"/> and empty
