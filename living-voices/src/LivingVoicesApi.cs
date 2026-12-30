@@ -17,7 +17,7 @@ public static class LivingVoicesApi
     /// <summary>
     /// Monotonic API version for reflection callers. Increments when members are added; existing signatures and semantics stay stable.
     /// </summary>
-    public const int ApiVersion = 2;
+    public const int ApiVersion = 3;
 
     static readonly ConditionalWeakTable<World, LivingVoicesSystem> s_systems = [];
     static readonly string[] s_coveredMemoryKinds =
@@ -117,6 +117,14 @@ public static class LivingVoicesApi
     /// </summary>
     public static PersonalityProfile? GetPersonality(World world, ulong lastingId)
         => s_systems.TryGetValue(world, out var sys) ? sys.GetPersonality(lastingId) : null;
+
+    /// <summary>
+    /// Returns the <see cref="PersonalityProfile"/> for <paramref name="lastingId"/>, rolling it now if the character has not been
+    /// profiled yet: the same deterministic roll they would get on their first exchange, kept in the save from then on. Returns null
+    /// for an animal, an id with no loaded character, or a world that is not bound. Call from the simulation thread. (<c>ApiVersion</c> 3)
+    /// </summary>
+    public static PersonalityProfile? EnsurePersonality(World world, ulong lastingId)
+        => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.EnsurePersonality(world, lastingId) : null;
 
     /// <summary>
     /// Whether <paramref name="lastingId"/> holds <paramref name="traitId"/> (hidden or known).

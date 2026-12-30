@@ -1,4 +1,4 @@
-# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 2`)
+# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 3`)
 
 Other MeitouClient mods can read and call `LivingVoices.LivingVoicesApi` by reflection with zero hard dependency. Look up the type on first tick (assemblies load in any order) and call from the simulation thread.
 
@@ -12,9 +12,9 @@ var lvApi = AppDomain.CurrentDomain.GetAssemblies()
 int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 ```
 
-## Settled Surface (`ApiVersion = 2`)
+## Settled Surface (`ApiVersion = 3`)
 
-- `const int ApiVersion = 2`
+- `const int ApiVersion = 3`
 - `bool IsReady(World world)`: true when Living Voices is active for `world`.
 - `IReadOnlyList<string> CoveredMemoryKinds()`: exact list of `MemoryKind` names Living Voices actively records and talks about in dialogue:
   `SavedMyLife`, `CarriedMeOut`, `PutMeToBed`, `FreedFromCage`, `FoughtTogether`, `FriendlyFire`, `SawMeFall`, `WitnessedCrime`, `TradedTogether`, `RecruitedTogether`, `SharedRoads`, `LostMutualFriend`, `UnresolvedExchange`, `GrewBolder`, `Hardened`, `WarmedUp`, `Humbled`, `SnappedAtAlly`, `FallenKin`, `PartedWays`, `CagedMe`, `TurnedInBounty`.
@@ -25,6 +25,8 @@ int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 - `bool RecordEventByName(World world, ulong observerId, ulong targetId, int dWarmth, int dTrust, int dRespect, string memoryKind = "", string detail = "", int strength = 3)`: reflection-friendly plain-string overload of `RecordEvent` (case-insensitive `MemoryKind` name, or `""` for regard-only). Never throws; returns `false` if `world` is not bound or `memoryKind` is unrecognized.
 - `void NotifyHarmOrWrong(World world, ulong victimId, ulong culpritId, string detail = "")`: triggers `Protective` friend backlash and negative regard ripples by lasting IDs.
 - `IReadOnlyList<ulong> GetCloseFriends(World world, ulong targetId, int minWarmth = 35)`: lasting IDs of characters with at least `minWarmth` effective Warmth toward `targetId`.
+- `PersonalityProfile? GetPersonality(World world, ulong lastingId)`: the character's profile (`Warmth`, `Boldness`, `Pride`, `Cadence`, traits), or `null` when they have not been profiled yet.
+- `PersonalityProfile? EnsurePersonality(World world, ulong lastingId)` (`ApiVersion` 3): the same, but rolls the profile now if there is none: the same deterministic roll the character would get on their first exchange, kept in the save from then on. `null` for an animal, an id with no loaded character, or a world that is not bound.
 - `bool HasTrait(World world, ulong lastingId, string traitId)` / `bool RevealTrait(World world, ulong lastingId, string traitId)` / `bool NoteTraitActed(World world, ulong lastingId, string traitId, int steps = 1)`.
 - `string GetKinRelationLabel(World world, ulong observerId, ulong targetId)`: returns the dynamic English kinship or found-family label for what `targetId` is to `observerId` (such as `"Sister"`, `"Uncle"`, `"Cousin"`, `"Clutchmate"`, `"Spouse"`, `"Mentor"`, or `""` when unrelated).
 - `string GetRomanceStageName(World world, ulong actorId, ulong targetId)`: returns the active romance stage name between two characters (`"None"`, `"Courting"`, `"Partners"`, `"Spouses"`, `"ExAmicable"`, `"ExBitter"`).
