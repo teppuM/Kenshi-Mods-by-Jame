@@ -314,6 +314,16 @@ public sealed partial class LivingVoicesSystem :
     internal PersonalityProfile? GetPersonality(ulong lastingId)
         => _profiles.TryGetValue(lastingId, out var p) ? p : null;
 
+    internal PersonalityProfile? EnsurePersonality(World world, ulong lastingId)
+    {
+        if (lastingId == 0) return null;
+        if (_profiles.TryGetValue(lastingId, out var known)) return known;
+        var cid = world.LastingIds.Find(new LastingId(lastingId));
+        if (cid.IsNone || !world.Characters.TryResolveNext(cid, out int slot)
+            || world.Characters.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold)) return null;
+        return EnsureProfile(world, lastingId, cold);
+    }
+
     internal MoodKind GetMood(ulong lastingId)
         => _transientMoods.TryGetValue(lastingId, out var m) ? m.Mood : MoodKind.Steady;
 
