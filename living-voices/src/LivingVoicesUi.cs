@@ -572,7 +572,7 @@ public sealed class LivingVoicesUi : IUiExtension
                 foreach (var p in SortedRoster(v, v.ByLastingId.Values))
                 {
                     if (p.LastingId == actorLid || p.SpeciesModel == SpeciesKinModel.None) continue;
-                    if (!CanLinkTarget(v, p)) continue;
+                    if (!CanLinkTarget(v, p) || HiddenFromPickers(actor, p)) continue;
                     // Skip immediate family, found family, and fallen kin already linked; keep extended/in-law ties pickable so players can promote them without removing marriages.
                     if (!CanPickInAddKinDropdown(actor, p.LastingId, out var extendedTie)) continue;
                     string baseSub = $"{LvText.T(p.SpeciesLabel)} · {LvText.T(PersonalityProfile.VoiceLabel(p.Voice))}";
@@ -831,7 +831,7 @@ public sealed class LivingVoicesUi : IUiExtension
                 foreach (var p in SortedRoster(v, v.ByLastingId.Values))
                 {
                     if (p.LastingId == actorLid) continue;
-                    if (!CanLinkTarget(v, p)) continue;
+                    if (!CanLinkTarget(v, p) || HiddenFromPickers(actor, p)) continue;
                     var subParts = new List<string>(4) { LvText.T(p.SpeciesLabel), LvText.T(PersonalityProfile.VoiceLabel(p.Voice)) };
                     if (kinByTarget.TryGetValue(p.LastingId, out string? kl) && kl.Length > 0)
                         subParts.Add(LvText.KinLabel(kl));
@@ -2329,6 +2329,12 @@ public sealed class LivingVoicesUi : IUiExtension
         || view.ViewerControlsNpcs
         || (view.ViewerIsHost && (!p.IsPlayerFaction || p.Faction == view.ViewerFaction))
         || (view.ViewerFaction >= 0 && p.Faction == view.ViewerFaction);
+
+    /// <summary>Whether the relationship pickers leave <paramref name="p"/> out: an unnamed character another mod opened, with no bond to or from <paramref name="actor"/>.</summary>
+    internal static bool HiddenFromPickers(CharacterProfileView actor, CharacterProfileView p) =>
+        p.OpenedUnnamed
+        && !actor.Bonds.Any(b => b.TargetId == p.LastingId)
+        && !p.Bonds.Any(b => b.TargetId == actor.LastingId);
 
     static bool CanLinkTarget(LivingVoicesView view, CharacterProfileView p) =>
         !view.Remote

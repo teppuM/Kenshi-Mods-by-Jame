@@ -769,6 +769,7 @@ public sealed partial class LivingVoicesSystem
     internal void RecordPersonDeparted(World world, ulong departedLid, string departedName, IReadOnlySet<ulong>? scopeLids = null, int departedFaction = -1)
     {
         if (departedLid == 0 || string.IsNullOrWhiteSpace(departedName) || _kinship.IsDeceased(departedLid)) return;
+        if (IsOpenedUnnamed(departedLid, LoadedCold(world, departedLid))) return; // Nobody speaks of them by a generic title.
         _knownNames[departedLid] = departedName;
 
         var table = world.Characters;

@@ -562,7 +562,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 6;
+        const byte Format = 7;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -627,6 +627,7 @@ internal static class LivingVoicesNet
                 w.Write(p.IsPlayerFaction);
                 w.Write(p.IsTownResident);
                 w.Write(p.RomanceLocked);
+                w.Write(p.OpenedUnnamed);
                 w.Write((byte)p.RomancePref);
                 w.Write(p.Traits.Count);
                 foreach (var t in p.Traits)
@@ -760,6 +761,7 @@ internal static class LivingVoicesNet
                 bool isPlayerFac = r.ReadBoolean();
                 bool isTownRes = r.ReadBoolean();
                 bool romLocked = r.ReadBoolean();
+                bool openedUnnamed = r.ReadBoolean();
                 var romPref = (RomancePreference)r.ReadByte();
                 int tc = r.ReadInt32();
                 var traits = new List<TraitView>(tc);
@@ -819,7 +821,7 @@ internal static class LivingVoicesNet
                     id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood,
                     traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known,
                     faction, squadId, squadName, effRank, facBaseRank, sqBaseRank,
-                    spModel, spGroupId, spLabel, natalTerm, sex, isPlayerFac, isTownRes, romLocked, romPref, kin, vends);
+                    spModel, spGroupId, spLabel, natalTerm, sex, isPlayerFac, isTownRes, romLocked, romPref, kin, vends, openedUnnamed);
                 byLid[lid] = pv;
                 if (!id.IsNone) byChar[id] = pv;
             }
