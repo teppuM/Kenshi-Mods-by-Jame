@@ -624,6 +624,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         if (_pendingVanillaReleases.Count > 0) DrainPendingVanillaReleases(world);
         if (_captiveJobs.Count > 0) CatchCaptivePickups(world);
         if (_corpseJobs.Count > 0) CatchCorpsePickups(world);
+        if (_hauls.Count > 0) StepHaulEnds(world);
         if (_executions.Count > 0) StepExecutions(world);
         if (settle)
         {
@@ -805,6 +806,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             ClearStrayRestOrders(world);
             KeepPackages(world);
             SyncAllGateGuardsOnLoad(world);
+            FindHaulsOnLoad(world);
         }
         BuildStores(world, rebuildBoxes: true);
         RebuildBedFilter();

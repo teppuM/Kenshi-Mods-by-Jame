@@ -1349,7 +1349,7 @@ public sealed partial class FiefdomSystem
             if (!hostile || ExecutedWhenDown(state, cold)) continue;
 
             var cid = table.IdOf(s);
-            if (IsClaimedByOtherJailor(cid) || ReachGivenUp(cid, pos)) continue;
+            if (IsClaimedByOtherJailor(cid) || _captiveRetry.ContainsKey(cid) || ReachGivenUp(cid, pos)) continue;
             if (d2 < bestD2) { best = cid; bestD2 = d2; }
         }
         return best;
@@ -1803,14 +1803,15 @@ public sealed partial class FiefdomSystem
 
                 if (!round.Walking)
                 {
-                    world.Defer(new PickUpOrder([c], round.Target) { Tick = world.Tick + 1 });
+                    SendToLift(world, id, c, round.Target);
                     round.Walking = true;
                     round.WalkStarted = world.Tick;
                     float pd = Vector2.Distance(new(table.Next[slot].Position.X, table.Next[slot].Position.Z), new(table.Next[ts].Position.X, table.Next[ts].Position.Z));
                     round.WalkLimit = world.Tick + TidyWalkTimeoutTicks + (long)(TidyTicksPerUnit * pd);
                 }
-                else if (world.Tick > round.WalkLimit)
+                else if (HaulWalkStuck(world, id, slot, cold, round.Target) || world.Tick > round.WalkLimit)
                 {
+                    _captiveRetry[round.Target] = world.Tick + 900;
                     NoteReachFailure(world.Tick, round.Target, table.Next[ts].Position, cold.Name, targetCold.Name);
                     FinishJailorRound(world, id, slot);
                 }

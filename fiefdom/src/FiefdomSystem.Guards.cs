@@ -2399,6 +2399,81 @@ public sealed partial class FiefdomSystem
     readonly Dictionary<CharacterId, long> _corpseRetry = [];
     /// <summary>Corpses already dropped outside a town gate (when no furnace exists) so guards do not walk back out to re-fetch them.</summary>
     readonly HashSet<CharacterId> _dumpedCorpses = [];
+    readonly List<Vector3> _corpseAnchors = [];
+
+    /// <summary>How long a carry from <paramref name="from"/> to the furnace or drop point at <paramref name="to"/> may take.</summary>
+    static long CorpseCarryTicks(Vector3 from, Vector3 to) => Math.Max(3600, WalkTicks(Vector3.Distance(from, to)));
+
+    sealed class HaulWatch
+    {
+        public CharacterId Body;
+        public long Since;
+        public bool Stopping;
+    }
+
+    /// <summary>Whom each hauler was last sent to lift, by lasting id, until their haul is over and its orders are done. Not saved.</summary>
+    readonly Dictionary<ulong, HaulWatch> _hauls = [];
+    readonly List<ulong> _haulEndScratch = [];
+
+    /// <summary>
+    /// The one way to send someone to lift a body, never a bare <see cref="PickUpOrder"/>: the order outlives the job behind it, so
+    /// <see cref="StepHaulEnds"/> has to know of it to stop it.
+    /// </summary>
+    void SendToLift(World world, ulong id, CharacterId c, CharacterId body)
+    {
+        _hauls[id] = new HaulWatch { Body = body, Since = world.Tick };
+        EnqueueOrderForChar(world, c, new PickUpOrder([c], body) { Tick = world.Tick + 1 });
+    }
+
+    /// <summary>Whether a haul of <paramref name="body"/> by <paramref name="id"/> is still on.</summary>
+    bool HaulOn(ulong id, CharacterId body) =>
+        (_corpseJobs.TryGetValue(id, out var corpse) && corpse.Corpse == body)
+        || (_captiveJobs.TryGetValue(id, out var captive) && captive.Target == body)
+        || (_jailorRounds.TryGetValue(id, out var round) && round.Task == JailorTask.CageHostile && round.Target == body);
+
+    /// <summary>
+    /// Every tick while haulers are out: once a haul is over, however it ended (given up, mustered, hurt, unpaid, the body gone), the pick-up order
+    /// left behind is stopped, or its hauler stands reaching for the body for ever. A gate guard then gets the gate back at once, rather than
+    /// patrolling the town until the next patrol step.
+    /// </summary>
+    void StepHaulEnds(World world)
+    {
+        var table = world.Characters;
+        _haulEndScratch.Clear();
+        foreach (var (id, haul) in _hauls)
+            if (!HaulOn(id, haul.Body) && world.Tick >= haul.Since + 2) _haulEndScratch.Add(id);
+        _haulEndScratch.Sort();
+        foreach (ulong id in _haulEndScratch)
+        {
+            var haul = _hauls[id];
+            var c = world.LastingIds.Find(new LastingId(id));
+            if (!c.IsNone && table.TryResolveNext(c, out int slot) && table.Cold(slot) is { } cold && PlayerOrders.Holds(world, slot))
+            {
+                if (!haul.Stopping && table.Next[slot].Task == (byte)CharacterTask.PickUp && cold.CarryTarget == haul.Body && cold.Carrying.IsNone)
+                {
+                    haul.Stopping = true;
+                    EnqueueOrderForChar(world, c, new StopCommand([c]) { Tick = world.Tick + 1 });
+                }
+                continue;
+            }
+            _hauls.Remove(id);
+            if (_gateGuards.TryGetValue(id, out var post) && FindTown(world, post.Town) is { } town)
+                SyncTownGateGuardsNow(world, town, TownOf(post.Town), onlyGateId: post.Gate);
+        }
+    }
+
+    /// <summary>After a load, which forgets every haul: residents saved on the way to a body count as on a haul that is over.</summary>
+    void FindHaulsOnLoad(World world)
+    {
+        var table = world.Characters;
+        foreach (ulong id in _residents.Keys)
+        {
+            var c = world.LastingIds.Find(new LastingId(id));
+            if (!c.IsNone && table.TryResolveNext(c, out int slot) && table.Cold(slot) is { CarryTarget.IsNone: false } cold
+                && table.Next[slot].Task == (byte)CharacterTask.PickUp)
+                _hauls[id] = new HaulWatch { Body = cold.CarryTarget, Since = world.Tick };
+        }
+    }
 
     /// <summary>
     /// Every tick while corpse hauls run: the tick a guard lifts a corpse, immediately issues the walk order to the furnace or drop point
@@ -2422,7 +2497,7 @@ public sealed partial class FiefdomSystem
                     ? fs0.Position : job.DumpPoint;
                 if (world.GiveOrder(gc, TaskType.MoveCusOrdered, point: dest).Verdict != OrderVerdict.Run) continue;
                 job.PickedUp = true;
-                job.WalkLimit = world.Tick + 3600;
+                job.WalkLimit = world.Tick + CorpseCarryTicks(pos, dest);
                 continue;
             }
 
@@ -2501,9 +2576,9 @@ public sealed partial class FiefdomSystem
                 if (cold.Carrying == job.Corpse)
                 {
                     job.PickedUp = true;
-                    job.WalkLimit = world.Tick + 3600;
                     Vector3 dest = job.FurnaceId is { } f0 && world.Buildings.Find(f0) is { Complete: true, Destroyed: false } fs0
                         ? fs0.Position : job.DumpPoint;
+                    job.WalkLimit = world.Tick + CorpseCarryTicks(table.Next[slot].Position, dest);
                     world.GiveOrder(gc, TaskType.MoveCusOrdered, point: dest);
                     continue;
                 }
@@ -2513,9 +2588,10 @@ public sealed partial class FiefdomSystem
                     _corpseJobs.Remove(guardId);
                     continue;
                 }
-                if (world.Tick > job.WalkLimit)
+                bool stuck = HaulWalkStuck(world, guardId, slot, cold, job.Corpse);
+                if (stuck || world.Tick > job.WalkLimit)
                 {
-                    if (PlayerOrders.Holds(world, slot)) EnqueueOrderForChar(world, gc, new StopCommand([gc]) { Tick = world.Tick + 1 });
+                    Log($"{cold.Name} gave up reaching corpse {job.CorpseName} ({(stuck ? "no way there" : "walk too long")})");
                     _corpseRetry[job.Corpse] = world.Tick + 900;
                     NoteReachFailure(world.Tick, job.Corpse, table.Next[bslot].Position, cold.Name, job.CorpseName);
                     _corpseJobs.Remove(guardId);
@@ -2564,8 +2640,10 @@ public sealed partial class FiefdomSystem
                     world.GiveOrder(gc, TaskType.MoveCusOrdered, point: job.DumpPoint);
             }
 
-            if (world.Tick > job.WalkLimit)
+            bool noWayOn = HaulWalkStuck(world, guardId, slot, cold, job.Corpse);
+            if (noWayOn || world.Tick > job.WalkLimit)
             {
+                Log($"{cold.Name} gave up carrying corpse {job.CorpseName} ({(noWayOn ? "no way there" : "walk too long")}); put down");
                 var put = world.GiveOrder(gc, TaskType.PutDownObject, point: pos);
                 if (put.Verdict != OrderVerdict.Run) _carry?.LetGo(world, slot);
                 _corpseRetry[job.Corpse] = world.Tick + 900;
@@ -2620,8 +2698,9 @@ public sealed partial class FiefdomSystem
                     DumpPoint = dump,
                     ViaGate = viaGate,
                     PickedUp = true,
-                    WalkLimit = world.Tick + 3600,
+                    WalkLimit = world.Tick + CorpseCarryTicks(at, dump),
                 };
+                _hauls[id] = new HaulWatch { Body = cold.Carrying, Since = world.Tick };
                 claimed.Add(cold.Carrying);
             }
 
@@ -2656,7 +2735,8 @@ public sealed partial class FiefdomSystem
             var (clockNow, clockStepSeconds) = EngineHooks.EngineClock(world);
             long butcherExpiryTicks = (long)(5.0 * World.SecondsPerGameHour / clockStepSeconds);
 
-            // Priority 2: dead non-member bodies lying on the ground inside town.
+            // Priority 2: dead non-member bodies lying on the ground inside town, near its structures.
+            CollectThreatAnchors(world, town, _corpseAnchors);
             for (int s = 0; s < table.HighWater; s++)
             {
                 if (!table.Next[s].Alive || table.Cold(s) is not { Medical.Dead: true, IsImprisoned: false } body || body.Faction == town.Owner) continue;
@@ -2665,7 +2745,7 @@ public sealed partial class FiefdomSystem
                 var pos = table.Next[s].Position;
                 if (claimed.Contains(cid) || _corpseRetry.ContainsKey(cid) || ReachGivenUp(cid, pos) || CorpseCarryGivenUp(cid, pos)) continue;
                 if (furnaceId is null && (_dumpedCorpses.Contains(cid) || IsOutsideGate(world, town, pos))) continue;
-                if (!InTown(world, pos, town)) continue;
+                if (!InTown(world, pos, town) || !NearTownStructures(world, town, pos, _corpseAnchors)) continue;
                 if (SquadRegistry.IsAnimal(body))
                 {
                     if (_butcherRounds.Values.Any(r => r.Target == cid)) continue;
@@ -2741,9 +2821,9 @@ public sealed partial class FiefdomSystem
                     DumpPoint = dump,
                     ViaGate = viaGate,
                     PickedUp = false,
-                    WalkLimit = world.Tick + 1800,
+                    WalkLimit = world.Tick + WalkTicks(Vector3.Distance(w.Pos, corpse.Pos)),
                 };
-                EnqueueOrderForChar(world, w.C, new PickUpOrder([w.C], corpse.Id) { Tick = world.Tick + 1 });
+                SendToLift(world, w.Id, w.C, corpse.Id);
                 Log($"{town.Name}: {_residents[w.Id].Name} sent to dispose of corpse {corpse.Name} ({(furnaceId is not null ? "corpse furnace" : viaGate ? "outside the gate" : "outside town")})");
             }
         }

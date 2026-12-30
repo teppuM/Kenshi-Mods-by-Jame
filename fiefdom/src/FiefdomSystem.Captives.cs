@@ -177,6 +177,73 @@ public sealed partial class FiefdomSystem
     /// <summary>Whether no hauler can reach <paramref name="body"/>, now at <paramref name="at"/>.</summary>
     bool ReachGivenUp(CharacterId body, Vector3 at) => BodyGivenUp(_reachFails, body, at);
 
+    /// <summary>
+    /// How many checks in a row (one each <see cref="SettlerEvery"/> ticks) a hauler may stand still before the walk counts as failed: with the
+    /// engine's answer that no path gets there, and with no such answer (longer than the lift clip).
+    /// </summary>
+    const int PathlessChecks = 3, StandstillChecks = 12;
+
+    /// <summary>A path ending within this of its goal still counts as getting there (wider than the engine's own lift reach).</summary>
+    const float HaulPathReach = 30f;
+
+    /// <summary>A hauler still within this of where the count began stands still: haulers crowding one spot push each other about.</summary>
+    const float StandstillReach = 20f;
+
+    sealed class WalkWatch
+    {
+        public CharacterId Body;
+        public Vector3 At;
+        public int Pathless;
+        public int Still;
+    }
+
+    /// <summary>Haulers walking to a body or away with it, by lasting id, for <see cref="HaulWalkStuck"/>. Not saved.</summary>
+    readonly Dictionary<ulong, WalkWatch> _walkWatch = [];
+
+    /// <summary>
+    /// The one way to ask whether a hauler sent to lift <paramref name="body"/>, or walking off with it, will not get there; asked once each
+    /// <see cref="SettlerEvery"/> ticks. A pick-up order whose walk finds no path never ends by itself: the lifter stands "Picking up" until
+    /// stopped.
+    /// </summary>
+    bool HaulWalkStuck(World world, ulong hauler, int slot, CharacterCold cold, CharacterId body)
+    {
+        ref readonly var n = ref world.Characters.Next[slot];
+        bool lifting = n.Task == (byte)CharacterTask.PickUp && cold.CarryTarget == body && cold.LiftTime < 0;
+        if (!lifting && cold.Carrying != body)
+        {
+            _walkWatch.Remove(hauler);
+            return false;
+        }
+        if (!_walkWatch.TryGetValue(hauler, out var watch) || watch.Body != body
+            || Vector2.DistanceSquared(new(watch.At.X, watch.At.Z), new(n.Position.X, n.Position.Z)) > StandstillReach * StandstillReach)
+        {
+            _walkWatch[hauler] = new WalkWatch { Body = body, At = n.Position };
+            return false;
+        }
+
+        watch.Still++;
+        bool asking = (n.Flags & (ushort)(MoveFlags.NeedPath | MoveFlags.Pending)) != 0;
+        bool noWay = cold.PathFailed;
+        if (!noWay && (n.Flags & (ushort)MoveFlags.HasPath) != 0 && cold.PathExact < cold.Path.Length)
+        {
+            // The rest of a long path is provisional: it fails only when its walkable part also ends out of reach of the goal.
+            var end = cold.PathExact > 0 ? cold.Path[cold.PathExact - 1] : n.Position;
+            noWay = Vector2.DistanceSquared(new(end.X, end.Z), n.Goal) > HaulPathReach * HaulPathReach;
+        }
+        if (!asking) watch.Pathless = noWay ? watch.Pathless + 1 : 0;
+        if (watch.Pathless < PathlessChecks && watch.Still < StandstillChecks) return false;
+
+        _walkWatch.Remove(hauler);
+        return true;
+    }
+
+    /// <summary>
+    /// Whether a body at <paramref name="at"/>, inside the town, lies near enough its structures (<paramref name="anchors"/>, from
+    /// <see cref="CollectThreatAnchors"/>) to be cleared away. A big outpost's radius takes in a lot of empty country past its walls.
+    /// </summary>
+    bool NearTownStructures(World world, PlayerTown town, Vector3 at, List<Vector3> anchors) =>
+        MinAnchorDist(at, anchors, 0f) <= ActiveThreatReach || AskTownArea(world, at, town) == true;
+
     /// <summary>Notes that a dead body could not be carried to the furnace or out of town; it was set down at <paramref name="at"/>.</summary>
     void NoteCorpseCarryFailure(long tick, CharacterId body, Vector3 at, string prefix, string bodyName) =>
         NoteBodyFailure(_corpseCarryFails, tick, body, at, prefix, bodyName, "could not be carried away");
@@ -413,7 +480,7 @@ public sealed partial class FiefdomSystem
                 if (!cold.CarriedBy.IsNone || cold.Race is not { Carriable: true } || SquadRegistry.IsAnimal(cold)) continue;
                 if (_captiveRetry.ContainsKey(id) || CaptiveClaimed(id) || IsClaimedByOtherJailor(id) || ReachGivenUp(id, pos)) continue;
                 if (!CageableHostile(id, cold, state, playerFaction) || ExecutedWhenDown(state, cold)) continue;
-                downed.Add((id, pos, cold.Name, d2 <= r2, MayCarryOut(cold, playerFaction) && !_noCarryOut.Contains(id)));
+                downed.Add((id, pos, cold.Name, d2 <= r2 && NearTownStructures(world, town, pos, _fightAnchors), MayCarryOut(cold, playerFaction) && !_noCarryOut.Contains(id)));
             }
 
             // Gather the town's free guards; a guard in a fight keeps the town fighting.
@@ -540,7 +607,7 @@ public sealed partial class FiefdomSystem
                     Town = state.Key, Target = captive.Id, TargetName = captive.Name, CageId = cageId, Dump = dump, ViaGate = viaGate,
                     WalkLimit = world.Tick + WalkTicks(Vector3.Distance(w.Pos, captive.Pos)),
                 };
-                EnqueueOrderForChar(world, w.C, new PickUpOrder([w.C], captive.Id) { Tick = world.Tick + 1 });
+                SendToLift(world, w.Id, w.C, captive.Id);
                 int from = (int)Vector2.Distance(new(captive.Pos.X, captive.Pos.Z), centre);
                 Log(cageId is not null
                     ? $"{town.Name}: {_residents[w.Id].Name} sent to cage {captive.Name} ({from} from the centre, town radius {(int)town.Radius})"
@@ -674,12 +741,13 @@ public sealed partial class FiefdomSystem
             if (job.Dump is { } dump)
             {
                 var at = table.Next[slot].Position;
-                if (world.Tick > job.WalkLimit)
+                bool noWayOut = !job.Dropping && HaulWalkStuck(world, guardId, slot, cold, job.Target);
+                if (noWayOut || world.Tick > job.WalkLimit)
                 {
                     bool alreadyOut = job.ViaGate && FindTown(world, job.Town) is { } vt && IsOutsideGate(world, vt, at);
                     if (!alreadyOut && InAnyTown(world, at, LiveTowns(world)))
                     {
-                        Log($"{TownName(world, job.Town)}: {cold.Name} gave up carrying {job.TargetName} out of town (walk too long); put down, left for a cage");
+                        Log($"{TownName(world, job.Town)}: {cold.Name} gave up carrying {job.TargetName} out of town ({(noWayOut ? "no way there" : "walk too long")}); put down, left for a cage");
                         _noCarryOut.Add(job.Target);
                         PutCaptiveDown(world, gc, slot, job.Target);
                         _captiveJobs.Remove(guardId);
@@ -777,10 +845,10 @@ public sealed partial class FiefdomSystem
             _captiveJobs.Remove(guardId);
             return;
         }
-        if (world.Tick > job.WalkLimit)
+        bool stuck = HaulWalkStuck(world, guardId, slot, cold, job.Target);
+        if (stuck || world.Tick > job.WalkLimit)
         {
-            Log($"{TownName(world, job.Town)}: {cold.Name} gave up reaching {job.TargetName} (walk too long; now {(CharacterTask)table.Next[slot].Task}, running {cold.Running?.Row}, held {PlayerOrders.Holds(world, slot)}); will try again later");
-            if (PlayerOrders.Holds(world, slot) && !_hunts.ContainsKey(gc)) EnqueueOrderForChar(world, gc, new StopCommand([gc]) { Tick = world.Tick + 1 });
+            Log($"{TownName(world, job.Town)}: {cold.Name} gave up reaching {job.TargetName} ({(stuck ? "no way there" : "walk too long")}; now {(CharacterTask)table.Next[slot].Task}, running {cold.Running?.Row}, held {PlayerOrders.Holds(world, slot)}); will try again later");
             _captiveRetry[job.Target] = world.Tick + 900;
             NoteReachFailure(world.Tick, job.Target, table.Next[ts].Position, TownName(world, job.Town), job.TargetName);
             _captiveJobs.Remove(guardId);

@@ -1,7 +1,7 @@
 {
   "id": "fiefdom",
   "apiVersion": 4,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "assemblies": [
     "Fiefdom.dll"
   ],
