@@ -561,7 +561,7 @@ public sealed partial class FiefdomSystem
         StopWalk(world, slot);
         if (!MpBridge.JoinPlayerSquad(world, _population, _data, id, homeSquad)) return false;
         GiveOwnName(world, id, cold, faction, usedNames);
-        CapSettlerCombatStats(world, id, cold, state);
+        ClampRecruitedPrisonerStats(world, id, cold);
         ApplyGenerousWageSkills(world, state, id, cold);
         ulong lid = world.LastingIds.GetOrGive(id).Value;
         _residents[lid] = new Resident(state.Key, robot ? "" : home!.Site.Id, world.GameHours, cold.Name);

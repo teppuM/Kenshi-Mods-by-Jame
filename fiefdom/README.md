@@ -153,7 +153,7 @@ On the Settings screen's Mods page:
 | Hours between settler groups at full pull | 24 | 6 to 120 |
 | Hiring fee for townspeople (base cats) | 3000 | 0 to 25000 |
 | Beast handler training cap (0 to turn off) | 25 | 0 to 50 |
-| Settler combat stat cap (0 to turn off) | 20 | 0 to 100 |
+| Settler stat cap (0 to turn off) | 20 | 0 to 100 |
 | Sparring damage, percent | 50 | 10 to 100 |
 | Sparring combat experience, percent | 100 | 0 to 100 |
 | Hide town residents on the world map (0.24.4+) | Off | On / Off |

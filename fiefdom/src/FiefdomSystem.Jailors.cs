@@ -2247,6 +2247,7 @@ public sealed partial class FiefdomSystem
                     StopWalk(world, ts);
 
                     GiveOwnName(world, round.Target, targetCold, oldFaction, usedNames);
+                    ClampRecruitedPrisonerStats(world, round.Target, targetCold);
                     ApplyGenerousWageSkills(world, state, round.Target, targetCold);
                     _residents[plid] = new Resident(state.Key, isRobotRecruit ? "" : recHome!.Site.Id, world.GameHours, targetCold.Name);
                     _slaves.Remove(plid);

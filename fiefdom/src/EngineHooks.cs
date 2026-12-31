@@ -41,6 +41,91 @@ public static class EngineHooks
     static readonly Func<Meitou.Simulation.Production.ProductionSystem, World, string, string>? s_canonicalSiteId = BindCanonicalSiteId();
     static readonly Func<World, long>? s_clockTick = BindClockTick();
 
+    /// <summary>
+    /// Natural <see cref="Meitou.Simulation.Bodies.ExperienceSource"/> for probing <see cref="Meitou.Simulation.Bodies.IExperienceFilter"/>
+    /// cap overrides on a given stat.
+    /// </summary>
+    internal static Meitou.Simulation.Bodies.ExperienceSource ExperienceSourceFor(Meitou.Data.Gameplay.Bodies.StatsEnumerated stat) => stat switch
+    {
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Toughness => Meitou.Simulation.Bodies.ExperienceSource.Injury,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Strength
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Dexterity
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.MeleeAttack
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.MeleeDefence
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Dodge
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.MartialArts
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Katanas
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Sabres
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Hackers
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.HeavyWeapons
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Blunt
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Polearms => Meitou.Simulation.Bodies.ExperienceSource.Combat,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Crossbows
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Perception
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.FriendlyFire => Meitou.Simulation.Bodies.ExperienceSource.Ranged,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Turrets => Meitou.Simulation.Bodies.ExperienceSource.Turret,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Athletics
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Swimming => Meitou.Simulation.Bodies.ExperienceSource.Movement,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Stealth => Meitou.Simulation.Bodies.ExperienceSource.Stealth,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Assassination => Meitou.Simulation.Bodies.ExperienceSource.Assassination,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Thieving => Meitou.Simulation.Bodies.ExperienceSource.Thievery,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Lockpicking => Meitou.Simulation.Bodies.ExperienceSource.Lockpicking,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Engineering => Meitou.Simulation.Bodies.ExperienceSource.Building,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Medic
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Robotics => Meitou.Simulation.Bodies.ExperienceSource.FirstAid,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated.Science
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Farming
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Cooking
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.Labouring
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.SmithingWeapon
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.SmithingArmour
+            or Meitou.Data.Gameplay.Bodies.StatsEnumerated.SmithingBow => Meitou.Simulation.Bodies.ExperienceSource.Work,
+        _ => Meitou.Simulation.Bodies.ExperienceSource.Other,
+    };
+
+    /// <summary>
+    /// Maximum legitimate level for <paramref name="stat"/> on <paramref name="character"/> in <paramref name="world"/>: 100 by default
+    /// (matching Kenshi's 101 experience curve), or the raised cap returned by any loaded third-party <see cref="Meitou.Simulation.Bodies.IExperienceFilter"/>
+    /// (including <see cref="float.PositiveInfinity"/> when a mod removes the cap entirely). Only called when a stat already exceeds 100.
+    /// </summary>
+    internal static float EffectiveSkillCeiling(
+        World world,
+        CharacterId character,
+        Meitou.Data.Gameplay.Bodies.StatsEnumerated stat,
+        float currentValue,
+        object? skipSystem = null)
+    {
+        const float defaultCeiling = 100f;
+        var source = ExperienceSourceFor(stat);
+        float initialCap = source == Meitou.Simulation.Bodies.ExperienceSource.FirstAid
+            ? 100f
+            : Meitou.Simulation.Bodies.CharacterStats.XpCap;
+        float cap = initialCap;
+        float amount = 0.01f;
+        foreach (var sys in world.Systems)
+        {
+            if (ReferenceEquals(sys, skipSystem) || sys is not Meitou.Simulation.Bodies.IExperienceFilter filter) continue;
+            try
+            {
+                var gain = new Meitou.Simulation.Bodies.ExperienceGain(world.Tick, character, stat, amount, source)
+                {
+                    Level = currentValue,
+                    Cap = cap,
+                };
+                var answer = filter.Adjust(world, in gain);
+                if (!float.IsFinite(answer.Amount) || answer.Amount < 0f || !(answer.Cap > 0f)) continue;
+                amount = answer.Amount > 0f ? answer.Amount : 0.01f;
+                cap = answer.Cap;
+            }
+            catch
+            {
+                // Ignore a faulting third-party filter and keep the previous cap.
+            }
+        }
+        if (float.IsPositiveInfinity(cap)) return float.PositiveInfinity;
+        return cap > initialCap ? cap : defaultCeiling;
+    }
+
     static Func<World, long>? BindClockTick()
     {
         try

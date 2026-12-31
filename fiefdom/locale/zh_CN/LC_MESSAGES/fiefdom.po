@@ -226,11 +226,11 @@ msgstr "驯兽师训练上限 (0 为关闭)"
 msgid "Maximum skill level a town Beast handler can coach town animals up to (combat and physical skills). 0 disables beast training."
 msgstr "城镇驯兽师能把城镇动物训练到的最高技能等级 (战斗与身体技能)。0 为关闭驯兽训练。"
 
-msgid "Settler combat stat cap (0 to turn off)"
-msgstr "定居者战斗属性上限 (0 为关闭)"
+msgid "Settler stat cap (0 to turn off)"
+msgstr "定居者属性上限 (0 为关闭)"
 
-msgid "Trims newly arriving wandering settlers' combat stats down to this cap (with a small random spread below it) so elite patrols do not overshadow your squad. 0 turns the cap off."
-msgstr "把新到的流浪定居者的战斗属性压到这个上限 (略低于上限有少量随机浮动)，以免精英巡逻兵抢了你小队的风头。0 为关闭上限。"
+msgid "Trims newly arriving wandering settlers' stats (combat, athletic, stealth, trade, and registered mod skills) down to this cap with a small random spread below it. Generous town wages can still lift incoming skills afterward. 0 turns the cap off."
+msgstr "将新到的流浪定居者的各项属性 (战斗、运动、潜行、生产与模组注册技能) 压到这个上限，并在上限下方略作随机浮动。丰厚的城镇薪资仍可在之后提高新定居者的技能。0 为关闭上限。"
 
 msgid "Hide town residents on the world map"
 msgstr "在世界地图上隐藏城镇居民"

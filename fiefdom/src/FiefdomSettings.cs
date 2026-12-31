@@ -146,9 +146,10 @@ public sealed class FiefdomSettings
     public int BeastTrainingCap { get; set; } = 25;
 
     /// <summary>
-    /// Maximum combat stat level for newly arriving wandering settlers (0 turns the cap off; does not affect your own squad members settled in town).
+    /// Maximum stat level for newly arriving wandering settlers across all base and registered mod skills (0 turns the cap off while still clamping
+    /// above-100 stats to the active skill ceiling; does not affect your own squad members settled in town).
     /// </summary>
-    [Setting("Settler combat stat cap (0 to turn off)", Hint = "Trims newly arriving wandering settlers' combat stats down to this cap (with a small random spread below it) so elite patrols do not overshadow your squad. 0 turns the cap off.", Min = 0, Max = 100, Step = 5)]
+    [Setting("Settler stat cap (0 to turn off)", Hint = "Trims newly arriving wandering settlers' stats (combat, athletic, stealth, trade, and registered mod skills) down to this cap with a small random spread below it. Generous town wages can still lift incoming skills afterward. 0 turns the cap off.", Min = 0, Max = 100, Step = 5)]
     public int SettlerCombatStatCap { get; set; } = 20;
 
     /// <summary>

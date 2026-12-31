@@ -1232,6 +1232,7 @@ public sealed partial class FiefdomSystem
         _policySentences.Remove(lid);
         _recruitTries.Remove(lid);
         _prisonerTransfers.Remove(lid);
+        ClampRecruitedPrisonerStats(world, cid, cold);
         _residents[lid] = new Resident(state.Key, isRobot ? "" : targetHome!.Site.Id, world.GameHours, cold.Name);
         RebuildBedFilter();
         RebuildTitles(world);

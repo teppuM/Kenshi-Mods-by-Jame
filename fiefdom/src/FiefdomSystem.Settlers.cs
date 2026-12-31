@@ -1481,7 +1481,7 @@ public sealed partial class FiefdomSystem
             }
             GiveOwnName(world, id, cold, originFaction, usedNames);
             if (!string.IsNullOrWhiteSpace(cold.Name)) usedNames.Add(cold.Name);
-            CapSettlerCombatStats(world, id, cold, state);
+            CapSettlerStats(world, id, cold, state);
             ApplyGenerousWageSkills(world, state, id, cold);
 
             if (home is not null)
@@ -1789,7 +1789,7 @@ public sealed partial class FiefdomSystem
         return previous;
     }
 
-    static readonly Meitou.Data.Gameplay.Bodies.StatsEnumerated[] SettlerCombatStats =
+    static readonly HashSet<Meitou.Data.Gameplay.Bodies.StatsEnumerated> SettlerCombatStatSet =
     [
         Meitou.Data.Gameplay.Bodies.StatsEnumerated.Strength,
         Meitou.Data.Gameplay.Bodies.StatsEnumerated.Dexterity,
@@ -1810,28 +1810,127 @@ public sealed partial class FiefdomSystem
         Meitou.Data.Gameplay.Bodies.StatsEnumerated.Turrets,
     ];
 
-    /// <summary>
-    /// Trims a newly arriving wandering settler's combat stats down to <see cref="FiefdomSettings.SettlerCombatStatCap"/> (with a small deterministic
-    /// spread of 0 to 4 points below the cap) when the cap is enabled. Leaves stats at or below the cap and all civilian work skills untouched.
-    /// </summary>
-    static void CapSettlerCombatStats(World world, CharacterId id, CharacterCold cold, TownState? state = null)
+    static ulong StableSkillSalt(string skillId)
     {
-        int cap = EffectiveSettlerCombatCap(state);
-        if (cap <= 0 || cold.Stats is not { } stats) return;
-
-        ulong lid = world.LastingIds.GetOrGive(id).Value;
-        int maxSpread = Math.Min(4, Math.Max(0, cap - 1));
-        int trimmed = 0;
-        foreach (var stat in SettlerCombatStats)
+        ulong h = 14695981039346656037UL;
+        for (int i = 0; i < skillId.Length; i++)
         {
-            if (stats.Stored(stat) <= cap) continue;
+            h ^= skillId[i];
+            h *= 1099511628211UL;
+        }
+        return h;
+    }
+
+    /// <summary>
+    /// Trims a newly arriving wandering settler's stats (all 33 base Kenshi stats plus any registered custom mod skills) down to
+    /// <see cref="FiefdomSettings.SettlerCombatStatCap"/> (with a small deterministic spread of 0 to 4 points below the cap, and generous guard wages
+    /// raising the combat-stat and combat-column ceiling via <see cref="EffectiveSettlerCombatCap"/>). Leaves stats at or below the cap untouched,
+    /// and when the setting is 0 (off) still clamps stats above 100 down to the active skill ceiling.
+    /// </summary>
+    internal void CapSettlerStats(World world, CharacterId id, CharacterCold cold, TownState? state = null) =>
+        CapSettlerStatsCore(world, id, cold, state, skipSystem: this);
+
+    internal static void CapSettlerStatsCore(World world, CharacterId id, CharacterCold cold, TownState? state = null, object? skipSystem = null)
+    {
+        if (cold.Stats is not { } stats) return;
+        int baseCap = FiefdomSettings.Current.SettlerCombatStatCap;
+        if (baseCap <= 0)
+        {
+            ClampOverCapStatsCore(world, id, cold, skipSystem);
+            return;
+        }
+
+        int combatCap = EffectiveSettlerCombatCap(state);
+        ulong lid = world.LastingIds.GetOrGive(id).Value;
+        int baseSpread = Math.Min(4, Math.Max(0, baseCap - 1));
+        int combatSpread = Math.Min(4, Math.Max(0, combatCap - 1));
+        int trimmed = 0;
+
+        foreach (var stat in Meitou.Data.Gameplay.Bodies.StatsInfo.RecordStats)
+        {
+            bool isCombat = SettlerCombatStatSet.Contains(stat);
+            int cap = isCombat ? combatCap : baseCap;
+            float stored = stats.Stored(stat);
+            if (float.IsNaN(stored) || stored <= cap) continue;
+            int maxSpread = isCombat ? combatSpread : baseSpread;
             ulong roll = Rng.Hash(world.Seed, lid, RollPurpose, 0x57A7u + (ulong)stat);
             int spread = maxSpread > 0 ? Rng.Int(roll, maxSpread + 1) : 0;
             stats[stat] = cap - spread;
             trimmed++;
         }
+
+        var modSkills = ModSkills.All;
+        for (int i = 0; i < modSkills.Count; i++)
+        {
+            var skill = modSkills[i];
+            bool isCombat = skill.Column is SkillColumn.Weapons or SkillColumn.Combat;
+            int cap = isCombat ? combatCap : baseCap;
+            float level = skill.Level(stats);
+            if (float.IsNaN(level) || level <= cap) continue;
+            int maxSpread = isCombat ? combatSpread : baseSpread;
+            ulong roll = Rng.Hash(world.Seed, lid, RollPurpose, 0x57A8u ^ StableSkillSalt(skill.Id));
+            int spread = maxSpread > 0 ? Rng.Int(roll, maxSpread + 1) : 0;
+            skill.Set(stats, cap - spread);
+            trimmed++;
+        }
+
         if (trimmed > 0)
-            Log($"settler {cold.Name}: trimmed {trimmed} combat stat(s) to cap {cap}");
+            Log($"settler {cold.Name}: trimmed {trimmed} stat(s) to cap {baseCap}{(combatCap != baseCap ? $" (combat {combatCap})" : "")}");
+    }
+
+    /// <summary>
+    /// Clamps any stat above 100 on a recruited prisoner, freed town slave, or uncapped wandering settler down to the world's active skill ceiling:
+    /// 100 by default, or higher when a loaded third-party <see cref="Meitou.Simulation.Bodies.IExperienceFilter"/> raises the skill cap. Covers all
+    /// 33 base stats plus any registered custom mod skills; leaves stats at or below 100 completely untouched.
+    /// </summary>
+    internal void ClampRecruitedPrisonerStats(World world, CharacterId id, CharacterCold cold) =>
+        ClampOverCapStatsCore(world, id, cold, skipSystem: this);
+
+    internal static void ClampOverCapStatsCore(World world, CharacterId id, CharacterCold cold, object? skipSystem = null)
+    {
+        if (cold.Stats is not { } stats) return;
+        int clamped = 0;
+
+        foreach (var stat in Meitou.Data.Gameplay.Bodies.StatsInfo.RecordStats)
+        {
+            float stored = stats.Stored(stat);
+            if (float.IsNaN(stored) || stored <= 100f) continue;
+            float probeLevel = float.IsFinite(stored) ? stored : 1000f;
+            float ceiling = EngineHooks.EffectiveSkillCeiling(world, id, stat, probeLevel, skipSystem);
+            if (float.IsPositiveInfinity(stored))
+            {
+                stats[stat] = float.IsFinite(ceiling) ? ceiling : 100f;
+                clamped++;
+            }
+            else if (stored > ceiling)
+            {
+                stats[stat] = ceiling;
+                clamped++;
+            }
+        }
+
+        var modSkills = ModSkills.All;
+        for (int i = 0; i < modSkills.Count; i++)
+        {
+            var skill = modSkills[i];
+            float level = skill.Level(stats);
+            if (float.IsNaN(level) || level <= 100f) continue;
+            float probeLevel = float.IsFinite(level) ? level : 1000f;
+            float ceiling = EngineHooks.EffectiveSkillCeiling(world, id, skill.Stat, probeLevel, skipSystem);
+            if (float.IsPositiveInfinity(level))
+            {
+                skill.Set(stats, float.IsFinite(ceiling) ? ceiling : 100f);
+                clamped++;
+            }
+            else if (level > ceiling)
+            {
+                skill.Set(stats, ceiling);
+                clamped++;
+            }
+        }
+
+        if (clamped > 0)
+            Log($"recruit {cold.Name}: clamped {clamped} over-ceiling stat(s)");
     }
 
     /// <summary>
