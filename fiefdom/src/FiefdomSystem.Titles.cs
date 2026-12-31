@@ -339,28 +339,76 @@ public sealed partial class FiefdomSystem
     static volatile Func<ulong, string, ShownPlace, string?>? s_extFormatAt;
     static volatile Func<long>? s_extRevision;
     static volatile Func<CharacterId, bool>? s_extOpenEditor;
-    static int s_extCheckedAsmCount = -1;
+    static readonly object s_extSubGate = new();
+    static int s_extSubscribed; // 0 = not yet subscribed, 1 = handler attached and initial scan completed (written via Volatile after both)
+    static int s_extScanning;   // single-flight guard so concurrent rescans never overlap
+    static int s_extScanNeeded = 1;
     static bool s_extFound;
     long _lastExternalTitleRevision = -1;
 
     static void ResolveExternalTitleBridge()
     {
         if (Volatile.Read(ref s_extFound)) return;
-        var asms = AppDomain.CurrentDomain.GetAssemblies();
-        if (asms.Length == Volatile.Read(ref s_extCheckedAsmCount)) return;
-        foreach (var asm in asms)
+        if (Volatile.Read(ref s_extSubscribed) != 0)
         {
-            var t = asm.GetType("UnintrusiveCharacterTitles.TitlesMod");
-            if (t is null) continue;
-            var mSup = t.GetMethod("ShouldSuppressExternalTitle", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, [typeof(ulong)]);
-            if (mSup is not null) s_extSuppress = mSup.CreateDelegate<Func<ulong, bool>>();
-            var mOpen = t.GetMethod("OpenEditorForCharacterId", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, [typeof(CharacterId)]);
-            if (mOpen is not null) s_extOpenEditor = mOpen.CreateDelegate<Func<CharacterId, bool>>();
-            (s_extIgnoresJobTitle, s_extFormatAt, s_extRevision) = BuildExternalTitleAccessors(asm);
-            Volatile.Write(ref s_extFound, true);
-            break;
+            // Hot idle path once initialized: two volatile reads, no locks or atomic RMW operations.
+            if (Volatile.Read(ref s_extScanNeeded) == 0) return;
+            if (Interlocked.Exchange(ref s_extScanNeeded, 0) == 0) return;
+            ScanExternalTitleAssemblies();
+            return;
         }
-        Volatile.Write(ref s_extCheckedAsmCount, asms.Length);
+        SubscribeExternalTitleBridge();
+    }
+
+    static void SubscribeExternalTitleBridge()
+    {
+        lock (s_extSubGate)
+        {
+            if (s_extSubscribed != 0) return;
+            // Attach handler BEFORE clearing/scanning and complete initial scan before marking subscribed so no
+            // other thread can consume s_extScanNeeded between hook registration and handler attach.
+            Volatile.Write(ref s_extScanNeeded, 1);
+            AppDomain.CurrentDomain.AssemblyLoad += OnExternalTitleAssemblyLoad;
+            ScanExternalTitleAssemblies();
+            Volatile.Write(ref s_extSubscribed, 1);
+        }
+    }
+
+    static void OnExternalTitleAssemblyLoad(object? sender, System.AssemblyLoadEventArgs args) =>
+        Volatile.Write(ref s_extScanNeeded, 1);
+
+    static void ScanExternalTitleAssemblies()
+    {
+        if (Interlocked.CompareExchange(ref s_extScanning, 1, 0) != 0)
+        {
+            // Another thread is scanning right now; leave the flag set so a subsequent call rescans anything it missed.
+            Volatile.Write(ref s_extScanNeeded, 1);
+            return;
+        }
+        try
+        {
+            if (Volatile.Read(ref s_extFound)) return;
+            // Clear BEFORE snapshotting loaded assemblies: any assembly loaded after this point either appears in GetAssemblies()
+            // or raises AssemblyLoad (setting s_extScanNeeded back to 1), so no load can be missed.
+            Interlocked.Exchange(ref s_extScanNeeded, 0);
+            var asms = AppDomain.CurrentDomain.GetAssemblies();
+            foreach (var asm in asms)
+            {
+                var t = asm.GetType("UnintrusiveCharacterTitles.TitlesMod");
+                if (t is null) continue;
+                var mSup = t.GetMethod("ShouldSuppressExternalTitle", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, [typeof(ulong)]);
+                if (mSup is not null) s_extSuppress = mSup.CreateDelegate<Func<ulong, bool>>();
+                var mOpen = t.GetMethod("OpenEditorForCharacterId", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, [typeof(CharacterId)]);
+                if (mOpen is not null) s_extOpenEditor = mOpen.CreateDelegate<Func<CharacterId, bool>>();
+                (s_extIgnoresJobTitle, s_extFormatAt, s_extRevision) = BuildExternalTitleAccessors(asm);
+                Volatile.Write(ref s_extFound, true);
+                break;
+            }
+        }
+        finally
+        {
+            Volatile.Write(ref s_extScanning, 0);
+        }
     }
 
     /// <summary>
@@ -766,12 +814,17 @@ public sealed partial class FiefdomSystem
     {
         var next = new Dictionary<ulong, JobTitle>();
 
-        // 1. Stewards and Guard Captains across live towns (may be player squad members outside _residents).
+        // 1. Stewards and Guard Captains across live towns (built-in Work-tab holders plus any legacy non-resident player-squad holders).
         var stewardTitle = EffectiveTitle(StewardTitleKey);
         var captainTitle = EffectiveTitle(CaptainTitleKey);
+        if (!stewardTitle.IsEmpty)
+            foreach (ulong sid in _stewards.Keys) next[sid] = stewardTitle;
+        if (!captainTitle.IsEmpty)
+            foreach (ulong cid in _captains.Keys)
+                if (!next.ContainsKey(cid)) next[cid] = captainTitle;
         foreach (var (_, state) in LiveTowns(world))
         {
-            if (!stewardTitle.IsEmpty && state.Steward != 0) next[state.Steward] = stewardTitle;
+            if (!stewardTitle.IsEmpty && state.Steward != 0 && !next.ContainsKey(state.Steward)) next[state.Steward] = stewardTitle;
             if (!captainTitle.IsEmpty && state.Captain != 0 && !next.ContainsKey(state.Captain)) next[state.Captain] = captainTitle;
         }
 

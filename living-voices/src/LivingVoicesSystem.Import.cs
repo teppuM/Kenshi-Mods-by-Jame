@@ -132,6 +132,7 @@ public sealed partial class LivingVoicesSystem
         _squadBaseRank.Clear();
         _lastLookHash.Clear();
         _bonds.Clear();
+        _openedForBonds.Clear();
         _transientMoods.Clear();
         _lastSpokeTick.Clear();
         _lastTraitActDay.Clear();
@@ -258,6 +259,9 @@ public sealed partial class LivingVoicesSystem
                 dropBonds.Add(key);
         for (int i = 0; i < dropBonds.Count; i++) _bonds.Remove(dropBonds[i]);
 
+        // Only characters that came along stay open for bonds (after step 3, which leaves the opened ones out).
+        _openedForBonds.IntersectWith(finalKeepReal);
+
         // 7. Prune name/sex caches to finalKeepReal, rebuild _knownFaction cleanly from live world characters, and reset tick-relative timers.
         var dropNames = new List<ulong>();
         foreach (ulong lid in _knownNames.Keys)
@@ -317,6 +321,7 @@ public sealed partial class LivingVoicesSystem
         void Consider(ulong survivor, ulong gone, int score)
         {
             if (score <= 0 || !survivorFaction.ContainsKey(survivor) || keepReal.Contains(gone) || _kinship.IsVirtualNode(gone)) return;
+            if (_openedForBonds.Contains(gone)) return; // An unnamed generic character: no memory speaks of them by title.
             if (!_knownNames.TryGetValue(gone, out var nm) || string.IsNullOrWhiteSpace(nm)) return;
             if (!scoresByPair.TryGetValue((survivor, gone), out int cur) || score > cur)
                 scoresByPair[(survivor, gone)] = score;
@@ -558,6 +563,7 @@ public sealed partial class LivingVoicesSystem
         foreach (var (obs, tgt) in _bonds.Keys) { allReal.Add(obs); allReal.Add(tgt); }
         foreach (ulong lid in _knownNames.Keys) allReal.Add(lid);
         foreach (ulong lid in _knownSex.Keys) allReal.Add(lid);
+        allReal.UnionWith(_openedForBonds);
 
         ulong nextDisplaced = 0xFFFF_FFFD_0000_0001UL;
         foreach (ulong id in allReal)
@@ -595,6 +601,10 @@ public sealed partial class LivingVoicesSystem
         var snapSex = _knownSex.ToArray();
         _knownSex.Clear();
         foreach (var (lid, sx) in snapSex) _knownSex[Map(lid)] = sx;
+
+        var snapOpened = _openedForBonds.ToArray();
+        _openedForBonds.Clear();
+        foreach (ulong lid in snapOpened) _openedForBonds.Add(Map(lid));
 
         _kinship.RemapIds(effective);
     }

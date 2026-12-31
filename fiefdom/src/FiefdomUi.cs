@@ -107,6 +107,7 @@ sealed partial class FiefdomUi : IUiExtension
             {
                 CloseDropdown();
             }
+            if (opening || value is null) ClearTargetedCharacter();
         }
     }
     internal static bool IsWindowOpen => s_openWindow is not null;
@@ -115,12 +116,23 @@ sealed partial class FiefdomUi : IUiExtension
     static CharacterId s_targetedCharId = CharacterId.None;
     static string s_targetedCharName = "";
 
+    static void ClearTargetedCharacter()
+    {
+        s_targetedCharId = CharacterId.None;
+        s_targetedCharName = "";
+    }
+
     /// <summary>
     /// Tracks the currently targeted humanoid character on screen (preferring an inspected uncontrolled character, else the first selected
     /// character) so uniform buttons can copy outfits from any NPC, resident, guard, slave, or player character.
     /// </summary>
     internal static void SyncTargetedCharacter(WorldSnapshot snapshot)
     {
+        if (!IsWindowOpen)
+        {
+            ClearTargetedCharacter();
+            return;
+        }
         CharacterId picked = CharacterId.None;
         string pickedName = "";
         CharacterId firstSel = CharacterId.None;
@@ -328,13 +340,20 @@ sealed partial class FiefdomUi : IUiExtension
             SmallChosen = keys.SmallChosen, Danger = keys.Danger, Input = keys.Input, Backdrop = keys.Backdrop, GoldAccent = keys.GoldAccent,
         };
 
+        var hiddenDropdown = new UiNode(keys.Node("dd-backdrop")) { Visible = false, Layer = UiOverlayLayer.Popup };
+        var hiddenConfirm = new UiNode(keys.Node("confirm-backdrop")) { Visible = false };
+        var hiddenHire = new UiNode(keys.Node("hire-backdrop")) { Visible = false };
+        var hiddenWindow = new UiNode(keys.Node("window-backdrop")) { Visible = false };
+        var hiddenNotice = new UiNode(keys.Node("notice")) { Visible = false };
         registration.AddKeyInput(HandleKeyInput);
-        registration.Contribute(UiSlots.Overlay, frame => FiefdomText.Localize(BuildDropdown(frame, keys)), order: 1005);
-        registration.Contribute(UiSlots.Overlay, frame => FiefdomText.Localize(BuildConfirm(frame, keys)), order: 1003);
-        registration.Contribute(UiSlots.Overlay, frame => FiefdomText.Localize(BuildHireTalk(frame, keys)), order: 1002);
-        registration.Contribute(UiSlots.Overlay, frame => FiefdomText.Localize(BuildWindow(frame, keys)), order: 1000);
-        registration.Contribute(UiSlots.Overlay, frame => FiefdomText.Localize(BuildNotice(frame, keys)), order: 999);
+        registration.Contribute(UiSlots.Overlay, frame => LocalizeVisible(BuildDropdown(frame, keys, hiddenDropdown)), order: 1005);
+        registration.Contribute(UiSlots.Overlay, frame => LocalizeVisible(BuildConfirm(frame, keys, hiddenConfirm)), order: 1003);
+        registration.Contribute(UiSlots.Overlay, frame => LocalizeVisible(BuildHireTalk(frame, keys, hiddenHire)), order: 1002);
+        registration.Contribute(UiSlots.Overlay, frame => LocalizeVisible(BuildWindow(frame, keys, hiddenWindow)), order: 1000);
+        registration.Contribute(UiSlots.Overlay, frame => LocalizeVisible(BuildNotice(frame, keys, hiddenNotice)), order: 999);
     }
+
+    static UiNode LocalizeVisible(UiNode node) => node.Visible ? FiefdomText.Localize(node) : node;
 
     /// <summary>
     /// Queues a command for the world at the tick now.
@@ -724,26 +743,11 @@ sealed partial class FiefdomUi : IUiExtension
             {
                 if (!target.Animal && view.Settleable.Contains(id))
                     rows.Add(new UiMenuVerb("Settle in town", () => Send(new SettleMember(town, id) { Tick = 0 })));
-                bool steward = detail.StewardId == id;
-                if (steward)
-                    rows.Add(new UiMenuVerb("Stop being steward", () => Send(new AppointSteward(town, CharacterId.None) { Tick = 0 })));
-                else if (!target.Animal && view.Residents.TryGetValue(id, out int livesIn) && livesIn == town)
-                    rows.Add(new UiMenuVerb("Make town steward", () => Send(new AppointSteward(town, id) { Tick = 0 })));
             }
             else
             {
                 if (view.Settleable.Contains(id))
                     rows.Add(new UiMenuVerb("Settle in town", () => Send(new SettleMember(town, id) { Tick = 0 })));
-                bool steward = detail is not null && detail.StewardId == id;
-                if (steward)
-                    rows.Add(new UiMenuVerb("Stop being steward", () => Send(new AppointSteward(town, CharacterId.None) { Tick = 0 })));
-                else if (!target.Animal && view.Residents.TryGetValue(id, out int livesIn) && livesIn == town)
-                    rows.Add(new UiMenuVerb("Make town steward", () => Send(new AppointSteward(town, id) { Tick = 0 })));
-                bool captain = detail is not null && detail.CaptainId == id;
-                if (captain)
-                    rows.Add(new UiMenuVerb("Stop being guard captain", () => Send(new AppointCaptain(town, CharacterId.None) { Tick = 0 })));
-                else if (!target.Animal)
-                    rows.Add(new UiMenuVerb("Make guard captain", () => Send(new AppointCaptain(town, id) { Tick = 0 })));
             }
         }
         return rows;
@@ -752,9 +756,9 @@ sealed partial class FiefdomUi : IUiExtension
     /// <summary>
     /// The eviction question: the resident's name, Evict and Cancel, over a clear backdrop that cancels it.
     /// </summary>
-    static UiNode BuildConfirm(UiFrameContext frame, Keys keys)
+    static UiNode BuildConfirm(UiFrameContext frame, Keys keys, UiNode hidden)
     {
-        if (s_confirm is not { } confirm) return new UiNode(keys.Node("confirm-backdrop")) { Visible = false };
+        if (s_confirm is not { } confirm) return hidden;
 
         var sheet = new Sheet(keys, 480);
         if (confirm.Kind == ConfirmKind.StopTown && confirm.TownNumber < 0)
@@ -787,11 +791,11 @@ sealed partial class FiefdomUi : IUiExtension
     /// <summary>
     /// The townsperson hiring conversation panel: their spoken line, stat summary, and choices to hire or leave.
     /// </summary>
-    static UiNode BuildHireTalk(UiFrameContext frame, Keys keys)
+    static UiNode BuildHireTalk(UiFrameContext frame, Keys keys, UiNode hidden)
     {
         var viewer = FiefdomSystem.LocalViewer;
         var view = FiefdomSystem.View;
-        if (view.HireTalkFor(viewer.SeatId) is not { } talk) return new UiNode(keys.Node("hire-backdrop")) { Visible = false };
+        if (view.HireTalkFor(viewer.SeatId) is not { } talk) return hidden;
 
         bool canManage = !view.Residents.TryGetValue(talk.Resident, out int rTown)
             || !view.Details.TryGetValue(rTown, out var tv)
@@ -1141,9 +1145,17 @@ sealed partial class FiefdomUi : IUiExtension
                 break;
             case "set-places" when town is not null && ActiveLine(town) is { AllPlaces: >= 0 } limited:
             {
-                // "all" takes the limit off; a number at or past the line's places does too.
-                int want = value == "all" ? -1 : Number(value);
-                Send(new SetLinePlaces(town.Number, limited.Key, want < 0 || want >= limited.AllPlaces ? -1 : want) { Tick = 0 });
+                if (limited.Kind is PostKind.Steward or PostKind.Captain)
+                {
+                    int want = value == "all" ? limited.AllPlaces : Math.Clamp(Number(value), 0, limited.AllPlaces);
+                    Send(new SetLinePlaces(town.Number, limited.Key, want) { Tick = 0 });
+                }
+                else
+                {
+                    // "all" takes the limit off; a number at or past the line's places does too.
+                    int want = value == "all" ? -1 : Number(value);
+                    Send(new SetLinePlaces(town.Number, limited.Key, want < 0 || want >= limited.AllPlaces ? -1 : want) { Tick = 0 });
+                }
                 break;
             }
             case "set-sex-rule" when town is not null && ActiveLine(town) is { } srLine
@@ -1866,8 +1878,8 @@ sealed partial class FiefdomUi : IUiExtension
     static int WorkCategoryOf(WorkLine line) => line.Kind switch
     {
         PostKind.Counter => 2,
-        PostKind.Guard or PostKind.GateGuard or PostKind.Turret or PostKind.PatrolLeader or PostKind.RoadGuard => 3,
-        PostKind.Runner or PostKind.Farmer or PostKind.Jailor or PostKind.Trader or PostKind.CaravanGuard or PostKind.BeastHandler => 4,
+        PostKind.Guard or PostKind.GateGuard or PostKind.Captain or PostKind.Turret or PostKind.PatrolLeader or PostKind.RoadGuard => 3,
+        PostKind.Runner or PostKind.Farmer or PostKind.Jailor or PostKind.Steward or PostKind.Trader or PostKind.CaravanGuard or PostKind.BeastHandler => 4,
         PostKind.AnimalRole or PostKind.AnimalOffer => 5,
         PostKind.CustomJob => 6,
         _ => 1,
@@ -1881,9 +1893,8 @@ sealed partial class FiefdomUi : IUiExtension
     /// The seven-tab Fiefdom window (up to 1140 by 720 at 1080 lines and 100%, scaled with the interface and clamped cleanly inside smaller
     /// viewports) over a clear backdrop that closes it on a click outside.
     /// </summary>
-    static UiNode BuildWindow(UiFrameContext frame, Keys keys)
+    static UiNode BuildWindow(UiFrameContext frame, Keys keys, UiNode hidden)
     {
-        var hidden = new UiNode(keys.Node("window-backdrop")) { Visible = false };
         if (s_window is not { } window) return hidden;
 
         var fiefdom = FiefdomSystem.View;
@@ -2017,7 +2028,7 @@ sealed partial class FiefdomUi : IUiExtension
 
         // With a window hook registered the tabs and the window are shaped by the hooks; a hook that fails is switched off and the window is
         // built again without it.
-        if (FiefdomWindow.HasHooks) return BuildShapedWindow(frame, keys, fiefdom, window, town, panel, body, winW, bodyW, bodyH) ?? BuildWindow(frame, keys);
+        if (FiefdomWindow.HasHooks) return BuildShapedWindow(frame, keys, fiefdom, window, town, panel, body, winW, bodyW, bodyH) ?? BuildWindow(frame, keys, hidden);
 
         // Seven top-level tabs (six on a scoped City Property: Law & Defense is omitted)
         var shownTabIds = new List<string>(TabIds.Length);
@@ -2330,15 +2341,17 @@ sealed partial class FiefdomUi : IUiExtension
     /// The notice at the top of the screen while a group waits for the player's answer and the window is closed: what the group is, Accept (when
     /// it can be taken in), Refuse and Town window.
     /// </summary>
-    static UiNode BuildNotice(UiFrameContext frame, Keys keys)
+    static UiNode BuildNotice(UiFrameContext frame, Keys keys, UiNode hidden)
     {
-        var hidden = new UiNode(keys.Node("notice")) { Visible = false };
         if (s_window is not null) return hidden;
 
         foreach (var town in FiefdomSystem.View.Details.Values)
         {
             if (!FiefdomSystem.LocalViewer.OwnsFaction(town.OwnerFaction) || !FiefdomSystem.LocalViewer.CanManage(town)) continue;
-            if (town.Groups.FirstOrDefault(g => g.Waiting) is not { } group) continue;
+            GroupLine? group = null;
+            for (int gi = 0; gi < town.Groups.Count; gi++)
+                if (town.Groups[gi].Waiting) { group = town.Groups[gi]; break; }
+            if (group is null) continue;
 
             var sheet = new Sheet(keys, 640);
             sheet.Title("notice-title", FiefdomText.T($"Settlers at {town.Name}"));

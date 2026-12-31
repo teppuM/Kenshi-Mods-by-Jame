@@ -6468,3 +6468,132 @@ msgid_plural " · {1} wins"
 msgstr[0] " · {1} победа"
 msgstr[1] " · {1} победы"
 msgstr[2] " · {1} побед"
+
+msgid "Assign a Steward on the Work tab (or add Steward duties to a Custom Job), or sentence prisoners manually under Residents -> Prisoners."
+msgstr "Назначьте управляющего на вкладке «Работа» (или добавьте обязанности управляющего в особую должность), либо вынесите приговор пленникам вручную в разделе «Жители -> Пленники»."
+
+msgid "Leading town guard"
+msgstr "Командует стражей города"
+
+msgid "{1} is now a town steward ({2})"
+msgstr "{1} теперь управляющий города ({2})"
+
+msgid "{1} is now a guard captain ({2})"
+msgstr "{1} теперь капитан стражи ({2})"
+
+msgid "{1} is no longer a steward: the new hours have no place for them"
+msgstr "{1} больше не управляющий: по новому расписанию для них нет места"
+
+msgid "Stewards now keep {1}"
+msgstr "Управляющие теперь работают: {1}"
+
+msgid "{1} is no longer a guard captain: the new hours have no place for them"
+msgstr "{1} больше не капитан стражи: по новому расписанию для них нет места"
+
+msgid "Guard captains now keep {1}"
+msgstr "Капитаны стражи теперь работают: {1}"
+
+msgid "{1} is no longer a steward: the work takes fewer people"
+msgstr "{1} больше не управляющий: требуется меньше людей"
+
+msgid "{1} is no longer a guard captain: the work takes fewer people"
+msgstr "{1} больше не капитан стражи: требуется меньше людей"
+
+msgid "{1} is no longer a guard captain"
+msgstr "{1} больше не капитан стражи"
+
+msgid "guard captain {1} was paid and is back on duty"
+msgstr "капитан стражи {1} получил жалованье и вернулся на службу"
+
+msgid "guard captain {1} left the town: unpaid 1 day running"
+msgstr "капитан стражи {1} покинул город: 1 день без жалованья"
+
+msgid "guard captain {1} left the town: unpaid {2} days running"
+msgstr "капитан стражи {1} покинул город: {2} дн. без жалованья подряд"
+
+msgid "guard captain {1} went unpaid and stopped working"
+msgstr "капитан стражи {1} остался без жалованья и прекратил службу"
+
+msgid "steward{1}"
+msgstr "управляющий{1}"
+
+msgid "Assign Stewards on the Work tab (Town Roles) or add Steward duties to a Custom Job."
+msgstr "Назначьте управляющих на вкладке «Работа» («Городские роли») или добавьте обязанности управляющего в особую должность."
+
+msgid "Off shift, away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until a steward is on duty."
+msgstr "Вне смены, вне города, без сознания или без оплаты: группы ждут вашего ответа, а пленники - приговора, пока управляющий не выйдет на смену."
+
+msgid "{1} (+{2} custom)"
+msgstr "{1} (+{2} особ.)"
+
+msgid "1 via Custom Job"
+msgstr "1 через особую должность"
+
+msgid "{1} via Custom Jobs"
+msgstr "{1} через особые должности"
+
+msgid "Active on duty. Manage Steward shifts, limits, uniforms, and titles on the Work tab (or mix with Custom Jobs)."
+msgstr "На дежурстве. Управляйте сменами, лимитами, формой и титулами управляющих на вкладке «Работа» (или сочетайте с особыми должностями)."
+
+msgid "No steward is currently on shift and available in town: groups wait for your answer until one is on duty."
+msgstr "Сейчас в городе нет управляющего на смене: группы ждут вашего ответа, пока кто-нибудь не заступит на дежурство."
+
+msgid "Stewards"
+msgstr "Управляющие"
+
+msgid "town administration"
+msgstr "управление городом"
+
+msgid "Guard captains"
+msgstr "Капитаны стражи"
+
+msgid "mustering town defense"
+msgstr "сбор обороны города"
+
+msgid "guard captain, {1}"
+msgstr "капитан стражи, {1}"
+
+msgid "guard captain"
+msgstr "капитан стражи"
+
+msgid "In town: "
+msgstr "В городе: "
+
+msgid "Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs."
+msgstr "Собирает стражу и турели во время налётов. Назначайте капитанов стражи, их смены, форму и титулы на вкладке «Работа» («Оборона») или через особые должности."
+
+msgid "Manage in Work"
+msgstr "Открыть «Работа»"
+
+msgid "Assign Guard Captains on the Work tab (Defense) or via Custom Jobs."
+msgstr "Назначьте капитанов стражи на вкладке «Работа» («Оборона») или через особые должности."
+
+msgid "Assign Stewards, shifts, uniforms, and titles on the Work tab (Town Roles) or via Custom Jobs."
+msgstr "Назначьте управляющих, их смены, форму и титулы на вкладке «Работа» («Городские роли») или через особые должности."
+
+msgid "Civilians join fights: On"
+msgstr "Мирные вступают в бой: Вкл"
+
+msgid "Civilians join fights: Off"
+msgstr "Мирные вступают в бой: Выкл"
+
+msgid "When off, merchants and workers stay Passive so they remain at their posts during host-city guard fights and brawls instead of running off to join in."
+msgstr "Если выкл., торговцы и рабочие остаются в пассивном режиме и не бросают свои посты ради драк и стычек стражи города."
+
+msgid "Combat Instructor (Train + Aid + Rest)"
+msgstr "Инструктор боя (обучение + помощь + отдых)"
+
+msgid "{1} assigned here plus {2} covering this role via Custom Jobs"
+msgstr "{1} здесь и ещё {2} выполняют эту роль через особые должности"
+
+msgid "{1} assigned here plus {2} via Custom Jobs"
+msgstr "{1} здесь и ещё {2} через особые должности"
+
+msgid "Judges arriving settlers, sentences caged prisoners, and assigns idle residents to open jobs ({1}c/shift). Helps with first aid and robotics during quiet moments. You can also cover Steward duties with a Custom Job."
+msgstr "Встречает поселенцев, выносит приговоры пленникам в клетках и распределяет свободных жителей по свободным рабочим местам ({1} к/смена). В спокойное время помогает с первой помощью и ремонтом роботов. Обязанности управляющего также можно выдать через особую должность."
+
+msgid "Patrols the town on shift and musters guards and turrets to threatened gates during raids ({1}c/day). Wears the Guard Captain uniform if set, else the town guard uniform. You can also cover Guard Captain duties with a Custom Job."
+msgstr "Патрулирует город на смене и собирает стражу и стрелков турелей к угрожаемым воротам при налётах ({1} к/день). Носит форму капитана стражи, если она задана, иначе форму городской стражи. Обязанности капитана также можно выдать через особую должность."
+
+msgid "Also covered by {1} resident(s) via Custom Jobs."
+msgstr "Также выполняется {1} жителем(-ями) через особые должности."

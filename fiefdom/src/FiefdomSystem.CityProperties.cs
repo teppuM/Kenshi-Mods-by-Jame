@@ -3,6 +3,7 @@ using Meitou.Data.Gameplay.Construction;
 using Meitou.Data.World;
 using Meitou.Simulation;
 using Meitou.Simulation.Construction;
+using Meitou.Simulation.Locks;
 using Meitou.Simulation.Population;
 
 namespace Fiefdom;
@@ -59,9 +60,37 @@ public sealed partial class FiefdomSystem
         public readonly List<(string HostKey, string InstanceId, Vector3 Pos, int OwnerFaction, int TownNumber)> OwnedHosts = [];
         public readonly Dictionary<int, List<BuildSite>> PublicMachinesByTown = [];
         public readonly List<(PlayerTown Town, CityPropertyEntry Entry)> ActiveList = [];
+
+        // Registration can change while paused, even for sites with no owned houses yet.
+        readonly List<(int Index, bool Registered)> hosts = [];
+        readonly List<(string Key, int? Owner, bool? Public, bool Accessible)> legacyFixtures = [];
+
+        public void Watch(FixtureRegistry fixtures, TownSite site, bool registered)
+        {
+            hosts.Add((site.Index, registered));
+            if (s_fixtureOwnersRev is not null && s_fixtureAccessRev is not null && s_fixtureIdsRev is not null) return;
+            // Older engines lack revision counters. Remember the actual inputs for just the relevant towns.
+            foreach (var b in site.Buildings)
+                legacyFixtures.Add((b.Key, fixtures.PropertyOwner(b.Key), fixtures.PublicOf(b.Key), fixtures.IsPublic(b.Key)));
+        }
+
+        public bool Matches(FixtureRegistry fixtures)
+        {
+            foreach (var host in hosts)
+                if (host.Registered != fixtures.IsRegistered(host.Index)) return false;
+            foreach (var b in legacyFixtures)
+                if (b.Owner != fixtures.PropertyOwner(b.Key) || b.Public != fixtures.PublicOf(b.Key)
+                    || b.Accessible != fixtures.IsPublic(b.Key)) return false;
+            return true;
+        }
     }
 
-    (World? World, long Tick, long BuildingRev, long PropRev) _cityRuntimeKey = (null, -1, -1, -1);
+    static readonly Func<FixtureRegistry, long>? s_fixtureOwnersRev = LongPropertyGetter<FixtureRegistry>("OwnersRevision");
+    static readonly Func<FixtureRegistry, long>? s_fixtureAccessRev = LongPropertyGetter<FixtureRegistry>("AccessRevision");
+    static readonly Func<FixtureRegistry, long>? s_fixtureIdsRev = LongPropertyGetter<FixtureRegistry>("IdsRevision");
+    static readonly Func<FixtureRegistry, long>? s_fixtureCustomNamesRev = LongPropertyGetter<FixtureRegistry>("CustomNamesRevision");
+    (World? World, long Bucket, BuildingCacheStamp Buildings, long Machines, long Properties,
+        long Owners, long Access, long Ids, long CustomNames, long Ruins, int Count) _cityRuntimeKey;
     CityPropertyRuntime _cityRuntime = new();
     readonly Dictionary<string, bool> _cityHostRegistered = new(StringComparer.Ordinal);
 
@@ -74,6 +103,62 @@ public sealed partial class FiefdomSystem
     /// Whether <paramref name="number"/> is a negative City Property town number (never <see cref="TownStores.NoTown"/>).
     /// </summary>
     internal static bool IsCityPropertyNumber(int number) => number < 0 && number != TownStores.NoTown;
+
+    /// <summary>
+    /// Whether any positive human-owned <see cref="PlayerTown"/> in <paramref name="world"/> is a placed-town twin
+    /// (<see cref="PlayerTown.Twin"/>), such as a claimed ruin whose standing level buildings need shell-and-host indexing.
+    /// </summary>
+    static bool AnyTwinPlayerTown(World world)
+    {
+        var towns = world.Buildings.Towns;
+        for (int i = 0; i < towns.Count; i++)
+            if (towns[i].Number > 0 && towns[i].Twin && IsHumanFaction(world, towns[i].Owner))
+                return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Whether level <see cref="TownSite"/> at <paramref name="siteIndex"/> is already owned by a human faction or paired with a
+    /// <see cref="PlayerTown"/> twin (so it must be managed as an outpost/claimed ruin rather than a City Property).
+    /// </summary>
+    bool IsHumanOwnedOrTwinnedSite(World world, int siteIndex)
+    {
+        if (siteIndex < 0 || siteIndex >= _data.Sites.Count) return false;
+        if (IsHumanFaction(world, _data.FactionOfSite(siteIndex))) return true;
+        string sid = SiteStableId(_data.Sites[siteIndex]);
+        if (string.IsNullOrEmpty(sid)) return false;
+        var towns = world.Buildings.Towns;
+        for (int i = 0; i < towns.Count; i++)
+        {
+            var pt = towns[i];
+            if (pt.Number > 0 && pt.Twin && !string.IsNullOrEmpty(pt.SaveInstance)
+                && string.Equals(pt.SaveInstance, sid, StringComparison.Ordinal))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Whether any human-owned twinned <see cref="PlayerTown"/> currently has its backing <see cref="TownSite"/> unregistered in
+    /// <c>world.Fixtures</c> (off-screen or mid-load), so <see cref="Forget"/> preserves building rules until the site streams in.
+    /// </summary>
+    bool IsUnregisteredTwinSite(World world)
+    {
+        var towns = world.Buildings.Towns;
+        for (int i = 0; i < towns.Count; i++)
+        {
+            var pt = towns[i];
+            if (pt.Number <= 0 || !pt.Twin || !IsHumanFaction(world, pt.Owner) || string.IsNullOrEmpty(pt.SaveInstance))
+                continue;
+            foreach (var site in _data.Sites)
+            {
+                if (!string.Equals(SiteStableId(site), pt.SaveInstance, StringComparison.Ordinal)) continue;
+                if (!world.Fixtures.IsRegistered(site.Index)) return true;
+                break;
+            }
+        }
+        return false;
+    }
 
     /// <summary>
     /// Stable persisted identifier for a level <see cref="TownSite"/>.
@@ -123,11 +208,13 @@ public sealed partial class FiefdomSystem
         or CustomDutyKind.Incinerate
         or CustomDutyKind.Rest
         or CustomDutyKind.Bodyguard
-        or CustomDutyKind.Spar;
+        or CustomDutyKind.Spar
+        or CustomDutyKind.CombatInstructor
+        or CustomDutyKind.GuardTrainee;
 
     void ClearCityPropertyRuntime()
     {
-        _cityRuntimeKey = (null, -1, -1, -1);
+        _cityRuntimeKey = default;
         _cityRuntime = new CityPropertyRuntime();
         _cityHostRegistered.Clear();
     }
@@ -249,14 +336,19 @@ public sealed partial class FiefdomSystem
         if (world.Characters.Phase == TablePhase.Parallel)
             return _cityRuntime;
 
-        if (_cityProperties.Count == 0)
+        bool hasTwins = AnyTwinPlayerTown(world);
+        if (_cityProperties.Count == 0 && !hasTwins)
         {
-            if (_cityRuntime.ActiveList.Count > 0) ClearCityPropertyRuntime();
+            if (_cityRuntime.ActiveList.Count > 0 || _cityRuntime.ShellsByKey.Count > 0 || _cityRuntime.SiteToTown.Count > 0)
+                ClearCityPropertyRuntime();
             return _cityRuntime;
         }
 
-        var key = (world, world.Tick, world.Buildings.Revision, _cityPropertyRev);
-        if (_cityRuntimeKey == key) return _cityRuntime;
+        var fx = world.Fixtures;
+        var key = (world, CityBucket(world), BuildingStampOf(world), s_machineRevision(world.Machines), _cityPropertyRev,
+            s_fixtureOwnersRev?.Invoke(fx) ?? 0, s_fixtureAccessRev?.Invoke(fx) ?? 0, s_fixtureIdsRev?.Invoke(fx) ?? 0,
+            s_fixtureCustomNamesRev?.Invoke(fx) ?? 0, fx.RuinsRevision, fx.Count);
+        if (_cityRuntimeKey == key && _cityRuntime.Matches(fx)) return _cityRuntime;
 
         var rt = new CityPropertyRuntime();
         var usedNumbers = new HashSet<int>();
@@ -269,6 +361,71 @@ public sealed partial class FiefdomSystem
             if (!string.IsNullOrEmpty(sid)) sitesById.TryAdd(sid, site);
         }
 
+        // Index standing ruin/level buildings and repaired sites for positive twinned PlayerTowns (e.g. claimed ruins).
+        List<PlayerTown>? twinTowns = null;
+        if (hasTwins)
+        {
+            foreach (var pt in world.Buildings.Towns)
+            {
+                if (pt.Number <= 0 || !pt.Twin || !IsHumanFaction(world, pt.Owner)) continue;
+                TownSite? townSite = null;
+                if (!string.IsNullOrEmpty(pt.SaveInstance) && sitesById.TryGetValue(pt.SaveInstance, out var byInst))
+                    townSite = byInst;
+                else
+                {
+                    foreach (var s in _data.Sites)
+                    {
+                        if (_data.FactionOfSite(s.Index) != pt.Owner) continue;
+                        if (Vector2.DistanceSquared(new(s.Position.X, s.Position.Z), new(pt.Position.X, pt.Position.Z)) <= 16f)
+                        {
+                            townSite = s;
+                            break;
+                        }
+                    }
+                }
+                if (townSite is null) continue;
+                bool siteOwnedByTwin = _data.FactionOfSite(townSite.Index) == pt.Owner
+                    || world.Fixtures.OwnsPropertyIn(townSite.Index, pt.Owner);
+                bool hostRegistered = world.Fixtures.IsRegistered(townSite.Index);
+                rt.Watch(fx, townSite, hostRegistered);
+                if (hostRegistered && !siteOwnedByTwin) continue;
+
+                (twinTowns ??= []).Add(pt);
+                foreach (var b in townSite.Buildings)
+                {
+                    if (world.Fixtures.IsDestroyed(b)) continue;
+                    bool bOwned = _data.FactionOfSite(townSite.Index) == pt.Owner
+                        || world.Fixtures.OwnsBuilding(b.Key, pt.Owner)
+                        || (world.Buildings.Find(b.Key) is { } rb && rb.Owner == pt.Owner);
+                    if (!bOwned) continue;
+
+                    rt.SiteToTown[b.Key] = pt.Number;
+                    rt.OwnedHosts.Add((b.Key, b.InstanceId, b.Position, pt.Owner, pt.Number));
+
+                    if (world.Buildings.Find(b.Key) is null)
+                    {
+                        bool pub = world.Fixtures.PublicOf(b.Key) ?? pt.Public;
+                        var shell = new BuildSite
+                        {
+                            Id = b.Key,
+                            Record = b.BuildingId,
+                            Name = b.Name,
+                            Position = b.Position,
+                            Owner = pt.Owner,
+                            Town = pt.Number,
+                            Complete = true,
+                            Destroyed = false,
+                            Public = pub,
+                            Materials = [],
+                            CustomName = EngineHooks.FixtureCustomName(world.Fixtures, b.Key),
+                            LevelTown = townSite.Town,
+                        };
+                        rt.ShellsByKey[b.Key] = shell;
+                    }
+                }
+            }
+        }
+
         foreach (var entry in _cityProperties.Values)
         {
             if (!entry.Active || !IsHumanFaction(world, entry.OwnerFaction)) continue;
@@ -277,6 +434,7 @@ public sealed partial class FiefdomSystem
             // OwnsPropertyIn returns false even though the player still owns buildings there. Keep the City Property proxy
             // active until the host city is registered, so save reloads never turn back incoming applicants or hide the property.
             bool hostRegistered = world.Fixtures.IsRegistered(townSite.Index);
+            rt.Watch(fx, townSite, hostRegistered);
             if (hostRegistered && !world.Fixtures.OwnsPropertyIn(townSite.Index, entry.OwnerFaction)) continue;
 
             int num = ComputeCityPropertyNumber(townSite.Index, entry.OwnerFaction, usedNumbers);
@@ -378,16 +536,36 @@ public sealed partial class FiefdomSystem
             }
         }
 
-        // Bind player-owned indoor furniture placed inside bought city buildings (handling both canonical b.Key and bare b.InstanceId parents).
-        if (rt.OwnedHosts.Count > 0)
+        // Bind player-owned indoor furniture placed inside bought city buildings or twinned ruin shells
+        // (handling both canonical b.Key and bare b.InstanceId parents), plus repaired ruin BuildSites with Town == 0.
+        if (rt.OwnedHosts.Count > 0 || twinTowns is { Count: > 0 })
         {
             foreach (var site in world.Buildings.All)
             {
-                if (site.Town > 0 || string.IsNullOrEmpty(site.Parent) || !IsHumanFaction(world, site.Owner)) continue;
-                if (TryMatchCityHost(rt.OwnedHosts, site, out int hostTown, out string hostKey))
+                if (site.Town > 0 || !IsHumanFaction(world, site.Owner)) continue;
+                if (!string.IsNullOrEmpty(site.Parent))
                 {
-                    rt.SiteToTown[site.Id] = hostTown;
-                    rt.FurnitureCanonicalHost[site.Id] = hostKey;
+                    if (rt.OwnedHosts.Count > 0 && TryMatchCityHost(rt.OwnedHosts, site, out int hostTown, out string hostKey))
+                    {
+                        rt.SiteToTown[site.Id] = hostTown;
+                        rt.FurnitureCanonicalHost[site.Id] = hostKey;
+                    }
+                }
+                else if (twinTowns is { Count: > 0 } && !rt.SiteToTown.ContainsKey(site.Id) && !IsFoliageResourceRecord(site.Record))
+                {
+                    for (int ti = 0; ti < twinTowns.Count; ti++)
+                    {
+                        var pt = twinTowns[ti];
+                        if (site.Owner != pt.Owner) continue;
+                        float dx = site.Position.X - pt.Position.X;
+                        float dz = site.Position.Z - pt.Position.Z;
+                        float r = pt.Radius;
+                        if (r > 0f && dx * dx + dz * dz <= r * r)
+                        {
+                            rt.SiteToTown[site.Id] = pt.Number;
+                            break;
+                        }
+                    }
                 }
             }
         }
@@ -450,19 +628,19 @@ public sealed partial class FiefdomSystem
     {
         if (string.IsNullOrEmpty(id)) return null;
         if (world.Buildings.Find(id) is { } real) return real;
-        if (_cityProperties.Count > 0 && EnsureCityPropertyRuntime(world).ShellsByKey.TryGetValue(id, out var shell))
+        if ((_cityProperties.Count > 0 || AnyTwinPlayerTown(world)) && EnsureCityPropertyRuntime(world).ShellsByKey.TryGetValue(id, out var shell))
             return shell;
         return null;
     }
 
     /// <summary>
-    /// Resolves the canonical parent building key for <paramref name="site"/> (turning a bare level instance id on indoor city furniture into its
-    /// zone-qualified <c>b.Key</c>).
+    /// Resolves the canonical parent building key for <paramref name="site"/> (turning a bare level instance id on indoor city or twin-ruin
+    /// furniture into its zone-qualified <c>b.Key</c>).
     /// </summary>
     string? ResolveCanonicalParentKey(World world, BuildSite site)
     {
         if (string.IsNullOrEmpty(site.Parent)) return null;
-        var rt = _cityProperties.Count > 0 ? EnsureCityPropertyRuntime(world) : _cityRuntime;
+        var rt = (_cityProperties.Count > 0 || AnyTwinPlayerTown(world)) ? EnsureCityPropertyRuntime(world) : _cityRuntime;
         if (rt.FurnitureCanonicalHost.TryGetValue(site.Id, out string? canon)) return canon;
         return site.Parent;
     }
@@ -495,6 +673,7 @@ public sealed partial class FiefdomSystem
         {
             int siteIndex = -cmd.TownNumber - 1;
             if (cmd.TownNumber >= 0 || siteIndex < 0 || siteIndex >= _data.Sites.Count) return false;
+            if (IsHumanOwnedOrTwinnedSite(world, siteIndex)) return false;
             return world.Fixtures.OwnsPropertyIn(siteIndex, seat.FactionIndex);
         }
         return FindTownByNumber(world, cmd.TownNumber) is { } town && IsCityProperty(town) && town.Owner == seat.FactionIndex;
@@ -509,6 +688,7 @@ public sealed partial class FiefdomSystem
         {
             int siteIndex = -cmd.TownNumber - 1;
             if (cmd.TownNumber >= 0 || siteIndex < 0 || siteIndex >= _data.Sites.Count) return;
+            if (IsHumanOwnedOrTwinnedSite(world, siteIndex)) return;
             if (!world.Fixtures.OwnsPropertyIn(siteIndex, ownerFaction)) return;
 
             var townSite = _data.Sites[siteIndex];
@@ -546,6 +726,7 @@ public sealed partial class FiefdomSystem
             _cityPropertyRev++;
             InvalidateWorldIndex();
             var state = TownOf(existing.Key);
+            state.OwnerFaction = ownerFaction;
             state.Open = false;
             if (isNew) state.Cap = 12;
             state.Tell(world.GameHours, $"{ActorPrefix(world, cmd)}managed city property opened in {townSite.Town.ShownName()}");

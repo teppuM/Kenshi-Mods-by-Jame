@@ -42,6 +42,12 @@ public sealed class TownState
     public required string Key { get; init; }
 
     /// <summary>
+    /// Last known owning human faction index for this town (persisted from format 52, default -1 for older saves) so Free Clans ownership
+    /// stays accurate if a PlayerTown disappears (e.g. when a claimed ruin is unclaimed).
+    /// </summary>
+    public int OwnerFaction { get; set; } = -1;
+
+    /// <summary>
     /// Whether settlers may come (Open) or not (Closed). Closed when the town is made.
     /// </summary>
     public bool Open { get; set; }
@@ -597,6 +603,7 @@ public sealed class TownState
             w.Write(ForwardAllPrisoners);
         }
         if (version >= 47) w.Write(PublicTownJobs);
+        if (version >= 52) w.Write(OwnerFaction);
     }
 
     /// <summary>
@@ -728,6 +735,7 @@ public sealed class TownState
             town.ForwardAllPrisoners = r.ReadBoolean();
         }
         if (version >= 47) town.PublicTownJobs = r.ReadBoolean();
+        if (version >= 52) town.OwnerFaction = r.ReadInt32();
         return town;
     }
 
@@ -811,6 +819,7 @@ public sealed class TownState
         h.Add(PrisonerConvoyMinBatch + 163);
         h.Add(ForwardAllPrisoners ? 167 : 169);
         h.Add(PublicTownJobs ? 173 : 179);
+        h.Add(OwnerFaction + 211);
         h.Add(Meitou.Simulation.Rng.StableHash(ArenaRingSite) + 181);
         h.Add((int)ArenaRingSize + 191);
         h.Add((int)ArenaLethality + 193);

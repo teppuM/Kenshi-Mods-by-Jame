@@ -91,6 +91,13 @@ public sealed record FiefdomJobKind
     /// <summary>Optional default title appended after a holder's name (blank by default; editable by the player in the Fiefdom window).</summary>
     public string? DefaultTitleAfter { get; init; }
 
+    /// <summary>
+    /// Whether the mod that registered this kind runs its holders' job lists itself (false by default). While a holder is on shift and fit to
+    /// work, Fiefdom then keeps only <see cref="Task"/> on their list and leaves every other job there alone. Off shift, too hungry to work,
+    /// unpaid or captured, <see cref="Task"/> goes and the list is cleaned up as anyone else's, so its presence tells the mod when to work.
+    /// </summary>
+    public bool RunsOwnJobList { get; init; }
+
     /// <summary>Whether this kind is a town-wide post with no furniture.</summary>
     public bool IsTownWide => TownPlaces is not null;
 }
@@ -907,6 +914,85 @@ public static partial class FiefdomApi
     internal static (string Id, Func<World, string, bool> Allows)[] SnapshotCageFilters()
     {
         lock (s_gate) return [.. s_cageFilters];
+    }
+
+    #endregion
+
+    #region Read-only base-management and corpse-claim interop queries
+
+    /// <summary>
+    /// Returns Fiefdom's storage role for building <paramref name="siteId"/> using primitive integers for zero-dependency reflection callers:
+    /// <c>0</c> = None / Personal, <c>1</c> = Town Stock, <c>2</c> = Guardhouse Armory, <c>3</c> = Disposal Box, <c>4</c> = Never-Sell Town Stock.
+    /// </summary>
+    public static int GetStorageRole(World world, string siteId)
+    {
+        if (world is null || string.IsNullOrEmpty(siteId)) return 0;
+        return SystemOf(world) is { } sys ? sys.GetStorageRoleForApi(world, siteId) : 0;
+    }
+
+    /// <summary>
+    /// Returns how many operator seats on building/machine <paramref name="siteId"/> are currently held by living Fiefdom residents (including
+    /// Item Furnaces staffed by Fiefdom Incinerators and Custom Job operators targeting <paramref name="siteId"/>).
+    /// </summary>
+    public static int GetOccupiedStationSeats(World world, string siteId)
+    {
+        if (world is null || string.IsNullOrEmpty(siteId)) return 0;
+        return SystemOf(world) is { } sys ? sys.GetOccupiedStationSeatsForApi(world, siteId) : 0;
+    }
+
+    /// <summary>
+    /// Whether item record <paramref name="itemRecord"/> is part of any active town guard uniform or per-job uniform in a Fiefdom town owned by
+    /// <paramref name="factionIndex"/> (pass <c>-1</c> to check all live Fiefdom towns). Useful so external scrap-melting features preserve uniform pieces.
+    /// </summary>
+    public static bool IsTownUniformItem(World world, int factionIndex, string itemRecord)
+    {
+        if (world is null || string.IsNullOrEmpty(itemRecord)) return false;
+        return SystemOf(world) is { } sys && sys.IsTownUniformItemForApi(world, factionIndex, itemRecord);
+    }
+
+    static volatile (string Id, Func<World, CharacterId, bool> Claimed)[] s_corpseClaimFilters = [];
+
+    /// <summary>
+    /// Registers a filter reporting whether an external mod has currently claimed corpse <see cref="CharacterId"/> (for example, while walking
+    /// over to strip it before disposal). While any filter returns true, Fiefdom's corpse haulers skip that corpse so both mods do not race.
+    /// Safe to call via reflection with no compile-time reference to Fiefdom.
+    /// </summary>
+    public static void RegisterCorpseClaimFilter(string id, Func<World, CharacterId, bool> isClaimed)
+    {
+        if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Filter id is required.", nameof(id));
+        ArgumentNullException.ThrowIfNull(isClaimed);
+        lock (s_gate) s_corpseClaimFilters = WithFilter(s_corpseClaimFilters, id, isClaimed);
+    }
+
+    /// <summary>
+    /// Unregisters a previously registered corpse-claim filter.
+    /// </summary>
+    public static bool UnregisterCorpseClaimFilter(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return false;
+        lock (s_gate)
+        {
+            int had = s_corpseClaimFilters.Length;
+            s_corpseClaimFilters = WithoutFilter(s_corpseClaimFilters, id);
+            return s_corpseClaimFilters.Length < had;
+        }
+    }
+
+    internal static bool IsCorpseClaimedExternally(World world, CharacterId corpse)
+    {
+        var filters = s_corpseClaimFilters;
+        for (int i = 0; i < filters.Length; i++)
+        {
+            try
+            {
+                if (filters[i].Claimed(world, corpse)) return true;
+            }
+            catch
+            {
+                // Keep simulation resilient if an external filter throws.
+            }
+        }
+        return false;
     }
 
     #endregion

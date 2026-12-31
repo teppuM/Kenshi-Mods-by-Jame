@@ -369,7 +369,7 @@ public sealed partial class FiefdomSystem
 
     /// <summary>Whether <paramref name="lid"/> holds a guard or road-patrol role (judged against guard wages rather than worker wages).</summary>
     bool IsGuardWageRole(ulong lid) =>
-        IsGuard(lid) || IsGuardClassCustomHolder(lid) || _patrolLeaders.ContainsKey(lid) || _roadGuards.ContainsKey(lid);
+        IsGuard(lid) || _captains.ContainsKey(lid) || IsGuardClassCustomHolder(lid) || _patrolLeaders.ContainsKey(lid) || _roadGuards.ContainsKey(lid);
 
     /// <summary>
     /// Base unpaid leave-day patience for resident <paramref name="lid"/> in <paramref name="townKey"/> before external mod hooks run.

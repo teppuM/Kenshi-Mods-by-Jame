@@ -251,7 +251,11 @@ public sealed partial class FiefdomSystem
         _liveTownKeys.Clear();
         foreach (var (town, state) in LiveTowns(world))
         {
-            if (IsCityProperty(town)) continue;
+            if (IsCityProperty(town))
+            {
+                SyncCivilianPassive(world, state.Key);
+                continue;
+            }
             _liveTownKeys.Add(state.Key);
             var centre = Centre(town);
             bool captain = _aggro is not null && CaptainHere(world, town, state) is not null;
@@ -392,7 +396,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     bool IsTownFighter(World world, ulong id, string townKey, CharacterCold cold)
     {
-        if (IsGuard(id) || _jailors.ContainsKey(id) || IsGuardClassCustomHolder(id) || IsInPrisonerConvoy(id) || InLentSquad(cold)) return true;
+        if (IsGuardOrCustomGuard(id) || _jailors.ContainsKey(id) || IsInPrisonerConvoy(id) || InLentSquad(cold)) return true;
         if (_towns.TryGetValue(townKey, out var state) && state.Captain == id) return true;
         if (_traders.ContainsKey(id) || _caravanGuards.ContainsKey(id) || _patrolLeaders.ContainsKey(id) || _roadGuards.ContainsKey(id))
             return true;
@@ -432,28 +436,43 @@ public sealed partial class FiefdomSystem
 
     /// <summary>
     /// The town's guard captain when alive, awake, of the player's faction, and inside the town; else null.
+    /// Checks on-shift built-in Guard Captains first, then legacy <see cref="TownState.Captain"/>, then on-shift custom-job Guard Captains,
+    /// then any present off-shift built-in Guard Captain (captains can wake to muster in an emergency).
     /// </summary>
     (CharacterId Id, string Name)? CaptainHere(World world, PlayerTown town, TownState state)
     {
         var table = world.Characters;
-        if (state.Captain != 0)
+        bool TryCheck(ulong lid, out CharacterId cid, out string name)
         {
-            var c = world.LastingIds.Find(new LastingId(state.Captain));
-            if (!c.IsNone && table.TryResolveNext(c, out int slot) && table.Next[slot].Alive
-                && table.Cold(slot) is { Medical: { Dead: false, Incapacitated: false } } cold && cold.Faction == town.Owner
-                && InTown(world, table.Next[slot].Position, town))
-                return (c, cold.Name);
+            cid = world.LastingIds.Find(new LastingId(lid));
+            name = "";
+            if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || !table.Next[slot].Alive) return false;
+            if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) return false;
+            if (!InTown(world, table.Next[slot].Position, town)) return false;
+            name = cold.Name;
+            return true;
         }
+
+        (CharacterId Id, string Name)? offShiftFallback = null;
+        foreach (var (cid, ca) in _captains)
+        {
+            if (ca.Town != state.Key) continue;
+            if (!TryCheck(cid, out var c, out var name)) continue;
+            bool unpaid = _pay.TryGetValue(cid, out var pay) && StoppedUnpaid(cid, pay.Unpaid);
+            if (unpaid) continue;
+            if (OnShiftFor(world, cid, ca.Shift, world.GameHours, healthyAndFed: true))
+                return (c, name);
+            offShiftFallback ??= (c, name);
+        }
+        if (state.Captain != 0 && TryCheck(state.Captain, out var lc, out var lname))
+            return (lc, lname);
         foreach (var (rid, _) in _customJobHolders)
         {
             if (!_residents.TryGetValue(rid, out var r) || r.Town != state.Key) continue;
             if (!CustomDutyActive(world, rid, CustomDutyKind.GuardCaptain)) continue;
-            var c = world.LastingIds.Find(new LastingId(rid));
-            if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
-            if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
-            if (InTown(world, table.Next[slot].Position, town)) return (c, cold.Name);
+            if (TryCheck(rid, out var cc, out var cname)) return (cc, cname);
         }
-        return null;
+        return offShiftFallback;
     }
 
     /// <summary>
@@ -691,7 +710,7 @@ public sealed partial class FiefdomSystem
                     && held.TryResolveNext(g, out s) && held.Next[s].Alive
                     && held.Cold(s) is { Medical.Dead: false } hcold && hcold.Faction == town.Owner
                     && (muster.Residents.Contains(g) || hcold.LastingId.IsNone
-                        || ((IsGuard(hcold.LastingId.Value) || IsGuardClassCustomHolder(hcold.LastingId.Value) || InLentSquad(hcold))
+                        || ((IsGuardOrCustomGuard(hcold.LastingId.Value) || InLentSquad(hcold))
                             && !GateGuardIgnoresMuster(hcold.LastingId.Value)));
                 if (!stillValid)
                 {
@@ -726,7 +745,7 @@ public sealed partial class FiefdomSystem
                     continue;
                 ulong glid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
                 if (!cold.CarriedBy.IsNone || held.Next[s].Task == (byte)CharacterTask.Treat || _hunts.ContainsKey(m)
-                    || (glid != 0 && !IsGuard(glid) && !IsGuardClassCustomHolder(glid) && !InLentSquad(cold))
+                    || (glid != 0 && !IsGuardOrCustomGuard(glid) && !InLentSquad(cold))
                     || (glid != 0 && GateGuardIgnoresMuster(glid))
                     || (glid != 0 && IsInPrisonerConvoy(glid))
                     || (glid != 0 && HasActiveBodyguardDuty(world, glid, out _))
@@ -815,7 +834,7 @@ public sealed partial class FiefdomSystem
                     continue;
                 }
                 ulong glid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
-                if (glid != 0 && !IsGuard(glid) && !IsGuardClassCustomHolder(glid) && !InLentSquad(cold)) continue;
+                if (glid != 0 && !IsGuardOrCustomGuard(glid) && !InLentSquad(cold)) continue;
                 if (glid != 0 && GateGuardIgnoresMuster(glid)) continue;
                 bool onConvoy = glid != 0 && IsInPrisonerConvoy(glid);
                 bool onBodyguard = glid != 0 && HasActiveBodyguardDuty(world, glid, out _);
@@ -897,7 +916,10 @@ public sealed partial class FiefdomSystem
             _lastMusterNews[state.Key] = world.GameHours;
             string where = gate is not null ? $"the {gateDisplay}" : "the perimeter";
             state.Tell(world.GameHours, mustered.Count == 1, $"Guard Captain {captain.Name} mustered 1 guard to {where}", $"Guard Captain {captain.Name} mustered {mustered.Count} guards to {where}");
-            EmitTownEvent(world, FiefdomTownEventKind.RaidMuster, state.Key, town.Name, actorLastingId: state.Captain, detail: where);
+            ulong captainLid = world.Characters.TryResolveNext(captain.Id, out int capSlot)
+                && world.Characters.Cold(capSlot) is { LastingId.IsNone: false } capCold
+                ? capCold.LastingId.Value : state.Captain;
+            EmitTownEvent(world, FiefdomTownEventKind.RaidMuster, state.Key, town.Name, actorLastingId: captainLid, detail: where);
             _dirty = true;
         }
         Log($"{town.Name}: Guard Captain {captain.Name} mustered {mustered.Count} guard(s) toward {(gate is not null ? gateDisplay : "perimeter")} against {hostiles.Count} hostile(s)"
@@ -1202,7 +1224,7 @@ public sealed partial class FiefdomSystem
                 : medical.Hunger < Hungry ? "I could do with a meal."
                 : Pick(RoleOf(id) switch
                 {
-                    TownRole.Guard or TownRole.GateGuard or TownRole.PatrolLeader or TownRole.RoadGuard => GuardGreetings,
+                    TownRole.Guard or TownRole.GateGuard or TownRole.Captain or TownRole.PatrolLeader or TownRole.RoadGuard => GuardGreetings,
                     TownRole.CustomJob => IsGuardClassCustomHolder(id) ? GuardGreetings : WorkerGreetings,
                     TownRole.Post or TownRole.Porter or TownRole.Farmer or TownRole.Jailor or TownRole.Trader or TownRole.CaravanGuard or TownRole.BeastHandler or TownRole.Steward => WorkerGreetings,
                     TownRole.None => Greetings,

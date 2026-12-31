@@ -2540,6 +2540,13 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
+    /// Per-platoon <see cref="Platoon.ModTags"/> marker (saved and hashed with platoon tags, distinct from the group tag key <see cref="ModId"/>)
+    /// recording that Fiefdom set <c>platoon.Persistent = true</c> on a platoon that was NOT already persistent before Fiefdom attached it, so
+    /// release can restore its prior non-persistent state without stripping pre-existing persistence from unique or originally-persistent NPCs.
+    /// </summary>
+    const string SlavePersistTag = ModId + ":slave-persist";
+
+    /// <summary>
     /// Ensures an enslaved town worker (<c>SlaveState == 1</c>) is detached from any campaign platoon (such as an Elite Assault whose retreat or
     /// assault phase would otherwise pull the slave out of town or launch dialogue attacks), isolated into their own 1-member squad, and running
     /// Kenshi's <see cref="SlaveOnlyPackage"/>. Fast no-op once already detached and on <see cref="SlaveOnlyPackage"/>.
@@ -2589,6 +2596,8 @@ public sealed partial class FiefdomSystem
                 SlaveCreated = true,
                 Package = hasPkg ? slavePkg : platoon?.Package,
             };
+            // Fiefdom created this detached solo platoon and made it persistent: mark it so release clears Persistent again.
+            np.ModTags[SlavePersistTag] = "1";
             var made = new Squad
             {
                 Id = world.Squads.NextId(),
@@ -2638,7 +2647,11 @@ public sealed partial class FiefdomSystem
                 Log($"{townName}: detached slave {target.Name} from campaign {campaign.CampaignId}");
             }
             platoon.CampaignGoal = null;
-            platoon.Persistent = true;
+            if (!platoon.Persistent)
+            {
+                platoon.Persistent = true;
+                platoon.ModTags[SlavePersistTag] = "1";
+            }
             platoon.CanRegenerate = false;
             platoon.SlaveCreated = true;
             if (squad.Town < 0 && platoon.Saved is null && platoon.Origin >= 0)
@@ -2672,7 +2685,12 @@ public sealed partial class FiefdomSystem
         if (squad.Ai?.Current?.Id != TownSlavePackage) return;
         if (_data.Db.Find(VanillaSlavePackage) is null) return;
         if (squad.PlatoonId >= 0 && world.Platoons.Find(squad.PlatoonId) is { } platoon)
+        {
             platoon.Package = VanillaSlavePackage;
+            // ModSpawned alone does not tell us who set Persistent. Preserve unmarked platoons, including older saves.
+            if (platoon.ModTags.Remove(SlavePersistTag))
+                platoon.Persistent = false;
+        }
         _ai.Inputs(world, [new ChangeAi(squad.Id, VanillaSlavePackage) { Tick = world.Tick }]);
     }
 

@@ -17,7 +17,7 @@ public static class LivingVoicesApi
     /// <summary>
     /// Monotonic API version for reflection callers. Increments when members are added; existing signatures and semantics stay stable.
     /// </summary>
-    public const int ApiVersion = 3;
+    public const int ApiVersion = 4;
 
     static readonly ConditionalWeakTable<World, LivingVoicesSystem> s_systems = [];
     static readonly string[] s_coveredMemoryKinds =
@@ -125,6 +125,23 @@ public static class LivingVoicesApi
     /// </summary>
     public static PersonalityProfile? EnsurePersonality(World world, ulong lastingId)
         => world is not null && s_systems.TryGetValue(world, out var sys) ? sys.EnsurePersonality(world, lastingId) : null;
+
+    /// <summary>
+    /// Lets an unnamed character hold bonds and memories, and be held in them, like a named individual (<see cref="RecordEvent"/>
+    /// does nothing for them otherwise). They still never introduce themselves by a generic name. Kept in the save. Returns true when
+    /// the character can hold bonds from now on: named individuals and player characters always can and take no slot. Returns false for
+    /// an animal, a dead unnamed character, id 0, an id with no loaded character, a world that is not bound, or when 256 unnamed characters are already open.
+    /// Call from the simulation thread. (<c>ApiVersion</c> 4)
+    /// </summary>
+    public static bool AllowBonds(World world, ulong lastingId)
+        => world is not null && s_systems.TryGetValue(world, out var sys) && sys.AllowBonds(world, lastingId);
+
+    /// <summary>
+    /// Takes back <see cref="AllowBonds"/>: frees the slot and drops the bonds from and toward the character, unless they have become
+    /// a named individual since. Returns false when the character was not open. Call from the simulation thread. (<c>ApiVersion</c> 4)
+    /// </summary>
+    public static bool DisallowBonds(World world, ulong lastingId)
+        => world is not null && s_systems.TryGetValue(world, out var sys) && sys.DisallowBonds(world, lastingId);
 
     /// <summary>
     /// Whether <paramref name="lastingId"/> holds <paramref name="traitId"/> (hidden or known).

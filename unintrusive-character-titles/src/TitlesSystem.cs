@@ -36,11 +36,16 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
 {
     public const string ModId = "unintrusive-character-titles";
     public const int SaveFormatVersion = 1;
+    const uint ModSaveMagic = 0x444D544Du; // "MTMD"
+    const int ModSaveFormatVersion = 1;
+    const int MaxSavedRules = 100_000;
 
+    static long s_nextRevision;
     readonly SortedDictionary<ulong, TitleRule> _rules = new();
     long _revision;
     long _rosterFingerprint;
     bool _dirty = true;
+    bool _loadedFromRead;
 
     public static TitlesSystem? Current { get; private set; }
     public static volatile TitlesSnapshot View = TitlesSnapshot.Empty;
@@ -51,8 +56,26 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
 
     public void Ready(World world, bool loaded)
     {
+        bool loadedBeforeReady = _loadedFromRead;
+        _loadedFromRead = false;
+        bool isImport = world.Start.Kind == WorldStartKind.Import;
+        int importedBeforePrune = 0;
+
+        if (isImport && !loadedBeforeReady)
+        {
+            if (TryReadFromImportedSave(world.Start.SaveFolder))
+                importedBeforePrune = _rules.Count;
+            _loadedFromRead = false;
+        }
+
+        // Prune before minting fresh LastingIds so a save without character-ids.json cannot collide newly minted IDs with old rules.
+        PruneMissingRules(world, world.Start.FromSave);
         EnsurePlayerLastingIds(world);
-        PruneMissingRules(world);
+        if (isImport && importedBeforePrune > 0)
+        {
+            int dropped = importedBeforePrune - _rules.Count;
+            TitlesMod.Log($"Save import retained {_rules.Count} character title(s) ({dropped} non-surviving dropped).");
+        }
         _dirty = true;
         Publish(world);
     }
@@ -182,13 +205,28 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
         }
     }
 
-    void PruneMissingRules(World world)
+    void PruneMissingRules(World world, bool isImport = false)
     {
         if (_rules.Count == 0) return;
         var kept = world.LastingIds.KeptIds();
-        if (kept.Count == 0) return;
         var keptSet = new HashSet<ulong>(kept.Count);
-        foreach (var id in kept) keptSet.Add(id.Value);
+        foreach (var id in kept)
+        {
+            if (!id.IsNone) keptSet.Add(id.Value);
+        }
+
+        var table = world.Characters;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (table.Cold(i) is { LastingId.IsNone: false } cold)
+                keptSet.Add(cold.LastingId.Value);
+        }
+
+        if (keptSet.Count == 0)
+        {
+            if (isImport) _rules.Clear();
+            return;
+        }
 
         List<ulong>? stale = null;
         foreach (ulong key in _rules.Keys)
@@ -200,6 +238,74 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
         {
             foreach (ulong key in stale) _rules.Remove(key);
         }
+    }
+
+    /// <summary>
+    /// Reads Unintrusive Character Titles' saved binary entry directly from
+    /// <c>&lt;saveFolder&gt;/meitou-mods/unintrusive-character-titles.dat</c> during a save import, because
+    /// MeitouClient's <c>SaveImport</c> does not copy <c>SaveGame.ModData</c>.
+    /// </summary>
+    internal bool TryReadFromImportedSave(string? saveFolder)
+    {
+        if (string.IsNullOrWhiteSpace(saveFolder)) return false;
+        string path = Path.Combine(saveFolder, "meitou-mods", $"{ModId}.dat");
+        if (!File.Exists(path)) return false;
+
+        try
+        {
+            byte[] fileBytes = File.ReadAllBytes(path);
+            if (!TryExtractModSaveEntry(fileBytes, ModId, out byte[] payload))
+            {
+                TitlesMod.Log($"Import sidecar '{path}' has no '{ModId}' system entry; starting fresh.");
+                return false;
+            }
+            using var ms = new MemoryStream(payload, writable: false);
+            Read(ms);
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or EndOfStreamException or FormatException or ArgumentOutOfRangeException)
+        {
+            _rules.Clear();
+            TitlesMod.Log($"Import could not read '{path}' ({e.GetType().Name}: {e.Message}); starting fresh.");
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Parses MeitouClient's documented <c>MTMD</c> mod sidecar format and extracts the raw payload for <paramref name="systemName"/>.
+    /// </summary>
+    internal static bool TryExtractModSaveEntry(byte[] fileBytes, string systemName, out byte[] payload)
+    {
+        payload = [];
+        if (fileBytes is null || fileBytes.Length < 12)
+            throw new InvalidDataException("mod data file cut short");
+
+        using var ms = new MemoryStream(fileBytes, writable: false);
+        using var r = new BinaryReader(ms, Encoding.UTF8, leaveOpen: true);
+        uint magic = r.ReadUInt32();
+        if (magic != ModSaveMagic)
+            throw new InvalidDataException($"unexpected mod data magic 0x{magic:X8}");
+        int version = r.ReadInt32();
+        if (version != ModSaveFormatVersion)
+            throw new InvalidDataException($"unsupported mod data container format {version}");
+        int count = r.ReadInt32();
+        if (count < 0 || count > 1024)
+            throw new InvalidDataException($"invalid mod data entry count {count}");
+
+        for (int i = 0; i < count; i++)
+        {
+            string name = r.ReadString();
+            int length = r.ReadInt32();
+            if (length < 0 || length > ms.Length - ms.Position)
+                throw new InvalidDataException($"entry '{name}' has out-of-bounds length {length}");
+            if (string.Equals(name, systemName, StringComparison.Ordinal))
+            {
+                payload = r.ReadBytes(length);
+                return true;
+            }
+            ms.Position += length;
+        }
+        return false;
     }
 
     static long ComputeRosterFingerprint(World world)
@@ -230,7 +336,7 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
     void Publish(World world)
     {
         _dirty = false;
-        _revision++;
+        _revision = Interlocked.Increment(ref s_nextRevision);
         _rosterFingerprint = ComputeRosterFingerprint(world);
 
         var table = world.Characters;
@@ -275,12 +381,15 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
     public void Read(Stream stream)
     {
         _rules.Clear();
+        _loadedFromRead = true;
         using var r = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true);
         if (stream.Position >= stream.Length) return;
         int version = r.ReadInt32();
         if (version != SaveFormatVersion) return;
 
         int count = r.ReadInt32();
+        if (count < 0 || count > MaxSavedRules)
+            throw new InvalidDataException($"invalid saved title count {count}");
         for (int i = 0; i < count; i++)
         {
             ulong lid = r.ReadUInt64();

@@ -407,7 +407,7 @@ public sealed partial class FiefdomSystem : IBedFilter
         foreach (var (id, _) in _residents)
         {
             if (onlyResidentId != 0 && id != onlyResidentId) continue;
-            if (_bedHealing.ContainsKey(id) || IsGuard(id) || IsGuardClassCustomHolder(id)) continue;
+            if (_bedHealing.ContainsKey(id) || IsGuardOrCustomGuard(id)) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
             if (table.Cold(slot) is not { } cold) continue;
@@ -482,7 +482,7 @@ public sealed partial class FiefdomSystem : IBedFilter
             {
                 _bedRedirected.Remove(id);
             }
-            else if (civilianAwakeHours && !_bedHealing.ContainsKey(id) && !IsGuard(id) && !IsGuardClassCustomHolder(id))
+            else if (civilianAwakeHours && !_bedHealing.ContainsKey(id) && !IsGuardOrCustomGuard(id))
             {
                 WakeForDuty(world, c, slot, cold, id);
                 _bedRedirected.Remove(id);

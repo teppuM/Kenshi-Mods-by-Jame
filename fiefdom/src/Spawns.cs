@@ -2,6 +2,7 @@ using System.Linq.Expressions;
 using System.Numerics;
 using System.Reflection;
 using Meitou.Simulation;
+using Meitou.Simulation.Factions;
 using Meitou.Simulation.Population;
 
 namespace Fiefdom;
@@ -27,12 +28,140 @@ static class Spawns
     /// </summary>
     static readonly OptionsPlatoonInvoker? OptionsInvoker = BuildOptionsInvoker();
 
+    delegate bool DespawnPlatoonInvoker(PopulationSystem population, World world, int platoon);
+
+    delegate bool IsPlayerFactionInvoker(PopulationData data, World world, int faction);
+
+    /// <summary>
+    /// Compiled invoker for <c>PopulationData.IsPlayerFaction(World, int)</c> on builds that expose it; null on Meitou 0.27.0 where it does not exist
+    /// (resolved by reflection so no direct IL MemberRef to the method is emitted into this assembly).
+    /// </summary>
+    static readonly IsPlayerFactionInvoker? PlayerFactionInvoker = BuildIsPlayerFactionInvoker();
+
     /// <summary>
     /// Compiled invoker for the running game's widest legacy <see cref="PopulationSystem.SpawnPlatoon"/> overload (taking <c>long money</c>);
     /// null only if a future build removes all legacy overloads in favor of <c>SpawnOptions</c>.
     /// </summary>
     static readonly LegacyPlatoonInvoker? LegacyInvoker = BuildLegacyInvoker();
+
+    /// <summary>
+    /// Compiled invoker for <c>PopulationSystem.DespawnPlatoon(World, int)</c> when the running MeitouClient provides it; null on older builds.
+    /// </summary>
+    static readonly DespawnPlatoonInvoker? DespawnInvoker = BuildDespawnInvoker();
+    static readonly Func<Platoon, bool>? ProtectedStoredCheck = BuildProtectedStoredCheck();
     static int s_missingSpawnLogged;
+
+    /// <summary>
+    /// True when the running MeitouClient supports <c>PopulationSystem.DespawnPlatoon(World, int)</c>.
+    /// </summary>
+    public static bool SupportsDespawn => DespawnInvoker is not null;
+
+    /// <summary>
+    /// Whether an unloaded platoon's stored members include any withheld, player, imprisoned, carried, carrying, or unconscious-living character
+    /// (mirrors engine raid-retirement safety across 0.27.0 and newer builds without direct IL references to internal stored-squad types).
+    /// </summary>
+    public static bool HasProtectedStoredMember(Platoon p) => ProtectedStoredCheck is { } check && check(p);
+
+    static Func<Platoon, bool>? BuildProtectedStoredCheck()
+    {
+        try
+        {
+            const BindingFlags anyInst = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
+            var storedProp = typeof(Platoon).GetProperty("Stored", anyInst);
+            if (storedProp is null) return null;
+            var membersProp = storedProp.PropertyType.GetProperty("Members", anyInst);
+            if (membersProp is null) return null;
+            var elemType = membersProp.PropertyType.IsGenericType
+                ? membersProp.PropertyType.GetGenericArguments()[0]
+                : null;
+            if (elemType is null) return null;
+            var coldProp = elemType.GetProperty("Cold", anyInst);
+            var withheldProp = elemType.GetProperty("WithheldBy", anyInst);
+            if (coldProp is null || coldProp.PropertyType != typeof(CharacterCold)) return null;
+
+            return p =>
+            {
+                var stored = storedProp.GetValue(p);
+                if (stored is null || membersProp.GetValue(stored) is not System.Collections.IEnumerable members) return false;
+                foreach (var m in members)
+                {
+                    if (m is null) continue;
+                    if (withheldProp is not null && withheldProp.GetValue(m) is not null) return true;
+                    if (coldProp.GetValue(m) is CharacterCold cold
+                        && (cold.IsPlayer || cold.IsImprisoned || !cold.CarriedBy.IsNone || !cold.Carrying.IsNone
+                            || cold.Medical is { Unconscious: true, Dead: false }))
+                        return true;
+                }
+                return false;
+            };
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Despawns platoon <paramref name="platoon"/> through <c>PopulationSystem.DespawnPlatoon(World, int)</c> when supported; false (leaving the
+    /// platoon unchanged) when the running build has no such method or the engine refuses the despawn (pinned, loaded activation, player faction, etc.).
+    /// </summary>
+    public static bool Despawn(PopulationSystem population, World world, int platoon) =>
+        DespawnInvoker is { } invoke && invoke(population, world, platoon);
+
+    /// <summary>
+    /// Whether <paramref name="faction"/> is a player-controlled faction on the running build: uses <c>PopulationData.IsPlayerFaction</c> when
+    /// available, and on 0.27.0 falls back to the world/default player faction and <see cref="MpBridge.IsHumanFaction"/> (human clan roster).
+    /// </summary>
+    public static bool IsPlayerFaction(PopulationData data, World world, int faction) =>
+        faction >= 0 && (PlayerFactionInvoker is { } invoke
+            ? invoke(data, world, faction)
+            : faction == world.Player.Faction || faction == data.PlayerFaction || MpBridge.IsHumanFaction(world, faction));
+
+    static IsPlayerFactionInvoker? BuildIsPlayerFactionInvoker()
+    {
+        try
+        {
+            var method = typeof(PopulationData).GetMethod(
+                "IsPlayerFaction",
+                BindingFlags.Public | BindingFlags.Instance,
+                [typeof(World), typeof(int)]);
+            if (method is null || method.ReturnType != typeof(bool)) return null;
+
+            var dataParam = Expression.Parameter(typeof(PopulationData), "data");
+            var worldParam = Expression.Parameter(typeof(World), "world");
+            var factionParam = Expression.Parameter(typeof(int), "faction");
+            return Expression.Lambda<IsPlayerFactionInvoker>(
+                Expression.Call(dataParam, method, worldParam, factionParam),
+                dataParam, worldParam, factionParam).Compile();
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    static DespawnPlatoonInvoker? BuildDespawnInvoker()
+    {
+        try
+        {
+            var method = typeof(PopulationSystem).GetMethod(
+                "DespawnPlatoon",
+                BindingFlags.Public | BindingFlags.Instance,
+                [typeof(World), typeof(int)]);
+            if (method is null || method.ReturnType != typeof(bool)) return null;
+
+            var popParam = Expression.Parameter(typeof(PopulationSystem), "population");
+            var worldParam = Expression.Parameter(typeof(World), "world");
+            var idParam = Expression.Parameter(typeof(int), "platoon");
+            return Expression.Lambda<DespawnPlatoonInvoker>(
+                Expression.Call(popParam, method, worldParam, idParam),
+                popParam, worldParam, idParam).Compile();
+        }
+        catch
+        {
+            return null;
+        }
+    }
 
     /// <summary>
     /// True when the running MeitouClient supports <c>SpawnOptions.AllowedRaces</c> on <see cref="PopulationSystem.SpawnPlatoon"/>.

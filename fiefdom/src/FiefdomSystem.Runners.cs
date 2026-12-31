@@ -265,6 +265,10 @@ public sealed partial class FiefdomSystem
         _supplySkip.Clear();
         _mealSkip.Clear();
         _foodBoxSkip.Clear();
+        _outsideThreatCache.Clear();
+        _outsideThreatPool.Clear();
+        _outsideThreatWorld = null;
+        _outsideThreatCacheTick = -1;
         ClearButcherRuntime();
     }
 
@@ -309,6 +313,8 @@ public sealed partial class FiefdomSystem
                 for (int i = 0; i < _data.Sites.Count; i++)
                 {
                     var npc = _data.Sites[i];
+                    if (_data.FactionOfSite(i) == town.Owner) continue;
+                    if (!string.IsNullOrEmpty(town.SaveInstance) && string.Equals(npc.InstanceId, town.SaveInstance, StringComparison.Ordinal)) continue;
                     float nr = npc.Town.Radius;
                     if (nr <= 0f) continue;
                     float exR = nr + RuinExcludeBuffer;
@@ -318,6 +324,69 @@ public sealed partial class FiefdomSystem
             }
         }
         return true;
+    }
+
+    /// <summary>
+    /// Value-only snapshot of a non-town threat candidate. Holds no <see cref="CharacterCold"/> reference (characters are re-resolved from
+    /// <see cref="World.Characters"/> by slot on demand) and caches <c>OutsideArea</c> lazily on first in-range query per tick.
+    /// </summary>
+    readonly record struct OutsideThreat(Vector3 Pos, CharacterId Id, int Slot, bool? OutsideArea);
+    readonly Dictionary<int, List<OutsideThreat>> _outsideThreatCache = [];
+    readonly List<List<OutsideThreat>> _outsideThreatPool = [];
+    World? _outsideThreatWorld;
+    long _outsideThreatCacheTick = -1;
+
+    /// <summary>
+    /// Non-town, awake, free characters in the world for <paramref name="town"/>'s owner (position, slot, <see cref="CharacterId"/>).
+    /// Scanned once per (world, tick, town number) and shared by every <see cref="OutsideSpotSafe"/> call on that tick; never calls
+    /// <c>AskTownArea</c> eagerly (evaluated lazily per in-range candidate in <see cref="OutsideSpotSafe"/>) and drops entries for towns
+    /// not queried on later ticks via <see cref="_outsideThreatPool"/> reuse so idle towns neither accumulate cache keys nor pin characters.
+    /// </summary>
+    List<OutsideThreat> OutsideThreatsFor(World world, PlayerTown town)
+    {
+        if (!ReferenceEquals(_outsideThreatWorld, world))
+        {
+            _outsideThreatCache.Clear();
+            _outsideThreatPool.Clear();
+            _outsideThreatWorld = world;
+            _outsideThreatCacheTick = world.Tick;
+        }
+        else if (world.Tick != _outsideThreatCacheTick)
+        {
+            foreach (var kv in _outsideThreatCache)
+            {
+                kv.Value.Clear();
+                _outsideThreatPool.Add(kv.Value);
+            }
+            _outsideThreatCache.Clear();
+            _outsideThreatCacheTick = world.Tick;
+        }
+
+        if (_outsideThreatCache.TryGetValue(town.Number, out var current))
+            return current;
+
+        List<OutsideThreat> list;
+        if (_outsideThreatPool.Count > 0)
+        {
+            int last = _outsideThreatPool.Count - 1;
+            list = _outsideThreatPool[last];
+            _outsideThreatPool.RemoveAt(last);
+        }
+        else list = [];
+
+        list.Clear();
+
+        var table = world.Characters;
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (!table.Next[s].Alive || table.Cold(s) is not { IsImprisoned: false, Medical: { Dead: false, Incapacitated: false } } other || other.Faction == town.Owner)
+                continue;
+            var op = table.Next[s].Position;
+            list.Add(new OutsideThreat(op, table.IdOf(s), s, null));
+        }
+
+        _outsideThreatCache[town.Number] = list;
+        return list;
     }
 
     /// <summary>
@@ -331,23 +400,36 @@ public sealed partial class FiefdomSystem
         if (!InTown(world, at, town) && _lastFight.TryGetValue(key, out long last) && world.Tick - last < FightOverTicks) return false;
         if (_aggro is null) return true;
 
+        var threats = OutsideThreatsFor(world, town);
         var rels = _aggro.Relations;
         var table = world.Characters;
         var pos2 = new Vector2(at.X, at.Z);
         float r2 = OutsideThreatRange * OutsideThreatRange;
         bool spotInsideArea = AskTownArea(world, at, town) == true;
         var state = TownOf(key);
-        for (int s = 0; s < table.HighWater; s++)
+        for (int i = 0; i < threats.Count; i++)
         {
-            if (!table.Next[s].Alive || table.Cold(s) is not { IsImprisoned: false, Medical: { Dead: false, Incapacitated: false } } other || other.Faction == town.Owner)
+            var t = threats[i];
+            if (Vector2.DistanceSquared(pos2, new Vector2(t.Pos.X, t.Pos.Z)) > r2) continue;
+            if (spotInsideArea)
+            {
+                bool outsideArea = t.OutsideArea ?? (AskTownArea(world, t.Pos, town) == false);
+                if (t.OutsideArea is null)
+                {
+                    t = t with { OutsideArea = outsideArea };
+                    threats[i] = t;
+                }
+                if (outsideArea) continue;
+            }
+            // Re-resolve the character by slot/id without retaining CharacterCold references in the cache.
+            if (t.Slot < 0 || t.Slot >= table.HighWater || !table.Next[t.Slot].Alive || table.IdOf(t.Slot) != t.Id
+                || table.Cold(t.Slot) is not { IsImprisoned: false, Medical: { Dead: false, Incapacitated: false } } other
+                || other.Faction == town.Owner)
                 continue;
-            var op = table.Next[s].Position;
-            if (Vector2.DistanceSquared(pos2, new(op.X, op.Z)) > r2) continue;
-            if (spotInsideArea && AskTownArea(world, op, town) == false) continue;
             if (HasReleaseAmnesty(other, town.Owner)) continue;
             if (Meitou.Simulation.Aggro.AggroSystem.IsEnemy(rels, town.Owner, other.Faction)
                 || MarkedOnSight(state, other)
-                || _foughtTown.ContainsKey(table.IdOf(s)))
+                || _foughtTown.ContainsKey(t.Id))
                 return false;
         }
         return true;

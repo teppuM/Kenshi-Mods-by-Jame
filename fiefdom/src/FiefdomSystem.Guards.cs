@@ -327,7 +327,7 @@ public sealed partial class FiefdomSystem
             if (!alive && !kept.Contains(new LastingId(id))) continue;
 
             bool robot = alive && table.Cold(slot) is { } cold && IsRobot(cold);
-            bool guard = IsGuard(id) || IsGuardClassCustomHolder(id);
+            bool guard = IsGuardOrCustomGuard(id);
             if (guard)
             {
                 // Guards may stay when switching between Guards and Residents (fallback-housed guards).
@@ -592,7 +592,7 @@ public sealed partial class FiefdomSystem
             foreach (var (id, res) in _residents)
             {
                 if (res.Town != townKey) continue;
-                if (command.Living == Living.Guards && (IsGuard(id) || IsGuardClassCustomHolder(id))) continue;
+                if (command.Living == Living.Guards && IsGuardOrCustomGuard(id)) continue;
                 var cid = world.LastingIds.Find(new LastingId(id));
                 if (!cid.IsNone && table.TryResolveNext(cid, out int s) && table.Next[s].Alive && table.Cold(s) is { } rc)
                     WakeSleeperInBuilding(world, cid, s, rc, id, site.Id);
@@ -1260,15 +1260,26 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Appoints or clears a town's guard captain. Any living player-faction character standing in the town may be appointed.
+    /// Appoints or clears a town's guard captain (used by legacy/testing commands; residents go into the built-in <see cref="_captains"/> work line,
+    /// while non-resident player-squad characters stay supported via <see cref="TownState.Captain"/>).
     /// </summary>
     void AppointGuardCaptain(World world, PlayerTown town, TownState state, CharacterId character, double now)
     {
         if (character.IsNone)
         {
+            bool cleared = false;
             if (state.Captain != 0)
             {
                 state.Captain = 0;
+                cleared = true;
+            }
+            foreach (ulong cid in _captains.Where(p => p.Value.Town == state.Key).Select(p => p.Key).ToList())
+            {
+                StopCaptain(world, cid);
+                cleared = true;
+            }
+            if (cleared)
+            {
                 state.Tell(now, "the town has no guard captain");
                 Log($"{town.Name}: guard captain cleared");
                 _dirty = true;
@@ -1280,7 +1291,21 @@ public sealed partial class FiefdomSystem
             || table.Cold(slot) is not { Medical.Dead: false, LastingId.IsNone: false } cold || cold.Faction != town.Owner) return;
         if (SquadRegistry.IsAnimal(cold) || !PersonAllowed(world, cold.LastingId.Value)) return;
         if (!InTown(world, table.Next[slot].Position, town)) return;
-        state.Captain = cold.LastingId.Value;
+        ulong lid = cold.LastingId.Value;
+        if (_residents.TryGetValue(lid, out var res) && res.Town == state.Key)
+        {
+            if (IsGuard(lid)) Release(world, town, lid, tell: false);
+            ClearOtherRoles(world, lid);
+            var shift = FreeCaptainShift(state.Key, lid) ?? Shift.Always;
+            _captains[lid] = new CaptainAssignment(state.Key, shift);
+            MoveCustomWorkerToGuardSquad(world, town, lid);
+            if (state.Captain == lid) state.Captain = 0;
+            state.Tell(now, $"{cold.Name} became guard captain");
+            Log($"{town.Name}: {cold.Name} appointed guard captain ({Names.Of(shift)})");
+            _dirty = true;
+            return;
+        }
+        state.Captain = lid;
         state.Tell(now, $"{cold.Name} became guard captain");
         Log($"{town.Name}: {cold.Name} appointed guard captain");
         _dirty = true;
@@ -1923,6 +1948,38 @@ public sealed partial class FiefdomSystem
                 if (HandleGuardWeatherShelter(world, town, state, id, m, slot, cold, res.Home, ref activeFight, isGateGuard: false)) continue;
                 // When the guard's AI package weighs PatrolTown (4-Fiefdom.mod), let Patrol hometown walk them smoothly rather than competing with
                 // running MoveCusOrdered legs. Fall back to building waypoints only when no PatrolTown goal is active.
+                StepUnifiedPatrolWalk(world, town, id, m, slot, useStepCounter: true);
+            }
+
+            // 1b. Built-in Guard Captains: patrol town on shift and rest off shift like patrol guards.
+            foreach (var (id, ca) in _captains)
+            {
+                if (ca.Town != state.Key) continue;
+                if (!_residents.TryGetValue(id, out var res)) continue;
+                var m = world.LastingIds.Find(new LastingId(id));
+                if (m.IsNone || !table.TryResolveNext(m, out int slot) || !table.Next[slot].Alive) continue;
+                if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
+                if (_musterActive.ContainsKey(m) || HasRow(cold, MusterRow)) continue;
+                bool unpaid = _pay.TryGetValue(id, out var pay) && pay.Unpaid > 0;
+                if (!unpaid && _bedHealing.ContainsKey(id) && !TooHurtToMuster(cold) && (activeFight ??= TownInActiveFight(world, town, state)))
+                    WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: true, allowWakeHealing: true);
+                if (!CanStartAssignedDuty(world, state.Key, id, m, slot, cold, allowWakeFromBedOrder: true) || unpaid)
+                {
+                    _patrolWalks.Remove(id);
+                    continue;
+                }
+
+                bool onShift = OnShiftFor(world, id, ca.Shift, world.GameHours, healthyAndFed: true);
+                if (!PlayerOrders.Holds(world, slot)) _patrolWalks.Remove(id);
+                if (!onShift)
+                {
+                    StepUnifiedGuardOffShift(world, town, state, id, m, slot, cold, res.Home, bedCache, ref activeFight);
+                    continue;
+                }
+
+                WakeForDuty(world, m, slot, cold, id, clearPatrolWalk: false);
+                if (TryUnstuckGuard(world, town, id, m, slot, cold, res.Home)) continue;
+                if (HandleGuardWeatherShelter(world, town, state, id, m, slot, cold, res.Home, ref activeFight, isGateGuard: false)) continue;
                 StepUnifiedPatrolWalk(world, town, id, m, slot, useStepCounter: true);
             }
 
@@ -2679,7 +2736,7 @@ public sealed partial class FiefdomSystem
             foreach (var (id, resident) in _residents)
             {
                 if (resident.Town != state.Key || _corpseJobs.ContainsKey(id)) continue;
-                if (!IsGuard(id) && !_jailors.ContainsKey(id) && !CustomDutyActive(world, id, CustomDutyKind.CorpseDisposal)) continue;
+                if (!IsGuard(id) && !_captains.ContainsKey(id) && !_jailors.ContainsKey(id) && !CustomDutyActive(world, id, CustomDutyKind.CorpseDisposal)) continue;
                 var c = world.LastingIds.Find(new LastingId(id));
                 if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                 if (table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner) continue;
@@ -2713,6 +2770,7 @@ public sealed partial class FiefdomSystem
             {
                 if (f.Kind != FixtureKind.Cage || f.Owner != town.Owner || f.Occupant.IsNone) continue;
                 if (claimed.Contains(f.Occupant) || _corpseRetry.ContainsKey(f.Occupant) || ReachGivenUp(f.Occupant, f.Position) || CorpseCarryGivenUp(f.Occupant, f.Position)) continue;
+                if (FiefdomApi.IsCorpseClaimedExternally(world, f.Occupant)) continue;
                 if (CageBuildingOf(world, f.Id) is not { Complete: true, Destroyed: false } csite || csite.Owner != town.Owner || TownOf(world, csite) != town.Number) continue;
                 if (!table.TryResolveNext(f.Occupant, out int s) || !table.Next[s].Alive) continue;
                 if (table.Cold(s) is not { Medical.Dead: true, Race.Carriable: true } body || !body.CarriedBy.IsNone) continue;
@@ -2747,6 +2805,7 @@ public sealed partial class FiefdomSystem
                 var cid = table.IdOf(s);
                 var pos = table.Next[s].Position;
                 if (claimed.Contains(cid) || _corpseRetry.ContainsKey(cid) || ReachGivenUp(cid, pos) || CorpseCarryGivenUp(cid, pos)) continue;
+                if (FiefdomApi.IsCorpseClaimedExternally(world, cid)) continue;
                 if (furnaceId is null && (_dumpedCorpses.Contains(cid) || IsOutsideGate(world, town, pos))) continue;
                 if (!InTown(world, pos, town) || !NearTownStructures(world, town, pos, _corpseAnchors)) continue;
                 if (SquadRegistry.IsAnimal(body))
@@ -2779,7 +2838,7 @@ public sealed partial class FiefdomSystem
             foreach (var (id, resident) in _residents)
             {
                 if (resident.Town != state.Key) continue;
-                if (!IsGuard(id) && !_jailors.ContainsKey(id) && !CustomDutyActive(world, id, CustomDutyKind.CorpseDisposal)) continue;
+                if (!IsGuard(id) && !_captains.ContainsKey(id) && !_jailors.ContainsKey(id) && !CustomDutyActive(world, id, CustomDutyKind.CorpseDisposal)) continue;
                 if (_corpseJobs.ContainsKey(id) || _captiveJobs.ContainsKey(id) || _executions.ContainsKey(id) || _treating.ContainsKey(id) || _kitTrips.ContainsKey(id)
                     || _bedHealing.ContainsKey(id) || _jailorRounds.ContainsKey(id) || IsInPrisonerConvoy(id)) continue;
                 if (_pay.TryGetValue(id, out var pay) && pay.Unpaid > 0) continue;

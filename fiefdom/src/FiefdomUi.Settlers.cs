@@ -101,30 +101,16 @@ sealed partial class FiefdomUi
         if (town.PullReasons.Count > 0)
             AddWrappedLines(lscroll, keys, "set-pull-why", string.Join(", ", town.PullReasons.Select(FiefdomText.T)), leftInnerW - 8f, keys.Note, 0.85f, 17f, "  ");
 
-        // Steward (searchable dropdown selector + Remove button)
-        float stewBtnsW = town.StewardId.IsNone ? 116f : 194f;
-        var rStew = MakeSettingRow(keys, "set-r-steward", 6, FiefdomText.T($"Steward: {town.Steward}"), leftInnerW - stewBtnsW);
-        rStew.Children.Add(new UiNode(keys.Node("set-steward-pick"), UiNodeKind.Button)
+        // Steward status summary (managed on Work tab / Custom Jobs)
+        var rStew = MakeSettingRow(keys, "set-r-steward", 6, FiefdomText.T($"Steward: {town.Steward}"), leftInnerW - 124f);
+        rStew.Children.Add(new UiNode(keys.Node("set-steward-work"), UiNodeKind.Button)
         {
-            Placement = P(108f, 22f, Right: town.StewardId.IsNone ? 4f : 82f, Top: 3f), Style = keys.Small,
-            Text = "Choose v", Tooltip = "Pick a resident in town to serve as Steward",
-            Action = keys.Do, Argument = "dd:steward",
+            Placement = P(116f, 22f, Right: 4f, Top: 3f), Style = keys.Small,
+            Text = "Manage in Work", Tooltip = "Assign Stewards, shifts, uniforms, and titles on the Work tab (Town Roles) or via Custom Jobs.",
+            Action = keys.Do, Argument = $"jump-tab:{FiefdomWindow.WorkTab}",
         });
-        if (!town.StewardId.IsNone)
-        {
-            rStew.Children.Add(new UiNode(keys.Node("set-steward-clear"), UiNodeKind.Button)
-            {
-                Placement = P(74f, 22f, Right: 4f, Top: 3f), Style = keys.Small, Text = "Remove", Action = keys.Do, Argument = "steward-clear",
-            });
-        }
         lscroll.Children.Add(rStew);
         AddWrappedLines(lscroll, keys, "set-steward-note", town.StewardNote, leftInnerW - 8f, keys.Note, 0.85f, 17f, "  ");
-
-        string stewardSample = town.StewardRawName.Length > 0 ? town.StewardRawName
-            : town.Steward is "none" or "away" ? "Bob"
-            : town.Steward.IndexOf(" (", StringComparison.Ordinal) is int paren and > 0 ? town.Steward[..paren] : town.Steward;
-        AddCompactUniformRow(lscroll, keys, "set-steward-uniform", "Steward uniform", town.StewardUniform, FiefdomSystem.StewardTitleKey, leftInnerW);
-        AddCompactTitleEditor(lscroll, keys, "set-steward-title", FiefdomSystem.StewardTitleKey, stewardSample, "Steward title", leftInnerW);
 
         left.Children.Add(lscroll);
         parent.Children.Add(left);

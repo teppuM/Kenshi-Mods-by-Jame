@@ -436,18 +436,18 @@ public sealed partial class FiefdomSystem
     void AuditTownBooks(World world, PlayerTown town, TownState state)
     {
         if (_unwitnessedSkim.GetValueOrDefault(state.Key) <= 0) return;
-        if (state.Steward == 0 || StewardHere(world, town, state) is not { } stewardSlot) return;
+        if (StewardHereWithId(world, town, state, out ulong stewardId) is not { } stewardSlot || stewardId == 0) return;
         string stewardName = world.Characters.Cold(stewardSlot)?.Name ?? "Steward";
-        if (!AskAudit(world, state.Key, state.Steward)) return;
+        if (!AskAudit(world, state.Key, stewardId)) return;
 
         foreach (var (lid, res) in _residents)
         {
-            if (res.Town != state.Key || lid == state.Steward) continue;
+            if (res.Town != state.Key || lid == stewardId) continue;
             bool handlesMoney = _traders.ContainsKey(lid) || (_holders.TryGetValue(lid, out var h) && IsMerchant(world, h));
             if (!handlesMoney || AskCrimeChance(world, lid, state.Key, CrimeKind.Skimming) <= 0) continue;
 
             _unwitnessedSkim[state.Key] = 0;
-            OnCrimeCaught(world, town, state, lid, res.Name, CrimeKind.Skimming, 200, $"Steward {stewardName}'s audit", state.Steward);
+            OnCrimeCaught(world, town, state, lid, res.Name, CrimeKind.Skimming, 200, $"Steward {stewardName}'s audit", stewardId);
             return;
         }
     }
@@ -518,22 +518,22 @@ public sealed partial class FiefdomSystem
 
     void ApplyStewardLawDecision(World world, PlayerTown town, TownState state, CrimeRecord rec)
     {
-        if (state.Steward == 0 || state.Steward == rec.Culprit || StewardHere(world, town, state) is not { } stewardSlot)
+        if (StewardHereWithId(world, town, state, out ulong stewardId) is not { } stewardSlot || stewardId == 0 || stewardId == rec.Culprit)
             return;
         string stewardName = world.Characters.Cold(stewardSlot)?.Name ?? "Steward";
 
-        var (chosen, takesBribe) = AskStewardRuling(world, state.Key, state.Steward, rec.Culprit, rec.Kind);
+        var (chosen, takesBribe) = AskStewardRuling(world, state.Key, stewardId, rec.Culprit, rec.Kind);
         if (!rec.Caged && chosen == CrimeAction.KeepCaged) chosen = CrimeAction.Arrest;
         else if (!rec.Caged && chosen == CrimeAction.Release) chosen = CrimeAction.Dismiss;
 
         // A steward who takes a bribe drops the charge, which is itself a crime that may be found out.
-        if (takesBribe && PayHushBribe(world, rec.Culprit, state.Steward, 100))
+        if (takesBribe && PayHushBribe(world, rec.Culprit, stewardId, 100))
         {
             _crimes.Remove(rec.Serial);
             state.Tell(world.GameHours, $"Steward {stewardName} dropped the charge against {rec.CulpritName}");
             EmitTownEvent(world, FiefdomTownEventKind.CrimeSentenced, state.Key, town.Name, actorLastingId: rec.Culprit, detail: "dismissed");
             _dirty = true;
-            ReportOrHideCrime(world, town, state, state.Steward, stewardName, world.Characters.Next[stewardSlot].Position, CrimeKind.Bribery, 100);
+            ReportOrHideCrime(world, town, state, stewardId, stewardName, world.Characters.Next[stewardSlot].Position, CrimeKind.Bribery, 100);
             return;
         }
 

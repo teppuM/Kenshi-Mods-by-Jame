@@ -16,6 +16,30 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Every live Fiefdom town, in key order.
     /// </summary>
+    ulong PrimaryStewardOf(string key, TownState state)
+    {
+        foreach (var (sid, sa) in _stewards)
+            if (sa.Town == key) return sid;
+        if (state.Steward != 0) return state.Steward;
+        foreach (var (rid, cjid) in _customJobHolders)
+            if (_residents.TryGetValue(rid, out var r) && r.Town == key
+                && _customJobs.TryGetValue(cjid, out var def) && def.Duties.Any(d => d.Kind == CustomDutyKind.StewardDuties))
+                return rid;
+        return 0;
+    }
+
+    ulong PrimaryCaptainOf(string key, TownState state)
+    {
+        foreach (var (cid, ca) in _captains)
+            if (ca.Town == key) return cid;
+        if (state.Captain != 0) return state.Captain;
+        foreach (var (rid, cjid) in _customJobHolders)
+            if (_residents.TryGetValue(rid, out var r) && r.Town == key
+                && _customJobs.TryGetValue(cjid, out var def) && def.Duties.Any(d => d.Kind == CustomDutyKind.GuardCaptain))
+                return rid;
+        return 0;
+    }
+
     internal IReadOnlyList<FiefdomTownInfo> TownInfos(World world)
     {
         var list = new List<FiefdomTownInfo>();
@@ -23,7 +47,8 @@ public sealed partial class FiefdomSystem
         {
             var markedRaces = new SortedSet<string>(state.AttackOnSight, StringComparer.Ordinal);
             markedRaces.UnionWith(state.AttackRaceSexes.Keys);
-            list.Add(new FiefdomTownInfo(state.Key, town.Number, town.Name, Centre(town), town.Radius, state.Steward, state.Captain, state.Law,
+            list.Add(new FiefdomTownInfo(state.Key, town.Number, town.Name, Centre(town), town.Radius,
+                PrimaryStewardOf(state.Key, state), PrimaryCaptainOf(state.Key, state), state.Law,
                 state.EnslavePrisoners, state.Open, [.. markedRaces], [.. state.AttackFactions]));
         }
         return list;
@@ -227,7 +252,7 @@ public sealed partial class FiefdomSystem
     void SeedReportedRoles()
     {
         _reportedRoles.Clear();
-        foreach (var (key, state) in _towns) _reportedRoles[key] = (state.Steward, state.Captain);
+        foreach (var (key, state) in _towns) _reportedRoles[key] = (PrimaryStewardOf(key, state), PrimaryCaptainOf(key, state));
     }
 
     /// <summary>
@@ -248,9 +273,10 @@ public sealed partial class FiefdomSystem
         }
         foreach (var (key, state) in _towns)
         {
-            if (_reportedRoles.TryGetValue(key, out var was) && was == (state.Steward, state.Captain)) continue;
+            var cur = (PrimaryStewardOf(key, state), PrimaryCaptainOf(key, state));
+            if (_reportedRoles.TryGetValue(key, out var was) && was == cur) continue;
             if (FindTown(world, key) is { } town) ReportRoleChanges(world, town, state);
-            else _reportedRoles[key] = (state.Steward, state.Captain);
+            else _reportedRoles[key] = cur;
         }
     }
 
@@ -259,7 +285,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     void ReportRoleChanges(World world, PlayerTown town, TownState state)
     {
-        var now = (state.Steward, state.Captain);
+        (ulong Steward, ulong Captain) now = (PrimaryStewardOf(state.Key, state), PrimaryCaptainOf(state.Key, state));
         if (!_reportedRoles.TryGetValue(state.Key, out var was))
         {
             _reportedRoles[state.Key] = now;

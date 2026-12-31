@@ -36,15 +36,6 @@ public sealed record FiefdomView(
     IReadOnlyDictionary<string, BedView> Beds,
     IReadOnlySet<CharacterId> Settleable)
 {
-    /// <summary>
-    /// Nothing yet: no towns.
-    /// </summary>
-    public static readonly FiefdomView Empty = new(new HashSet<int>(), new Dictionary<string, int>(), new Dictionary<string, BuildingRule>(),
-        new Dictionary<string, StorageMark>(), new HashSet<string>(), new Dictionary<int, TownCounts>(), new Dictionary<int, TownView>(),
-        new Dictionary<CharacterId, int>(), new HashSet<CharacterId>(), [], new Dictionary<string, CounterShopView>(),
-        new Dictionary<string, JobTitle>(), new HashSet<string>(), new HashSet<string>(), null, new Dictionary<CharacterId, int>(),
-        new Dictionary<CharacterId, (int, bool)>(), new Dictionary<string, BedView>(), new HashSet<CharacterId>());
-
     static readonly IReadOnlyDictionary<int, int> s_emptyOwners = new Dictionary<int, int>();
     static readonly IReadOnlyDictionary<int, HireTalkView> s_emptyHireTalks = new Dictionary<int, HireTalkView>();
     static readonly IReadOnlyDictionary<ulong, JobTitle> s_emptyCharTitles = new Dictionary<ulong, JobTitle>();
@@ -54,6 +45,15 @@ public sealed record FiefdomView(
     static readonly IReadOnlyDictionary<CharacterId, (int Town, string UniformKey, string JobLabel)> s_emptyCharJobUniforms =
         new Dictionary<CharacterId, (int, string, string)>();
     static readonly IReadOnlySet<string> s_emptyDisposalBoxes = new HashSet<string>(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Nothing yet: no towns.
+    /// </summary>
+    public static readonly FiefdomView Empty = new(new HashSet<int>(), new Dictionary<string, int>(), new Dictionary<string, BuildingRule>(),
+        new Dictionary<string, StorageMark>(), new HashSet<string>(), new Dictionary<int, TownCounts>(), new Dictionary<int, TownView>(),
+        new Dictionary<CharacterId, int>(), new HashSet<CharacterId>(), [], new Dictionary<string, CounterShopView>(),
+        new Dictionary<string, JobTitle>(), new HashSet<string>(), new HashSet<string>(), null, new Dictionary<CharacterId, int>(),
+        new Dictionary<CharacterId, (int, bool)>(), new Dictionary<string, BedView>(), new HashSet<CharacterId>());
 
     /// <summary>Owning faction index for each Fiefdom town number (for multiplayer faction filtering).</summary>
     public IReadOnlyDictionary<int, int> TownOwners { get; init; } = s_emptyOwners;
@@ -149,7 +149,7 @@ public sealed record HomeLine(string Name, int Residents, int Beds);
 /// <summary>
 /// A group on its way or at the town: what the window says of it, whether it waits for an answer, and why it cannot be taken in (null: it can).
 /// </summary>
-public sealed record GroupLine(int Serial, string Text, bool Waiting, string? CannotAccept);
+public sealed record GroupLine(int Serial, string Text, bool Waiting, string? CannotAccept, bool InTown = false);
 
 /// <summary>
 /// One town's settlers and residents for the Fiefdom window.
@@ -467,6 +467,11 @@ public sealed record WorkLine(string Key, string Name, string Where, PostKind Ki
     /// For a player-defined custom job line: its full settings and ordered priority duty list.
     /// </summary>
     public CustomJobView? CustomJob { get; init; }
+
+    /// <summary>
+    /// Number of residents covering this baseline role through a Custom Job (displayed as <c>(+N)</c> next to the baseline count on the Work tab).
+    /// </summary>
+    public int CustomCoverageCount { get; init; }
 }
 
 /// <summary>
@@ -928,20 +933,24 @@ public sealed partial class FiefdomSystem
             return new RaceChoice(id, SettlerData.RaceName(id), SettlerData.GroupOf(id), mask == SexMask.Both, mask, SettlerData.HasTwoSexes(id));
         }).OrderBy(r => r.Group, StringComparer.Ordinal).ThenBy(r => r.Name, StringComparer.Ordinal).ToList();
 
-        string steward = "none", stewardRaw = "", note = "Right-click one of the town's people and choose Make town steward.";
+        string steward = "none", stewardRaw = "", note = "Assign Stewards on the Work tab (Town Roles) or add Steward duties to a Custom Job.";
         var stewardId = CharacterId.None;
-        if (state.Steward != 0)
+        var builtInStewardIds = _stewards.Where(s => s.Value.Town == state.Key).Select(s => s.Key).ToList();
+        if (state.Steward != 0 && !builtInStewardIds.Contains(state.Steward)) builtInStewardIds.Add(state.Steward);
+        int customStewards = CountCustomStewards(state.Key);
+        if (builtInStewardIds.Count == 1 && customStewards == 0)
         {
-            var c = world.LastingIds.Find(new LastingId(state.Steward));
+            ulong sid = builtInStewardIds[0];
+            var c = world.LastingIds.Find(new LastingId(sid));
             if (!c.IsNone && world.Characters.TryResolveNext(c, out int slot) && world.Characters.Cold(slot) is { } cold)
             {
                 int personality = PersonalityOf(world, slot, cold);
                 bool here = StewardHere(world, town, state) is not null;
                 stewardId = c;
                 stewardRaw = cold.Name;
-                steward = FiefdomText.T($"{WindowDisplayName(state.Steward, cold.Name)} ({Steward.NameOf(personality)})");
+                steward = FiefdomText.T($"{WindowDisplayName(sid, cold.Name)} ({Steward.NameOf(personality)})");
                 note = here ? FiefdomText.T($"{Steward.Describe(personality)} {Steward.DescribePrisoners(personality)}")
-                    : "Away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until they are back.";
+                    : "Off shift, away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until a steward is on duty.";
             }
             else
             {
@@ -949,23 +958,82 @@ public sealed partial class FiefdomSystem
                 note = "Your steward is out of the world: groups wait for your answer.";
             }
         }
+        else if (builtInStewardIds.Count > 0 || customStewards > 0)
+        {
+            var names = new List<string>(builtInStewardIds.Count);
+            foreach (ulong sid in builtInStewardIds)
+            {
+                var c = world.LastingIds.Find(new LastingId(sid));
+                if (!c.IsNone && world.Characters.TryResolveNext(c, out int slot) && world.Characters.Cold(slot) is { } cold)
+                {
+                    if (stewardId.IsNone) { stewardId = c; stewardRaw = cold.Name; }
+                    names.Add(WindowDisplayName(sid, cold.Name));
+                }
+                else if (_residents.TryGetValue(sid, out var r))
+                {
+                    names.Add(WindowDisplayName(sid, r.Name));
+                }
+            }
+            if (names.Count > 0)
+                steward = customStewards > 0
+                    ? FiefdomText.T($"{string.Join(", ", names)} (+{customStewards} custom)")
+                    : string.Join(", ", names);
+            else
+                steward = customStewards == 1 ? FiefdomText.T("1 via Custom Job") : FiefdomText.T($"{customStewards} via Custom Jobs");
+            bool here = StewardHere(world, town, state) is not null;
+            note = here
+                ? FiefdomText.T("Active on duty. Manage Steward shifts, limits, uniforms, and titles on the Work tab (or mix with Custom Jobs).")
+                : FiefdomText.T("No steward is currently on shift and available in town: groups wait for your answer until one is on duty.");
+        }
 
         var groups = new List<GroupLine>();
-        foreach (var g in _groups.Values.Where(g => g.Town == state.Key)) groups.Add(GroupOf(world, town, state, g));
+        bool settlerComing = false;
+        foreach (var g in _groups.Values.Where(g => g.Town == state.Key))
+        {
+            if (!g.Visiting) settlerComing = true;
+            groups.Add(GroupOf(world, town, state, g));
+        }
 
         string captain = "none", captainRaw = "";
         var captainId = CharacterId.None;
-        if (state.Captain != 0)
+        var builtInCaptainIds = _captains.Where(c => c.Value.Town == state.Key).Select(c => c.Key).ToList();
+        if (state.Captain != 0 && !builtInCaptainIds.Contains(state.Captain)) builtInCaptainIds.Add(state.Captain);
+        int customCaptains = CountCustomCaptains(state.Key);
+        if (builtInCaptainIds.Count == 1 && customCaptains == 0)
         {
-            var cc = world.LastingIds.Find(new LastingId(state.Captain));
+            ulong capId = builtInCaptainIds[0];
+            var cc = world.LastingIds.Find(new LastingId(capId));
             if (!cc.IsNone && world.Characters.TryResolveNext(cc, out int cslot) && world.Characters.Cold(cslot) is { } ccold)
             {
                 captainId = cc;
                 captainRaw = ccold.Name;
-                string shownCaptain = WindowDisplayName(state.Captain, ccold.Name);
+                string shownCaptain = WindowDisplayName(capId, ccold.Name);
                 captain = CaptainHere(world, town, state) is not null ? shownCaptain : FiefdomText.T($"{shownCaptain} (away or down)");
             }
             else captain = "away";
+        }
+        else if (builtInCaptainIds.Count > 0 || customCaptains > 0)
+        {
+            var capNames = new List<string>(builtInCaptainIds.Count);
+            foreach (ulong capId in builtInCaptainIds)
+            {
+                var cc = world.LastingIds.Find(new LastingId(capId));
+                if (!cc.IsNone && world.Characters.TryResolveNext(cc, out int cslot) && world.Characters.Cold(cslot) is { } ccold)
+                {
+                    if (captainId.IsNone) { captainId = cc; captainRaw = ccold.Name; }
+                    capNames.Add(WindowDisplayName(capId, ccold.Name));
+                }
+                else if (_residents.TryGetValue(capId, out var r))
+                {
+                    capNames.Add(WindowDisplayName(capId, r.Name));
+                }
+            }
+            if (capNames.Count > 0)
+                captain = customCaptains > 0
+                    ? FiefdomText.T($"{string.Join(", ", capNames)} (+{customCaptains} custom)")
+                    : string.Join(", ", capNames);
+            else
+                captain = customCaptains == 1 ? FiefdomText.T("1 via Custom Job") : FiefdomText.T($"{customCaptains} via Custom Jobs");
         }
 
         bool isCity = IsCityProperty(town);
@@ -1038,7 +1106,7 @@ public sealed partial class FiefdomSystem
         });
         return new TownView(town.Number, town.Name, region?.Name ?? "unknown", state.Open, state.Cap, state.Pace, state.AllowHarmed,
             region is { Harms.Count: > 0 } ? string.Join(", ", region.Harms.Select(SettlerData.NameOf)) : "",
-            races, steward, note, pull, reasons, NextGroupText(world, state, groups.Count > 0, homes.Count > 0, free, residents, pull, anyCandidate, wouldFitWithBeds, isCity), residents,
+            races, steward, note, pull, reasons, NextGroupText(world, state, settlerComing, homes.Count > 0, free, residents, pull, anyCandidate, wouldFitWithBeds, isCity), residents,
             homes.Sum(h => h.Beds), free, [.. homes.Select(h => new HomeLine(EngineHooks.SiteDisplayName(h.Site), h.BedUsers, h.Beds))], groups, [.. state.News], stewardId,
             PostLines(world, town, state, out var unposted), unposted, WorkLines(world, town, state), people,
             _lastBill.GetValueOrDefault(state.Key).Paid, _lastBill.GetValueOrDefault(state.Key).Unpaid, isCity ? [] : PolicyLines(world, town, state), captain, captainId,
@@ -1202,6 +1270,8 @@ public sealed partial class FiefdomSystem
             ? new List<CustomJobBaseline>
             {
                 new("", "Blank (no duties)"),
+                new("instructor", "Combat Instructor (Train + Aid + Rest)"),
+                new("trainee", "Guard Trainee (Train + Rest)"),
                 new("porter", "Copy: Town Porter"),
                 new("medic", "Copy: Field Medic (Aid + Robotics + Rescue)"),
                 new("engineer", "Copy: Town Engineer"),
@@ -1349,7 +1419,7 @@ public sealed partial class FiefdomSystem
         long guardWages = 0;
         foreach (var (id, r) in _residents)
         {
-            if (r.Town != state.Key || !IsGuard(id)) continue;
+            if (r.Town != state.Key || (!IsGuard(id) && !_captains.ContainsKey(id))) continue;
             if (!ShouldFiefdomPay(world, id)) continue;
             guardWages += Math.Max(0, TownWage(id, guardWage, world, state.Key));
         }
@@ -1375,7 +1445,13 @@ public sealed partial class FiefdomSystem
         AccrueRoleWages(_traders);
         AccrueRoleWages(_caravanGuards);
         AccrueRoleWages(_handlers);
-        if (state.Steward != 0 && _residents.TryGetValue(state.Steward, out var sr) && sr.Town == state.Key && ShouldFiefdomPay(world, state.Steward))
+        foreach (var (sid, sa) in _stewards)
+        {
+            if (sa.Town != state.Key || !ShouldFiefdomPay(world, sid)) continue;
+            long sw = Math.Max(0, TownWage(sid, (long)defaultShiftWage * (sa.Shift == Shift.Always ? 2 : 1), world, state.Key));
+            roleWages += sw;
+        }
+        if (state.Steward != 0 && !_stewards.ContainsKey(state.Steward) && _residents.TryGetValue(state.Steward, out var sr) && sr.Town == state.Key && ShouldFiefdomPay(world, state.Steward))
             roleWages += Math.Max(0, TownWage(state.Steward, roleBase, world, state.Key));
 
         foreach (var (cid, jid) in _customJobHolders)
@@ -1848,8 +1924,67 @@ public sealed partial class FiefdomSystem
                 Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(customKey)),
             });
         }
+        // Built-in Stewards line (available on both outposts and City Properties; supports shifts, limits, uniform, title, and Custom Jobs (+N)).
+        {
+            string stewLineKey = StewardLine + state.Key;
+            var stewHours = HoursOf(state.Key, stewLineKey, Hours.Day);
+            var stewHolders = new List<HolderLine>();
+            foreach (var (sid, sa) in _stewards)
+            {
+                if (sa.Town != state.Key || !_residents.TryGetValue(sid, out var r)) continue;
+                var sc = world.LastingIds.Find(new LastingId(sid));
+                stewHolders.Add(new HolderLine(sc, WindowDisplayName(sid, r.Name), sa.Shift, false, _pay.GetValueOrDefault(sid)?.Unpaid > 0)
+                {
+                    LastingId = sid,
+                    Status = ResidentStatusOf(world, sid, state.Key),
+                    RawName = r.Name,
+                });
+            }
+            int stewEff = EffectiveStewardPlaces(state.Key);
+            lines.Add(new WorkLine(stewLineKey, "Stewards", "town administration", PostKind.Steward,
+                stewEff, stewHours, stewHolders, [], Goods.None)
+            {
+                AllPlaces = MaxStewardPlaces,
+                Limited = stewEff < MaxStewardPlaces,
+                TitleKey = StewardTitleKey,
+                UniformKey = StewardTitleKey,
+                Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(StewardTitleKey)),
+                CustomCoverageCount = CountCustomStewards(state.Key),
+            });
+        }
         if (!isCity)
         {
+            // Built-in Guard Captains line (outposts only; supports shifts, limits, uniform, title, and Custom Jobs (+N)).
+            {
+                string capLineKey = CaptainLine + state.Key;
+                var capHours = HoursOf(state.Key, capLineKey, Hours.DayAndNight);
+                var capHolders = new List<HolderLine>();
+                foreach (var (cid, ca) in _captains)
+                {
+                    if (ca.Town != state.Key || !_residents.TryGetValue(cid, out var r)) continue;
+                    var cc = world.LastingIds.Find(new LastingId(cid));
+                    capHolders.Add(new HolderLine(cc, WindowDisplayName(cid, r.Name), ca.Shift, false, _pay.GetValueOrDefault(cid)?.Unpaid > 0)
+                    {
+                        LastingId = cid,
+                        Status = ResidentStatusOf(world, cid, state.Key),
+                        RawName = r.Name,
+                    });
+                }
+                string capUniformText = state.JobUniforms.TryGetValue(CaptainTitleKey, out var capUniEntries) && capUniEntries.Count > 0
+                    ? UniformNames(capUniEntries)
+                    : (state.Uniform.Count == 0 ? "" : UniformNames(state));
+                int capEff = EffectiveCaptainPlaces(state.Key);
+                lines.Add(new WorkLine(capLineKey, "Guard captains", "mustering town defense", PostKind.Captain,
+                    capEff, capHours, capHolders, [], Goods.None)
+                {
+                    AllPlaces = MaxCaptainPlaces,
+                    Limited = capEff < MaxCaptainPlaces,
+                    TitleKey = CaptainTitleKey,
+                    UniformKey = CaptainTitleKey,
+                    Uniform = capUniformText,
+                    CustomCoverageCount = CountCustomCaptains(state.Key),
+                });
+            }
             // Town-wide Patrol guards line (no guardhouse required; Lives here: Guards buildings are preferred barracks capacity).
             string patrolKey = PatrolGuardLine + state.Key;
             var patrolHours = HoursOf(state.Key, patrolKey);
@@ -2070,6 +2205,7 @@ public sealed partial class FiefdomSystem
                 TownRole.PatrolLeader => PatrolLedBy(id) is { } led ? FiefdomText.T($"road patrol leader, Road patrol {led.Number} ({PatrolStageText(led, RoadEnd(world, led)?.Name ?? "")})") : "road patrol leader",
                 TownRole.RoadGuard => PatrolOfGuard(id) is { } walks ? FiefdomText.T($"road patrol guard, Road patrol {walks.Number}") : "road patrol guard, in no patrol",
                 TownRole.Steward => StewardDutyText(id),
+                TownRole.Captain => _captains.TryGetValue(id, out var cap) ? FiefdomText.T($"guard captain, {Names.Of(cap.Shift)}") : "guard captain",
                 TownRole.Guard => string.IsNullOrEmpty(r.Home) ? "town guard" : FiefdomText.T($"town guard ({NameOfSite(world, r.Home)})"),
                 TownRole.GateGuard => FiefdomText.T($"gate guard, {NameOfSite(world, _gateGuards[id].Gate)}"),
                 TownRole.CustomJob => CustomJobOf(id)?.Name ?? "custom job",
@@ -2186,7 +2322,7 @@ public sealed partial class FiefdomSystem
     {
         string name = _data.Db.Find(g.Template)?.Name ?? "travellers";
         if (g.Visiting)
-            return new GroupLine(g.Serial, g.Stage == GroupStage.Travelling ? FiefdomText.T($"Visitors ({name}) are on their way.") : FiefdomText.T($"Visitors ({name}) are in town."), false, null);
+            return new GroupLine(g.Serial, g.Stage == GroupStage.Travelling ? FiefdomText.T($"Visitors ({name}) are on their way.") : FiefdomText.T($"Visitors ({name}) are in town."), false, null, InTown: g.Stage != GroupStage.Travelling);
         if (g.Stage == GroupStage.Travelling) return new GroupLine(g.Serial, FiefdomText.T($"A group ({name}) is on its way."), false, null);
 
         if (PlatoonOf(world, g) is not { State: PlatoonState.Loaded } p || world.Squads.Find(p.SquadId) is not { } squad)

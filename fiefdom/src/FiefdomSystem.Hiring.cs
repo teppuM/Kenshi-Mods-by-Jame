@@ -116,6 +116,7 @@ public sealed partial class FiefdomSystem
         TownRole.PatrolLeader => "road patrol leader",
         TownRole.RoadGuard => "road patrol guard",
         TownRole.Steward => "town steward",
+        TownRole.Captain => "guard captain",
         TownRole.CustomJob => CustomJobOf(id)?.Name ?? "custom worker",
         TownRole.Post => IsMerchant(world, _holders[id]) ? "shopkeeper" : $"worker ({NameOfPost(world, _holders[id])})",
         TownRole.None => "resident",
@@ -201,7 +202,8 @@ public sealed partial class FiefdomSystem
         }
 
         ulong id = cold.LastingId.Value;
-        bool wasGuard = IsGuard(id);
+        bool wasGuard = IsGuardOrCustomGuard(id);
+        string? hiringJobUniform = JobUniformKeyOf(world, id);
         string homeSite = resident.Home;
         if (!MoveTo(world, cmd.Resident, target, preferredSeat: seat.Id))
         {
@@ -210,6 +212,7 @@ public sealed partial class FiefdomSystem
         }
 
         if (wasGuard) HandInGuardUniform(world, cold, homeSite, resident.Town);
+        if (hiringJobUniform is not null) HandInJobUniform(world, cold, resident.Town, hiringJobUniform);
 
         MpBridge.AddMoney(world, townOwner, -fee);
         cold.Orders &= ~Meitou.Simulation.Player.CharacterOrders.Passive;

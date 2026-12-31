@@ -166,7 +166,7 @@ public sealed partial class FiefdomSystem
     {
         if (string.IsNullOrEmpty(jobKey)) return;
         if (IsCityProperty(town) && jobKey is GuardUniformKey or GateGuardUniformKey or SlaveUniformKey
-            or JailorTitleKey or HandlerTitleKey or PatrolLeaderTitleKey or RoadGuardTitleKey)
+            or CaptainTitleKey or JailorTitleKey or HandlerTitleKey or PatrolLeaderTitleKey or RoadGuardTitleKey)
             return;
         if (jobKey == GuardUniformKey)
         {
@@ -260,6 +260,7 @@ public sealed partial class FiefdomSystem
         PatrolLeaderTitleKey => "road patrol leader",
         RoadGuardTitleKey => "road patrol guard",
         StewardTitleKey => "steward",
+        CaptainTitleKey => "guard captain",
         _ when jobKey.StartsWith(CustomJobLine, StringComparison.Ordinal)
             && _customJobs.TryGetValue(jobKey[CustomJobLine.Length..], out var cjDef) => cjDef.Name,
         _ when jobKey.StartsWith("record:", StringComparison.Ordinal) =>
@@ -418,8 +419,10 @@ public sealed partial class FiefdomSystem
                     if (!table.TryResolveNext(member, out int slot) || !table.Next[slot].Alive) continue;
                     if (table.Cold(slot) is not { LastingId.IsNone: false, Medical.Dead: false, Inventory: { } inv } cold || cold.Faction != town.Owner) continue;
                     ulong id = cold.LastingId.Value;
-                    // If this guard-class custom job holder has their own custom job uniform configured, let StepJobUniforms dress them instead.
+                    // If this guard-class custom job holder or Guard Captain has their own job uniform configured, let StepJobUniforms dress them instead.
                     if (_customJobHolders.TryGetValue(id, out var cjId) && state.JobUniforms.TryGetValue(CustomJobLine + cjId, out var cjU) && cjU.Count > 0)
+                        continue;
+                    if (_captains.ContainsKey(id) && state.JobUniforms.TryGetValue(CaptainTitleKey, out var capU) && capU.Count > 0)
                         continue;
                     var memberUniform = useGateUniform && IsGateGuard(id) ? gateUniform : townUniform;
                     if (memberUniform.Count == 0) continue;
@@ -433,7 +436,7 @@ public sealed partial class FiefdomSystem
                         // Awake and free: never changed while fighting, down, asleep, in a bed, held, or captured/unassigned from guards.
                         bool free = !cold.InCombat && cold.Medical is { Incapacitated: false } && cold.InSomething == HeldState.None
                             && table.Next[slot].Task != (byte)CharacterTask.Sleep
-                            && (IsGuard(id) || IsGuardClassCustomHolder(id))
+                            && IsGuardOrCustomGuard(id)
                             && !IsResidentAwayCaptured(world, id, state.Key);
                         if (near && free && TryIssue(world, town, state, cold, inv, slotName, record, guardSources, townArmoryIds, whereName, id))
                         {

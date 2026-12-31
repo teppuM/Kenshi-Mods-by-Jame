@@ -88,8 +88,13 @@ public sealed partial class FiefdomSystem
     {
         foreach (var town in world.Buildings.Towns)
             if (KeyOf(town) == townKey) return town.Owner;
-        if (s_byWorld.TryGetValue(world, out var sys) && sys._cityProperties.TryGetValue(townKey, out var cp))
-            return cp.OwnerFaction;
+        if (s_byWorld.TryGetValue(world, out var sys))
+        {
+            if (sys._cityProperties.TryGetValue(townKey, out var cp))
+                return cp.OwnerFaction;
+            if (sys._towns.TryGetValue(townKey, out var st) && st.OwnerFaction >= 0)
+                return st.OwnerFaction;
+        }
         return world.Player.Faction;
     }
 
@@ -587,7 +592,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     void ApplySetCiviliansJoinFights(World world, SetCiviliansJoinFights command)
     {
-        if (world.Buildings.FindTown(command.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return;
+        if (FindTownByNumber(world, command.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return;
         var state = TownOf(key);
         if (state.CiviliansJoinFights == command.On) return;
         state.CiviliansJoinFights = command.On;

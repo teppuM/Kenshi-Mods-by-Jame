@@ -135,9 +135,8 @@ sealed partial class FiefdomUi
     /// <summary>
     /// Builds the floating searchable dropdown popup on <see cref="UiOverlayLayer.Popup"/> (above all scroll views and window panels).
     /// </summary>
-    static UiNode BuildDropdown(UiFrameContext frame, Keys keys)
+    static UiNode BuildDropdown(UiFrameContext frame, Keys keys, UiNode hidden)
     {
-        var hidden = new UiNode(keys.Node("dd-backdrop")) { Visible = false, Layer = UiOverlayLayer.Popup };
         if (s_dropdown is not { } dd || s_window is not { } window) return hidden;
         if (!FiefdomSystem.View.Details.TryGetValue(window.Town, out var town))
         {

@@ -6440,3 +6440,132 @@ msgid " · {1} win"
 msgid_plural " · {1} wins"
 msgstr[0] " · {1} victoire"
 msgstr[1] " · {1} victoires"
+
+msgid "Assign a Steward on the Work tab (or add Steward duties to a Custom Job), or sentence prisoners manually under Residents -> Prisoners."
+msgstr "Assignez un intendant dans l'onglet Travail (ou ajoutez les tâches d'intendant à un poste personnalisé), ou condamnez les prisonniers manuellement sous Résidents -> Prisonniers."
+
+msgid "Leading town guard"
+msgstr "Commande la garde"
+
+msgid "{1} is now a town steward ({2})"
+msgstr "{1} est désormais intendant de la ville ({2})"
+
+msgid "{1} is now a guard captain ({2})"
+msgstr "{1} est désormais capitaine de la garde ({2})"
+
+msgid "{1} is no longer a steward: the new hours have no place for them"
+msgstr "{1} n'est plus intendant : les nouveaux horaires ne lui laissent plus de place"
+
+msgid "Stewards now keep {1}"
+msgstr "Les intendants suivent désormais : {1}"
+
+msgid "{1} is no longer a guard captain: the new hours have no place for them"
+msgstr "{1} n'est plus capitaine de la garde : les nouveaux horaires ne lui laissent plus de place"
+
+msgid "Guard captains now keep {1}"
+msgstr "Les capitaines de la garde suivent désormais : {1}"
+
+msgid "{1} is no longer a steward: the work takes fewer people"
+msgstr "{1} n'est plus intendant : le poste demande moins de monde"
+
+msgid "{1} is no longer a guard captain: the work takes fewer people"
+msgstr "{1} n'est plus capitaine de la garde : le poste demande moins de monde"
+
+msgid "{1} is no longer a guard captain"
+msgstr "{1} n'est plus capitaine de la garde"
+
+msgid "guard captain {1} was paid and is back on duty"
+msgstr "le capitaine de la garde {1} a été payé et reprend son service"
+
+msgid "guard captain {1} left the town: unpaid 1 day running"
+msgstr "le capitaine de la garde {1} a quitté la ville : 1 jour sans solde"
+
+msgid "guard captain {1} left the town: unpaid {2} days running"
+msgstr "le capitaine de la garde {1} a quitté la ville : {2} jours sans solde d'affilée"
+
+msgid "guard captain {1} went unpaid and stopped working"
+msgstr "le capitaine de la garde {1} n'a pas été payé et a cessé le service"
+
+msgid "steward{1}"
+msgstr "intendant{1}"
+
+msgid "Assign Stewards on the Work tab (Town Roles) or add Steward duties to a Custom Job."
+msgstr "Assignez des intendants dans l'onglet Travail (Rôles de la ville) ou ajoutez les tâches d'intendant à un poste personnalisé."
+
+msgid "Off shift, away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until a steward is on duty."
+msgstr "Hors service, hors de la ville, à terre ou impayé : les groupes attendent votre réponse et les prisonniers leur sentence jusqu'au retour d'un intendant."
+
+msgid "{1} (+{2} custom)"
+msgstr "{1} (+{2} perso.)"
+
+msgid "1 via Custom Job"
+msgstr "1 via poste personnalisé"
+
+msgid "{1} via Custom Jobs"
+msgstr "{1} via postes personnalisés"
+
+msgid "Active on duty. Manage Steward shifts, limits, uniforms, and titles on the Work tab (or mix with Custom Jobs)."
+msgstr "En service. Gérez les quarts, limites, uniformes et titres des intendants dans l'onglet Travail (ou combinez avec des postes personnalisés)."
+
+msgid "No steward is currently on shift and available in town: groups wait for your answer until one is on duty."
+msgstr "Aucun intendant n'est actuellement en service en ville : les groupes attendent votre réponse jusqu'à la prise de poste."
+
+msgid "Stewards"
+msgstr "Intendants"
+
+msgid "town administration"
+msgstr "administration de la ville"
+
+msgid "Guard captains"
+msgstr "Capitaines de la garde"
+
+msgid "mustering town defense"
+msgstr "rassemblement de la défense"
+
+msgid "guard captain, {1}"
+msgstr "capitaine de la garde, {1}"
+
+msgid "guard captain"
+msgstr "capitaine de la garde"
+
+msgid "In town: "
+msgstr "En ville : "
+
+msgid "Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs."
+msgstr "Rassemble la garde et les tourelles lors des raids. Assignez les capitaines, leurs quarts, uniformes et titres dans l'onglet Travail (Défense) ou via des postes personnalisés."
+
+msgid "Manage in Work"
+msgstr "Gérer dans Travail"
+
+msgid "Assign Guard Captains on the Work tab (Defense) or via Custom Jobs."
+msgstr "Assignez des capitaines de la garde dans l'onglet Travail (Défense) ou via des postes personnalisés."
+
+msgid "Assign Stewards, shifts, uniforms, and titles on the Work tab (Town Roles) or via Custom Jobs."
+msgstr "Assignez les intendants, leurs quarts, uniformes et titres dans l'onglet Travail (Rôles de la ville) ou via des postes personnalisés."
+
+msgid "Civilians join fights: On"
+msgstr "Civils rejoignent les combats : Oui"
+
+msgid "Civilians join fights: Off"
+msgstr "Civils rejoignent les combats : Non"
+
+msgid "When off, merchants and workers stay Passive so they remain at their posts during host-city guard fights and brawls instead of running off to join in."
+msgstr "Si désactivé, les marchands et ouvriers restent en mode Passif afin de garder leur poste lors des bagarres et combats de la garde locale."
+
+msgid "Combat Instructor (Train + Aid + Rest)"
+msgstr "Instructeur de combat (entraînement + soins + repos)"
+
+msgid "{1} assigned here plus {2} covering this role via Custom Jobs"
+msgstr "{1} ici plus {2} couvrant ce rôle via des postes personnalisés"
+
+msgid "{1} assigned here plus {2} via Custom Jobs"
+msgstr "{1} ici plus {2} via des postes personnalisés"
+
+msgid "Judges arriving settlers, sentences caged prisoners, and assigns idle residents to open jobs ({1}c/shift). Helps with first aid and robotics during quiet moments. You can also cover Steward duties with a Custom Job."
+msgstr "Juge les colons arrivants, condamne les prisonniers en cage et affecte les résidents inactifs aux postes ouverts ({1} c/quart). Aide aux premiers soins et à la robotique dans les moments calmes. Vous pouvez aussi couvrir ce rôle via un poste personnalisé."
+
+msgid "Patrols the town on shift and musters guards and turrets to threatened gates during raids ({1}c/day). Wears the Guard Captain uniform if set, else the town guard uniform. You can also cover Guard Captain duties with a Custom Job."
+msgstr "Patrouille la ville durant son quart et rassemble la garde et les tourelles vers les portes menacées lors des raids ({1} c/jour). Porte l'uniforme de capitaine s'il est défini, sinon celui de la garde. Vous pouvez aussi couvrir ce rôle via un poste personnalisé."
+
+msgid "Also covered by {1} resident(s) via Custom Jobs."
+msgstr "Également assuré par {1} résident(s) via des postes personnalisés."

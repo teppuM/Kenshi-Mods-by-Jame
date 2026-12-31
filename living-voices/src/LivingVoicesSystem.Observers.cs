@@ -40,11 +40,11 @@ public sealed partial class LivingVoicesSystem
         // someone and patching them up as a captive or bounty never earns gratitude.
         if (attacker.Faction != victim.Faction
             && (IsPlayed(world, attacker.Faction) || IsPlayed(world, victim.Faction))
-            && (IsPlayed(world, victim.Faction) || IsNamedIndividual(victim)))
+            && (IsPlayed(world, victim.Faction) || CanHoldBonds(victim)))
         {
             ulong vLidHarm = world.LastingIds.GetOrGive(hit.Victim).Value;
             _recentHarmByFaction[(vLidHarm, attacker.Faction)] = world.GameHours;
-            if (!SquadRegistry.IsAnimal(attacker) && (IsPlayed(world, attacker.Faction) || IsNamedIndividual(attacker)))
+            if (!SquadRegistry.IsAnimal(attacker) && (IsPlayed(world, attacker.Faction) || CanHoldBonds(attacker)))
             {
                 ulong aLidHarm = world.LastingIds.GetOrGive(hit.Attacker).Value;
                 _recentHarmByCharacter[(vLidHarm, aLidHarm)] = world.GameHours;
@@ -89,7 +89,7 @@ public sealed partial class LivingVoicesSystem
                 if (bond.Trust <= -30)
                     vProf.AcquireScar(FormativeScarKind.BetrayalHardened, CanonicalName(attacker, aLid), world.GameHours);
             }
-            if (ChronicleBridge.IsActive)
+            if (ChronicleBridge.IsActive && !IsOpenedUnnamed(aLid, attacker) && !IsOpenedUnnamed(vLid, victim))
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_friendly_fire", table.Next[vSlot].Position, victim.StatusTown,
                     attacker.Faction, victim.Faction, importance: 1,
@@ -174,7 +174,7 @@ public sealed partial class LivingVoicesSystem
         if (change.Kind != HealthChangeKind.FirstAid || change.Delta <= 0f) return;
         var table = world.Characters;
         if (!table.TryResolveNext(change.Character, out int pSlot) || table.Cold(pSlot) is not { } patient) return;
-        if (SquadRegistry.IsAnimal(patient) || !IsNamedIndividual(patient)) return;
+        if (SquadRegistry.IsAnimal(patient) || !CanHoldBonds(patient)) return;
 
         // Find the nearest living non-animal named character explicitly treating this patient nearby.
         bool patientPlayed = IsPlayed(world, patient.Faction);
@@ -189,7 +189,7 @@ public sealed partial class LivingVoicesSystem
             if (table.Cold(i) is not { } cand || SquadRegistry.IsAnimal(cand)) continue;
             if (!patientPlayed && !IsPlayed(world, cand.Faction)) continue;
             if (cand.TreatTarget != change.Character) continue;
-            if (!IsNamedIndividual(cand)) continue;
+            if (!CanHoldBonds(cand)) continue;
             float d2 = Vector3.DistanceSquared(pPos, table.Next[i].Position);
             if (d2 < bestD2)
             {
@@ -226,7 +226,7 @@ public sealed partial class LivingVoicesSystem
                 pProf.WeatherScar(FormativeScarKind.BetrayalHardened);
             else if (bond.Warmth <= -15)
                 pProf.AcquireScar(FormativeScarKind.MercyTouched, CanonicalName(medic, mLid), world.GameHours);
-            if (ChronicleBridge.IsActive)
+            if (ChronicleBridge.IsActive && !IsOpenedUnnamed(mLid, medic) && !IsOpenedUnnamed(pLid, patient))
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_saved_life", pPos, patient.StatusTown,
                     medic.Faction, patient.Faction, importance: 2,
@@ -443,10 +443,10 @@ public sealed partial class LivingVoicesSystem
             if (!table.TryResolveNext(carrier.Carrying, out int vSlot) || table.Cold(vSlot) is not { } carried || SquadRegistry.IsAnimal(carried))
                 continue;
             bool relevant = IsPlayed(world, carrier.Faction) || IsPlayed(world, carried.Faction);
-            if (!relevant || (!IsPlayed(world, carried.Faction) && !IsNamedIndividual(carried))) continue;
+            if (!relevant || (!IsPlayed(world, carried.Faction) && !CanHoldBonds(carried))) continue;
 
             ulong vLid = carried.LastingId.IsNone ? world.LastingIds.GetOrGive(carrier.Carrying).Value : carried.LastingId.Value;
-            ulong cLid = (IsPlayed(world, carrier.Faction) || IsNamedIndividual(carrier))
+            ulong cLid = (IsPlayed(world, carrier.Faction) || CanHoldBonds(carrier))
                 ? (carrier.LastingId.IsNone ? world.LastingIds.GetOrGive(table.IdOf(i)).Value : carrier.LastingId.Value)
                 : (carrier.LastingId.IsNone ? 0UL : carrier.LastingId.Value);
             _activeCarrier[vLid] = (cLid, carrier.Faction);
@@ -473,11 +473,11 @@ public sealed partial class LivingVoicesSystem
                 || _recentBountyTurnIn.ContainsKey(existingCarriedLid));
         if (!playedInvolved && !trackedCarried) return;
 
-        bool carriedTrackable = IsPlayed(world, carried.Faction) || IsNamedIndividual(carried);
+        bool carriedTrackable = IsPlayed(world, carried.Faction) || CanHoldBonds(carried);
         if (!carriedTrackable && !trackedCarried) return;
 
         ulong vLid = existingCarriedLid != 0 ? existingCarriedLid : world.LastingIds.GetOrGive(change.Carried).Value;
-        ulong cLid = (IsPlayed(world, carrier.Faction) || IsNamedIndividual(carrier))
+        ulong cLid = (IsPlayed(world, carrier.Faction) || CanHoldBonds(carrier))
             ? (carrier.LastingId.IsNone ? world.LastingIds.GetOrGive(change.Carrier).Value : carrier.LastingId.Value)
             : (carrier.LastingId.IsNone ? 0UL : carrier.LastingId.Value);
 
@@ -508,7 +508,7 @@ public sealed partial class LivingVoicesSystem
                 graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
             bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
         }
-        if (ChronicleBridge.IsActive)
+        if (ChronicleBridge.IsActive && !IsOpenedUnnamed(cLid, carrier) && !IsOpenedUnnamed(vLid, carried))
             ChronicleBridge.RecordNotableEvent(
                 world, _data, "lv_carried_out", table.Next[vSlot].Position, carried.StatusTown,
                 carrier.Faction, carried.Faction, importance: 2,
@@ -699,9 +699,10 @@ public sealed partial class LivingVoicesSystem
         if (!string.IsNullOrWhiteSpace(deadCold.Name))
             _knownNames[deadLid] = deadCold.Name;
         // Held as fallen: anyone with family or a partner, and anyone somebody holds a bond toward (the window can hide them).
-        if (_kinship.HasAnyKinOrPartnerLink(deadLid) || AnyBondToward(deadLid))
+        bool openedUnnamed = IsOpenedUnnamed(deadLid, deadCold);
+        if (_kinship.HasAnyKinOrPartnerLink(deadLid) || AnyBondToward(deadLid) || openedUnnamed)
             _kinship.MarkDeceased(deadLid);
-        if (_recentFight.TryGetValue(deadLid, out var deathEnemy) && world.Tick - deathEnemy.Tick <= 1800 && deathEnemy.EnemyFaction >= 0)
+        if (!openedUnnamed && _recentFight.TryGetValue(deadLid, out var deathEnemy) && world.Tick - deathEnemy.Tick <= 1800 && deathEnemy.EnemyFaction >= 0)
             RecordKinVendettaIfHarmByEnemy(world, deadLid, canonicalDeadName, deathEnemy.EnemyFaction, VendettaCause.Killed);
 
         var mourners = new List<(ulong Lid, CharacterId Id, int Slot, CharacterCold Cold)>();
@@ -748,6 +749,13 @@ public sealed partial class LivingVoicesSystem
         foreach (var m in mourners)
             if (m.Cold.IsPlayer) Grow(world, m.Lid, m.Slot, PersonalityGrowth.Axis.Warmth, -50);
 
+        // An unnamed one another mod opened for bonds is missed in silence: no line or memory speaks of them by a generic title.
+        if (openedUnnamed)
+        {
+            _dirty = true;
+            return;
+        }
+
         for (int i = 0; i < mourners.Count; i++)
             for (int j = i + 1; j < mourners.Count; j++)
             {
@@ -787,10 +795,10 @@ public sealed partial class LivingVoicesSystem
         if (table.Cold(cSlot) is not { } claimant || table.Cold(tSlot) is not { } target) return;
         if (SquadRegistry.IsAnimal(claimant) || SquadRegistry.IsAnimal(target)) return;
         if (target.Medical is { Dead: true }) return;
-        if (!IsNamedIndividual(target)) return;
+        if (!CanHoldBonds(target)) return;
 
         ulong tLid = world.LastingIds.GetOrGive(payment.Target).Value;
-        ulong cLid = (IsPlayed(world, claimant.Faction) || IsNamedIndividual(claimant))
+        ulong cLid = (IsPlayed(world, claimant.Faction) || CanHoldBonds(claimant))
             ? world.LastingIds.GetOrGive(payment.Claimant).Value
             : 0UL;
         _recentBountyTurnIn[tLid] = (cLid, claimant.Faction, payment.PayingFaction, world.Tick);
@@ -798,7 +806,7 @@ public sealed partial class LivingVoicesSystem
         RememberCharacterIdentity(world, tLid, target);
         RevokeHealGratitudeFromFaction(world, tLid, claimant.Faction, target.Faction, cLid);
 
-        if (cLid == 0 || !IsNamedIndividual(claimant)) return;
+        if (cLid == 0 || !CanHoldBonds(claimant)) return;
         RememberCharacterIdentity(world, cLid, claimant);
         EnsureProfile(world, cLid, claimant);
         var tProf = EnsureProfile(world, tLid, target);
@@ -816,7 +824,7 @@ public sealed partial class LivingVoicesSystem
                 tProf.AcquireScar(FormativeScarKind.BetrayalHardened, CanonicalName(claimant, cLid), world.GameHours);
         }
         TriggerProtectiveBacklash(world, tLid, cLid, "turned in for a bounty");
-        if (ChronicleBridge.IsActive)
+        if (ChronicleBridge.IsActive && !IsOpenedUnnamed(cLid, claimant) && !IsOpenedUnnamed(tLid, target))
             ChronicleBridge.RecordNotableEvent(
                 world, _data, "lv_bounty_turned_in", table.Next[tSlot].Position, target.StatusTown,
                 claimant.Faction, target.Faction, importance: 2,
@@ -992,7 +1000,7 @@ public sealed partial class LivingVoicesSystem
         if (change.After == HeldState.Imprisoned && change.Before != HeldState.Imprisoned)
         {
             if (target.Medical is { Dead: true }) return;
-            if (!IsNamedIndividual(target)) return;
+            if (!CanHoldBonds(target)) return;
 
             ulong tLid = target.LastingId.IsNone ? 0UL : target.LastingId.Value;
             int cageOwner = !string.IsNullOrEmpty(change.Fixture)
@@ -1013,7 +1021,7 @@ public sealed partial class LivingVoicesSystem
                     hasEngineImp = true;
                     engineCarrierCid = imp.Carrier;
                     engineCarrierFaction = ecCold.Faction;
-                    engineCarrierLid = (IsPlayed(world, ecCold.Faction) || IsNamedIndividual(ecCold))
+                    engineCarrierLid = (IsPlayed(world, ecCold.Faction) || CanHoldBonds(ecCold))
                         ? (ecCold.LastingId.IsNone ? world.LastingIds.GetOrGive(imp.Carrier).Value : ecCold.LastingId.Value)
                         : (ecCold.LastingId.IsNone ? 0UL : ecCold.LastingId.Value);
                 }
@@ -1058,7 +1066,7 @@ public sealed partial class LivingVoicesSystem
                 : (carrierLid != 0 ? world.LastingIds.Find(new LastingId(carrierLid)) : CharacterId.None);
             if (captorCid.IsNone || !table.TryResolveNext(captorCid, out int capSlot) || table.Cold(capSlot) is not { } captor)
                 return;
-            if (SquadRegistry.IsAnimal(captor) || !IsNamedIndividual(captor)) return;
+            if (SquadRegistry.IsAnimal(captor) || !CanHoldBonds(captor)) return;
 
             if (carrierLid == 0) carrierLid = world.LastingIds.GetOrGive(captorCid).Value;
             RememberCharacterIdentity(world, carrierLid, captor);
@@ -1076,7 +1084,7 @@ public sealed partial class LivingVoicesSystem
                     tProf.AcquireScar(FormativeScarKind.BetrayalHardened, CanonicalName(captor, carrierLid), world.GameHours);
             }
             TriggerProtectiveBacklash(world, tLid, carrierLid, "locked in a cage");
-            if (ChronicleBridge.IsActive)
+            if (ChronicleBridge.IsActive && !IsOpenedUnnamed(carrierLid, captor) && !IsOpenedUnnamed(tLid, target))
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_caged", table.Next[slot].Position, target.StatusTown,
                     captor.Faction, target.Faction, importance: 2,
@@ -1161,7 +1169,7 @@ public sealed partial class LivingVoicesSystem
             inSettledTown);
 
         bool bothNamed = IsNamedIndividual(witness) && IsNamedIndividual(culprit);
-        if (!bothNamed && !allowSpeech) return;
+        if (!(CanHoldBonds(witness) && CanHoldBonds(culprit)) && !allowSpeech) return;
 
         ulong wLid = world.LastingIds.GetOrGive(crime.Witness).Value;
         ulong cLid = world.LastingIds.GetOrGive(crime.Culprit).Value;
@@ -1193,7 +1201,7 @@ public sealed partial class LivingVoicesSystem
                 $"crime:{world.Tick}:{wLid}:{cLid}");
 
         // Gossip witnesses spread a mild distrust ripple to nearby allies in earshot.
-        if (wProf.HasTrait(TraitCatalog.Gossip) && IsNamedIndividual(culprit))
+        if (wProf.HasTrait(TraitCatalog.Gossip) && CanHoldBonds(culprit))
         {
             NoteTraitActed(wLid, TraitCatalog.Gossip, steps: 1);
             var wPos = table.Next[wSlot].Position;
@@ -1267,6 +1275,7 @@ public sealed partial class LivingVoicesSystem
         }
 
         ulong rLid = world.LastingIds.GetOrGive(change.Character).Value;
+        if (_openedForBonds.Remove(rLid)) _dirty = true;
         EnsureProfile(world, rLid, recruit);
         SetTransientMood(rLid, MoodKind.Buoyant, world.Tick + MoodDurationTicks);
 

@@ -112,7 +112,8 @@ public sealed record CharacterProfileView(
     bool RomanceLocked = false,
     RomancePreference RomancePref = RomancePreference.OpenAny,
     IReadOnlyList<KinRelationView>? Kin = null,
-    IReadOnlyList<VendettaView>? Vendettas = null)
+    IReadOnlyList<VendettaView>? Vendettas = null,
+    bool OpenedUnnamed = false)
 {
     public IReadOnlyList<KinRelationView> KinList => Kin ?? [];
     public IReadOnlyList<VendettaView> VendettaList => Vendettas ?? [];
@@ -194,7 +195,7 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 11;
+    const int SaveVersion = 12;
     public const int CurrentPresetRevision = 3;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
@@ -593,7 +594,7 @@ public sealed partial class LivingVoicesSystem :
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (table.Cold(i) is not { LastingId.IsNone: false } c) continue;
-            if (SquadRegistry.IsAnimal(c) || !IsNamedIndividual(c))
+            if (SquadRegistry.IsAnimal(c) || !CanHoldBonds(c))
             {
                 unnamedLoaded.Add(c.LastingId.Value);
                 _knownNames.Remove(c.LastingId.Value);
@@ -1042,6 +1043,7 @@ public sealed partial class LivingVoicesSystem :
             {
                 DecayBonds(world);
                 PruneTransientTrackers(world);
+                if (world.Tick % OpenedPruneEvery == 0) PruneOpenedForBonds(world);
                 clock = Perf.Add(Perf.Part.Bonds, clock);
                 StepKinshipAndSocialArcs(world);
                 clock = Perf.Add(Perf.Part.Family, clock);
@@ -1121,7 +1123,7 @@ public sealed partial class LivingVoicesSystem :
                 Log($"{cold.Name} is alive again: no longer held as fallen.");
                 _dirty = true;
             }
-            if (!cold.LastingId.IsNone && IsNamedIndividual(cold))
+            if (!cold.LastingId.IsNone && CanHoldBonds(cold))
             {
                 ulong nLid = cold.LastingId.Value;
                 if (!string.IsNullOrWhiteSpace(cold.Name))
@@ -2048,7 +2050,7 @@ public sealed partial class LivingVoicesSystem :
         int firstListenerFaction = _nearbyScratch.Count > 0 ? _nearbyScratch[0].Faction : starterCold.Faction;
         int firstListenerRank = _nearbyScratch.Count > 0 ? _nearbyScratch[0].Rank : starterRank;
         bool starterSameFaction = starterCold.Faction == firstListenerFaction;
-        BondRecord? starterBond = (starterNamed && firstListenerNamed && firstListenerLid != 0) ? GetBond(starterLid, firstListenerLid) : null;
+        BondRecord? starterBond = (BondsCount(starterLid, starterNamed) && BondsCount(firstListenerLid, firstListenerNamed) && firstListenerLid != 0) ? GetBond(starterLid, firstListenerLid) : null;
         bool starterKnowsListenerName = starterSameFaction
             || PairShareKinOrRomance(starterLid, firstListenerLid)
             || BondImpliesAcquainted(starterBond);
@@ -2289,8 +2291,8 @@ public sealed partial class LivingVoicesSystem :
                 targetRank = lastSpeakerRank;
             }
 
-            bool namedPair = peer.IsNamed && targetNamed && targetLid != 0 && targetLid != peer.LastingId;
-            var peerBond = namedPair ? GetBond(peer.LastingId, targetLid) : null;
+            bool bondedPair = BondsCount(peer.LastingId, peer.IsNamed) && BondsCount(targetLid, targetNamed) && targetLid != 0 && targetLid != peer.LastingId;
+            var peerBond = bondedPair ? GetBond(peer.LastingId, targetLid) : null;
             bool peerSameFaction = peer.Faction == targetFaction;
             bool peerKnowsTargetName = peerSameFaction
                 || (r == 0 && turn0.IntroducedSelf)
@@ -2309,8 +2311,8 @@ public sealed partial class LivingVoicesSystem :
             var peerFrame = exchangeFrame with { IsThirdParty = isThirdParty };
             if (isThirdParty)
             {
-                var opOriginBond = peer.IsNamed && starterNamed && starterLid != 0 ? GetBond(peer.LastingId, starterLid) : null;
-                var opTargetBond = peer.IsNamed && firstListenerNamed && firstListenerLid != 0 ? GetBond(peer.LastingId, firstListenerLid) : null;
+                var opOriginBond = BondsCount(peer.LastingId, peer.IsNamed) && BondsCount(starterLid, starterNamed) && starterLid != 0 ? GetBond(peer.LastingId, starterLid) : null;
+                var opTargetBond = BondsCount(peer.LastingId, peer.IsNamed) && BondsCount(firstListenerLid, firstListenerNamed) && firstListenerLid != 0 ? GetBond(peer.LastingId, firstListenerLid) : null;
                 bool kinOrigin = PairShareCloseKinOrActivePartner(peer.LastingId, starterLid);
                 bool kinTarget = PairShareCloseKinOrActivePartner(peer.LastingId, firstListenerLid);
                 bool peerKnowsOrigin = peer.Faction == starterCold.Faction || PairShareKinOrRomance(peer.LastingId, starterLid) || BondImpliesAcquainted(opOriginBond);
@@ -2785,7 +2787,7 @@ public sealed partial class LivingVoicesSystem :
 
     internal PersonalityProfile EnsureProfile(World world, ulong lid, CharacterCold cold)
     {
-        if (IsNamedIndividual(cold) && !string.IsNullOrWhiteSpace(cold.Name))
+        if (CanHoldBonds(cold) && !string.IsNullOrWhiteSpace(cold.Name))
             _knownNames[lid] = cold.Name;
         int eFac = EffectiveFactionOf(world, cold);
         if (eFac >= 0) _knownFaction[lid] = eFac;
@@ -2847,8 +2849,8 @@ public sealed partial class LivingVoicesSystem :
     }
 
     /// <summary>
-    /// The single shared gate for gameplay bond creation: requires two distinct, named individuals (never animals or unnamed
-    /// generic NPCs) and caches both last-known names. Never call <see cref="GetOrCreateBondUnchecked"/> from gameplay code.
+    /// The single shared gate for gameplay bond creation: requires two distinct individuals, named or opened by another mod
+    /// (<see cref="AllowBonds"/>), never animals or other unnamed generic NPCs, and caches both last-known names. Never call <see cref="GetOrCreateBondUnchecked"/> from gameplay code.
     /// </summary>
     internal BondRecord? TryGetOrCreateBond(World world, ulong observerId, ulong targetId)
     {
@@ -2862,7 +2864,7 @@ public sealed partial class LivingVoicesSystem :
         var cid = world.LastingIds.Find(new LastingId(lid));
         if (!cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } cold)
         {
-            if (SquadRegistry.IsAnimal(cold) || !IsNamedIndividual(cold) || string.IsNullOrWhiteSpace(cold.Name))
+            if (SquadRegistry.IsAnimal(cold) || !CanHoldBonds(cold) || string.IsNullOrWhiteSpace(cold.Name))
                 return false;
             _knownNames[lid] = cold.Name;
             return true;
@@ -3077,7 +3079,7 @@ public sealed partial class LivingVoicesSystem :
                 profile.Values.TopTwoSummary(), scarsSummary, profile.Register, profile.Known,
                 facIdx, sqId, sqName, effRank, facBase, sqBase,
                 spInfo.Model, spInfo.GroupId, spInfo.Label, spInfo.NatalTerm,
-                sexInfo, isPlayerFac, isTownRes, romLocked, romPref, kinViews, vendViews);
+                sexInfo, isPlayerFac, isTownRes, romLocked, romPref, kinViews, vendViews, IsOpenedUnnamed(lid, cold));
             byLid[lid] = pv;
             if (!cid.IsNone) byChar[cid] = pv;
         }
@@ -3153,7 +3155,8 @@ public sealed partial class LivingVoicesSystem :
             }
 
             bool hasAnyPersisted = _profiles.Count > 0 || _bonds.Count > 0
-                || _kinship.LinkCount > 0 || _kinship.RomanceCount > 0 || _knownNames.Count > 0;
+                || _kinship.LinkCount > 0 || _kinship.RomanceCount > 0 || _knownNames.Count > 0
+                || _openedForBonds.Count > 0;
             if (hasAnyPersisted)
             {
                 ReconcileAfterImport(world);
@@ -3201,7 +3204,7 @@ public sealed partial class LivingVoicesSystem :
             for (int i = 0; i < readyTable.Next.Length; i++)
             {
                 if (readyTable.Cold(i) is not { LastingId.IsNone: false } rc || SquadRegistry.IsAnimal(rc)) continue;
-                if (!IsNamedIndividual(rc) && !rc.IsPlayer && !IsPlayed(world, rc.Faction)) continue;
+                if (!CanHoldBonds(rc) && !rc.IsPlayer && !IsPlayed(world, rc.Faction)) continue;
                 int rFac = EffectiveFactionOf(world, rc);
                 if (rFac >= 0) _knownFaction[rc.LastingId.Value] = rFac;
             }
@@ -3321,6 +3324,8 @@ public sealed partial class LivingVoicesSystem :
             w.Write(klid);
             w.Write(kfac);
         }
+        w.Write(_openedForBonds.Count);
+        foreach (ulong olid in _openedForBonds) w.Write(olid);
     }
 
     public void Read(Stream stream)
@@ -3343,6 +3348,7 @@ public sealed partial class LivingVoicesSystem :
         _squadBaseRank.Clear();
         _lastLookHash.Clear();
         _bonds.Clear();
+        _openedForBonds.Clear();
         _transientMoods.Clear();
         _lastSpokeTick.Clear();
         _lastTraitActDay.Clear();
@@ -3454,6 +3460,17 @@ public sealed partial class LivingVoicesSystem :
                     _loadedVersion11KnownFaction = true;
                 }
             }
+            if (version >= 12 && r.BaseStream.Position < r.BaseStream.Length)
+            {
+                int openedCount = r.ReadInt32();
+                if (openedCount < 0 || openedCount > MaxOpenedForBonds * 4)
+                    throw new InvalidDataException($"invalid opened-for-bonds count {openedCount}");
+                for (int n = 0; n < openedCount; n++)
+                {
+                    ulong olid = r.ReadUInt64();
+                    if (olid != 0) _openedForBonds.Add(olid);
+                }
+            }
         }
         _migrationScanned = false;
         _pendingMigration = null;
@@ -3540,6 +3557,8 @@ public sealed partial class LivingVoicesSystem :
             hasher.Add(klid);
             hasher.Add(kfac);
         }
+        hasher.Add(_openedForBonds.Count);
+        foreach (ulong olid in _openedForBonds) hasher.Add(olid);
     }
 
     #endregion

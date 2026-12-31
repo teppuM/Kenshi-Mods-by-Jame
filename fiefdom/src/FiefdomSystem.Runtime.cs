@@ -12,6 +12,7 @@ public sealed partial class FiefdomSystem
     {
         // World / view / hook caches
         InvalidateWorldIndex();
+        _foliageResourceCache.Clear();
         _repairedTownRadii.Clear();
         _detachedAnyFoliageRock = false;
         _seenRevision = -1;
@@ -53,8 +54,7 @@ public sealed partial class FiefdomSystem
         _settlerMisses.Clear();
 
         // Work posts, merchants, runners, butchers, unloading, cosmetic posts
-        _posts.Clear();
-        _postsAt = (-1, -1);
+        InvalidatePosts();
         _lastBill.Clear();
         _refused.Clear();
         _trips.Clear();

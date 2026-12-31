@@ -11,6 +11,9 @@ public sealed class TitlesMod : IMod
 {
     static ModContext? s_context;
 
+    /// <summary>Writes a diagnostic line to the game log when initialized.</summary>
+    internal static void Log(string message) => s_context?.Log(message);
+
     /// <summary>
     /// <paramref name="english"/> in the player's language (locale/&lt;code&gt;/LC_MESSAGES/unintrusive_character_titles.po), else as written.
     /// </summary>

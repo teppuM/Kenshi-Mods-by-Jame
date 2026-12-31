@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 16;
+    const byte WireVersion = 17;
 
     readonly object _encodeLock = new();
     FiefdomView? _lastEncodedView;
@@ -32,8 +32,10 @@ public sealed class FiefdomViewCodec
     {
         FiefdomSystem.SyncLocalViewer(snapshot);
 
-        FiefdomView? replicated = snapshot.Extra<FiefdomView>();
         int seatId = FiefdomSystem.LocalViewer.SeatId;
+        if (seatId == 0 && !ReferenceEquals(FiefdomSystem.View, FiefdomView.Empty)) return;
+
+        FiefdomView? replicated = snapshot.Extra<FiefdomView>();
         if (replicated is null && seatId > 0 && MpBridge.FindModExtraPayload(snapshot, ExtraKey) is { } payload)
         {
             if (ReferenceEquals(payload, s_lastDecodedPayload) && s_lastDecodedView is not null)
@@ -99,7 +101,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or 15 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or 16 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -363,7 +365,7 @@ public sealed class FiefdomViewCodec
         w.Write(t.Homes.Count);
         foreach (var h in t.Homes) { w.Write(h.Name); w.Write(h.Residents); w.Write(h.Beds); }
         w.Write(t.Groups.Count);
-        foreach (var g in t.Groups) { w.Write(g.Serial); w.Write(g.Text); w.Write(g.Waiting); WriteNullableString(w, g.CannotAccept); }
+        foreach (var g in t.Groups) { w.Write(g.Serial); w.Write(g.Text); w.Write(g.Waiting); WriteNullableString(w, g.CannotAccept); w.Write(g.InTown); }
         WriteStrings(w, t.News);
         WriteCharId(w, t.StewardId);
         w.Write(t.Posts.Count);
@@ -475,7 +477,7 @@ public sealed class FiefdomViewCodec
         n = r.ReadInt32(); var homes = new List<HomeLine>(n);
         for (int i = 0; i < n; i++) homes.Add(new HomeLine(r.ReadString(), r.ReadInt32(), r.ReadInt32()));
         n = r.ReadInt32(); var groups = new List<GroupLine>(n);
-        for (int i = 0; i < n; i++) groups.Add(new GroupLine(r.ReadInt32(), r.ReadString(), r.ReadBoolean(), ReadNullableString(r)));
+        for (int i = 0; i < n; i++) groups.Add(new GroupLine(r.ReadInt32(), r.ReadString(), r.ReadBoolean(), ReadNullableString(r), ver >= 17 && r.ReadBoolean()));
         var news = ReadStrings(r);
         var stewardId = ReadCharId(r);
         n = r.ReadInt32(); var posts = new List<PostLine>(n);
@@ -673,6 +675,7 @@ public sealed class FiefdomViewCodec
         if (l.CustomJob is { } cj) WriteCustomJobView(w, cj);
         w.Write(l.AllPlaces); w.Write(l.Limited); w.Write(l.Hidden); w.Write((byte)l.SexRule);
         w.Write(l.GateFollowsMuster);
+        w.Write(l.CustomCoverageCount);
     }
 
     static WorkLine ReadWorkLine(BinaryReader r, byte ver)
@@ -700,11 +703,13 @@ public sealed class FiefdomViewCodec
         CustomJobView? customJob = r.ReadBoolean() ? ReadCustomJobView(r, ver) : null;
         int allPlaces = r.ReadInt32(); bool limited = r.ReadBoolean(); bool hidden = r.ReadBoolean(); var sexRule = (WorkSexRule)r.ReadByte();
         bool gateFollowsMuster = ver >= 15 && r.ReadBoolean();
+        int customCoverageCount = ver >= 17 ? r.ReadInt32() : 0;
         return new WorkLine(key, name, where, kind, places, hours, holders, sites, sells)
         {
             AllPlaces = allPlaces, Limited = limited, Hidden = hidden, SexRule = sexRule,
             Gate = gate, GateFollowsMuster = gateFollowsMuster, BuySurplus = buy, UniformKey = uniformKey, Uniform = uniform, Purse = purse, StockCount = stockCount,
             CustomWage = customWage, TitleKey = titleKey, Caravans = caravans, Patrols = patrols, PatrolsDefend = defend, CustomJob = customJob,
+            CustomCoverageCount = customCoverageCount,
         };
     }
 

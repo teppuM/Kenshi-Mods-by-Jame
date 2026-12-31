@@ -87,7 +87,7 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Whether resident <paramref name="id"/> is a guard or holds a Guard-class custom job.
     /// </summary>
-    bool IsGuardOrCustomGuard(ulong id) => IsGuard(id) || IsGuardClassCustomHolder(id);
+    bool IsGuardOrCustomGuard(ulong id) => IsGuard(id) || _captains.ContainsKey(id) || IsGuardClassCustomHolder(id);
 
     bool _stateJobUniformExists(string townKey, string uniformKey) =>
         _towns.TryGetValue(townKey, out var st) && st.JobUniforms.TryGetValue(uniformKey, out var u) && u.Count > 0;
@@ -408,7 +408,10 @@ public sealed partial class FiefdomSystem
         if (IsCityProperty(town))
         {
             def.GuardClass = false;
+            def.GraduateSkill = 0;
             def.Duties.RemoveAll(d => !IsAllowedCityCustomDuty(d.Kind));
+            if (cmd.BaselineKey == "instructor" && !def.Duties.Any(d => d.Kind == CustomDutyKind.Rest))
+                def.Duties.Add(new CustomDuty(CustomDutyKind.Rest));
         }
 
         _customJobs[id] = def;
@@ -779,7 +782,7 @@ public sealed partial class FiefdomSystem
         }
 
         string? oldJobKey = JobUniformKeyOf(world, id);
-        if (_holders.Remove(id)) DropGiven(world, id);
+        if (RemoveHolder(id)) DropGiven(world, id);
         StopRoles(world, id);
 
         _customJobHolders[id] = def.Id;
@@ -875,7 +878,7 @@ public sealed partial class FiefdomSystem
         }
         var guardhouses = Guardhouses(world, town);
         var barracks = guardhouses.FirstOrDefault(g => g.Free > 0);
-        BuildSite? targetSite = barracks?.Site ?? world.Buildings.Find(res.Home);
+        BuildSite? targetSite = barracks?.Site ?? FindSiteOrShell(world, res.Home);
         if (targetSite is null) return;
 
         if (GuardSquad(world, town, targetSite) is { } gsq && gsq.Id != cold.SquadId)
@@ -887,6 +890,7 @@ public sealed partial class FiefdomSystem
         if (IsInPrisonerConvoy(id) || !_residents.TryGetValue(id, out var res)) return;
         var c = world.LastingIds.Find(new LastingId(id));
         if (c.IsNone || !world.Characters.TryResolveNext(c, out int slot) || world.Characters.Cold(slot) is not { } cold
+            || cold.Faction != town.Owner || world.Squads.Find(cold.SquadId) is not { Independent: true }
             || InRoadSquad(world, cold.SquadId)) return;
 
         bool robot = IsRobot(cold);

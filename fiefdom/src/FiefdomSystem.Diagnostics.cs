@@ -267,7 +267,7 @@ public sealed partial class FiefdomSystem
                 "{1} unsentenced prisoner waiting (no active steward)",
                 "{1} unsentenced prisoners waiting (no active steward)",
                 m.UnsentencedPrisoners, m.UnsentencedPrisoners);
-            string detail = FiefdomText.T("Appoint a Steward on the Settlers tab or sentence prisoners manually under Residents -> Prisoners.");
+            string detail = FiefdomText.T("Assign a Steward on the Work tab (or add Steward duties to a Custom Job), or sentence prisoners manually under Residents -> Prisoners.");
             alerts.Add(new TownHealthAlert(HealthSeverity.Info, summary, detail, FiefdomWindow.ResidentsTab, "jump-prisoners"));
         }
 
@@ -795,7 +795,17 @@ public sealed partial class FiefdomSystem
                 return (ResidentActivityKind.Working, FiefdomText.T("Patrolling town"));
             }
             case TownRole.Steward:
+            {
+                if (_stewards.TryGetValue(id, out var sa) && !OnShiftFor(world, id, sa.Shift, world.GameHours, healthyAndFed: true))
+                    return (ResidentActivityKind.OffShift, FormatOffShiftActivity(sa.Shift));
                 return (ResidentActivityKind.Working, FiefdomText.T("Stewarding town"));
+            }
+            case TownRole.Captain:
+            {
+                if (_captains.TryGetValue(id, out var ca) && !OnShiftFor(world, id, ca.Shift, world.GameHours, healthyAndFed: true))
+                    return (ResidentActivityKind.OffShift, FormatOffShiftActivity(ca.Shift));
+                return (ResidentActivityKind.Working, FiefdomText.T("Leading town guard"));
+            }
             case TownRole.CustomJob when CustomJobOf(id) is { } def:
             {
                 var shift = CustomJobShiftOf(def, id);

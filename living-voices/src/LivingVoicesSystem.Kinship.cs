@@ -681,7 +681,8 @@ public sealed partial class LivingVoicesSystem
                 && kinSlot == KinDialogueSlot.None
                 && romance == RomanceStage.None
                 && _kinship.GetCourtingTarget(listenerLid) is ulong courtedLid and not 0
-                && courtedLid != speakerLid)
+                && courtedLid != speakerLid
+                && !IsOpenedUnnamed(courtedLid, LoadedCold(world, courtedLid)))
             {
                 var relToCourted = _kinship.Resolve(courtedLid, speakerLid);
                 if (relToCourted.Kind is KinRelationKind.Parent or KinRelationKind.StepParent
@@ -712,7 +713,7 @@ public sealed partial class LivingVoicesSystem
         string rememberedKinName = "";
         bool rememberedKinFemale = false;
         ulong fallenKinLid = speakerLid != 0 ? _kinship.FirstDeceasedKinOrSpouse(speakerLid) : 0;
-        if (fallenKinLid != 0)
+        if (fallenKinLid != 0 && !IsOpenedUnnamed(fallenKinLid, LoadedCold(world, fallenKinLid)))
         {
             string candName = NameOfLasting(world, fallenKinLid);
             if (!candName.StartsWith('#'))
@@ -769,6 +770,7 @@ public sealed partial class LivingVoicesSystem
     internal void RecordPersonDeparted(World world, ulong departedLid, string departedName, IReadOnlySet<ulong>? scopeLids = null, int departedFaction = -1)
     {
         if (departedLid == 0 || string.IsNullOrWhiteSpace(departedName) || _kinship.IsDeceased(departedLid)) return;
+        if (IsOpenedUnnamed(departedLid, LoadedCold(world, departedLid))) return; // Nobody speaks of them by a generic title.
         _knownNames[departedLid] = departedName;
 
         var table = world.Characters;

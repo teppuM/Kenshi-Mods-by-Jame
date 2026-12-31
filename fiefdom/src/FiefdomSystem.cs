@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 51;
+    internal const int SaveVersion = 52;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).
@@ -84,6 +84,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     static FiefdomSystem? s_uiSystem;
     long _lastViewBuildTick = -1000;
     volatile FiefdomView _publishedView = FiefdomView.Empty;
+    bool _loadedFromRead;
 
     bool IsUiSystem => ReferenceEquals(Volatile.Read(ref s_uiSystem), this);
 
@@ -421,6 +422,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         string? existingKey = KeyOf(town);
         if (on == was && existingKey is not null) return;
         string key = existingKey ?? NewKey();
+        if (on) TownOf(key).OwnerFaction = town.Owner;
         town.ModTags[ModId] = (on ? OnPrefix : OffPrefix) + key;
         if (!on && was)
         {
@@ -463,6 +465,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             int townNum = TownOf(world, site);
             if (townNum != 0) PruneNeverSellBoxesOutsideTownStock(world, townNum);
         }
+        InvalidatePosts();
         _dirty = true;
     }
 
@@ -501,7 +504,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     {
         if (site.Town > 0) return site.Town;
         if (site.Parent is { } parent && world.Buildings.Find(parent) is { Town: > 0 } outer) return outer.Town;
-        if (_cityProperties.Count > 0 && EnsureCityPropertyRuntime(world).SiteToTown.TryGetValue(site.Id, out int cityNum))
+        if ((_cityProperties.Count > 0 || AnyTwinPlayerTown(world)) && EnsureCityPropertyRuntime(world).SiteToTown.TryGetValue(site.Id, out int cityNum))
             return cityNum;
         return 0;
     }
@@ -556,13 +559,24 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     {
         var list = new List<(PlayerTown, TownState)>();
         foreach (var town in world.Buildings.Towns)
-            if (IsFiefdom(world, town) && KeyOf(town) is { } key) list.Add((town, TownOf(key)));
+            if (IsFiefdom(world, town) && KeyOf(town) is { } key)
+                list.Add((town, TownOf(key)));
         if (_cityProperties.Count > 0)
         {
             foreach (var (cityTown, entry) in EnsureCityPropertyRuntime(world).ActiveList)
                 list.Add((cityTown, TownOf(entry.Key)));
         }
         return list;
+    }
+
+    /// <summary>
+    /// Deterministically records each live town's owning faction index on its <see cref="TownState"/> (called only on deterministic simulation
+    /// paths so UI/API reads of <see cref="LiveTowns"/> never mutate hashed state).
+    /// </summary>
+    void SyncTownOwnerFactions(World world)
+    {
+        foreach (var (town, state) in LiveTowns(world))
+            if (state.OwnerFaction != town.Owner) state.OwnerFaction = town.Owner;
     }
 
     /// <summary>
@@ -582,13 +596,19 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// </summary>
     void KeyOldTowns(World world)
     {
+        bool changed = false;
         foreach (var town in world.Buildings.Towns)
         {
             if (town.ModTags.TryGetValue(ModId, out string? tag) && tag == OldTag)
             {
                 town.ModTags[ModId] = OnPrefix + NewKey();
-                _dirty = true;
+                changed = true;
             }
+        }
+        if (changed)
+        {
+            InvalidateWorldIndex();
+            _dirty = true;
         }
     }
 
@@ -628,6 +648,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         if (_hauls.Count > 0) StepHaulEnds(world);
         if (_executions.Count > 0) StepExecutions(world);
         StepSparringEveryTick(world);
+        if (world.Tick % 120 == 23) DespawnReleasedPlatoons(world);
         if (settle)
         {
             KeyOldTowns(world);
@@ -700,11 +721,17 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// </summary>
     void Forget(World world)
     {
-        foreach (string id in _rules.Keys.Where(id => FindSiteOrShell(world, id) is null && !IsInactiveCityBuildingKey(world, id)).ToList()) _rules.Remove(id);
+        SyncTownOwnerFactions(world);
+        TeardownGoneTowns(world);
+        bool postsDirty = false;
+        bool holdRulesForUnregisteredTwin = IsUnregisteredTwinSite(world);
+        if (!holdRulesForUnregisteredTwin)
+            foreach (string id in _rules.Keys.Where(id => FindSiteOrShell(world, id) is null && !IsInactiveCityBuildingKey(world, id)).ToList()) { _rules.Remove(id); postsDirty = true; }
         foreach (string id in _marks.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _marks.Remove(id);
         foreach (string id in _shops.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _shops.Remove(id);
         foreach (string id in _sells.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _sells.Remove(id);
-        foreach (string id in _cosmeticPosts.Where(id => world.Buildings.Find(id) is null).ToList()) _cosmeticPosts.Remove(id);
+        foreach (string id in _cosmeticPosts.Where(id => world.Buildings.Find(id) is null).ToList()) { _cosmeticPosts.Remove(id); postsDirty = true; }
+        if (postsDirty) InvalidatePosts();
         PruneBeds(world);
         PruneDemolishedGateGuards(world);
         PruneCustomJobs(world);
@@ -753,6 +780,88 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     }
 
     /// <summary>
+    /// Detects Fiefdom towns whose backing <see cref="PlayerTown"/> disappeared completely (for example when a claimed ruin is unclaimed or an
+    /// outpost is demolished) and tears down orphaned lent squads, road squads, groups, spars, residents, slaves, and animals cleanly instead of
+    /// stranding them in unselectable squads. Turned-off towns (<c>off:&lt;key&gt;</c>) and City Properties are untouched.
+    /// </summary>
+    void TeardownGoneTowns(World world)
+    {
+        if (_towns.Count == 0) return;
+
+        var existingKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var pt in world.Buildings.Towns)
+            if (KeyOf(pt) is { } k) existingKeys.Add(k);
+        foreach (string ck in _cityProperties.Keys)
+            existingKeys.Add(ck);
+
+        List<string>? goneKeys = null;
+        foreach (string k in _towns.Keys)
+        {
+            if (existingKeys.Contains(k)) continue;
+            bool hasOrphans = _residents.Values.Any(r => r.Town == k)
+                || _lent.Values.Any(l => l.TownKey == k)
+                || _slaves.Values.Any(s => s.Town == k)
+                || _animals.Values.Any(a => a.Town == k)
+                || _groups.Values.Any(g => g.Town == k)
+                || _caravans.Any(c => c.Town == k)
+                || _patrols.Any(p => p.Town == k)
+                || _prisonerConvoys.Values.Any(cv => cv.OriginTown == k || cv.DestTown == k);
+            if (hasOrphans) (goneKeys ??= []).Add(k);
+        }
+        if (goneKeys is null) return;
+
+        foreach (string key in goneKeys)
+        {
+            var state = _towns[key];
+            int ownerFaction = state.OwnerFaction >= 0 ? state.OwnerFaction : world.Player.Faction;
+
+            CancelTownSpars(world, key, "town removed");
+            if (_mustered.TryGetValue(key, out var mustered))
+                StandDownMuster(world, null, key, mustered);
+
+            foreach (int sqId in _lent.Where(kv => kv.Value.TownKey == key).Select(kv => kv.Key).ToList())
+                TakeBackSquad(world, sqId, "town removed");
+
+            foreach (var grp in _groups.Values.Where(g => g.Town == key).ToList())
+                Release(world, grp, state, "turned back: the town is gone");
+
+            _caravans.RemoveAll(c => c.Town == key);
+            _patrols.RemoveAll(p => p.Town == key);
+            foreach (var cvKey in _prisonerConvoys.Where(kv => kv.Value.OriginTown == key || kv.Value.DestTown == key).Select(kv => kv.Key).ToList())
+                _prisonerConvoys.Remove(cvKey);
+
+            int releasedRes = 0;
+            foreach (var (rid, res) in _residents.Where(kv => kv.Value.Town == key).ToList())
+            {
+                ReleaseImportedOrphanResident(world, rid, res);
+                PurgeDepartedResident(world, rid, key);
+                releasedRes++;
+            }
+
+            foreach (var (sid, srec) in _slaves.Where(kv => kv.Value.Town == key).ToList())
+            {
+                var sc = world.LastingIds.Find(new LastingId(sid));
+                if (!sc.IsNone && world.Characters.TryResolveNext(sc, out int sslot) && world.Characters.Cold(sslot) is { } scold)
+                {
+                    if (srec.Gladiator) EnsureSingleLockedSlaveShackles(world, sslot, scold);
+                    RestoreReleasedSlaveAi(world, scold);
+                }
+                _slaves.Remove(sid);
+                _enslavedAt.Remove(sid);
+            }
+
+            foreach (var (aid, _) in _animals.Where(kv => kv.Value.Town == key).ToList())
+            {
+                ReleaseImportedOrphanAnimal(world, aid);
+                _animals.Remove(aid);
+            }
+
+            Log($"torn down removed town {key} (owner faction {ownerFaction}): released {releasedRes} resident(s)");
+            _dirty = true;
+        }
+    }
+
+    /// <summary>
     /// Clears any non-guard role (work post, porter, jailor, trader) held by <paramref name="id"/> before assigning a new role or hiring them out.
     /// </summary>
     void ClearOtherRoles(World world, ulong id)
@@ -763,7 +872,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         if (_residents.TryGetValue(id, out var res) && JobUniformKeyOf(world, id) is { } oldKey && cold is not null)
             HandInJobUniform(world, cold, res.Town, oldKey);
         if (_unloadRounds.Remove(id) && cold is not null) DropRow(world, slot, cold, UnloadRow);
-        if (_holders.Remove(id)) DropGiven(world, id);
+        if (RemoveHolder(id)) DropGiven(world, id);
         StopRoles(world, id);
     }
 
@@ -777,13 +886,26 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     public void Ready(World world, bool fromSave)
     {
         _hookWorld = world;
+        bool loadedBeforeReady = _loadedFromRead;
+        _loadedFromRead = false;
+        if (world.Start.Kind == WorldStartKind.Import && !loadedBeforeReady)
+        {
+            if (TryReadFromImportedSave(world.Start.SaveFolder))
+            {
+                _loadedFromRead = false;
+                ReconcileAfterImport(world);
+            }
+        }
         Volatile.Write(ref s_uiSystem, this);
+        SyncTownOwnerFactions(world);
         ClearTransientRuntimeState();
         RebuildConvoyRuntimeCaches();
         SyncConvoySpeedCaps(world);
         _needConvoySpeedCapSync = _prisonerConvoys.Count > 0 || _cappedConvoyMembers.Count > 0;
         ConnectDynamicNamesFromWorld(world);
         FiefdomApi.UnregisterCrime(TestingCrimeId);
+        if (fromSave)
+            AdoptOrphanedTownSquadResidents(world);
         foreach (var (rid, rrec) in _residents)
             _lastResidentStatus[rid] = ResidentStatusOf(world, rid, rrec.Town);
         FiefdomApi.Bind(world, this);
@@ -799,6 +921,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         {
             MigrateLocalizedLineKeys(world);
             MigrateLegacyFarmPostHolders(world);
+            MigrateLegacyStewardAndCaptain(world);
             CleanNonGateGuards(world);
             PruneDemolishedGateGuards(world);
             ClearMusterRowsOnLoad(world);
@@ -1073,6 +1196,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         WriteFarmers(w);
         WriteGateMuster(w);
         WriteSparring(w);
+        WriteLeadership(w);
     }
 
     /// <summary>
@@ -1081,6 +1205,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// </summary>
     public void Read(Stream stream)
     {
+        _loadedFromRead = true;
         using var r = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);
         ClearTransientRuntimeState();
         ClearReleaseAmnesty();
@@ -1096,7 +1221,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         _residents.Clear();
         _starvingSince.Clear();
         _pendingDismiss.Clear();
-        _holders.Clear();
+        ClearHolders();
         _sells.Clear();
         _carrying.Clear();
         _lineHours.Clear();
@@ -1105,6 +1230,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         _pay.Clear();
         _runners.Clear();
         _farmers.Clear();
+        _stewards.Clear();
+        _captains.Clear();
         _given.Clear();
         _shareOwed.Clear();
         _sharesToday.Clear();
@@ -1216,7 +1343,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
                 var shift = (Shift)r.ReadByte();
                 int offer = version >= 10 ? r.ReadInt32() : 0;
                 string? custom = version >= 17 ? (r.ReadString() is { Length: > 0 } ck ? ck : null) : null;
-                _holders[id] = new PostHolder(town, site, shift, offer, custom);
+                SetHolder(id, new PostHolder(town, site, shift, offer, custom));
             }
         }
         if (version >= 6)
@@ -1347,6 +1474,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             ReadGateMuster(r);
         if (version >= 51)
             ReadSparring(r);
+        if (version >= 52)
+            ReadLeadership(r);
         _dirty = true;
     }
 
@@ -1581,6 +1710,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         foreach (string ns in _neverSellBoxes) hasher.Add(Rng.StableHash(ns) + 1433);
         HashReleaseAmnesty(ref hasher);
         HashFarmers(ref hasher);
+        HashLeadership(ref hasher);
     }
 
     #endregion

@@ -61,11 +61,10 @@ sealed partial class FiefdomUi
             pscroll.Children.Add(row);
         }
 
-        // Guard Captain selector row (searchable dropdown + Remove button)
+        // Guard Captain status summary (managed on Work tab / Custom Jobs)
         {
-            bool hasCap = !town.CaptainId.IsNone;
-            float capBtnsW = hasCap ? 174f : 104f;
-            var capNoteLines = WrapText("Musters guards and turrets toward raids; right-click any character to appoint too.", CharsFor(rowInnerW - 20f, 0.85f)).ToList();
+            const float capBtnsW = 122f;
+            var capNoteLines = WrapText("Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs.", CharsFor(rowInnerW - 20f, 0.85f)).ToList();
             var capRow = new UiNode(keys.Node("pol-rcap"))
             {
                 Placement = P(UiLength.Fill, 28f + Math.Max(1, capNoteLines.Count) * 16f + 4f), Style = rowIdx++ % 2 == 0 ? keys.RowEven : keys.RowOdd,
@@ -77,20 +76,12 @@ sealed partial class FiefdomUi
                 Placement = P(new UiLength(-(capBtnsW + 14f), 1f), 22f, 8f, 3f), Style = keys.Text,
                 Text = $"{HexBright}{Esc(capFit)}", Tooltip = capFit != capFull ? Esc(capFull) : "",
             });
-            capRow.Children.Add(new UiNode(keys.Node("pol-cap-pick"), UiNodeKind.Button)
+            capRow.Children.Add(new UiNode(keys.Node("pol-cap-work"), UiNodeKind.Button)
             {
-                Placement = P(98f, 22f, Right: hasCap ? 74f : 6f, Top: 3f), Style = keys.Small,
-                Text = "Choose v", Tooltip = "Pick a resident to serve as Guard Captain and muster defenses during raids.",
-                Action = keys.Do, Argument = "dd:captain",
+                Placement = P(116f, 22f, Right: 6f, Top: 3f), Style = keys.Small,
+                Text = "Manage in Work", Tooltip = "Assign Guard Captains on the Work tab (Defense) or via Custom Jobs.",
+                Action = keys.Do, Argument = $"jump-tab:{FiefdomWindow.WorkTab}",
             });
-            if (hasCap)
-            {
-                capRow.Children.Add(new UiNode(keys.Node("pol-cap-clear"), UiNodeKind.Button)
-                {
-                    Placement = P(64f, 22f, Right: 6f, Top: 3f), Style = keys.Small,
-                    Text = "Remove", Action = keys.Do, Argument = "captain-clear",
-                });
-            }
             for (int ci = 0; ci < capNoteLines.Count; ci++)
             {
                 capRow.Children.Add(new UiNode(keys.Node(ci == 0 ? "pol-cap-note" : $"pol-cap-note-{ci}"), UiNodeKind.Label)

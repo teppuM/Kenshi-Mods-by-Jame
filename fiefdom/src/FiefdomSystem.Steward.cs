@@ -85,11 +85,12 @@ public sealed partial class FiefdomSystem
     readonly List<(int Slot, int Town, string Cage)> _caged = [];
 
     /// <summary>
-    /// Whether <paramref name="id"/> is any town's steward.
+    /// Whether <paramref name="id"/> is any town's built-in steward.
     /// </summary>
     bool IsSteward(ulong id)
     {
         if (id == 0) return false;
+        if (_stewards.ContainsKey(id)) return true;
         foreach (var state in _towns.Values)
             if (state.Steward == id) return true;
         return false;
@@ -115,12 +116,23 @@ public sealed partial class FiefdomSystem
 
     void UnsetSteward(World world, ulong id, string why)
     {
+        bool hadAny = false;
+        if (_stewards.Remove(id, out var sa))
+        {
+            hadAny = true;
+            if (_towns.TryGetValue(sa.Town, out var st))
+                st.Tell(world.GameHours, $"{NameOfLasting(world, id)} {why}");
+        }
         foreach (var state in _towns.Values)
         {
             if (state.Steward != id) continue;
             state.Steward = 0;
-            state.Tell(world.GameHours, $"{NameOfLasting(world, id)} {why}");
+            if (!hadAny) state.Tell(world.GameHours, $"{NameOfLasting(world, id)} {why}");
+            hadAny = true;
         }
+        if (!hadAny && !_stewardDuty.ContainsKey(id)) return;
+        HandInCurrentJobUniform(world, id, StewardTitleKey);
+        DropGiven(world, id);
         _stewardDuty.Remove(id);
         var c = world.LastingIds.Find(new LastingId(id));
         if (!c.IsNone && world.Characters.TryResolveNext(c, out int slot) && world.Characters.Cold(slot) is { } cold)
@@ -161,43 +173,64 @@ public sealed partial class FiefdomSystem
         _caged.Clear();
         bool read = false;
         var activeStewards = new HashSet<ulong>();
+        var claimedGroups = new HashSet<ulong>();
+        var claimedPrisoners = new HashSet<CharacterId>();
+        var claimedIdles = new HashSet<ulong>();
         foreach (var (key, state) in _towns)
         {
-            ulong id = state.Steward;
-            Shift stewardShift = Shift.Day;
-            if (id != 0)
+            var townBuiltIns = new List<(ulong Id, Shift Shift)>();
+            foreach (var (sid, sa) in _stewards)
+                if (sa.Town == key) townBuiltIns.Add((sid, sa.Shift));
+            if (state.Steward != 0 && !_stewards.ContainsKey(state.Steward))
+                townBuiltIns.Add((state.Steward, Shift.Day));
+
+            var validBuiltIns = new List<(ulong Id, Shift Shift)>();
+            foreach (var (sid, shift) in townBuiltIns)
             {
-                if (!_residents.TryGetValue(id, out var r) || r.Town != key || RoleOf(id) != TownRole.Steward)
+                if (!_residents.TryGetValue(sid, out var r) || r.Town != key || RoleOf(sid) != TownRole.Steward)
                 {
-                    if (world.LastingIds.Find(new LastingId(id)).IsNone) continue;
-                    UnsetSteward(world, id, "is no longer steward: a steward must be one of the town's people with no other job. Appoint another");
-                    Log($"{key}: steward {id} unset (not a townsperson of the town, or holds another job)");
+                    if (world.LastingIds.Find(new LastingId(sid)).IsNone) continue;
+                    UnsetSteward(world, sid, "is no longer steward: a steward must be one of the town's people with no other job");
+                    Log($"{key}: steward {sid} unset (not a townsperson of the town, or holds another job)");
                     continue;
                 }
+                validBuiltIns.Add((sid, shift));
             }
-            else
+
+            if (FindTown(world, key) is not { } town) continue;
+            claimedGroups.Clear();
+            claimedPrisoners.Clear();
+            claimedIdles.Clear();
+
+            bool anyBuiltInActive = false;
+            if (validBuiltIns.Count > 0)
             {
-                // Single-actor Steward arbitration: pick the first on-shift conscious custom-job steward in this town.
+                if (!read) { ReadCaged(world); read = true; }
+                bool townHasRobots = TownHasRobots(world, key, out _);
+                foreach (var (sid, shift) in validBuiltIns)
+                {
+                    activeStewards.Add(sid);
+                    if (DriveSteward(world, town, state, sid, shift, isBuiltIn: true, townHasRobots, claimedGroups, claimedPrisoners, claimedIdles))
+                        anyBuiltInActive = true;
+                }
+            }
+
+            if (!anyBuiltInActive)
+            {
+                // When no built-in steward is on shift and able, let an on-shift custom-job steward carry out steward duties.
                 foreach (var (cid, _) in _customJobHolders)
                 {
                     if (!_residents.TryGetValue(cid, out var cr) || cr.Town != key) continue;
                     if (!CustomDutyActive(world, cid, CustomDutyKind.StewardDuties)) continue;
-                    id = cid;
-                    if (CustomJobOf(cid) is { } cdef) stewardShift = CustomJobShiftOf(cdef, cid);
+                    if (!read) { ReadCaged(world); read = true; }
+                    Shift cShift = CustomJobOf(cid) is { } cdef ? CustomJobShiftOf(cdef, cid) : Shift.Day;
+                    activeStewards.Add(cid);
+                    DriveSteward(world, town, state, cid, cShift, isBuiltIn: false, townHasRobots: false, claimedGroups, claimedPrisoners, claimedIdles);
                     break;
                 }
-                if (id == 0) continue;
             }
-            if (FindTown(world, key) is not { } town) continue;
-            if (!read)
-            {
-                ReadCaged(world);
-                read = true;
-            }
-            activeStewards.Add(id);
-            DriveSteward(world, town, state, id, stewardShift);
         }
-        // Clean up any custom-job steward who dropped out of active steward duty so StewardRow never sticks.
+        // Clean up any steward who dropped out of active steward duty so StewardRow never sticks.
         if (_stewardDuty.Count > 0)
         {
             var table = world.Characters;
@@ -283,27 +316,49 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Walks the steward to their duty and carries it out on arrival; drops the job while they have none, are off shift, hungry, unpaid, down
-    /// or out of town.
+    /// Walks the steward to their duty and carries it out on arrival; when a built-in steward has no active steward duty while on shift,
+    /// gives them quiet town-care secondary jobs (First Aid, plus Robotics when the town has robots). Returns true when this steward is on shift and able.
     /// </summary>
-    void DriveSteward(World world, PlayerTown town, TownState state, ulong id, Shift shift = Shift.Day)
+    bool DriveSteward(World world, PlayerTown town, TownState state, ulong id, Shift shift, bool isBuiltIn, bool townHasRobots,
+        HashSet<ulong> claimedGroups, HashSet<CharacterId> claimedPrisoners, HashSet<ulong> claimedIdles)
     {
         var table = world.Characters;
         var c = world.LastingIds.Find(new LastingId(id));
-        if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive || table.Cold(slot) is not { } cold) return;
+        if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive || table.Cold(slot) is not { } cold) return false;
         var pos = table.Next[slot].Position;
         var pay = PayOf(id);
         bool hungry = TooHungry(cold, pay, cold.Name);
         bool threat = Threatened(world, state.Key);
         bool able = !hungry && !StoppedUnpaid(id, pay.Unpaid) && OnShiftFor(world, id, shift, world.GameHours, !hungry) && InTown(world, pos, town)
             && cold is { Medical.Incapacitated: false, IsImprisoned: false, SlaveState: 0, InCombat: false } && cold.CarriedBy.IsNone;
-        var duty = able ? PickStewardDuty(world, town, state, id, pos) : null;
+        var duty = able ? PickStewardDuty(world, town, state, id, pos, claimedGroups, claimedPrisoners, claimedIdles) : null;
         if (duty is null)
         {
             _stewardDuty.Remove(id);
             DropStewardJob(world, slot, cold);
-            return;
+            if (isBuiltIn)
+            {
+                if (able)
+                {
+                    _wanted.Clear();
+                    _wanted.Add((new GivenJob(TaskType.JobMedic, ""), TaskType.JobMedic));
+                    if (townHasRobots)
+                        _wanted.Add((new GivenJob(TaskType.JobRepairRobot, ""), TaskType.JobRepairRobot));
+                    KeepJobs(world, id, c, cold);
+                }
+                else
+                {
+                    DropGiven(world, id);
+                }
+            }
+            return able;
         }
+
+        if (duty.Kind == DutyKind.Settlers) claimedGroups.Add(duty.Target);
+        else if (duty.Kind == DutyKind.Prisoner) claimedPrisoners.Add(duty.Who);
+        else if (duty.Kind == DutyKind.Idle) claimedIdles.Add(duty.Target);
+
+        if (isBuiltIn && _given.ContainsKey(id)) DropGiven(world, id);
 
         bool woke = !_npcMealWalks.ContainsKey(id) && WakeForDuty(world, c, slot, cold, id);
         if (!cold.Jobs.Any(j => j.Type == (TaskType)StewardRow))
@@ -327,9 +382,10 @@ public sealed partial class FiefdomSystem
                     Job = cold.Jobs.FindIndex(j => j.Type == (TaskType)StewardRow),
                     Mode = SpeedMode.Walk,
                 });
-            return;
+            return true;
         }
         WalkSteward(world, slot, cold, pos, duty, threat, CountStewardDuties(world, town, state));
+        return true;
     }
 
     int CountStewardDuties(World world, PlayerTown town, TownState state)
@@ -365,7 +421,8 @@ public sealed partial class FiefdomSystem
     /// The steward's next duty: a waiting settler group, then a prisoner with no sentence, then an idle townsperson with a post open; null for
     /// none. Keeps the duty already chosen while it still stands, so the steward does not turn back and forth between two.
     /// </summary>
-    StewardDuty? PickStewardDuty(World world, PlayerTown town, TownState state, ulong id, Vector3 from)
+    StewardDuty? PickStewardDuty(World world, PlayerTown town, TownState state, ulong id, Vector3 from,
+        HashSet<ulong> claimedGroups, HashSet<CharacterId> claimedPrisoners, HashSet<ulong> claimedIdles)
     {
         var table = world.Characters;
         _stewardDuty.TryGetValue(id, out var current);
@@ -374,6 +431,7 @@ public sealed partial class FiefdomSystem
         foreach (var group in _groups.Values)
         {
             if (group.Town != state.Key || group.Stage != GroupStage.Waiting || group.Accepted || group.Visiting) continue;
+            if (claimedGroups.Contains((ulong)group.Serial)) continue;
             if (PlatoonOf(world, group) is not { Dead: false, State: PlatoonState.Loaded } p || world.Squads.Find(p.SquadId) is not { } squad) continue;
             if (LeaderSlot(world, squad) is not { } leader) continue;
             return Duty(current, id, DutyKind.Settlers, (ulong)group.Serial, CharacterId.None, table.Next[leader].Position, StewardMeetRange - 30f);
@@ -386,12 +444,14 @@ public sealed partial class FiefdomSystem
             if (townNumber != town.Number || table.Cold(s) is not { } pc) continue;
             if (!pc.LastingId.IsNone && (_sentences.ContainsKey(pc.LastingId.Value) || _slaves.ContainsKey(pc.LastingId.Value))) continue;
             if (pc.SlaveState != 0 && pc.SlaveOwner == town.Owner) continue;
+            var prisonerCid = table.IdOf(s);
+            if (claimedPrisoners.Contains(prisonerCid)) continue;
             if (CageBuildingOf(world, cageId) is not { } cage) continue;
-            return Duty(current, id, DutyKind.Prisoner, 0, table.IdOf(s), CagePositionOf(world, cageId, cage), StewardCageReach);
+            return Duty(current, id, DutyKind.Prisoner, 0, prisonerCid, CagePositionOf(world, cageId, cage), StewardCageReach);
         }
 
         // 3. An idle townsperson in town, while an eligible post, baseline role, or opt-in custom job is open for them.
-        if (current is { Kind: DutyKind.Idle } && _residents.ContainsKey(current.Target) && !HasRole(current.Target)
+        if (current is { Kind: DutyKind.Idle } && !claimedIdles.Contains(current.Target) && _residents.ContainsKey(current.Target) && !HasRole(current.Target)
             && IdleInTown(world, town, current.Target) is { } still
             && BestOpenWorkFor(world, town, state, current.Target) is not null)
         {
@@ -400,6 +460,7 @@ public sealed partial class FiefdomSystem
         }
         foreach (ulong idle in IdleResidents(world, state.Key))
         {
+            if (claimedIdles.Contains(idle)) continue;
             if (IdleInTown(world, town, idle) is not { } at) continue;
             if (BestOpenWorkFor(world, town, state, idle) is null) continue;
             return Duty(current, id, DutyKind.Idle, idle, CharacterId.None, at, StewardTalkReach);
@@ -647,25 +708,27 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Pays each steward two shifts' wages at a day change, as jailors are paid; three unpaid days and they leave the town.
+    /// Pays each built-in steward their shift wages at a day change (1 shift for Day/Night, 2 shifts for Day and night); three unpaid days and they leave.
     /// </summary>
     void PayStewards(World world)
     {
         var table = world.Characters;
-        foreach (var (key, state) in _towns)
+        var paidSet = new HashSet<ulong>();
+        void PayOne(ulong id, string key, Shift shift)
         {
-            ulong id = state.Steward;
-            if (id == 0 || !_residents.TryGetValue(id, out var r) || r.Town != key) continue;
+            if (!paidSet.Add(id) || !_residents.TryGetValue(id, out var r) || r.Town != key) return;
             var c = world.LastingIds.Find(new LastingId(id));
-            if (c.IsNone || !table.TryResolveNext(c, out int slot) || table.Cold(slot) is not { } cold) continue;
-            if (!ShouldFiefdomPay(world, id)) continue;
-            int wage = WorkerShiftWageOf(state) * 2;
+            if (c.IsNone || !table.TryResolveNext(c, out int slot) || table.Cold(slot) is not { } cold) return;
+            if (!ShouldFiefdomPay(world, id)) return;
+            var state = TownOf(key);
+            int shifts = shift == Shift.Always ? 2 : 1;
+            int wage = WorkerShiftWageOf(state) * shifts;
             var pay = PayOf(id);
             bool wasUnpaid = pay.Unpaid > 0;
             if (TryPayRoleWage(world, id, key, wage, pay, world.Squads.Find(cold.SquadId), out _, out bool shouldLeave))
             {
                 if (wasUnpaid && pay.Unpaid == 0) state.Tell(world.GameHours, $"steward {r.Name} was paid and is back at work");
-                continue;
+                return;
             }
             if (shouldLeave)
             {
@@ -676,18 +739,27 @@ public sealed partial class FiefdomSystem
             }
             else if (StoppedUnpaid(id, pay.Unpaid)) state.Tell(world.GameHours, $"steward {r.Name} went unpaid and stopped working");
         }
+
+        foreach (var (id, sa) in _stewards.ToList())
+            PayOne(id, sa.Town, sa.Shift);
+        foreach (var (key, state) in _towns)
+            if (state.Steward != 0) PayOne(state.Steward, key, Shift.Day);
     }
 
     /// <summary>
     /// The steward's line in the People list: what they are on their way to do.
     /// </summary>
-    string StewardDutyText(ulong id) => !_stewardDuty.TryGetValue(id, out var duty) ? "steward"
-        : duty.Kind switch
-        {
-            DutyKind.Settlers => "steward, meeting settlers",
-            DutyKind.Prisoner => "steward, sentencing a prisoner",
-            _ => "steward, finding work for the idle",
-        };
+    string StewardDutyText(ulong id)
+    {
+        string shiftSuffix = _stewards.TryGetValue(id, out var sa) ? $", {Names.Of(sa.Shift)}" : "";
+        return !_stewardDuty.TryGetValue(id, out var duty) ? FiefdomText.T($"steward{shiftSuffix}")
+            : duty.Kind switch
+            {
+                DutyKind.Settlers => "steward, meeting settlers",
+                DutyKind.Prisoner => "steward, sentencing a prisoner",
+                _ => "steward, finding work for the idle",
+            };
+    }
 
     /// <summary>
     /// The prisoners in the town's cages for the Residents tab, in slot order.

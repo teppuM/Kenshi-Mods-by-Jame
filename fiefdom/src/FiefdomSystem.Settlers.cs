@@ -293,7 +293,7 @@ public sealed partial class FiefdomSystem
                 Apply(world, surplus);
                 break;
             default:
-                if (ApplyGuard(world, command) || ApplyRunners(world, command) || ApplyFarmers(world, command) || ApplyJailors(world, command) || ApplySteward(world, command) || ApplyPolicies(world, command) || ApplyTraders(world, command) || ApplyCaravans(world, command) || ApplyPatrols(world, command) || HandleAnimalCommand(world, command) || ApplyPost(world, command) || ApplyLine(world, command) || ApplyOtherCommand(world, command)) break;
+                if (ApplyGuard(world, command) || ApplyRunners(world, command) || ApplyFarmers(world, command) || ApplyLeadership(world, command) || ApplyJailors(world, command) || ApplySteward(world, command) || ApplyPolicies(world, command) || ApplyTraders(world, command) || ApplyCaravans(world, command) || ApplyPatrols(world, command) || HandleAnimalCommand(world, command) || ApplyPost(world, command) || ApplyLine(world, command) || ApplyOtherCommand(world, command)) break;
                 if (TownCommandTarget(world, command) is not { } target) return;
                 ApplyToTown(world, target.Town, target.State, command, now);
                 break;
@@ -481,6 +481,8 @@ public sealed partial class FiefdomSystem
         if (character.IsNone)
         {
             if (state.Steward != 0) StopSteward(world, state.Steward);
+            foreach (ulong sid in _stewards.Where(s => s.Value.Town == state.Key).Select(s => s.Key).ToList())
+                StopSteward(world, sid);
             return;
         }
 
@@ -498,7 +500,7 @@ public sealed partial class FiefdomSystem
             state.Tell(now, $"{cold.Name} cannot be steward: the steward must be one of the town's own people");
             return;
         }
-        if (state.Steward == id || !PersonAllowed(world, id)) return;
+        if (_stewards.ContainsKey(id) || !PersonAllowed(world, id)) return;
         if (RefusesJobForLowWage(world, state.Key, id, isGuard: false, isMerchant: false, automatic: false, out string? stewardWhy))
         {
             if (stewardWhy is not null) PostFactionMessage(world, town.Owner, stewardWhy);
@@ -508,7 +510,8 @@ public sealed partial class FiefdomSystem
 
         if (state.Steward != 0) StopSteward(world, state.Steward);
         ClearOtherRoles(world, id);
-        state.Steward = id;
+        var shift = FreeStewardShift(state.Key, id) ?? Shift.Day;
+        _stewards[id] = new StewardAssignment(state.Key, shift);
         _stewardDuty.Remove(id);
         int personality = PersonalityOf(world, slot, cold);
         state.Tell(now, $"{cold.Name} is now steward ({Steward.NameOf(personality)})");
@@ -560,13 +563,15 @@ public sealed partial class FiefdomSystem
         }
 
         ulong lid = cold.LastingId.Value;
-        bool wasGuard = IsGuard(lid);
+        bool wasGuard = IsGuardOrCustomGuard(lid);
+        string? evictJobUniform = JobUniformKeyOf(world, lid);
         CancelSparForResident(world, lid, "evicted");
         cold.Orders &= ~CharacterOrders.Passive;
         DismissMember(world, character, ownerFaction, source is not null ? MpBridge.CommandSeat(source) : -1);
         if (cold.Faction == ownerFaction) return;
 
         if (wasGuard) HandInGuardUniform(world, cold, resident.Home, resident.Town);
+        if (evictJobUniform is not null) HandInJobUniform(world, cold, resident.Town, evictJobUniform);
         PurgeDepartedResident(world, lid, resident.Town, character);
         string actor = source is not null ? ActorPrefix(world, source) : "";
         TownOf(resident.Town).Tell(world.GameHours, reason.Length > 0, $"{cold.Name} left the town: {reason}", $"{actor}{cold.Name} was evicted");
@@ -647,6 +652,8 @@ public sealed partial class FiefdomSystem
         _fineOwed.Remove(id);
         _caravanReturnWalk.Remove(id);
         _stewardDuty.Remove(id);
+        _stewards.Remove(id);
+        _captains.Remove(id);
         if (!charId.IsNone) _hunts.Remove(charId);
         if (_hireTalkBySeat.Count > 0)
         {
@@ -800,7 +807,8 @@ public sealed partial class FiefdomSystem
         }
 
         ulong id = cold.LastingId.Value;
-        bool wasGuard = IsGuard(id);
+        bool wasGuard = IsGuardOrCustomGuard(id);
+        string? reclaimJobUniform = JobUniformKeyOf(world, id);
         string homeSite = resident.Home;
         cold.Orders &= ~CharacterOrders.Passive;
         if (!MoveTo(world, character, target, preferredSeat: seat.Id))
@@ -810,6 +818,7 @@ public sealed partial class FiefdomSystem
         }
 
         if (wasGuard) HandInGuardUniform(world, cold, homeSite, resident.Town);
+        if (reclaimJobUniform is not null) HandInJobUniform(world, cold, resident.Town, reclaimJobUniform);
         PurgeDepartedResident(world, id, resident.Town, character, keepFactionCaptain: true);
         _dirty = true;
         string actor = source is not null ? ActorPrefix(world, source) : "";
@@ -1875,14 +1884,76 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Gives a platoon back to the population: no hold, no tag, no longer the mod's spawn (kept or despawned as any wandering group).
+    /// Marks a released mod-spawned platoon still waiting to unload so the periodic sweep can despawn it once off screen.
     /// </summary>
-    static void Let(World world, Platoon p)
+    const string ReleasedPlatoonTag = "fiefdom:released";
+    readonly List<int> _releasedPlatoonIds = [];
+
+    /// <summary>
+    /// Gives a platoon back to the population: no hold, no group tag, no longer the mod's spawn. Platoons that were mod-spawned before release
+    /// (and only those) are despawned immediately when safely off screen or tagged and despawned once unloaded because Meitou's
+    /// <c>KeepRoamers</c> otherwise keeps released roamers forever. Captive, pinned, campaign, still-held, player-faction, and non-mod-spawned
+    /// platoons are never despawned or marked for release despawn.
+    /// </summary>
+    void Let(World world, Platoon p)
     {
+        bool modSpawned = p.ModSpawned; // capture BEFORE clearing flags
         PopulationSystem.HoldPlatoon(world, p.Id, false);
         p.ModSpawned = false;
         p.ModTags.Remove(ModId);
         if (p.ModTag.StartsWith(ModId + ":group:", StringComparison.Ordinal)) p.ModTag = "";
+
+        if (!modSpawned || _population is null || !Spawns.SupportsDespawn) return;
+        if (p.Captive || p.Pinned || p.SlaveCreated || p.Persistent || p.Campaign is not null || p.Held || p.HoldOwner is not null) return;
+        if (IsPlayerPlatoonFaction(world, p.Faction)) return;
+        if (p.State == PlatoonState.Unloaded && !Spawns.HasProtectedStoredMember(p) && Spawns.Despawn(_population, world, p.Id))
+            return;
+        p.ModTags[ModId] = ReleasedPlatoonTag;
+    }
+
+    bool IsPlayerPlatoonFaction(World world, int faction) =>
+        faction >= 0 && (Spawns.IsPlayerFaction(_population?.Data ?? _data, world, faction) || MpBridge.IsHumanFaction(world, faction));
+
+    /// <summary>
+    /// Despawns released mod-spawned platoons once they are unloaded, unpinned, and unheld. Eligibility is tracked by
+    /// <see cref="ReleasedPlatoonTag"/> written by <see cref="Let"/> from a platoon's pre-release <c>ModSpawned</c> state (so clearing
+    /// <c>ModSpawned</c> in <see cref="Let"/> does not stop the deferred sweep). Stale tags on platoons that were since re-adopted, re-held,
+    /// or joined a campaign are removed without despawning; captive platoons keep their tag but are never despawned until no longer captive.
+    /// </summary>
+    void DespawnReleasedPlatoons(World world)
+    {
+        if (_population is not { } population || !Spawns.SupportsDespawn) return;
+
+        _releasedPlatoonIds.Clear();
+        foreach (var p in world.Platoons.All)
+        {
+            if (p.ModTags.Count == 0
+                || !p.ModTags.TryGetValue(ModId, out string? tag)
+                || !string.Equals(tag, ReleasedPlatoonTag, StringComparison.Ordinal))
+                continue;
+
+            // Re-adopted or claimed by another mod/faction/campaign since Let: drop our stale release tag, never despawn it.
+            if (p.ModSpawned || p.Held || p.HoldOwner is not null || p.Campaign is not null || p.Pinned
+                || p.SlaveCreated || p.Persistent || IsPlayerPlatoonFaction(world, p.Faction))
+            {
+                p.ModTags.Remove(ModId);
+                continue;
+            }
+            if (p.Captive || Spawns.HasProtectedStoredMember(p)) continue; // never despawn a captive/withheld/unconscious platoon; keep tag to retry once released
+            if (p.State == PlatoonState.Unloaded)
+                _releasedPlatoonIds.Add(p.Id);
+        }
+
+        for (int i = 0; i < _releasedPlatoonIds.Count; i++)
+        {
+            int pid = _releasedPlatoonIds[i];
+            if (world.Platoons.Find(pid) is not { } p) continue;
+            if (!p.ModTags.TryGetValue(ModId, out string? tag) || tag != ReleasedPlatoonTag) continue;
+            if (p.ModSpawned || p.Captive || p.SlaveCreated || p.Persistent || p.Held || p.HoldOwner is not null || p.Pinned || p.Campaign is not null
+                || p.State != PlatoonState.Unloaded || IsPlayerPlatoonFaction(world, p.Faction) || Spawns.HasProtectedStoredMember(p))
+                continue;
+            Spawns.Despawn(population, world, pid);
+        }
     }
 
     #endregion
@@ -1899,27 +1970,10 @@ public sealed partial class FiefdomSystem
         double now = world.GameHours;
         if (!state.Open || _groups.Values.Any(g => g.Town == state.Key && !g.Visiting)) return;
 
-        var homes = Homes(world, town);
-        int free = homes.Count > 0 ? homes.Sum(h => h.Free) : 0;
         int residents = ResidentsOf(state.Key);
         int room = state.Cap - residents;
         if (room <= 0) return;
-        if (Candidates(world, town, state, free, room).Count == 0)
-        {
-            state.NextArrival = double.NaN;
-            _settlerMisses.Remove(state.Key);
-            return;
-        }
 
-        var (pull, _) = Pull(world, town, state);
-        if (pull < NoArrivalsBelow)
-        {
-            state.NextArrival = double.NaN;
-            _settlerMisses.Remove(state.Key);
-            return;
-        }
-
-        bool isCity = IsCityProperty(town);
         double rollStep = residents == 0 ? EmptyTownRollHours : SettlerRollHours;
         if (double.IsNaN(state.NextArrival) || state.NextArrival > now + rollStep)
         {
@@ -1929,6 +1983,26 @@ public sealed partial class FiefdomSystem
         }
         if (now < state.NextArrival) return;
 
+        // Only scan homes, candidates, and pull once a roll is actually due (timer scheduling above runs without them).
+        var homes = Homes(world, town);
+        int free = homes.Count > 0 ? homes.Sum(h => h.Free) : 0;
+        if (Candidates(world, town, state, free, room).Count == 0)
+        {
+            // A due check with no applicants still starts the next interval. Only a new schedule needs NaN.
+            state.NextArrival = now + rollStep;
+            _settlerMisses.Remove(state.Key);
+            return;
+        }
+
+        var (pull, _) = Pull(world, town, state);
+        if (pull < NoArrivalsBelow)
+        {
+            state.NextArrival = now + rollStep;
+            _settlerMisses.Remove(state.Key);
+            return;
+        }
+
+        bool isCity = IsCityProperty(town);
         bool hurry = _hurry.Contains(state.Key);
         if (!hurry)
         {
@@ -2645,19 +2719,55 @@ public sealed partial class FiefdomSystem
     int ResidentsOf(string key) => _residents.Values.Count(r => r.Town == key);
 
     /// <summary>
-    /// The steward's slot when they are alive, awake, paid, still the player's and within the town; else null.
+    /// The slot of an active steward (built-in Work-tab steward, legacy single-slot steward, or on-shift custom-job steward) when alive,
+    /// awake, paid, of the town's faction, and within the town; else null.
     /// </summary>
-    int? StewardHere(World world, PlayerTown town, TownState state)
+    int? StewardHere(World world, PlayerTown town, TownState state) => StewardHereWithId(world, town, state, out _);
+
+    int? StewardHereWithId(World world, PlayerTown town, TownState state, out ulong stewardId)
     {
-        if (state.Steward == 0 || _pay.GetValueOrDefault(state.Steward)?.Unpaid > 0) return null;
-
         var table = world.Characters;
-        var id = world.LastingIds.Find(new LastingId(state.Steward));
-        if (id.IsNone || !table.TryResolveNext(id, out int slot) || !table.Next[slot].Alive) return null;
-        if (table.Cold(slot) is not { DiedTick: < 0, Medical.Incapacitated: false } scold || scold.Faction != town.Owner) return null;
+        bool TryCheck(ulong lid, Shift? requiredShift, out int foundSlot)
+        {
+            foundSlot = -1;
+            if (lid == 0 || _pay.GetValueOrDefault(lid)?.Unpaid > 0) return false;
+            var cid = world.LastingIds.Find(new LastingId(lid));
+            if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || !table.Next[slot].Alive) return false;
+            if (table.Cold(slot) is not { DiedTick: < 0, Medical.Incapacitated: false } scold || scold.Faction != town.Owner) return false;
+            if (requiredShift is { } sh && !OnShiftFor(world, lid, sh, world.GameHours, healthyAndFed: true)) return false;
+            var at = table.Next[slot].Position;
+            if (TownDist(world, at, town) > town.Radius) return false;
+            foundSlot = slot;
+            return true;
+        }
 
-        var at = table.Next[slot].Position;
-        return TownDist(world, at, town) <= town.Radius ? slot : null;
+        // 1. On-shift built-in stewards first, then any present off-shift built-in steward if none on shift (for settler intake / view status).
+        foreach (var (sid, sinfo) in _stewards)
+        {
+            if (sinfo.Town != state.Key) continue;
+            if (TryCheck(sid, sinfo.Shift, out int slot)) { stewardId = sid; return slot; }
+        }
+        // 2. Legacy single-slot steward (before migration).
+        if (state.Steward != 0 && TryCheck(state.Steward, null, out int legacySlot))
+        {
+            stewardId = state.Steward;
+            return legacySlot;
+        }
+        // 3. On-shift Custom Job steward.
+        foreach (var (cid, _) in _customJobHolders)
+        {
+            if (!_residents.TryGetValue(cid, out var cr) || cr.Town != state.Key) continue;
+            if (!CustomDutyActive(world, cid, CustomDutyKind.StewardDuties)) continue;
+            if (TryCheck(cid, null, out int cslot)) { stewardId = cid; return cslot; }
+        }
+        // 4. Fallback: built-in steward in town even if currently between shifts (so waiting settlers / view do not report no steward).
+        foreach (var (sid, sinfo) in _stewards)
+        {
+            if (sinfo.Town != state.Key) continue;
+            if (TryCheck(sid, null, out int slot)) { stewardId = sid; return slot; }
+        }
+        stewardId = 0;
+        return null;
     }
 
     /// <summary>
@@ -2950,7 +3060,7 @@ public sealed partial class FiefdomSystem
         double now = world.GameHours;
         if (_residents.TryGetValue(id, out var r))
         {
-            bool wasSteward = _towns.TryGetValue(r.Town, out var rState) && rState.Steward == id;
+            bool wasSteward = IsSteward(id);
             var diedCaravan = CaravanLedBy(id);
             var diedPatrol = PatrolLedBy(id);
             string killer = !death.Killer.IsNone && world.Characters.TryResolveNext(death.Killer, out int ks) && world.Characters.Cold(ks) is { } kc

@@ -93,7 +93,7 @@ public sealed partial class FiefdomSystem
                 Log($"{town.Name}: cosmetic work post OFF for {site.Name} ({site.Id})");
             }
         }
-        _postsAt = (-1, -1);
+        InvalidatePosts();
         _dirty = true;
     }
 

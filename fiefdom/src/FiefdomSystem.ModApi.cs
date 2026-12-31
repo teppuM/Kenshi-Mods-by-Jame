@@ -582,4 +582,103 @@ public sealed partial class FiefdomSystem
         }
         return list;
     }
+
+    /// <summary>
+    /// Backing query for <see cref="FiefdomApi.GetStorageRole"/>:
+    /// <c>0</c> = None/Personal, <c>1</c> = TownStock, <c>2</c> = Armory, <c>3</c> = Disposal, <c>4</c> = NeverSell.
+    /// </summary>
+    internal int GetStorageRoleForApi(World world, string siteId)
+    {
+        if (FindSiteOrShell(world, siteId) is not { } site) return 0;
+        if (IsArmory(site) || (ResolveCanonicalParentKey(world, site) is { } canonParent && (_rules.GetValueOrDefault(canonParent) & BuildingRule.Guards) != 0)) return 2;
+        if (IsDisposalBox(site.Id)) return 3;
+        if (IsNeverSellBox(site.Id) && IsTownStock(world, site)) return 4;
+        if (IsTownStock(world, site)) return 1;
+        return 0;
+    }
+
+    /// <summary>
+    /// Backing query for <see cref="FiefdomApi.GetOccupiedStationSeats"/>: counts distinct living Fiefdom residents currently staffing
+    /// <paramref name="siteId"/> via built-in work posts (including Item Furnaces staffed by Incinerators) or Custom Job site duties.
+    /// </summary>
+    internal int GetOccupiedStationSeatsForApi(World world, string siteId)
+    {
+        HashSet<ulong>? counted = null;
+        var table = world.Characters;
+        bool IsLivingResident(ulong lid)
+        {
+            if (!_residents.ContainsKey(lid)) return false;
+            var c = world.LastingIds.Find(new LastingId(lid));
+            return !c.IsNone && table.TryResolveNext(c, out int slot) && table.Next[slot].Alive
+                && table.Cold(slot) is { Medical.Dead: false };
+        }
+
+        foreach (var (rid, holder) in _holders)
+        {
+            if (!string.Equals(holder.Site, siteId, StringComparison.Ordinal)) continue;
+            if (IsLivingResident(rid)) (counted ??= []).Add(rid);
+        }
+
+        if (_customJobHolders.Count > 0)
+        {
+            bool isFurnace = FindSiteOrShell(world, siteId) is { } fsite && FurnaceRecords.Contains(fsite.Record);
+            int siteTownNum = FindSiteOrShell(world, siteId) is { } tsite ? TownOf(world, tsite) : 0;
+            string? siteTownKey = siteTownNum != 0 && FindTownByNumber(world, siteTownNum) is { } pt ? KeyOf(pt) : null;
+
+            foreach (var (rid, cjId) in _customJobHolders)
+            {
+                if (counted is not null && counted.Contains(rid)) continue;
+                if (!_customJobs.TryGetValue(cjId, out var def)) continue;
+                bool targets = false;
+                for (int i = 0; i < def.Duties.Count; i++)
+                {
+                    var d = def.Duties[i];
+                    if ((d.Kind is CustomDutyKind.OperateMachine or CustomDutyKind.StandPost or CustomDutyKind.HaulStorage or CustomDutyKind.ManTurret or CustomDutyKind.ModOffer)
+                        && string.Equals(d.Site, siteId, StringComparison.Ordinal))
+                    {
+                        targets = true;
+                        break;
+                    }
+                    if (isFurnace && d.Kind == CustomDutyKind.Incinerate
+                        && (string.Equals(d.Site, siteId, StringComparison.Ordinal)
+                            || (string.IsNullOrEmpty(d.Site) && siteTownKey is not null && string.Equals(def.Town, siteTownKey, StringComparison.Ordinal))))
+                    {
+                        targets = true;
+                        break;
+                    }
+                }
+                if (targets && IsLivingResident(rid)) (counted ??= []).Add(rid);
+            }
+        }
+
+        return counted?.Count ?? 0;
+    }
+
+    /// <summary>
+    /// Backing query for <see cref="FiefdomApi.IsTownUniformItem"/>: checks active guard uniforms and per-job uniforms across live Fiefdom towns
+    /// owned by <paramref name="factionIndex"/> (or all live Fiefdom towns when <paramref name="factionIndex"/> &lt; 0).
+    /// </summary>
+    internal bool IsTownUniformItemForApi(World world, int factionIndex, string itemRecord)
+    {
+        static bool ListHasRecord(List<string> entries, string rec)
+        {
+            for (int i = 0; i < entries.Count; i++)
+            {
+                string e = entries[i];
+                int sep = e.IndexOf('|');
+                string r = sep >= 0 ? e[(sep + 1)..] : e;
+                if (string.Equals(r, rec, StringComparison.Ordinal)) return true;
+            }
+            return false;
+        }
+
+        foreach (var (town, state) in LiveTowns(world))
+        {
+            if (factionIndex >= 0 && town.Owner != factionIndex) continue;
+            if (ListHasRecord(state.Uniform, itemRecord)) return true;
+            foreach (var list in state.JobUniforms.Values)
+                if (ListHasRecord(list, itemRecord)) return true;
+        }
+        return false;
+    }
 }

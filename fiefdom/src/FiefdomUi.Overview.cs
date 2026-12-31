@@ -33,7 +33,7 @@ sealed partial class FiefdomUi
             float btnArea = !group.Waiting ? 0f : group.CannotAccept is null ? 156f : 80f;
             float txtW = Math.Max(160f, w - btnArea - 20f);
             int maxChars = Math.Max(24, CharsFor(txtW - 20f, 0.90f));
-            string prefix = group.Waiting ? "At the gate: " : "On their way: ";
+            string prefix = group.Waiting ? "At the gate: " : group.InTown ? "In town: " : "On their way: ";
             var lines = WrapText(prefix + group.Text, maxChars).ToList();
             var whyLines = group.Waiting && group.CannotAccept is { } why ? WrapText(FiefdomText.T($"Cannot accept: {why}."), maxChars).ToList() : [];
             float barH = Math.Max(32f, (lines.Count + whyLines.Count) * 18f + 12f);

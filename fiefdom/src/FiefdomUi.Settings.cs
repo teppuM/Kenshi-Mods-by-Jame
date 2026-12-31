@@ -89,7 +89,8 @@ sealed partial class FiefdomUi
             ? "Lets hungry residents buy meals from your food counters or open NPC shops in town with their earned wages and gather at public seating during evening off-shift hours (18:00 to 23:00). Yields immediately to companion mod errands, shifts, and musters."
             : "Lets hungry residents buy meals from staffed town food counters with their earned wages and gather at public seating during evening off-shift hours (18:00 to 23:00). Yields immediately to companion mod errands, shifts, and musters.";
         var lifeDesc = WrapText(lifeText, CharsFor(rightInnerW - 32f, 0.85f)).ToList();
-        float lifeH = Math.Max(112f, 30f + lifeDesc.Count * 16f + 38f);
+        float lifeBtnRows = town.IsCityProperty ? 68f : 38f;
+        float lifeH = Math.Max(town.IsCityProperty ? 142f : 112f, 30f + lifeDesc.Count * 16f + lifeBtnRows);
         var lifeCard = MakeCard(keys, "setg-life", "TOWN LIFE", Esc(town.SettlementTier), 0f, 0f, cardW, lifeH);
         for (int i = 0; i < lifeDesc.Count; i++)
         {
@@ -98,9 +99,10 @@ sealed partial class FiefdomUi
                 Placement = P(rightInnerW, 16f, 8f, 28f + i * 16f), Style = keys.Note, Text = Esc(lifeDesc[i]),
             });
         }
+        float firstBtnY = town.IsCityProperty ? lifeH - 62f : lifeH - 32f;
         lifeCard.Children.Add(new UiNode(keys.Node("setg-local-life-btn"), UiNodeKind.Button)
         {
-            Placement = P(178f, 24f, 8f, lifeH - 32f), Style = town.LocalResidentLife ? keys.SmallChosen : keys.Small,
+            Placement = P(178f, 24f, 8f, firstBtnY), Style = town.LocalResidentLife ? keys.SmallChosen : keys.Small,
             Text = town.LocalResidentLife ? "Local life: On" : "Local life: Off",
             Enabled = canManage, Action = canManage ? keys.Do : "", Argument = canManage ? "toggle-local-life" : "",
         });
@@ -108,10 +110,17 @@ sealed partial class FiefdomUi
         {
             lifeCard.Children.Add(new UiNode(keys.Node("setg-public-jobs-btn"), UiNodeKind.Button)
             {
-                Placement = P(192f, 24f, 194f, lifeH - 32f), Style = town.PublicTownJobs ? keys.SmallChosen : keys.Small,
+                Placement = P(192f, 24f, 194f, firstBtnY), Style = town.PublicTownJobs ? keys.SmallChosen : keys.Small,
                 Text = town.PublicTownJobs ? "Public town jobs: On" : "Public town jobs: Off",
                 Tooltip = "Include standing outdoor public machines in the host city (such as public farms and wells) on the Work tab and in Town Farming.",
                 Enabled = canManage, Action = canManage ? keys.Do : "", Argument = canManage ? "toggle-public-jobs" : "",
+            });
+            lifeCard.Children.Add(new UiNode(keys.Node("policy-civ-fights"), UiNodeKind.Button)
+            {
+                Placement = P(232f, 24f, 8f, lifeH - 32f), Style = town.CiviliansJoinFights ? keys.SmallChosen : keys.Small,
+                Text = town.CiviliansJoinFights ? "Civilians join fights: On" : "Civilians join fights: Off",
+                Tooltip = "When off, merchants and workers stay Passive so they remain at their posts during host-city guard fights and brawls instead of running off to join in.",
+                Enabled = canManage, Action = canManage ? keys.Do : "", Argument = canManage ? "civ-fights" : "",
             });
         }
         rightScroll.Children.Add(lifeCard);

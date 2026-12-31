@@ -664,6 +664,7 @@ public sealed partial class FiefdomSystem : IChooserOwner
             if (state.Uniform.Count > 0)
             {
                 int guards = _residents.Count(r => r.Value.Town == key && ((IsGuard(r.Key) && (!useGateUniform || !IsGateGuard(r.Key)))
+                    || (_captains.ContainsKey(r.Key) && (!state.JobUniforms.TryGetValue(CaptainTitleKey, out var capu) || capu.Count == 0))
                     || (IsGuardClassCustomHolder(r.Key) && (JobUniformKeyOf(world, r.Key) is not { } cjk || !state.JobUniforms.TryGetValue(cjk, out var cju) || cju.Count == 0))));
                 if (guards > 0)
                     foreach (var (_, record) in UniformOf(state)) needs[record] = needs.GetValueOrDefault(record) + guards;

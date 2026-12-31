@@ -306,9 +306,13 @@ sealed partial class FiefdomUi
                     labelText += $"{HexBad}{Esc(fitRowPlain[awayIdx..])}";
                 else if (lineAway > 0)
                     labelText += $" {HexBad}!";
+                bool hasCustomExtra = line.CustomCoverageCount > 0;
+                float countW = hasCustomExtra ? 56f : 38f;
+                float minusRight = 26f + countW + 2f;
+                float hoursRight = minusRight + 26f;
                 row.Children.Add(new UiNode(keys.Node($"work-people-{i}"), UiNodeKind.Button)
                 {
-                    Placement = P(new UiLength(-178f, 1f), 26f, 3f, 1f),
+                    Placement = P(new UiLength(-(hoursRight + 86f), 1f), 26f, 3f, 1f),
                     Style = isSel ? keys.RowBtnSelected : keys.RowBtn,
                     Text = labelText,
                     Tooltip = lineAway > 0 ? FiefdomText.T($"{fullRowPlain} (job slot reserved; open to Take off)") : (fitRowPlain != fullRowPlain ? fullRowPlain : ""),
@@ -322,14 +326,14 @@ sealed partial class FiefdomUi
                 {
                     row.Children.Add(new UiNode(keys.Node($"work-hours-{i}"), UiNodeKind.Label)
                     {
-                        Placement = P(78f, 22f, Right: 92f, Top: 3f), Style = keys.Note, Text = line.Kind == PostKind.RoadGuard ? "As patrol" : "All day",
+                        Placement = P(78f, 22f, Right: hoursRight, Top: 3f), Style = keys.Note, Text = line.Kind == PostKind.RoadGuard ? "As patrol" : "All day",
                     });
                 }
                 else
                 {
                     row.Children.Add(new UiNode(keys.Node($"work-hours-{i}"), UiNodeKind.Button)
                     {
-                        Placement = P(78f, 22f, Right: 92f, Top: 3f), Style = line.Hours != Hours.DayAndNight ? keys.SmallChosen : keys.Small,
+                        Placement = P(78f, 22f, Right: hoursRight, Top: 3f), Style = line.Hours != Hours.DayAndNight ? keys.SmallChosen : keys.Small,
                         Text = HoursShort(line.Hours), Action = keys.Do, Argument = $"hours:{i}",
                     });
                 }
@@ -337,19 +341,23 @@ sealed partial class FiefdomUi
                 // Minus, Count, Plus stepper (keeps work-minus-{i} / work-plus-{i} IDs)
                 row.Children.Add(new UiNode(keys.Node($"work-minus-{i}"), UiNodeKind.Button)
                 {
-                    Placement = P(22f, 22f, Right: 66f, Top: 3f), Style = keys.Small, Text = "-", Action = keys.Do, Argument = $"minus:{i}",
+                    Placement = P(22f, 22f, Right: minusRight, Top: 3f), Style = keys.Small, Text = "-", Action = keys.Do, Argument = $"minus:{i}",
                     Enabled = line.Holders.Count > 0,
                 });
 
                 bool unlimited = (!line.Limited && line.Kind is PostKind.Guard or PostKind.CaravanGuard or PostKind.RoadGuard)
                     || (line.Kind == PostKind.CustomJob && line.Capacity == int.MaxValue);
-                string countHex = line.Holders.Count == 0 ? HexDim : (!unlimited && line.Holders.Count >= line.Capacity ? HexGood : HexGold);
-                string countText = unlimited ? $"{countHex}{line.Holders.Count}"
-                    : line.Limited && line.Places == 0 && line.Holders.Count == 0 ? FiefdomText.T($"{HexDim}off")
-                    : $"{countHex}{line.Holders.Count}/{line.Capacity}";
+                string countHex = line.Holders.Count == 0 && !hasCustomExtra ? HexDim : (!unlimited && line.Holders.Count >= line.Capacity ? HexGood : HexGold);
+                string extraTag = hasCustomExtra ? $" {HexGood}(+{line.CustomCoverageCount})" : "";
+                string countText = unlimited ? $"{countHex}{line.Holders.Count}{extraTag}"
+                    : line.Limited && line.Places == 0 && line.Holders.Count == 0 && !hasCustomExtra ? FiefdomText.T($"{HexDim}off")
+                    : $"{countHex}{line.Holders.Count}/{line.Capacity}{extraTag}";
+                string countTip = hasCustomExtra
+                    ? FiefdomText.T($"{line.Holders.Count} assigned here plus {line.CustomCoverageCount} covering this role via Custom Jobs")
+                    : "";
                 row.Children.Add(new UiNode(keys.Node($"work-n-{i}"), UiNodeKind.Label)
                 {
-                    Placement = P(38f, 22f, Right: 26f, Top: 3f), Style = keys.CenterText, Text = countText,
+                    Placement = P(countW, 22f, Right: 26f, Top: 3f), Style = keys.CenterText, Text = countText, Tooltip = countTip,
                 });
 
                 bool canAdd = unlimited || line.Holders.Count < line.Capacity;
@@ -669,10 +677,12 @@ sealed partial class FiefdomUi
             Placement = P(new UiLength(-84f - hideBtnW - 6f, 1f), 24f, 4f, 1f), Style = keys.Text,
             Text = headText, Tooltip = fitHeadPlain != fullHeadPlain ? fullHeadPlain : "",
         });
+        string headCapExtra = line.CustomCoverageCount > 0 ? $" {HexGood}(+{line.CustomCoverageCount})" : "";
         head.Children.Add(new UiNode(keys.Node("insp-cap"), UiNodeKind.Label)
         {
-            Placement = P(78f, 24f, Right: hideBtnW + 8f, Top: 1f), Style = keys.RightText,
-            Text = unlimited ? FiefdomText.T($"{HexGold}{line.Holders.Count} assigned") : $"{HexGold}{line.Holders.Count} / {line.Capacity}",
+            Placement = P(line.CustomCoverageCount > 0 ? 110f : 78f, 24f, Right: hideBtnW + 8f, Top: 1f), Style = keys.RightText,
+            Text = unlimited ? FiefdomText.T($"{HexGold}{line.Holders.Count} assigned") + headCapExtra : $"{HexGold}{line.Holders.Count} / {line.Capacity}{headCapExtra}",
+            Tooltip = line.CustomCoverageCount > 0 ? FiefdomText.T($"{line.Holders.Count} assigned here plus {line.CustomCoverageCount} via Custom Jobs") : "",
         });
         head.Children.Add(new UiNode(keys.Node("people-hide-line"), UiNodeKind.Button)
         {
@@ -714,23 +724,30 @@ sealed partial class FiefdomUi
                 : "Patrols buildings on shift; sleeps in barracks first, else resident beds.";
             AddWrappedLines(into, keys, "people-duty-how", dutyHow, inspW, keys.Note, 0.85f, 17f);
 
-            var capRow = new UiNode(keys.Node("insp-cap-row")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
-            string fullCapText = FiefdomText.T($"Captain: {town.Captain}");
-            string fitCapText = FitText(fullCapText, inspW - 112f, 0.90f);
+            var capRow = new UiNode(keys.Node("insp-cap-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
+            string fullCapText = FiefdomText.T($"Guard captain: {town.Captain}");
+            string fitCapText = FitText(fullCapText, inspW - 8f, 0.90f);
             capRow.Children.Add(new UiNode(keys.Node("people-captain"), UiNodeKind.Label)
             {
-                Placement = P(new UiLength(-108f, 1f), 22f, 0f, 1f), Style = keys.Text,
+                Placement = P(UiLength.Fill, 22f, 0f, 0f), Style = keys.Note,
                 Text = Esc(fitCapText), Tooltip = fitCapText != fullCapText ? fullCapText : "",
             });
-            capRow.Children.Add(new UiNode(keys.Node("people-captain-title-btn"), UiNodeKind.Button)
-            {
-                Placement = P(104f, 22f, Right: 0f, Top: 1f), Style = s_editCaptainTitle ? keys.SmallChosen : keys.Small,
-                Text = s_editCaptainTitle ? "Hide title" : "Captain title", Action = keys.Do, Argument = "toggle-captain-title",
-            });
             into.Children.Add(capRow);
-            if (s_editCaptainTitle)
-                AddCompactTitleEditor(into, keys, "people-captain-title", FiefdomSystem.CaptainTitleKey,
-                    town.CaptainRawName.Length > 0 ? town.CaptainRawName : (town.Captain is "none" or "away" ? "Steve" : town.Captain), "Captain title", inspW);
+        }
+        else if (line.Kind is PostKind.Steward or PostKind.Captain)
+        {
+            into.Children.Add(MakeShiftRow(keys, line.Hours, inspW));
+            if (line.AllPlaces >= 0) into.Children.Add(MakePlacesRow(keys, line, inspW));
+            int shiftWage = town.Economy.EffectiveWorkerWage;
+            int capDayWage = town.Economy.EffectiveGuardWage;
+            string desc = line.Kind == PostKind.Steward
+                ? FiefdomText.T($"Judges arriving settlers, sentences caged prisoners, and assigns idle residents to open jobs ({shiftWage}c/shift). Helps with first aid and robotics during quiet moments. You can also cover Steward duties with a Custom Job.")
+                : FiefdomText.T($"Patrols the town on shift and musters guards and turrets to threatened gates during raids ({capDayWage}c/day). Wears the Guard Captain uniform if set, else the town guard uniform. You can also cover Guard Captain duties with a Custom Job.");
+            AddWrappedLines(into, keys, "insp-lead-note", desc, inspW, keys.Note, 0.85f, 17f);
+            if (line.CustomCoverageCount > 0)
+                AddWrappedLines(into, keys, "insp-lead-custom",
+                    FiefdomText.T($"Also covered by {line.CustomCoverageCount} resident(s) via Custom Jobs."),
+                    inspW, keys.Note, 0.85f, 17f);
         }
         else if (line.Kind == PostKind.CustomJob && line.CustomJob is { } cj)
         {
@@ -960,7 +977,7 @@ sealed partial class FiefdomUi
             for (int j = 0; j < line.Holders.Count; j++)
             {
                 var h = line.Holders[j];
-                bool canSwap = line.Kind is PostKind.Machine or PostKind.Turret or PostKind.Counter or PostKind.Offer or PostKind.Custom or PostKind.Cosmetic or PostKind.Furnace or PostKind.Farmer
+                bool canSwap = line.Kind is PostKind.Machine or PostKind.Turret or PostKind.Counter or PostKind.Offer or PostKind.Custom or PostKind.Cosmetic or PostKind.Furnace or PostKind.Farmer or PostKind.Steward or PostKind.Captain
                     && line.Hours == Hours.TwoShifts;
                 bool caravanBtn = line.Kind is PostKind.Trader or PostKind.CaravanGuard or PostKind.PatrolLeader or PostKind.RoadGuard || IsCaravanAnimalLine(line);
                 string groupSuffix = line.Kind switch

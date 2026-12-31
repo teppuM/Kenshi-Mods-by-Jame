@@ -66,6 +66,7 @@ public sealed partial class FiefdomSystem
     static readonly CustomDutyKind[] s_stewardDuties =
     [
         CustomDutyKind.StewardDuties,
+        CustomDutyKind.FirstAid,
     ];
 
     static readonly CustomDutyKind[] s_medicBaselineDuties =
@@ -131,6 +132,7 @@ public sealed partial class FiefdomSystem
         TownRole.Guard => s_patrolGuardDuties,
         TownRole.GateGuard => s_gateGuardDuties,
         TownRole.Steward => s_stewardDuties,
+        TownRole.Captain => s_captainBaselineDuties,
         _ => [],
     };
 

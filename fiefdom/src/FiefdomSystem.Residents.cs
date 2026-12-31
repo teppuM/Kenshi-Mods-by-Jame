@@ -179,7 +179,7 @@ public sealed partial class FiefdomSystem
             {
                 state.Tell(world.GameHours, $"{r.Name} returned to town");
                 Log($"{townName}: resident {r.Name} returned (was {prev})");
-                if (!IsGuard(id) && !IsGuardClassCustomHolder(id)
+                if (!IsGuardOrCustomGuard(id)
                     && world.LastingIds.Find(new LastingId(id)) is var rc && !rc.IsNone
                     && table.TryResolveNext(rc, out int rslot) && table.Cold(rslot) is { } rcold
                     && world.Squads.Find(rcold.SquadId) is { } rsq
@@ -291,12 +291,15 @@ public sealed partial class FiefdomSystem
             double personalLimit = DecideHungerPatience(world, id, r.Town, limit);
             if (now - since < personalLimit || _player is null || !CanLeaveOrEvict(world, id)) continue;
 
-            bool wasGuard = IsGuard(id);
+            bool wasGuard = IsGuardOrCustomGuard(id);
+            string? leavingJobUniform = JobUniformKeyOf(world, id);
             DismissMember(world, c, ownerFaction);
             if (table.Cold(slot) is { } stayed && stayed.Faction == ownerFaction) continue;
 
             if (wasGuard && table.Cold(slot) is { } leavingCold)
                 HandInGuardUniform(world, leavingCold, r.Home, r.Town);
+            if (leavingJobUniform is not null && table.Cold(slot) is { } leavingCold2)
+                HandInJobUniform(world, leavingCold2, r.Town, leavingJobUniform);
             PurgeDepartedResident(world, id, r.Town, c);
             var state = TownOf(r.Town);
             state.Leavings.Add(now);

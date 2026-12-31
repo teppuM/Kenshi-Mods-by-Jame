@@ -71,14 +71,18 @@ internal static class ChronicleBridge
             {
                 if (statusTown.Site >= 0 && statusTown.Site < data.Sites.Count)
                 {
-                    var town = data.Sites[statusTown.Site].Town;
+                    var site = data.Sites[statusTown.Site];
+                    var town = site.Town;
                     nodeId = $"town:{town.Id}";
-                    placeName = town.Name;
+                    placeName = ResolveTwinName(world, site) ?? town.Name;
                 }
                 else if (statusTown.PlayerTown >= 0)
                 {
                     nodeId = $"player:{statusTown.PlayerTown}";
-                    placeName = "Player Outpost";
+                    string? ptName = world.Buildings.FindTown(statusTown.PlayerTown)?.Name;
+                    placeName = !string.IsNullOrWhiteSpace(ptName)
+                        ? ptName
+                        : "Player Outpost";
                 }
             }
             else
@@ -86,9 +90,10 @@ internal static class ChronicleBridge
                 int siteIdx = data.TownAt(position);
                 if (siteIdx >= 0 && siteIdx < data.Sites.Count)
                 {
-                    var town = data.Sites[siteIdx].Town;
+                    var site = data.Sites[siteIdx];
+                    var town = site.Town;
                     nodeId = $"town:{town.Id}";
-                    placeName = town.Name;
+                    placeName = ResolveTwinName(world, site) ?? town.Name;
                 }
             }
 
@@ -115,6 +120,18 @@ internal static class ChronicleBridge
         {
             // Never let an optional interop bridge disrupt simulation observers.
         }
+    }
+
+    static string? ResolveTwinName(World world, TownSite site)
+    {
+        if (string.IsNullOrEmpty(site.InstanceId)) return null;
+        foreach (var pt in world.Buildings.Towns)
+        {
+            if (pt.Twin && string.Equals(pt.SaveInstance, site.InstanceId, StringComparison.Ordinal)
+                && !string.IsNullOrWhiteSpace(pt.Name))
+                return pt.Name;
+        }
+        return null;
     }
 
     static void EnsureProbed()

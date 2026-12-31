@@ -2,6 +2,12 @@
 
 All notable changes to Living Voices are documented in this file.
 
+## [0.10.9] - 2026-12-31
+
+### Added
+- Mod API support (`LivingVoicesApi.AllowBonds` and `LivingVoicesApi.DisallowBonds`, `ApiVersion = 4`) letting companion mods explicitly open or close chosen unnamed non-player characters for Living Voices social bonds and memories (up to 256 per world, persisted in save format 12 and replicated in multiplayer snapshot format 7 while staying hidden from relationship pickers until a bond forms).
+- Claim Ruins town name resolution in `ChronicleBridge` so reclaimed towns show their proper town name in memories and chronicles.
+
 ## [0.10.8] - 2026-12-30
 
 ### Added

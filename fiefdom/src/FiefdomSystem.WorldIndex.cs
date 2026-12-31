@@ -88,10 +88,54 @@ public sealed partial class FiefdomSystem
         return static m => m.Version;
     }
 
-    (World? World, long Tick, long BuildingRev, int MachineCount, long MachineRev) _worldIndexKey = (null, -1, -1, -1, -1);
+    static readonly Func<BuildingRegistry, long>? s_buildingLayoutRevision = LongPropertyGetter<BuildingRegistry>("LayoutRevision");
+    static readonly Func<BuildingRegistry, long>? s_buildingTownsRevision = LongPropertyGetter<BuildingRegistry>("TownsRevision");
+    static readonly Func<BuildingRegistry, long>? s_buildingAccessRevision = LongPropertyGetter<BuildingRegistry>("AccessRevision");
+    static readonly Func<BuildingRegistry, long>? s_buildingSiteEdits = LongPropertyGetter<BuildingRegistry>("SiteEdits");
+
+    static Func<T, long>? LongPropertyGetter<T>(string name)
+    {
+        var prop = typeof(T).GetProperty(name, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        if (prop?.GetMethod is not { } getter || (prop.PropertyType != typeof(long) && prop.PropertyType != typeof(int))) return null;
+        try
+        {
+            var p = System.Linq.Expressions.Expression.Parameter(typeof(T), "o");
+            System.Linq.Expressions.Expression body = prop.PropertyType == typeof(int)
+                ? System.Linq.Expressions.Expression.Convert(System.Linq.Expressions.Expression.Property(p, getter), typeof(long))
+                : System.Linq.Expressions.Expression.Property(p, getter);
+            return System.Linq.Expressions.Expression.Lambda<Func<T, long>>(body, p).Compile();
+        }
+        catch { return null; }
+    }
+
+    readonly record struct BuildingCacheStamp(long Layout, long Towns, long Access, long SiteEdits, long TickFallback);
+
+    /// <summary>
+    /// Combined structural stamp for <c>world.Buildings</c>: covers adds/removes/completions, owner and town-number moves, wall-parent and
+    /// access changes, natural rock claims, and player-town geometry edits, which <see cref="BuildingRegistry.Revision"/> alone leaves out.
+    /// On Meitou builds lacking <c>LayoutRevision</c>/<c>TownsRevision</c> the tick fallback keeps caches rebuilding at most once a tick.
+    /// </summary>
+    static BuildingCacheStamp BuildingStampOf(World world)
+    {
+        var reg = world.Buildings;
+        long tickFallback = s_buildingLayoutRevision is null || s_buildingTownsRevision is null ? world.Tick : 0;
+        return new BuildingCacheStamp(
+            s_buildingLayoutRevision is { } layout ? layout(reg) : reg.Revision,
+            s_buildingTownsRevision is { } towns ? towns(reg) : 0,
+            s_buildingAccessRevision is { } access ? access(reg) : 0,
+            s_buildingSiteEdits is { } edits ? edits(reg) : 0,
+            tickFallback);
+    }
+
+    long CityBucket(World world) => _cityProperties.Count > 0 ? world.Tick / SettlerEvery : 0;
+
+    (World? World, CityPropertyRuntime? CityRt, BuildingCacheStamp Buildings, long MachineRev, long CityPropRev, long HoldersRev) _worldIndexKey = (null, null, default, -1, -1, -1);
     TownWorldIndex? _worldIndex;
     readonly Dictionary<int, (int Owner, Vector3 Pos, float Radius, long BuildRev)> _syncedTownRocks = [];
     readonly HashSet<int> _repairedTownRadii = [];
+    readonly Dictionary<string, bool> _foliageResourceCache = new(StringComparer.Ordinal);
+    BuildingCacheStamp? _foliageScanStamp;
+    long _holdersRev;
     bool _detachedAnyFoliageRock;
 
     /// <summary>
@@ -102,17 +146,22 @@ public sealed partial class FiefdomSystem
     internal void InvalidateWorldIndex()
     {
         _worldIndex = null;
-        _worldIndexKey = (null, -1, -1, -1, -1);
+        _worldIndexKey = (null, null, default, -1, -1, -1);
+        _foliageScanStamp = null;
         _syncedTownRocks.Clear();
-        _posts.Clear();
-        _postsAt = (-1, -1);
+        InvalidatePosts();
     }
 
-    internal bool IsFoliageResourceRecord(string recordId) =>
-        !string.IsNullOrEmpty(recordId)
-        && _production?.Data(recordId) is { } d
-        && IsAssignableWorkMachine(d)
-        && (d.Function == Meitou.Data.Gameplay.Construction.MachineData.NaturalMineFunction || (_data.Db.Find(recordId)?.GetBool("is foliage") ?? false));
+    internal bool IsFoliageResourceRecord(string recordId)
+    {
+        if (string.IsNullOrEmpty(recordId) || _production is null) return false;
+        if (_foliageResourceCache.TryGetValue(recordId, out bool cached)) return cached;
+        bool isFoliage = _production.Data(recordId) is { } d
+            && IsAssignableWorkMachine(d)
+            && (d.Function == Meitou.Data.Gameplay.Construction.MachineData.NaturalMineFunction || (_data.Db.Find(recordId)?.GetBool("is foliage") ?? false));
+        _foliageResourceCache[recordId] = isFoliage;
+        return isFoliage;
+    }
 
     internal static float NaturalResourceReach(PlayerTown town) =>
         MathF.Min(2800f, MathF.Max(town.Radius + 900f, 1500f));
@@ -133,6 +182,8 @@ public sealed partial class FiefdomSystem
             for (int i = 0; i < _data.Sites.Count; i++)
             {
                 var npc = _data.Sites[i];
+                if (_data.FactionOfSite(i) == town.Owner) continue;
+                if (!string.IsNullOrEmpty(town.SaveInstance) && string.Equals(npc.InstanceId, town.SaveInstance, StringComparison.Ordinal)) continue;
                 float nr = npc.Town.Radius;
                 if (nr <= 0f) continue;
                 float ndx = x - npc.Position.X, ndz = z - npc.Position.Z;
@@ -203,29 +254,34 @@ public sealed partial class FiefdomSystem
         // Pass A: detach zone-saved foliage rocks from BuildSite.Town and mark them with Hand.NoTown so MeitouClient's TownRefit never folds
         // distant terrain rocks into player outpost radii (fixing radius ratchet bloat up to 4,500+ units).
         HashSet<string>? detachedRockIds = null;
-        for (int i = 0; i < world.Buildings.All.Count; i++)
+        if (BuildingStampOf(world) != _foliageScanStamp)
         {
-            var site = world.Buildings.All[i];
-            if (site.Destroyed || site.WallParent is not null || !string.IsNullOrEmpty(site.Parent) || site.LevelPlacement is not null) continue;
-            if (!IsFoliageResourceRecord(site.Record)) continue;
+            for (int i = 0; i < world.Buildings.All.Count; i++)
+            {
+                var site = world.Buildings.All[i];
+                if (site.Destroyed || site.WallParent is not null || !string.IsNullOrEmpty(site.Parent) || site.LevelPlacement is not null) continue;
+                if (!IsFoliageResourceRecord(site.Record)) continue;
 
-            if (site.Town != 0)
-            {
-                _repairedTownRadii.Remove(site.Town);
-                site.Town = 0;
-                anyChanged = true;
-                _detachedAnyFoliageRock = true;
-                (detachedRockIds ??= new HashSet<string>(StringComparer.Ordinal)).Add(site.Id);
+                if (site.Town != 0)
+                {
+                    _repairedTownRadii.Remove(site.Town);
+                    site.Town = 0;
+                    anyChanged = true;
+                    _detachedAnyFoliageRock = true;
+                    (detachedRockIds ??= new HashSet<string>(StringComparer.Ordinal)).Add(site.Id);
+                }
+                if (site.ForeignTown is null && (site.Owner < 0 || IsHumanFaction(world, site.Owner)))
+                {
+                    site.ForeignTown = Meitou.Data.Save.Hand.NoTown;
+                }
             }
-            if (site.ForeignTown is null && (site.Owner < 0 || IsHumanFaction(world, site.Owner)))
-            {
-                site.ForeignTown = Meitou.Data.Save.Hand.NoTown;
-            }
+            _foliageScanStamp = BuildingStampOf(world);
         }
 
         // Pass B: heal already-inflated town.Override values left by earlier Fiefdom builds (1.0.3 through 1.0.6) once per loaded world
         // (and again whenever Pass A detached a foliage rock from that town). Mirrors MeitouClient's TownRefit.ClampInflatedOutposts.
         HashSet<int>? shrunkTowns = null;
+        if (world.Buildings.Towns.Count > 0)
         foreach (var town in world.Buildings.Towns)
         {
             if (town.Number <= 0 || !IsHumanFaction(world, town.Owner) || town.Twin || IsCityProperty(town)
@@ -395,9 +451,8 @@ public sealed partial class FiefdomSystem
         if (anyChanged)
         {
             _worldIndex = null;
-            _worldIndexKey = (null, -1, -1, -1, -1);
-            _posts.Clear();
-            _postsAt = (-1, -1);
+            _worldIndexKey = (null, null, default, -1, -1, -1);
+            InvalidatePosts();
             _dirty = true;
         }
     }
@@ -412,7 +467,7 @@ public sealed partial class FiefdomSystem
                     (move ??= []).Add(hid);
             if (move is not null)
                 for (int i = 0; i < move.Count; i++)
-                    _holders[move[i]] = _holders[move[i]] with { Site = canonId };
+                    SetHolder(move[i], _holders[move[i]] with { Site = canonId });
         }
         foreach (var def in _customJobs.Values)
         {
@@ -426,16 +481,18 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Returns the per-tick/revision building and machine index for <paramref name="world"/>, building it in one linear pass when needed.
+    /// Returns the revision-keyed building and machine index for <paramref name="world"/> (tracking the current city-property runtime instance,
+    /// combined building stamp, machine revision, city-property revision, and <c>_holdersRev</c>), building it in one linear pass when any of
+    /// those inputs change. <c>_holdersRev</c> is only bumped on actual <c>_holders</c> mutations, so read/step calls do not rebuild this index.
     /// </summary>
     internal TownWorldIndex GetWorldIndex(World world)
     {
-        var key = (world, world.Tick, world.Buildings.Revision, world.Machines.All.Count, s_machineRevision(world.Machines));
+        var cityRt = EnsureCityPropertyRuntime(world);
+        var key = (world, cityRt, BuildingStampOf(world), s_machineRevision(world.Machines), _cityPropertyRev, _holdersRev);
         if (_worldIndex is not null && _worldIndexKey == key)
             return _worldIndex;
 
         var idx = new TownWorldIndex();
-        var cityRt = EnsureCityPropertyRuntime(world);
         var townOwners = new Dictionary<int, int>();
         foreach (var pt in world.Buildings.Towns)
         {
@@ -455,6 +512,8 @@ public sealed partial class FiefdomSystem
             {
                 cBucket.AllOwnedSites.Add(shell);
                 cBucket.CompleteSites.Add(shell);
+                if (cityNum > 0 && GateRecords.Contains(shell.Record)) cBucket.CompleteGates.Add(shell);
+                if (CounterRecords.Contains(shell.Record)) cBucket.CompleteCounters.Add(shell);
             }
         }
 

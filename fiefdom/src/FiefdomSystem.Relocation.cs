@@ -303,8 +303,8 @@ public sealed partial class FiefdomSystem
         }
 
         // Hand in worn uniforms at origin before departing.
-        if (IsGuard(lid)) HandInGuardUniform(world, cold, res.Home, originKey);
-        else HandInCurrentJobUniform(world, lid);
+        if (IsGuardOrCustomGuard(lid)) HandInGuardUniform(world, cold, res.Home, originKey);
+        HandInCurrentJobUniform(world, lid);
 
         // Give organic travelers up to 2 food units from origin town stock if they carry none.
         if (!robot && cold.Inventory is { } inv && !HasFoodAnywhere(inv))

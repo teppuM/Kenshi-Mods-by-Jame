@@ -1,4 +1,4 @@
-# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 3`)
+# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 4`)
 
 Other MeitouClient mods can read and call `LivingVoices.LivingVoicesApi` by reflection with zero hard dependency. Look up the type on first tick (assemblies load in any order) and call from the simulation thread.
 
@@ -12,9 +12,9 @@ var lvApi = AppDomain.CurrentDomain.GetAssemblies()
 int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 ```
 
-## Settled Surface (`ApiVersion = 3`)
+## Settled Surface (`ApiVersion = 4`)
 
-- `const int ApiVersion = 3`
+- `const int ApiVersion = 4`
 - `bool IsReady(World world)`: true when Living Voices is active for `world`.
 - `IReadOnlyList<string> CoveredMemoryKinds()`: exact list of `MemoryKind` names Living Voices actively records and talks about in dialogue:
   `SavedMyLife`, `CarriedMeOut`, `PutMeToBed`, `FreedFromCage`, `FoughtTogether`, `FriendlyFire`, `SawMeFall`, `WitnessedCrime`, `TradedTogether`, `RecruitedTogether`, `SharedRoads`, `LostMutualFriend`, `UnresolvedExchange`, `GrewBolder`, `Hardened`, `WarmedUp`, `Humbled`, `SnappedAtAlly`, `FallenKin`, `PartedWays`, `CagedMe`, `TurnedInBounty`.
@@ -27,6 +27,7 @@ int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 - `IReadOnlyList<ulong> GetCloseFriends(World world, ulong targetId, int minWarmth = 35)`: lasting IDs of characters with at least `minWarmth` effective Warmth toward `targetId`.
 - `PersonalityProfile? GetPersonality(World world, ulong lastingId)`: the character's profile (`Warmth`, `Boldness`, `Pride`, `Cadence`, traits), or `null` when they have not been profiled yet.
 - `PersonalityProfile? EnsurePersonality(World world, ulong lastingId)` (`ApiVersion` 3): the same, but rolls the profile now if there is none: the same deterministic roll the character would get on their first exchange, kept in the save from then on. `null` for an animal, an id with no loaded character, or a world that is not bound.
+- `bool AllowBonds(World world, ulong lastingId)` / `bool DisallowBonds(World world, ulong lastingId)` (`ApiVersion` 4): bonds are only kept between named individuals, so `RecordEvent` does nothing for the others. `AllowBonds` opens one loaded unnamed character for bonds and memories, kept in the save; they still never introduce themselves by a generic name. It returns `true` when the character can hold bonds from now on (named individuals and player characters always can and take no slot), and `false` for an animal, a dead unnamed character, id `0`, a character not loaded, a world that is not bound, or when 256 unnamed characters are open. A slot frees by itself once the character is dead or gone and no living character holds a bond toward them, or when they become a named individual. `DisallowBonds` frees it at once and drops their bonds.
 - `bool HasTrait(World world, ulong lastingId, string traitId)` / `bool RevealTrait(World world, ulong lastingId, string traitId)` / `bool NoteTraitActed(World world, ulong lastingId, string traitId, int steps = 1)`.
 - `string GetKinRelationLabel(World world, ulong observerId, ulong targetId)`: returns the dynamic English kinship or found-family label for what `targetId` is to `observerId` (such as `"Sister"`, `"Uncle"`, `"Cousin"`, `"Clutchmate"`, `"Spouse"`, `"Mentor"`, or `""` when unrelated).
 - `string GetRomanceStageName(World world, ulong actorId, ulong targetId)`: returns the active romance stage name between two characters (`"None"`, `"Courting"`, `"Partners"`, `"Spouses"`, `"ExAmicable"`, `"ExBitter"`).

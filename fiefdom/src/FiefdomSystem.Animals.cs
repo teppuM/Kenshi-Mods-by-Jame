@@ -1351,6 +1351,14 @@ public sealed partial class FiefdomSystem
     CharacterId FindTownGuardAnchor(World world, string townKey)
     {
         var state = TownOf(townKey);
+        foreach (var (capId, ca) in _captains)
+        {
+            if (ca.Town != townKey) continue;
+            var cc = world.LastingIds.Find(new LastingId(capId));
+            if (!cc.IsNone && world.Characters.TryResolveNext(cc, out int cs) && world.Characters.Next[cs].Alive
+                && world.Characters.Cold(cs) is { Medical: { Dead: false, Incapacitated: false } })
+                return cc;
+        }
         if (state.Captain != 0)
         {
             var cc = world.LastingIds.Find(new LastingId(state.Captain));
