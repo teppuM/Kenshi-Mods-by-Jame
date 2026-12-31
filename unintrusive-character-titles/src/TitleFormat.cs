@@ -42,9 +42,17 @@ public enum TitlePlaces : ushort
     /// With <see cref="Dialogue"/> set: only the part up to the name is spoken (<see cref="TitleDialogueMode.PrefixOnly"/>). Means nothing without it.
     /// </summary>
     DialoguePrefixOnly = 1 << 9,
+    /// <summary>
+    /// Per-character flag: automatically use the character's highest-ranked earned title from The Wasteland Remembers as their suffix.
+    /// </summary>
+    UseWastelandAuto = 1 << 10,
+    /// <summary>
+    /// Per-character flag: opt out of the global default-auto Wasteland Remembers title for this character.
+    /// </summary>
+    SuppressWastelandAuto = 1 << 11,
     /// <summary>The seven places with an on/off checkbox; dialogue has its own three-way choice.</summary>
     NonDialogue = All & ~Dialogue,
-    ValidMask = All | IgnoreExternalTitles | DialoguePrefixOnly,
+    ValidMask = All | IgnoreExternalTitles | DialoguePrefixOnly | UseWastelandAuto | SuppressWastelandAuto,
 }
 
 /// <summary>
@@ -61,7 +69,15 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
 
     public bool IgnoresExternalTitles => (Places & TitlePlaces.IgnoreExternalTitles) != 0;
 
-    public bool HasEffect => (!IsEmpty && (Places & TitlePlaces.All) != TitlePlaces.None) || IgnoresExternalTitles;
+    public bool UsesWastelandAuto => (Places & TitlePlaces.UseWastelandAuto) != 0;
+
+    public bool SuppressesWastelandAuto => (Places & TitlePlaces.SuppressWastelandAuto) != 0;
+
+    public bool HasEffect =>
+        (!IsEmpty && (Places & TitlePlaces.All) != TitlePlaces.None)
+        || IgnoresExternalTitles
+        || UsesWastelandAuto
+        || SuppressesWastelandAuto;
 
     public TitleDialogueMode DialogueMode => DialogueModeOf(Places);
 
@@ -78,12 +94,17 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
             _ => TitlePlaces.Dialogue,
         };
 
-    public static TitleRule Clean(string? prefix, string? suffix, string? replace, TitlePlaces places) =>
-        new(
+    public static TitleRule Clean(string? prefix, string? suffix, string? replace, TitlePlaces places)
+    {
+        var masked = places & TitlePlaces.ValidMask;
+        if ((masked & TitlePlaces.UseWastelandAuto) != 0)
+            masked &= ~TitlePlaces.SuppressWastelandAuto;
+        return new(
             Clamp(prefix),
             Clamp(suffix),
             Clamp(replace),
-            places & TitlePlaces.ValidMask);
+            masked);
+    }
 
     static string Clamp(string? value)
     {
@@ -162,7 +183,7 @@ public sealed record TitleRule(string Prefix, string Suffix, string Replace, Tit
         if (token.IsEmpty) return false;
         var span = name.AsSpan().TrimEnd();
         if (span.Length < token.Length || !span.EndsWith(token, StringComparison.OrdinalIgnoreCase)) return false;
-        return span.Length == token.Length || IsBoundaryChar(span[span.Length - token.Length - 1]);
+        return IsBoundaryChar(token[0]) || span.Length == token.Length || IsBoundaryChar(span[span.Length - token.Length - 1]);
     }
 
     public static readonly (TitlePlaces Flag, string ShortLabel, string Description)[] AllPlaces =

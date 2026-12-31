@@ -182,3 +182,60 @@ msgid "Applied to {1} character."
 msgid_plural "Applied to {1} characters."
 msgstr[0] "Aplicado a {1} personaje."
 msgstr[1] "Aplicado a {1} personajes."
+
+msgid "Auto (earned)"
+msgstr "Auto (ganado)"
+
+msgid "Auto (waiting)"
+msgstr "Auto (esperando)"
+
+msgid "Auto title enabled (no earned title yet)"
+msgstr "Título automático activado (aún sin títulos)"
+
+msgid "Auto title disabled for this character"
+msgstr "Título automático desactivado para este personaje"
+
+msgid "Auto: best earned title"
+msgstr "Auto: mejor título ganado"
+
+msgid "Automatically use this character's highest-ranked title from The Wasteland Remembers as their suffix"
+msgstr "Usar automáticamente el título de mayor rango ganado en The Wasteland Remembers como sufijo"
+
+msgid "Default on for all"
+msgstr "Activo por defecto"
+
+msgid "When checked, untitled characters automatically show their best earned title from The Wasteland Remembers unless turned off per character (also in Settings)"
+msgstr "Si está marcado, los personajes sin título muestran automáticamente su mejor título de The Wasteland Remembers salvo que se desactive individualmente (también en Ajustes)"
+
+msgid "Controlled by the multiplayer host in Settings"
+msgstr "Controlado por el anfitrión en los ajustes multijugador"
+
+msgid "The Wasteland Remembers: no earned titles yet for this character."
+msgstr "The Wasteland Remembers: este personaje aún no ha ganado títulos."
+
+msgid "Earned titles:"
+msgstr "Títulos ganados:"
+
+msgid "Squad title"
+msgstr "Título de escuadrón"
+
+msgid "Personal title"
+msgstr "Título personal"
+
+msgid "Click to fill Suffix with '{1}' ({2})"
+msgstr "Haz clic para poner '{1}' en el sufijo ({2})"
+
+msgid "Default auto title turned on."
+msgstr "Título automático por defecto activado."
+
+msgid "Default auto title turned off."
+msgstr "Título automático por defecto desactivado."
+
+msgid "Filled Suffix with '{1}'. Click Apply to save."
+msgstr "Sufijo rellenado con '{1}'. Pulsa Aplicar para guardar."
+
+msgid "Default to best earned title (The Wasteland Remembers)"
+msgstr "Mejor título ganado por defecto (The Wasteland Remembers)"
+
+msgid "When on, player characters without a custom title automatically display their highest-ranked title earned in The Wasteland Remembers unless turned off per character."
+msgstr "Si está activado, los personajes sin título personalizado muestran automáticamente su mejor título ganado en The Wasteland Remembers salvo que se desactive por personaje."

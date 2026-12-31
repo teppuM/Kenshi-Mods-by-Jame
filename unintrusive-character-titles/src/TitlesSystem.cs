@@ -19,12 +19,22 @@ public sealed record TitlesSnapshot(
     long Revision,
     IReadOnlyDictionary<ulong, TitleRule> Rules,
     IReadOnlyList<SquadRosterView> Squads,
-    int ActiveSquadId)
+    int ActiveSquadId,
+    IReadOnlyDictionary<ulong, TitleRule> SavedRules,
+    bool WastelandAvailable,
+    bool DefaultAutoWastelandTitles,
+    IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> WastelandTitles,
+    int WorldId = 0)
 {
     public static readonly TitlesSnapshot Empty = new(
         0,
         FrozenDictionary<ulong, TitleRule>.Empty,
         [],
+        0,
+        FrozenDictionary<ulong, TitleRule>.Empty,
+        false,
+        false,
+        FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty,
         0);
 }
 
@@ -40,10 +50,21 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
     const int ModSaveFormatVersion = 1;
     const int MaxSavedRules = 100_000;
 
+    const long WastelandPollIntervalTicks = 30;
     static long s_nextRevision;
+    static int s_nextWorldId;
+    static readonly object s_viewLock = new();
+    readonly int _worldId = Interlocked.Increment(ref s_nextWorldId);
     readonly SortedDictionary<ulong, TitleRule> _rules = new();
     long _revision;
     long _rosterFingerprint;
+    long _wastelandFingerprint;
+    long _lastWastelandPollTick = long.MinValue;
+    bool _wastelandReadyPolled;
+    IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> _lastWastelandMap =
+        FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty;
+    bool _lastWastelandAvailable;
+    bool _lastDefaultAuto;
     bool _dirty = true;
     bool _loadedFromRead;
 
@@ -53,6 +74,83 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
     public TitlesSystem() => Current = this;
 
     object? ISnapshotSource.Publish(World world) => View;
+
+    internal static void PublishReplicaView(TitlesSnapshot view)
+    {
+        lock (s_viewLock)
+        {
+            long rev = Interlocked.Increment(ref s_nextRevision);
+            View = view with { Revision = rev, WorldId = 0 };
+        }
+    }
+
+    /// <summary>
+    /// Recomputes effective display rules on the current immutable snapshot when the global default-auto setting changes,
+    /// so toggling it in Settings -> Mods or in the editor takes effect immediately even while paused.
+    /// </summary>
+    internal static void NotifySettingChanged()
+    {
+        lock (s_viewLock)
+        {
+            var cur = View;
+            if (cur.Revision == 0) return;
+            bool defaultAuto = TitlesMod.Settings.DefaultAutoWastelandTitles;
+            if (cur.DefaultAutoWastelandTitles == defaultAuto) return;
+            var effective = BuildEffectiveRules(cur.SavedRules, cur.WastelandTitles, defaultAuto);
+            long rev = Interlocked.Increment(ref s_nextRevision);
+            View = cur with
+            {
+                Revision = rev,
+                Rules = effective,
+                DefaultAutoWastelandTitles = defaultAuto,
+            };
+        }
+    }
+
+    /// <summary>
+    /// Resolves effective per-character display rules from saved rules, earned titles from The Wasteland Remembers,
+    /// and the global default-auto setting. Keeping resolved rules in <see cref="TitlesSnapshot.Rules"/> automatically
+    /// keeps both Fiefdom's resident lists and The Wasteland Remembers' own panel-title guard aligned.
+    /// </summary>
+    internal static IReadOnlyDictionary<ulong, TitleRule> BuildEffectiveRules(
+        IReadOnlyDictionary<ulong, TitleRule> savedRules,
+        IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> wastelandTitles,
+        bool defaultAuto)
+    {
+        if (savedRules.Count == 0 && (!defaultAuto || wastelandTitles.Count == 0))
+            return FrozenDictionary<ulong, TitleRule>.Empty;
+
+        Dictionary<ulong, TitleRule>? resolved = null;
+
+        foreach (var (lid, saved) in savedRules)
+        {
+            bool wantAuto = saved.UsesWastelandAuto
+                || (defaultAuto && !saved.SuppressesWastelandAuto && saved.IsEmpty);
+            TitleRule effective = saved;
+            if (wantAuto && saved.Replace.Length == 0
+                && wastelandTitles.TryGetValue(lid, out var list) && list.Count > 0
+                && list[0].Suffix.Length > 0)
+            {
+                effective = saved with { Suffix = list[0].Suffix };
+            }
+            (resolved ??= new Dictionary<ulong, TitleRule>(savedRules.Count + (defaultAuto ? wastelandTitles.Count : 0)))[lid] = effective;
+        }
+
+        if (defaultAuto && wastelandTitles.Count > 0)
+        {
+            foreach (var (lid, list) in wastelandTitles)
+            {
+                if (lid == 0 || list.Count == 0 || list[0].Suffix.Length == 0) continue;
+                if (savedRules.ContainsKey(lid)) continue;
+                (resolved ??= new Dictionary<ulong, TitleRule>(wastelandTitles.Count))[lid] =
+                    new TitleRule("", list[0].Suffix, "", TitlePlaces.All | TitlePlaces.UseWastelandAuto);
+            }
+        }
+
+        return resolved is null || resolved.Count == 0
+            ? FrozenDictionary<ulong, TitleRule>.Empty
+            : resolved.ToFrozenDictionary();
+    }
 
     public void Ready(World world, bool loaded)
     {
@@ -127,10 +225,34 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
     {
         EnsurePlayerLastingIds(world);
         long fp = ComputeRosterFingerprint(world);
-        if (_dirty || fp != _rosterFingerprint)
+        bool twrAvail = WastelandBridge.Available;
+        bool twrReady = twrAvail && WastelandBridge.IsReady;
+        bool defaultAuto = TitlesMod.Settings.DefaultAutoWastelandTitles;
+        bool shouldPollTwr = twrReady && (_dirty || !_wastelandReadyPolled || _lastWastelandPollTick == long.MinValue || world.Tick - _lastWastelandPollTick >= WastelandPollIntervalTicks);
+
+        IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>? twrTitles = null;
+        long twrFp = _wastelandFingerprint;
+        if (shouldPollTwr)
+        {
+            _lastWastelandPollTick = world.Tick;
+            _wastelandReadyPolled = true;
+            var map = CollectWastelandTitles(world, out twrFp);
+            twrTitles = map.Count == 0
+                ? FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty
+                : map.ToFrozenDictionary();
+            _lastWastelandMap = twrTitles;
+        }
+        else if (!twrAvail)
+        {
+            twrFp = 0;
+            _wastelandReadyPolled = false;
+            _lastWastelandMap = FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty;
+        }
+
+        if (_dirty || fp != _rosterFingerprint || twrAvail != _lastWastelandAvailable || twrFp != _wastelandFingerprint || defaultAuto != _lastDefaultAuto)
         {
             _rosterFingerprint = fp;
-            Publish(world);
+            Publish(world, twrAvail, twrTitles ?? _lastWastelandMap, twrFp);
         }
     }
 
@@ -146,7 +268,7 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
         if (lid == 0) return false;
 
         var cleaned = TitleRule.Clean(prefix, suffix, replace, places);
-        if (cleaned.IsEmpty || cleaned.Places == TitlePlaces.None)
+        if (!cleaned.HasEffect)
         {
             if (_rules.Remove(lid)) _dirty = true;
             return true;
@@ -333,11 +455,80 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
         }
     }
 
-    void Publish(World world)
+    static Dictionary<ulong, IReadOnlyList<WastelandTitleEntry>> CollectWastelandTitles(World world, out long fingerprint)
+    {
+        var map = new Dictionary<ulong, IReadOnlyList<WastelandTitleEntry>>();
+        unchecked
+        {
+            long h = 23;
+            var table = world.Characters;
+            foreach (var sq in PlayerSquads(world))
+            {
+                foreach (var cid in sq.Members)
+                {
+                    if (!table.TryResolveNext(cid, out int slot)) continue;
+                    var cold = table.Cold(slot);
+                    if (cold is null || cold.Faction != sq.Faction) continue;
+                    ulong lid = cold.LastingId.IsNone ? world.LastingIds.GetOrGive(cid).Value : cold.LastingId.Value;
+                    if (lid == 0 || map.ContainsKey(lid)) continue;
+
+                    var entries = WastelandBridge.QueryTitles(lid, cold.Name);
+                    if (entries.Count == 0) continue;
+
+                    map[lid] = entries;
+                    h = h * 31 + (long)lid;
+                    h = h * 31 + entries.Count;
+                    for (int i = 0; i < entries.Count; i++)
+                    {
+                        var e = entries[i];
+                        h = h * 31 + (long)Rng.StableHash(e.Id);
+                        h = h * 31 + (long)Rng.StableHash(e.Suffix);
+                        h = h * 31 + e.Rank;
+                        h = h * 31 + (e.IsSquad ? 1 : 0);
+                    }
+                }
+            }
+            fingerprint = h;
+        }
+        return map;
+    }
+
+    void Publish(World world, bool? precomputedTwrAvail = null, IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>? precomputedTwr = null, long precomputedTwrFp = 0)
     {
         _dirty = false;
-        _revision = Interlocked.Increment(ref s_nextRevision);
         _rosterFingerprint = ComputeRosterFingerprint(world);
+
+        bool twrAvail = precomputedTwrAvail ?? WastelandBridge.Available;
+        IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> wastelandCopy;
+        long twrFp = precomputedTwrFp;
+        if (!twrAvail)
+        {
+            wastelandCopy = FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty;
+            twrFp = 0;
+            _wastelandReadyPolled = false;
+        }
+        else if (precomputedTwr is not null)
+        {
+            wastelandCopy = precomputedTwr;
+        }
+        else if (WastelandBridge.IsReady)
+        {
+            _lastWastelandPollTick = world.Tick;
+            _wastelandReadyPolled = true;
+            var map = CollectWastelandTitles(world, out twrFp);
+            wastelandCopy = map.Count == 0
+                ? FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty
+                : map.ToFrozenDictionary();
+            _lastWastelandMap = wastelandCopy;
+        }
+        else
+        {
+            wastelandCopy = _lastWastelandMap;
+            twrFp = _wastelandFingerprint;
+        }
+
+        _lastWastelandAvailable = twrAvail;
+        _wastelandFingerprint = twrFp;
 
         var table = world.Characters;
         var squads = new List<SquadRosterView>();
@@ -356,11 +547,18 @@ public sealed class TitlesSystem : ITickSystem, IPausedCommandHandler, IModSaveD
             squads.Add(new SquadRosterView(sq.Id, label, members, sq.Faction));
         }
 
-        var rulesCopy = _rules.Count == 0
+        var savedCopy = _rules.Count == 0
             ? (IReadOnlyDictionary<ulong, TitleRule>)FrozenDictionary<ulong, TitleRule>.Empty
             : _rules.ToFrozenDictionary();
 
-        View = new TitlesSnapshot(_revision, rulesCopy, squads, world.Player.Squad);
+        lock (s_viewLock)
+        {
+            bool defaultAuto = TitlesMod.Settings.DefaultAutoWastelandTitles;
+            _lastDefaultAuto = defaultAuto;
+            _revision = Interlocked.Increment(ref s_nextRevision);
+            var effectiveCopy = BuildEffectiveRules(savedCopy, wastelandCopy, defaultAuto);
+            View = new TitlesSnapshot(_revision, effectiveCopy, squads, world.Player.Squad, savedCopy, twrAvail, defaultAuto, wastelandCopy, _worldId);
+        }
     }
 
     public void Write(Stream stream)

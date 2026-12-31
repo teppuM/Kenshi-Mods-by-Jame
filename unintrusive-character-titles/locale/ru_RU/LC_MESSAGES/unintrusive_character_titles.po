@@ -186,3 +186,60 @@ msgid_plural "Applied to {1} characters."
 msgstr[0] "Применено к {1} персонажу."
 msgstr[1] "Применено к {1} персонажам."
 msgstr[2] "Применено к {1} персонажам."
+
+msgid "Auto (earned)"
+msgstr "Авто (заслужен)"
+
+msgid "Auto (waiting)"
+msgstr "Авто (ожидание)"
+
+msgid "Auto title enabled (no earned title yet)"
+msgstr "Автотитул включён (титулов пока нет)"
+
+msgid "Auto title disabled for this character"
+msgstr "Автотитул отключён для этого персонажа"
+
+msgid "Auto: best earned title"
+msgstr "Авто: лучший титул"
+
+msgid "Automatically use this character's highest-ranked title from The Wasteland Remembers as their suffix"
+msgstr "Автоматически ставить лучший заработанный титул из The Wasteland Remembers в окончание имени"
+
+msgid "Default on for all"
+msgstr "Вкл. по умолчанию"
+
+msgid "When checked, untitled characters automatically show their best earned title from The Wasteland Remembers unless turned off per character (also in Settings)"
+msgstr "Если отмечено, персонажи без своего титула автоматически получают лучший титул из The Wasteland Remembers, если не отключить им вручную (также есть в настройках)"
+
+msgid "Controlled by the multiplayer host in Settings"
+msgstr "Управляется хостом в настройках сетевой игры"
+
+msgid "The Wasteland Remembers: no earned titles yet for this character."
+msgstr "The Wasteland Remembers: у этого персонажа пока нет заработанных титулов."
+
+msgid "Earned titles:"
+msgstr "Титулы:"
+
+msgid "Squad title"
+msgstr "Титул отряда"
+
+msgid "Personal title"
+msgstr "Личный титул"
+
+msgid "Click to fill Suffix with '{1}' ({2})"
+msgstr "Нажмите, чтобы вставить «{1}» в окончание ({2})"
+
+msgid "Default auto title turned on."
+msgstr "Автотитул по умолчанию включён."
+
+msgid "Default auto title turned off."
+msgstr "Автотитул по умолчанию отключён."
+
+msgid "Filled Suffix with '{1}'. Click Apply to save."
+msgstr "В окончание вставлено «{1}». Нажмите «Применить» для сохранения."
+
+msgid "Default to best earned title (The Wasteland Remembers)"
+msgstr "Лучший титул из The Wasteland Remembers по умолчанию"
+
+msgid "When on, player characters without a custom title automatically display their highest-ranked title earned in The Wasteland Remembers unless turned off per character."
+msgstr "Если включено, персонажи без своего титула автоматически показывают лучший заработанный титул из The Wasteland Remembers, если это не отключено для персонажа."

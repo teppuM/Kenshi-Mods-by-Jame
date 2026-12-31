@@ -13,6 +13,7 @@ Requires MeitouClient 0.27.0 or newer. The original Kenshi ignores this mod.
 - Includes an **Also apply to** checklist of squadmates so you can apply the same prefix, suffix, or `{$n}` template (or clear titles) across multiple characters in one click, with `*` markers and hover tooltips showing who already has a title.
 - Stores formatting per save file keyed by each character's persistent lasting identifier. Underlying character names are never modified, so plastic-surgeon renames automatically update `{$n}` and uninstalling the mod cleanly restores original names.
 - Works seamlessly alongside Fiefdom: personal titles appear inside Fiefdom's resident name lists when no active Fiefdom job title applies, and when a resident holds an active Fiefdom job title, Fiefdom replaces the personal title until the job is released (unless **Ignore town job titles** is checked on that character). Applying or clearing a title takes effect immediately even while paused.
+- Optional integration with **The Wasteland Remembers**: when installed alongside it, the editor shows a per-character **Auto: best earned title** option (off by default, with a **Default on for all** toggle right beside it and in Settings -> Mods) plus a clickable strip of that character's earned titles that fills the Suffix box directly so you can pair any earned title with a custom prefix or keep it independently.
 
 ## Languages
 

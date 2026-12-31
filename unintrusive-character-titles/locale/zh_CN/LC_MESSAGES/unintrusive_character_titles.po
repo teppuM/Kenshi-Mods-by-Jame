@@ -178,3 +178,60 @@ msgstr[0] "已清除 {1} 个角色的称号。"
 msgid "Applied to {1} character."
 msgid_plural "Applied to {1} characters."
 msgstr[0] "已应用到 {1} 个角色。"
+
+msgid "Auto (earned)"
+msgstr "自动（已获得）"
+
+msgid "Auto (waiting)"
+msgstr "自动（待获得）"
+
+msgid "Auto title enabled (no earned title yet)"
+msgstr "已启用自动称号（尚未获得称号）"
+
+msgid "Auto title disabled for this character"
+msgstr "已为此角色禁用自动称号"
+
+msgid "Auto: best earned title"
+msgstr "自动：最佳已获得称号"
+
+msgid "Automatically use this character's highest-ranked title from The Wasteland Remembers as their suffix"
+msgstr "自动将此角色在 The Wasteland Remembers 中获得的最高级称号用作后缀"
+
+msgid "Default on for all"
+msgstr "全部默认开启"
+
+msgid "When checked, untitled characters automatically show their best earned title from The Wasteland Remembers unless turned off per character (also in Settings)"
+msgstr "勾选后，未设置自定义称号的角色将自动显示在 The Wasteland Remembers 中获得的最高级称号，除非单独关闭（也可在设置中修改）"
+
+msgid "Controlled by the multiplayer host in Settings"
+msgstr "在多人游戏中由房主在设置里控制"
+
+msgid "The Wasteland Remembers: no earned titles yet for this character."
+msgstr "The Wasteland Remembers：该角色尚未获得任何称号。"
+
+msgid "Earned titles:"
+msgstr "已获得称号："
+
+msgid "Squad title"
+msgstr "小队称号"
+
+msgid "Personal title"
+msgstr "个人称号"
+
+msgid "Click to fill Suffix with '{1}' ({2})"
+msgstr "点击将后缀设为“{1}”（{2}）"
+
+msgid "Default auto title turned on."
+msgstr "已开启默认自动称号。"
+
+msgid "Default auto title turned off."
+msgstr "已关闭默认自动称号。"
+
+msgid "Filled Suffix with '{1}'. Click Apply to save."
+msgstr "已将后缀设为“{1}”，点击“应用”即可保存。"
+
+msgid "Default to best earned title (The Wasteland Remembers)"
+msgstr "默认使用最佳已获得称号（The Wasteland Remembers）"
+
+msgid "When on, player characters without a custom title automatically display their highest-ranked title earned in The Wasteland Remembers unless turned off per character."
+msgstr "开启后，未设置自定义称号的玩家角色将自动显示在 The Wasteland Remembers 中获得的最高级称号，除非为单个角色关闭。"

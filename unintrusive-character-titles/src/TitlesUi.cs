@@ -39,10 +39,12 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
     static string s_suffix = "";
     static string s_replace = "";
     static TitlePlaces s_places = TitlePlaces.All;
+    static bool s_autoWasteland;
     static readonly HashSet<ulong> s_alsoApply = [];
     static int s_squadPage;
     static int s_memberPage;
     static int s_alsoPage;
+    static int s_twrPage;
     static string s_status = "";
 
     long _lastRefreshedRevision = -1;
@@ -133,12 +135,15 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         s_editingLastingId = lastingId;
         s_alsoApply.Clear();
         s_alsoPage = 0;
-        if (view.Rules.TryGetValue(lastingId, out var rule))
+        s_twrPage = 0;
+        if (view.SavedRules.TryGetValue(lastingId, out var rule))
         {
             s_prefix = rule.Prefix;
             s_suffix = rule.Suffix;
             s_replace = rule.Replace;
             s_places = rule.Places;
+            s_autoWasteland = rule.UsesWastelandAuto
+                || (view.DefaultAutoWastelandTitles && !rule.SuppressesWastelandAuto && rule.IsEmpty);
         }
         else
         {
@@ -146,6 +151,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             s_suffix = "";
             s_replace = "";
             s_places = TitlePlaces.All;
+            s_autoWasteland = view.DefaultAutoWastelandTitles;
         }
     }
 
@@ -156,8 +162,24 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         s_suffix = "";
         s_replace = "";
         s_places = TitlePlaces.All;
+        s_autoWasteland = TitlesSystem.View.DefaultAutoWastelandTitles;
         s_alsoApply.Clear();
         s_alsoPage = 0;
+        s_twrPage = 0;
+    }
+
+    static TitleRule BuildDraftRule(bool defaultAuto)
+    {
+        var places = s_places & ~(TitlePlaces.UseWastelandAuto | TitlePlaces.SuppressWastelandAuto);
+        if (s_autoWasteland)
+        {
+            places |= TitlePlaces.UseWastelandAuto;
+        }
+        else if (defaultAuto && s_prefix.Length == 0 && s_suffix.Length == 0 && s_replace.Length == 0)
+        {
+            places |= TitlePlaces.SuppressWastelandAuto;
+        }
+        return TitleRule.Clean(s_prefix, s_suffix, s_replace, places);
     }
 
     public void Register(UiRegistration registration)
@@ -338,7 +360,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
         float scale = Math.Clamp(Math.Min(frame.Viewport.Width / 1280f, frame.Viewport.Height / 720f), 0.85f, 1.35f);
         float winW = 790f * scale;
-        float winH = 554f * scale;
+        float winH = (view.WastelandAvailable ? 608f : 554f) * scale;
         float left = Math.Max(8f, (frame.Viewport.Width - winW) * 0.5f);
         float top = Math.Max(8f, (frame.Viewport.Height - winH) * 0.5f);
 
@@ -362,7 +384,8 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
 
     static UiNode BuildEditorPanel(float pixelW, float pixelH, float left, float top, Keys keys, TitlesSnapshot view, bool embedded)
     {
-        float scale = Math.Clamp(Math.Min(pixelW / 790f, pixelH / 528f), 0.80f, 1.35f);
+        float baseH = view.WastelandAvailable ? 582f : 528f;
+        float scale = Math.Clamp(Math.Min(pixelW / 790f, pixelH / baseH), 0.78f, 1.35f);
         float winW = pixelW / scale;
         float winH = pixelH / scale;
         float Px(float n) => n * scale;
@@ -500,15 +523,24 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             {
                 var m = activeSquad.Members[i];
                 bool isSel = m.LastingId == s_editingLastingId;
-                bool hasRule = view.Rules.TryGetValue(m.LastingId, out var mRule);
-                string caption = hasRule ? $"* {m.RegularName}" : m.RegularName;
+                bool hasEff = view.Rules.TryGetValue(m.LastingId, out var effRule) && !effRule.IsEmpty;
+                bool hasSaved = view.SavedRules.TryGetValue(m.LastingId, out var savedRule);
+                bool hasMark = hasEff || hasSaved;
+                string caption = hasMark ? $"* {m.RegularName}" : m.RegularName;
+                string tip = hasEff
+                    ? TitlesMod.Tr("Current title: {1}", effRule!.Format(m.RegularName))
+                    : savedRule?.UsesWastelandAuto == true
+                        ? TitlesMod.Tr("Auto title enabled (no earned title yet)")
+                        : savedRule?.SuppressesWastelandAuto == true
+                            ? TitlesMod.Tr("Auto title disabled for this character")
+                            : "";
                 float ry = 28f + (i - start) * 28f;
                 leftCard.Children.Add(new UiNode(keys.Node($"mem-{m.LastingId}"), UiNodeKind.Button)
                 {
                     Placement = P(leftW - 12f, 26f, 6f, ry),
                     Style = isSel ? keys.RowSelected : keys.RowNormal,
                     Text = caption,
-                    Tooltip = hasRule ? TitlesMod.Tr("Current title: {1}", mRule!.Format(m.RegularName)) : "",
+                    Tooltip = tip,
                     Action = keys.Do,
                     Argument = "member:" + m.LastingId.ToString(CultureInfo.InvariantCulture),
                 });
@@ -597,36 +629,46 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         // Prefix, Suffix, Replace text boxes
         const float lblW = 112f;
         float boxW = innerW - lblW - 4f;
+        float rowStep = view.WastelandAvailable ? 26f : 28f;
 
         AddInputRow(card, keys, scale, "prefix", "Prefix:", s_prefix, pad, y, lblW, boxW);
-        y += 28f;
+        y += rowStep;
         AddInputRow(card, keys, scale, "suffix", "Suffix:", s_suffix, pad, y, lblW, boxW);
-        y += 28f;
+        y += rowStep;
         AddInputRow(card, keys, scale, "replace", "Replace ({$n}):", s_replace, pad, y, lblW, boxW);
-        y += 30f;
+        y += view.WastelandAvailable ? 27f : 30f;
 
-        // Live preview
-        var draftRule = TitleRule.Clean(s_prefix, s_suffix, s_replace, s_places);
-        string preview = draftRule.IsEmpty ? member.RegularName : draftRule.Format(member.RegularName);
-        string modeTag = draftRule.IsEmpty
-            ? "Regular name"
-            : draftRule.Replace.Length > 0 ? "Replace template" : "Prefix + Suffix";
+        // Live preview (resolves live Wasteland Remembers auto-title when enabled)
+        var draftRule = BuildDraftRule(view.DefaultAutoWastelandTitles);
+        view.WastelandTitles.TryGetValue(member.LastingId, out var earnedTitles);
+        string? bestTwrSuffix = earnedTitles is { Count: > 0 } ? earnedTitles[0].Suffix : null;
+        var previewRule = s_autoWasteland && draftRule.Replace.Length == 0 && !string.IsNullOrEmpty(bestTwrSuffix)
+            ? draftRule with { Suffix = bestTwrSuffix }
+            : draftRule;
 
-        var prevBox = new UiNode(keys.Node("preview-box")) { Placement = P(innerW, 30f, pad, y), Style = keys.PreviewCard };
+        string preview = previewRule.IsEmpty ? member.RegularName : previewRule.Format(member.RegularName);
+        string modeTag = s_autoWasteland && draftRule.Replace.Length == 0
+            ? (!string.IsNullOrEmpty(bestTwrSuffix) ? TitlesMod.Tr("Auto (earned)") : TitlesMod.Tr("Auto (waiting)"))
+            : previewRule.IsEmpty
+                ? TitlesMod.Tr("Regular name")
+                : previewRule.Replace.Length > 0 ? TitlesMod.Tr("Replace template") : TitlesMod.Tr("Prefix + Suffix");
+
+        float prevH = view.WastelandAvailable ? 28f : 30f;
+        var prevBox = new UiNode(keys.Node("preview-box")) { Placement = P(innerW, prevH, pad, y), Style = keys.PreviewCard };
         prevBox.Children.Add(new UiNode(keys.Node("preview-lbl"), UiNodeKind.Label)
         {
-            Placement = P(innerW - 120f, 30f, 8f, 0f),
+            Placement = P(innerW - 126f, prevH, 8f, 0f),
             Style = keys.TextGold,
             Text = TitlesMod.Tr("Preview: {1}", preview),
         });
         prevBox.Children.Add(new UiNode(keys.Node("preview-mode"), UiNodeKind.Label)
         {
-            Placement = P(110f, 30f, innerW - 116f, 0f),
+            Placement = P(116f, prevH, innerW - 122f, 0f),
             Style = keys.NoteRight,
             Text = modeTag,
         });
         card.Children.Add(prevBox);
-        y += 36f;
+        y += prevH + 5f;
 
         // Checkboxes for the seven places outside dialogue (2 columns x 4 rows)
         card.Children.Add(new UiNode(keys.Node("places-lbl"), UiNodeKind.Label)
@@ -673,7 +715,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         y += 98f;
 
         // How the title is spoken in dialogue, with the result beside the choices
-        const float dlgLblW = 92f;
+        const float dlgLblW = 80f;
         var dlgMode = draftRule.DialogueMode;
         card.Children.Add(new UiNode(keys.Node("dialogue-lbl"), UiNodeKind.Label)
         {
@@ -684,7 +726,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         float dx = pad + dlgLblW;
         foreach (var (mode, label, desc) in TitleRule.AllDialogueModes)
         {
-            float bw = mode == TitleDialogueMode.Full ? 72f : 118f;
+            float bw = mode == TitleDialogueMode.Full ? 60f : 92f;
             card.Children.Add(new UiNode(keys.Node($"dialogue-{(int)mode}"), UiNodeKind.Button)
             {
                 Placement = P(bw, 22f, dx, y),
@@ -698,11 +740,11 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         }
         card.Children.Add(new UiNode(keys.Node("dialogue-preview"), UiNodeKind.Label)
         {
-            Placement = P(pad + innerW - dx - 4f, 22f, dx + 4f, y),
+            Placement = P(Math.Max(60f, pad + innerW - dx - 4f), 22f, dx + 4f, y),
             Style = keys.TextGold,
-            Text = draftRule.FormatDialogue(member.RegularName),
+            Text = previewRule.FormatDialogue(member.RegularName),
         });
-        y += 26f;
+        y += 25f;
 
         // Per-character option to suppress external town job titles (e.g. Fiefdom)
         bool ignoreExt = (s_places & TitlePlaces.IgnoreExternalTitles) != 0;
@@ -715,11 +757,112 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             Action = keys.Do,
             Argument = "ignore-external:toggle",
         });
-        y += 26f;
+        y += 25f;
+
+        // Optional The Wasteland Remembers integration (shown only when that mod is loaded)
+        if (view.WastelandAvailable)
+        {
+            float autoW = (innerW - 6f) * 0.58f;
+            float defW = innerW - autoW - 6f;
+            card.Children.Add(new UiNode(keys.Node("twr-auto"), UiNodeKind.Button)
+            {
+                Placement = P(autoW, 22f, pad, y),
+                Style = s_autoWasteland ? keys.CheckOn : keys.CheckOff,
+                Text = (s_autoWasteland ? "[X] " : "[ ] ") + TitlesMod.Tr("Auto: best earned title"),
+                Tooltip = TitlesMod.Tr("Automatically use this character's highest-ranked title from The Wasteland Remembers as their suffix"),
+                Action = keys.Do,
+                Argument = "twr-auto:toggle",
+            });
+
+            bool defOn = view.DefaultAutoWastelandTitles;
+            bool canEditDef = TitlesMod.CanEditDefaultAuto;
+            card.Children.Add(new UiNode(keys.Node("twr-default"), UiNodeKind.Button)
+            {
+                Placement = P(defW, 22f, pad + autoW + 6f, y),
+                Style = defOn ? keys.CheckOn : keys.CheckOff,
+                Text = (defOn ? "[X] " : "[ ] ") + TitlesMod.Tr("Default on for all"),
+                Tooltip = canEditDef
+                    ? TitlesMod.Tr("When checked, untitled characters automatically show their best earned title from The Wasteland Remembers unless turned off per character (also in Settings)")
+                    : TitlesMod.Tr("Controlled by the multiplayer host in Settings"),
+                Enabled = canEditDef,
+                Action = keys.Do,
+                Argument = "twr-default:toggle",
+            });
+            y += 24f;
+
+            if (earnedTitles is null || earnedTitles.Count == 0)
+            {
+                card.Children.Add(new UiNode(keys.Node("twr-none"), UiNodeKind.Label)
+                {
+                    Placement = P(innerW, 20f, pad, y),
+                    Style = keys.Note,
+                    Text = TitlesMod.Tr("The Wasteland Remembers: no earned titles yet for this character."),
+                });
+                y += 22f;
+            }
+            else
+            {
+                const float twrLblW = 92f;
+                card.Children.Add(new UiNode(keys.Node("twr-lbl"), UiNodeKind.Label)
+                {
+                    Placement = P(twrLblW, 22f, pad, y),
+                    Style = keys.Note,
+                    Text = TitlesMod.Tr("Earned titles:"),
+                });
+                float stripX = pad + twrLblW;
+                float stripW = innerW - twrLblW;
+                var twrPages = PaginateWastelandTitles(earnedTitles, stripW - 56f);
+                if (twrPages.Count > 0)
+                {
+                    s_twrPage = Math.Clamp(s_twrPage, 0, twrPages.Count - 1);
+                    float tx = stripX;
+                    foreach (var (idx, entry, bw) in twrPages[s_twrPage])
+                    {
+                        bool chosen = s_replace.Length == 0
+                            && ((!s_autoWasteland && string.Equals(s_suffix, entry.Suffix, StringComparison.Ordinal))
+                                || (s_autoWasteland && idx == 0));
+                        string chipLabel = entry.IsSquad ? $"{entry.Name} [S]" : entry.Name;
+                        string kindText = entry.IsSquad ? TitlesMod.Tr("Squad title") : TitlesMod.Tr("Personal title");
+                        card.Children.Add(new UiNode(keys.Node($"twr-pick-{idx}"), UiNodeKind.Button)
+                        {
+                            Placement = P(bw, 22f, tx, y),
+                            Style = chosen ? keys.ButtonChosen : keys.Button,
+                            Text = chipLabel,
+                            Tooltip = TitlesMod.Tr("Click to fill Suffix with '{1}' ({2})", entry.Suffix, kindText),
+                            Action = keys.Do,
+                            Argument = "twr-pick:" + idx.ToString(CultureInfo.InvariantCulture),
+                        });
+                        tx += bw + 4f;
+                    }
+                    if (twrPages.Count > 1)
+                    {
+                        card.Children.Add(new UiNode(keys.Node("twr-prev"), UiNodeKind.Button)
+                        {
+                            Placement = P(24f, 22f, pad + innerW - 52f, y),
+                            Style = keys.Button,
+                            Text = "<",
+                            Enabled = s_twrPage > 0,
+                            Action = keys.Do,
+                            Argument = "twr-page:prev",
+                        });
+                        card.Children.Add(new UiNode(keys.Node("twr-next"), UiNodeKind.Button)
+                        {
+                            Placement = P(24f, 22f, pad + innerW - 24f, y),
+                            Style = keys.Button,
+                            Text = ">",
+                            Enabled = s_twrPage + 1 < twrPages.Count,
+                            Action = keys.Do,
+                            Argument = "twr-page:next",
+                        });
+                    }
+                }
+                y += 25f;
+            }
+        }
 
         // "Also apply to:" squadmate checkboxes (paged 2-column grid so every squadmate is reachable)
         var others = squad.Members.Where(m => m.LastingId != member.LastingId).ToList();
-        float alsoH = Math.Max(48f, cardH - (y + 23f) - 6f);
+        float alsoH = Math.Max(24f, cardH - (y + 23f) - 6f);
         int alsoRowsPerPage = Math.Max(1, (int)(alsoH / 24f));
         int alsoPerPage = alsoRowsPerPage * 2;
         int alsoPages = Math.Max(1, (others.Count + alsoPerPage - 1) / alsoPerPage);
@@ -799,14 +942,15 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
                 int col = rel % 2;
                 var mate = others[i];
                 bool ticked = s_alsoApply.Contains(mate.LastingId);
-                bool hasRule = view.Rules.TryGetValue(mate.LastingId, out var mateRule);
-                string mark = hasRule ? "* " : "";
+                bool hasEff = view.Rules.TryGetValue(mate.LastingId, out var mateRule) && !mateRule.IsEmpty;
+                bool hasSaved = view.SavedRules.ContainsKey(mate.LastingId);
+                string mark = (hasEff || hasSaved) ? "* " : "";
                 card.Children.Add(new UiNode(keys.Node($"also-{mate.LastingId}"), UiNodeKind.Button)
                 {
                     Placement = P(mateColW, 22f, pad + col * (mateColW + 6f), y + row * 24f),
                     Style = ticked ? keys.CheckOn : keys.CheckOff,
                     Text = ticked ? $"[X] {mark}{mate.RegularName}" : $"[ ] {mark}{mate.RegularName}",
-                    Tooltip = hasRule ? TitlesMod.Tr("Current title: {1}", mateRule!.Format(mate.RegularName)) : "",
+                    Tooltip = hasEff ? TitlesMod.Tr("Current title: {1}", mateRule!.Format(mate.RegularName)) : "",
                     Action = keys.Do,
                     Argument = "also-toggle:" + mate.LastingId.ToString(CultureInfo.InvariantCulture),
                 });
@@ -830,6 +974,30 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
                 x = 0f;
             }
             current.Add((sq, bw));
+            x += bw + 4f;
+        }
+        if (current.Count > 0) pages.Add(current);
+        return pages;
+    }
+
+    static List<List<(int Index, WastelandTitleEntry Entry, float Width)>> PaginateWastelandTitles(IReadOnlyList<WastelandTitleEntry> entries, float maxRowW)
+    {
+        var pages = new List<List<(int, WastelandTitleEntry, float)>>();
+        var current = new List<(int, WastelandTitleEntry, float)>();
+        float x = 0f;
+        float limit = Math.Max(100f, maxRowW);
+        for (int i = 0; i < entries.Count; i++)
+        {
+            var e = entries[i];
+            string label = e.IsSquad ? $"{e.Name} [S]" : e.Name;
+            float bw = Math.Clamp(label.Length * 7.2f + 16f, 74f, Math.Min(190f, limit));
+            if (current.Count > 0 && x + bw > limit)
+            {
+                pages.Add(current);
+                current = [];
+                x = 0f;
+            }
+            current.Add((i, e, bw));
             x += bw + 4f;
         }
         if (current.Count > 0) pages.Add(current);
@@ -897,8 +1065,14 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         switch (argument)
         {
             case "prefix": s_prefix = text; break;
-            case "suffix": s_suffix = text; break;
-            case "replace": s_replace = text; break;
+            case "suffix":
+                s_suffix = text;
+                if (text.Length > 0 && s_autoWasteland) s_autoWasteland = false;
+                break;
+            case "replace":
+                s_replace = text;
+                if (text.Length > 0 && s_autoWasteland) s_autoWasteland = false;
+                break;
         }
         s_status = "";
     }
@@ -942,6 +1116,48 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         if (argument == "mem-page:next") { s_memberPage++; return; }
         if (argument == "also-page:prev") { s_alsoPage = Math.Max(0, s_alsoPage - 1); return; }
         if (argument == "also-page:next") { s_alsoPage++; return; }
+        if (argument == "twr-page:prev") { s_twrPage = Math.Max(0, s_twrPage - 1); return; }
+        if (argument == "twr-page:next") { s_twrPage++; return; }
+        if (argument == "twr-auto:toggle")
+        {
+            s_autoWasteland = !s_autoWasteland;
+            if (s_autoWasteland)
+            {
+                s_suffix = "";
+                s_replace = "";
+            }
+            s_status = "";
+            return;
+        }
+        if (argument == "twr-default:toggle")
+        {
+            if (!TitlesMod.CanEditDefaultAuto) return;
+            bool next = !view.DefaultAutoWastelandTitles;
+            TitlesMod.SetDefaultAutoWastelandTitles(next);
+            bool hasExplicitAutoChoice = view.SavedRules.TryGetValue(s_editingLastingId, out var savedRule)
+                && (savedRule.UsesWastelandAuto || savedRule.SuppressesWastelandAuto);
+            if (!hasExplicitAutoChoice
+                && s_prefix.Length == 0 && s_suffix.Length == 0 && s_replace.Length == 0)
+            {
+                s_autoWasteland = next;
+            }
+            s_status = next
+                ? TitlesMod.Tr("Default auto title turned on.")
+                : TitlesMod.Tr("Default auto title turned off.");
+            return;
+        }
+        if (argument.StartsWith("twr-pick:", StringComparison.Ordinal)
+            && int.TryParse(argument.AsSpan(9), NumberStyles.Integer, CultureInfo.InvariantCulture, out int twrIdx))
+        {
+            if (view.WastelandTitles.TryGetValue(s_editingLastingId, out var list) && twrIdx >= 0 && twrIdx < list.Count)
+            {
+                s_suffix = list[twrIdx].Suffix;
+                s_replace = "";
+                s_autoWasteland = false;
+                s_status = TitlesMod.Tr("Filled Suffix with '{1}'. Click Apply to save.", list[twrIdx].Suffix);
+            }
+            return;
+        }
         if (argument.StartsWith("member:", StringComparison.Ordinal)
             && ulong.TryParse(argument.AsSpan(7), NumberStyles.Integer, CultureInfo.InvariantCulture, out ulong lid))
         {
@@ -1012,8 +1228,8 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
         {
             var targets = CollectTargets(view);
             if (targets.Count == 0) return;
-            var rule = TitleRule.Clean(s_prefix, s_suffix, s_replace, s_places);
-            modContext.Enqueue(new SetTitlesCommand(targets, rule) { Tick = modContext.Tick });
+            var rule = BuildDraftRule(view.DefaultAutoWastelandTitles);
+            modContext.Enqueue(new SetTitlesCommand(targets, rule.HasEffect ? rule : null) { Tick = modContext.Tick });
             s_status = !rule.HasEffect
                 ? TitlesMod.Plural("Cleared title for {1} character.", "Cleared title for {1} characters.", targets.Count, targets.Count)
                 : TitlesMod.Plural("Applied to {1} character.", "Applied to {1} characters.", targets.Count, targets.Count);
@@ -1027,6 +1243,7 @@ public sealed class TitlesUi(ModContext modContext) : IUiExtension
             s_suffix = "";
             s_replace = "";
             s_places = TitlePlaces.All;
+            s_autoWasteland = view.DefaultAutoWastelandTitles;
             modContext.Enqueue(new SetTitlesCommand(targets, null) { Tick = modContext.Tick });
             s_status = TitlesMod.Plural("Cleared title for {1} character.", "Cleared title for {1} characters.", targets.Count, targets.Count);
         }

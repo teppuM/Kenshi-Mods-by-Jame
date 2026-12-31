@@ -135,6 +135,42 @@ static class MpBridge
     }
 
     /// <summary>
+    /// Marks mod settings as server-wide on MeitouClient releases that support <c>ModSettingsGroup.MakeServerWide</c>,
+    /// staying compatible with 0.27.0 where the method did not exist.
+    /// </summary>
+    public static bool TryMakeServerWide(ModSettingsGroup group, params string[] keys)
+    {
+        try
+        {
+            var m = typeof(ModSettingsGroup).GetMethod("MakeServerWide", BindingFlags.Public | BindingFlags.Instance, [typeof(string[])]);
+            if (m is null) return false;
+            m.Invoke(group, [keys]);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// True when a server-wide mod setting is currently overridden by a multiplayer host (<c>ModSetting.Ruled</c>).
+    /// </summary>
+    public static bool IsSettingRuled(ModSetting? setting)
+    {
+        if (setting is null) return false;
+        try
+        {
+            var p = typeof(ModSetting).GetProperty("Ruled", BindingFlags.Public | BindingFlags.Instance);
+            return p?.GetValue(setting) is true;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Registers a button in the MeitouUI Overview tab toolbar (PR #2555+) via reflection so the mod stays compiled against stable 0.27.0.
     /// <paramref name="tabValue"/> matches <c>MeitouOverviewTab</c> (<c>4</c> = <c>Squads</c>).
     /// </summary>

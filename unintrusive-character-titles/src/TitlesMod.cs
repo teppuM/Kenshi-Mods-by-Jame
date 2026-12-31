@@ -5,11 +5,42 @@ using Meitou.Simulation;
 namespace UnintrusiveCharacterTitles;
 
 /// <summary>
+/// Mod settings registered on MeitouClient's Settings -> Mods page (and mirrored inside the editor when The Wasteland Remembers is loaded).
+/// </summary>
+public sealed class TitlesSettings
+{
+    [Setting(
+        "Default to best earned title (The Wasteland Remembers)",
+        Hint = "When on, player characters without a custom title automatically display their highest-ranked title earned in The Wasteland Remembers unless turned off per character.")]
+    public bool DefaultAutoWastelandTitles { get; set; }
+}
+
+/// <summary>
 /// Entry point for Unintrusive Character Titles.
 /// </summary>
 public sealed class TitlesMod : IMod
 {
     static ModContext? s_context;
+    static ModSetting? s_defaultAutoSetting;
+
+    public static TitlesSettings Settings { get; } = new();
+
+    /// <summary>True when the local user may toggle the default-auto setting directly (false when overridden by a multiplayer host).</summary>
+    internal static bool CanEditDefaultAuto => !MpBridge.IsSettingRuled(s_defaultAutoSetting);
+
+    /// <summary>Updates the default-auto setting through MeitouClient's settings system so it persists in meitou.user.json and notifies listeners.</summary>
+    internal static void SetDefaultAutoWastelandTitles(bool enabled)
+    {
+        if (s_defaultAutoSetting is not null)
+        {
+            s_defaultAutoSetting.Set(enabled);
+        }
+        else
+        {
+            Settings.DefaultAutoWastelandTitles = enabled;
+            TitlesSystem.NotifySettingChanged();
+        }
+    }
 
     /// <summary>Writes a diagnostic line to the game log when initialized.</summary>
     internal static void Log(string message) => s_context?.Log(message);
@@ -41,6 +72,10 @@ public sealed class TitlesMod : IMod
     {
         s_context = context;
         context.AddTranslations(TitlesSystem.ModId.Replace('-', '_'));
+        var settingsGroup = context.AddSettings(Settings);
+        s_defaultAutoSetting = settingsGroup.Settings.FirstOrDefault(s => s.Key == nameof(TitlesSettings.DefaultAutoWastelandTitles));
+        MpBridge.TryMakeServerWide(settingsGroup, nameof(TitlesSettings.DefaultAutoWastelandTitles));
+        settingsGroup.Changed += _ => TitlesSystem.NotifySettingChanged();
         context.AddSystem(TitlesSystem.ModId, _ => new TitlesSystem(), SystemAnchor.End);
         context.AddUi(new TitlesUi(context));
         TitlesNetwork.Register(context);
@@ -73,7 +108,7 @@ public sealed class TitlesMod : IMod
         });
         context.AddConsoleCommand(
             "titles",
-            "titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>]",
+            "titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>|auto <name> on|off|default-auto [on|off]|twr <name>]",
             "Open the Unintrusive Character Titles editor or inspect/set display titles.",
             cmd => RunConsole(cmd, context));
         context.Log("Unintrusive Character Titles loaded.");
@@ -130,18 +165,81 @@ public sealed class TitlesMod : IMod
         if (raw.Equals("list", StringComparison.OrdinalIgnoreCase))
         {
             var sb = new StringBuilder();
-            sb.AppendLine($"Squads: {view.Squads.Count}, active rules: {view.Rules.Count}");
+            sb.AppendLine($"Squads: {view.Squads.Count}, active rules: {view.Rules.Count}, saved rules: {view.SavedRules.Count}, twr={view.WastelandAvailable}, default-auto={view.DefaultAutoWastelandTitles}");
             foreach (var sq in view.Squads)
             {
                 foreach (var m in sq.Members)
                 {
-                    if (view.Rules.TryGetValue(m.LastingId, out var r))
-                        sb.AppendLine($"  [{sq.Name}] {m.RegularName} -> {r.Format(m.RegularName)} (places={r.Places}, dialogue={r.DialogueMode}: {r.FormatDialogue(m.RegularName)})");
+                    int twrCount = view.WastelandTitles.TryGetValue(m.LastingId, out var twrList) ? twrList.Count : 0;
+                    string twrTag = twrCount > 0 ? $", twr={twrCount}" : "";
+                    if (view.Rules.TryGetValue(m.LastingId, out var r) && !r.IsEmpty)
+                        sb.AppendLine($"  [{sq.Name}] {m.RegularName} -> {r.Format(m.RegularName)} (places={r.Places}, dialogue={r.DialogueMode}: {r.FormatDialogue(m.RegularName)}{twrTag})");
                     else
-                        sb.AppendLine($"  [{sq.Name}] {m.RegularName}");
+                        sb.AppendLine($"  [{sq.Name}] {m.RegularName}{(twrTag.Length > 0 ? $" ({twrTag[2..]})" : "")}");
                 }
             }
             return sb.ToString().TrimEnd();
+        }
+
+        if (raw.Equals("default-auto", StringComparison.OrdinalIgnoreCase))
+            return $"Default auto (The Wasteland Remembers): {(view.DefaultAutoWastelandTitles ? "on" : "off")} (twr={(view.WastelandAvailable ? "loaded" : "not loaded")})";
+
+        if (raw.StartsWith("default-auto ", StringComparison.OrdinalIgnoreCase))
+        {
+            string val = raw[13..].Trim().ToLowerInvariant();
+            if (val is not ("on" or "off" or "true" or "false"))
+                return "Usage: titles default-auto [on|off]";
+            if (!CanEditDefaultAuto)
+                return "Default auto is controlled by the multiplayer host in Settings -> Mods.";
+            bool enable = val is "on" or "true";
+            SetDefaultAutoWastelandTitles(enable);
+            return $"Default auto (The Wasteland Remembers) set to {(enable ? "on" : "off")}.";
+        }
+
+        if (raw.StartsWith("twr ", StringComparison.OrdinalIgnoreCase))
+        {
+            string who = raw[4..].Trim();
+            var match = FindMember(view, who);
+            if (match is null) return $"No player character matched '{who}'.";
+            if (!view.WastelandAvailable) return "The Wasteland Remembers is not loaded.";
+            if (!view.WastelandTitles.TryGetValue(match.LastingId, out var list) || list.Count == 0)
+                return $"{match.RegularName} has no earned titles in The Wasteland Remembers.";
+            var sb = new StringBuilder();
+            sb.AppendLine($"{match.RegularName} earned titles ({list.Count}, best first):");
+            for (int i = 0; i < list.Count; i++)
+            {
+                var t = list[i];
+                sb.AppendLine($"  {i + 1}. {t.Name} -> \"{match.RegularName}{t.Suffix}\" (id={t.Id}, rank={t.Rank}, {(t.IsSquad ? "squad" : "personal")})");
+            }
+            return sb.ToString().TrimEnd();
+        }
+
+        if (raw.StartsWith("auto ", StringComparison.OrdinalIgnoreCase))
+        {
+            string rest = raw[5..].Trim();
+            int sp = rest.LastIndexOf(' ');
+            if (sp <= 0) return "Usage: titles auto <name> on|off";
+            string who = rest[..sp].Trim();
+            string toggle = rest[(sp + 1)..].Trim().ToLowerInvariant();
+            if (toggle is not ("on" or "off" or "true" or "false"))
+                return "Usage: titles auto <name> on|off";
+            var match = FindMember(view, who);
+            if (match is null) return $"No player character matched '{who}'.";
+
+            bool enable = toggle is "on" or "true";
+            view.SavedRules.TryGetValue(match.LastingId, out var existing);
+            var places = (existing?.Places ?? TitlePlaces.All) & ~(TitlePlaces.UseWastelandAuto | TitlePlaces.SuppressWastelandAuto);
+            string prefix = existing?.Prefix ?? "";
+            string suffix = enable ? "" : existing?.Suffix ?? "";
+            string replace = enable ? "" : existing?.Replace ?? "";
+            if (enable)
+                places |= TitlePlaces.UseWastelandAuto;
+            else if (view.DefaultAutoWastelandTitles && prefix.Length == 0 && suffix.Length == 0 && replace.Length == 0)
+                places |= TitlePlaces.SuppressWastelandAuto;
+
+            var rule = TitleRule.Clean(prefix, suffix, replace, places);
+            context.Enqueue(new SetTitlesCommand([match.LastingId], rule.HasEffect ? rule : null) { Tick = cmd.Tick });
+            return $"Queued auto title {(enable ? "on" : "off")} for {match.RegularName}.";
         }
 
         if (raw.StartsWith("clear ", StringComparison.OrdinalIgnoreCase))
@@ -178,7 +276,7 @@ public sealed class TitlesMod : IMod
             return $"Queued title for {match.RegularName}: {rule.Format(match.RegularName)}";
         }
 
-        return "Usage: titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>]";
+        return "Usage: titles [open|close|list|set <name> <prefix>|<suffix>|<replace>|<full/prefix/name>|clear <name>|auto <name> on|off|default-auto [on|off]|twr <name>]";
     }
 
     static MemberView? FindMember(TitlesSnapshot view, string query)

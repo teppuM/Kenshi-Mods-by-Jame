@@ -10,9 +10,12 @@ namespace UnintrusiveCharacterTitles;
 static class TitlesNetwork
 {
     const string ExtraKey = TitlesSystem.ModId + ":view";
+    const byte WireVersion = 2;
     const int MaxTargets = 256;
     const int MaxRules = 16384;
     const int MaxSquads = 512;
+    const int MaxWastelandCharacters = 4096;
+    const int MaxWastelandTitlesPerChar = 64;
 
     static TitlesSnapshot? s_lastExtraRef;
     static byte[]? s_lastPayload;
@@ -37,8 +40,20 @@ static class TitlesNetwork
         bool freeClans = MpBridge.IsFreeClans(snapshot);
         if (snapshot.Extra<TitlesSnapshot>() is { } extra)
         {
-            if (ReferenceEquals(extra, TitlesSystem.View)) return;
+            var cur = TitlesSystem.View;
+            if (ReferenceEquals(extra, cur))
+            {
+                s_lastExtraRef = extra;
+                s_lastViewerFaction = viewerFaction;
+                return;
+            }
             if (ReferenceEquals(extra, s_lastExtraRef) && viewerFaction == s_lastViewerFaction) return;
+            if (extra.WorldId != 0 && extra.WorldId == cur.WorldId && extra.Revision <= cur.Revision)
+            {
+                s_lastExtraRef = extra;
+                s_lastViewerFaction = viewerFaction;
+                return;
+            }
             ApplyReplicaView(extra, viewerFaction, freeClans);
             s_lastExtraRef = extra;
             s_lastViewerFaction = viewerFaction;
@@ -68,9 +83,28 @@ static class TitlesNetwork
         if (freeClans && viewerFaction >= 0)
         {
             var ownSquads = full.Squads.Where(s => s.FactionIndex < 0 || s.FactionIndex == viewerFaction).ToArray();
-            full = full with { Squads = ownSquads };
+            var ownIds = new HashSet<ulong>();
+            foreach (var sq in ownSquads)
+            {
+                foreach (var m in sq.Members)
+                    if (m.LastingId != 0) ownIds.Add(m.LastingId);
+            }
+
+            IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> ownWasteland =
+                FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty;
+            if (full.WastelandTitles.Count > 0 && ownIds.Count > 0)
+            {
+                var filtered = new Dictionary<ulong, IReadOnlyList<WastelandTitleEntry>>();
+                foreach (var (lid, entries) in full.WastelandTitles)
+                {
+                    if (ownIds.Contains(lid)) filtered[lid] = entries;
+                }
+                if (filtered.Count > 0) ownWasteland = filtered.ToFrozenDictionary();
+            }
+
+            full = full with { Squads = ownSquads, WastelandTitles = ownWasteland };
         }
-        TitlesSystem.View = full;
+        TitlesSystem.PublishReplicaView(full);
     }
 
     static bool AllowCommand(World world, SetTitlesCommand cmd)
@@ -133,12 +167,17 @@ static class TitlesNetwork
         using var ms = new MemoryStream(512);
         using (var bw = new BinaryWriter(ms, System.Text.Encoding.UTF8, leaveOpen: true))
         {
-            bw.Write((byte)1);
+            bw.Write(WireVersion);
             bw.Write(view.Revision);
+            bw.Write(view.WorldId);
             bw.Write(view.ActiveSquadId);
-            bw.Write(Math.Min(view.Rules.Count, MaxRules));
+            bw.Write(view.WastelandAvailable);
+            bw.Write(view.DefaultAutoWastelandTitles);
+
+            var saved = view.SavedRules;
+            bw.Write(Math.Min(saved.Count, MaxRules));
             int rc = 0;
-            foreach (var (lid, rule) in view.Rules)
+            foreach (var (lid, rule) in saved)
             {
                 if (++rc > MaxRules) break;
                 bw.Write(lid);
@@ -147,6 +186,27 @@ static class TitlesNetwork
                 bw.Write(rule.Replace);
                 bw.Write((ushort)rule.Places);
             }
+
+            var twr = view.WastelandTitles;
+            bw.Write(Math.Min(twr.Count, MaxWastelandCharacters));
+            int tc = 0;
+            foreach (var (lid, entries) in twr)
+            {
+                if (++tc > MaxWastelandCharacters) break;
+                bw.Write(lid);
+                int ec = Math.Min(entries.Count, MaxWastelandTitlesPerChar);
+                bw.Write(ec);
+                for (int j = 0; j < ec; j++)
+                {
+                    var e = entries[j];
+                    bw.Write(e.Id);
+                    bw.Write(e.Name);
+                    bw.Write(e.Suffix);
+                    bw.Write(e.Rank);
+                    bw.Write(e.IsSquad);
+                }
+            }
+
             int sc = Math.Min(view.Squads.Count, MaxSquads);
             bw.Write(sc);
             for (int i = 0; i < sc; i++)
@@ -175,11 +235,15 @@ static class TitlesNetwork
 
     static TitlesSnapshot ReadView(BinaryReader r)
     {
-        _ = r.ReadByte();
+        byte ver = r.ReadByte();
         long rev = r.ReadInt64();
+        int worldId = ver >= 2 ? r.ReadInt32() : 0;
         int activeSquad = r.ReadInt32();
+        bool twrAvail = ver >= 2 && r.ReadBoolean();
+        bool defaultAuto = ver >= 2 && r.ReadBoolean();
+
         int rc = Math.Clamp(r.ReadInt32(), 0, MaxRules);
-        var rules = new Dictionary<ulong, TitleRule>(rc);
+        var savedDict = new Dictionary<ulong, TitleRule>(rc);
         for (int i = 0; i < rc; i++)
         {
             ulong lid = r.ReadUInt64();
@@ -187,8 +251,37 @@ static class TitlesNetwork
             string suffix = r.ReadString();
             string replace = r.ReadString();
             var places = (TitlePlaces)r.ReadUInt16();
-            rules[lid] = new TitleRule(prefix, suffix, replace, places);
+            savedDict[lid] = TitleRule.Clean(prefix, suffix, replace, places);
         }
+
+        IReadOnlyDictionary<ulong, IReadOnlyList<WastelandTitleEntry>> twrFrozen =
+            FrozenDictionary<ulong, IReadOnlyList<WastelandTitleEntry>>.Empty;
+        if (ver >= 2)
+        {
+            int tc = Math.Clamp(r.ReadInt32(), 0, MaxWastelandCharacters);
+            if (tc > 0)
+            {
+                var twrDict = new Dictionary<ulong, IReadOnlyList<WastelandTitleEntry>>(tc);
+                for (int i = 0; i < tc; i++)
+                {
+                    ulong lid = r.ReadUInt64();
+                    int ec = Math.Clamp(r.ReadInt32(), 0, MaxWastelandTitlesPerChar);
+                    var entries = new WastelandTitleEntry[ec];
+                    for (int j = 0; j < ec; j++)
+                    {
+                        string id = r.ReadString();
+                        string name = r.ReadString();
+                        string suffix = r.ReadString();
+                        int rank = r.ReadInt32();
+                        bool isSquad = r.ReadBoolean();
+                        entries[j] = new WastelandTitleEntry(id, name, suffix, rank, isSquad);
+                    }
+                    if (ec > 0) twrDict[lid] = entries;
+                }
+                if (twrDict.Count > 0) twrFrozen = twrDict.ToFrozenDictionary();
+            }
+        }
+
         int sc = Math.Clamp(r.ReadInt32(), 0, MaxSquads);
         var squads = new SquadRosterView[sc];
         for (int i = 0; i < sc; i++)
@@ -207,10 +300,23 @@ static class TitlesNetwork
             }
             squads[i] = new SquadRosterView(sid, name, members, fIdx);
         }
+
+        var savedFrozen = savedDict.Count == 0
+            ? (IReadOnlyDictionary<ulong, TitleRule>)FrozenDictionary<ulong, TitleRule>.Empty
+            : savedDict.ToFrozenDictionary();
+        var effectiveFrozen = ver >= 2
+            ? TitlesSystem.BuildEffectiveRules(savedFrozen, twrFrozen, defaultAuto)
+            : savedFrozen;
+
         return new TitlesSnapshot(
             rev,
-            rules.Count == 0 ? FrozenDictionary<ulong, TitleRule>.Empty : rules.ToFrozenDictionary(),
+            effectiveFrozen,
             squads,
-            activeSquad);
+            activeSquad,
+            savedFrozen,
+            twrAvail,
+            defaultAuto,
+            twrFrozen,
+            worldId);
     }
 }
