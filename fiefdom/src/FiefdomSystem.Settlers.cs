@@ -870,6 +870,7 @@ public sealed partial class FiefdomSystem
         StepGuardPatrols(world);
         StepGuardArmory(world);
         StepJobUniforms(world);
+        StepGuardGear(world);
         StepLife(world);
         StepErrands(world);
         StepLocalResidentLife(world);

@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 52;
+    internal const int SaveVersion = 53;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).

@@ -289,7 +289,7 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// The weapon a character carries ready (on the back or hip), or null.
     /// </summary>
-    static ItemInstance? ReadyWeapon(Inventory inv) => inv.Items.Find(i => i.Section is "back" or "hip" && i.ItemFunction == 5);
+    static ItemInstance? ReadyWeapon(Inventory inv) => inv.Items.Find(i => i.Section is "back" or "hip" && IsWeaponItem(i));
 
     /// <summary>
     /// What a character wears or carries in a uniform slot.
@@ -301,7 +301,7 @@ public sealed partial class FiefdomSystem
     /// counts, so a guard carrying the uniform weapon beside another is not issued a second.
     /// </summary>
     static ItemInstance? UniformPieceOn(Inventory inv, string slot, string record) => slot == WeaponSlot
-        ? inv.Items.Find(i => i.Section is "back" or "hip" && i.ItemFunction == 5 && i.Record == record)
+        ? inv.Items.Find(i => i.Section is "back" or "hip" && IsWeaponItem(i) && i.Record == record)
         : inv.Items.Find(i => i.Section == slot && i.Record == record);
 
     /// <summary>
@@ -475,7 +475,7 @@ public sealed partial class FiefdomSystem
     {
         movedSummary = "";
         var conflicts = slotName == WeaponSlot
-            ? inv.Items.Where(i => i.Section is "back" or "hip" && i.ItemFunction == 5).ToList()
+            ? inv.Items.Where(i => i.Section is "back" or "hip" && IsWeaponItem(i)).ToList()
             : inv.Items.Where(i => i.Section == slotName).ToList();
         if (conflicts.Any(i => i.LockedOn || (cold.SlaveState == 1 && Meitou.Simulation.Locks.LockSystem.IsShackles(i)))) return false;
 

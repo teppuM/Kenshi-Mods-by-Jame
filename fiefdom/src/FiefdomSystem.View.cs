@@ -234,6 +234,12 @@ public sealed record TownView(
     /// <summary>What porters strip from fallen attackers.</summary>
     public LootRule Loot { get; init; }
 
+    /// <summary>Whether guards automatically arm themselves or upgrade weapons from town storage.</summary>
+    public GuardGearPolicy GuardWeapons { get; init; }
+
+    /// <summary>Whether guards automatically equip or upgrade armor from town storage.</summary>
+    public GuardGearPolicy GuardArmour { get; init; }
+
     /// <summary>Per-town wage and inn bed price overrides, effective rates, fair ceiling, and status labels.</summary>
     public TownEconomyView Economy { get; init; } = TownEconomyView.Empty;
 
@@ -1155,6 +1161,8 @@ public sealed partial class FiefdomSystem
             ArenaLethality = state.ArenaLethality,
             ArenaFreedomWins = state.ArenaFreedomWins,
             ArenaFreedomReward = state.ArenaFreedomReward,
+            GuardWeapons = isCity ? GuardGearPolicy.Off : state.GuardWeapons,
+            GuardArmour = isCity ? GuardGearPolicy.Off : state.GuardArmour,
         };
     }
 

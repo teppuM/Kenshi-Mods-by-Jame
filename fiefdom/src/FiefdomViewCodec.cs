@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 17;
+    const byte WireVersion = 18;
 
     readonly object _encodeLock = new();
     FiefdomView? _lastEncodedView;
@@ -101,7 +101,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or 15 or 16 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or 16 or 17 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -462,6 +462,7 @@ public sealed class FiefdomViewCodec
         foreach (var sr in t.SparRingOptions) { w.Write(sr.SiteId); w.Write(sr.Label); }
         w.Write(t.ArenaRingSite); w.Write(t.ArenaRingLabel); w.Write((byte)t.ArenaRingSize);
         w.Write((byte)t.ArenaLethality); w.Write(t.ArenaFreedomWins); w.Write((byte)t.ArenaFreedomReward);
+        w.Write((byte)t.GuardWeapons); w.Write((byte)t.GuardArmour);
     }
 
     static TownView ReadTownView(BinaryReader r, byte ver)
@@ -584,6 +585,15 @@ public sealed class FiefdomViewCodec
             var rawRew = (ArenaFreedomReward)r.ReadByte();
             arenaFreedomReward = Enum.IsDefined(rawRew) ? rawRew : ArenaFreedomReward.SetFree;
         }
+        var guardWeapons = GuardGearPolicy.Off;
+        var guardArmour = GuardGearPolicy.Off;
+        if (ver >= 18)
+        {
+            var rawGw = (GuardGearPolicy)r.ReadByte();
+            guardWeapons = Enum.IsDefined(rawGw) ? rawGw : GuardGearPolicy.Off;
+            var rawGa = (GuardGearPolicy)r.ReadByte();
+            guardArmour = Enum.IsDefined(rawGa) ? rawGa : GuardGearPolicy.Off;
+        }
 
         return new TownView(number, name, region, open, cap, pace, allowHarmed, harms, races, steward, stewardNote, pull, pullReasons, nextGroup,
             residents, beds, freeBeds, homes, groups, news, stewardId, posts, unposted, lines, people, lastPaid, lastUnpaid, policies, captain,
@@ -633,6 +643,8 @@ public sealed class FiefdomViewCodec
             ArenaLethality = arenaLethality,
             ArenaFreedomWins = arenaFreedomWins,
             ArenaFreedomReward = arenaFreedomReward,
+            GuardWeapons = guardWeapons,
+            GuardArmour = guardArmour,
         };
     }
 

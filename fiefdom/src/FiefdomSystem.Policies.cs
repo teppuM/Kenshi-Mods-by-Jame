@@ -239,6 +239,22 @@ public sealed partial class FiefdomSystem
             case PolicyKind.LineSexRule:
                 ApplyLineSexRule(world, town, state, set.Key, (WorkSexRule)set.Value, actor);
                 return true;
+            case PolicyKind.GuardWeapons:
+                {
+                    var nextWep = (GuardGearPolicy)set.Value;
+                    if (!Enum.IsDefined(nextWep) || state.GuardWeapons == nextWep) return true;
+                    state.GuardWeapons = nextWep;
+                    state.Tell(world.GameHours, $"{actor}guard weapons: {GuardWeaponsWords(nextWep)}");
+                    break;
+                }
+            case PolicyKind.GuardArmour:
+                {
+                    var nextArm = (GuardGearPolicy)set.Value;
+                    if (!Enum.IsDefined(nextArm) || state.GuardArmour == nextArm) return true;
+                    state.GuardArmour = nextArm;
+                    state.Tell(world.GameHours, $"{actor}guard armor: {GuardArmourWords(nextArm)}");
+                    break;
+                }
             default:
                 return true;
         }
@@ -281,6 +297,22 @@ public sealed partial class FiefdomSystem
         LootRule.ItemsOnly => "take non-gear items from fallen attackers",
         LootRule.Everything => "take everything fallen attackers carry",
         _ => "leave fallen attackers' belongings alone",
+    };
+
+    /// <summary>The words for the guard auto-weapons policy.</summary>
+    internal static string GuardWeaponsWords(GuardGearPolicy policy) => policy switch
+    {
+        GuardGearPolicy.EmptyOnly => "arm disarmed guards from storage",
+        GuardGearPolicy.Upgrade => "arm and upgrade guards from storage",
+        _ => "uniforms and current weapons only",
+    };
+
+    /// <summary>The words for the guard auto-armor policy.</summary>
+    internal static string GuardArmourWords(GuardGearPolicy policy) => policy switch
+    {
+        GuardGearPolicy.EmptyOnly => "fill empty armor slots from storage",
+        GuardGearPolicy.Upgrade => "equip and upgrade armor from storage",
+        _ => "uniforms and current armor only",
     };
 
     /// <summary>

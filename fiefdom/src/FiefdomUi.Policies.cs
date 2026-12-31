@@ -103,6 +103,26 @@ sealed partial class FiefdomUi
             "When off, non-guard townspeople stay at work while guards and turret gunners handle fights.",
             town.CiviliansJoinFights ? "On" : "Off", town.CiviliansJoinFights, "civ-fights", 68f);
 
+        AddTogglePolicyRow("pol-guard-weapons", "policy-guard-weapons-lbl", "policy-guard-weapons",
+            "Guard weapons",
+            "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock.",
+            (town.GuardWeapons switch
+            {
+                GuardGearPolicy.EmptyOnly => "When disarmed",
+                GuardGearPolicy.Upgrade => "Arm & upgrade",
+                _ => "Off",
+            }) + " v", town.GuardWeapons != GuardGearPolicy.Off, "dd:guard-weapons", 136f);
+
+        AddTogglePolicyRow("pol-guard-armour", "policy-guard-armour-lbl", "policy-guard-armour",
+            "Guard armor",
+            "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor).",
+            (town.GuardArmour switch
+            {
+                GuardGearPolicy.EmptyOnly => "Empty slots",
+                GuardGearPolicy.Upgrade => "Equip & upgrade",
+                _ => "Off",
+            }) + " v", town.GuardArmour != GuardGearPolicy.Off, "dd:guard-armour", 136f);
+
         AddTogglePolicyRow("pol-r1", "pol-ens-lbl", "policy-enslave",
             "Allow slavery",
             "Jailors enslave prisoners sentenced to it (Residents -> Prisoners) and put slaves to work by day.",

@@ -6541,3 +6541,75 @@ msgstr "值班时巡逻城镇，袭击发生时集结卫兵和炮塔前往受威
 
 msgid "Also covered by {1} resident(s) via Custom Jobs."
 msgstr "另有 {1} 名居民通过自定义岗位兼任此职责。"
+
+msgid "Guard weapons"
+msgstr "守卫武器"
+
+msgid "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock."
+msgstr "守卫会根据自身最擅长的可用技能，从军械库与城镇库存中自动装备或升级武器（有机体武术专精者会保持空手并寻找护拳装备）。若有制服库存，制服始终优先。"
+
+msgid "When disarmed"
+msgstr "仅在空手时"
+
+msgid "Arm & upgrade"
+msgstr "装备并升级"
+
+msgid "Guard armor"
+msgstr "守卫护甲"
+
+msgid "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor)."
+msgstr "守卫会从军械库与城镇库存中填补空缺护甲槽位或升级护甲，同时遵守种族限制与生效制服（不会拿取他派系伪装护甲）。"
+
+msgid "Empty slots"
+msgstr "仅填补空槽"
+
+msgid "Equip & upgrade"
+msgstr "装备并升级"
+
+msgid "Guard Weapons from Storage"
+msgstr "守卫自动取用武器"
+
+msgid "Guards use uniforms and their current weapons only"
+msgstr "守卫仅使用制服和当前武器"
+
+msgid "Disarmed guards grab the best usable weapon from armories or Town Stock"
+msgstr "空手守卫会从军械库或城镇库存中取用最适合的武器"
+
+msgid "Disarmed guards arm first, then guards upgrade to stronger usable weapons"
+msgstr "先武装空手守卫，再让守卫升级为更强的可用武器"
+
+msgid "Guard Armor from Storage"
+msgstr "守卫自动取用护甲"
+
+msgid "Guards use uniforms and their current armor only"
+msgstr "守卫仅使用制服和当前护甲"
+
+msgid "Guards fill uncovered armor slots from armories or Town Stock"
+msgstr "守卫会从军械库或城镇库存中填补空缺的护甲槽位"
+
+msgid "Guards fill empty slots first, then upgrade to better armor"
+msgstr "先填补空缺槽位，再升级为更好的护甲"
+
+msgid "{1}guard weapons: {2}"
+msgstr "{1}守卫武器：{2}"
+
+msgid "{1}guard armor: {2}"
+msgstr "{1}守卫护甲：{2}"
+
+msgid "arm disarmed guards from storage"
+msgstr "从库存中武装空手守卫"
+
+msgid "arm and upgrade guards from storage"
+msgstr "从库存中武装并升级守卫武器"
+
+msgid "uniforms and current weapons only"
+msgstr "仅使用制服和当前武器"
+
+msgid "fill empty armor slots from storage"
+msgstr "从库存中填补空缺护甲槽位"
+
+msgid "equip and upgrade armor from storage"
+msgstr "从库存中装备并升级守卫护甲"
+
+msgid "uniforms and current armor only"
+msgstr "仅使用制服和当前护甲"

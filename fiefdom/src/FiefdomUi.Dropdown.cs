@@ -473,6 +473,24 @@ sealed partial class FiefdomUi
                 ], (tv, picked) => Send(new SetTownPolicy(tv.Number, PolicyKind.Loot, "", (byte)Number(picked)) { Tick = 0 }), showSearch: false, requiresManage: true);
                 break;
 
+            case "guard-weapons":
+                OpenDropdown("guard-weapons", "Guard Weapons from Storage", 360f, tv =>
+                [
+                    new(((int)GuardGearPolicy.Off).ToString(), "Off", "Guards use uniforms and their current weapons only", Selected: tv.GuardWeapons == GuardGearPolicy.Off),
+                    new(((int)GuardGearPolicy.EmptyOnly).ToString(), "When disarmed", "Disarmed guards grab the best usable weapon from armories or Town Stock", Selected: tv.GuardWeapons == GuardGearPolicy.EmptyOnly),
+                    new(((int)GuardGearPolicy.Upgrade).ToString(), "Arm & upgrade", "Disarmed guards arm first, then guards upgrade to stronger usable weapons", Selected: tv.GuardWeapons == GuardGearPolicy.Upgrade),
+                ], (tv, picked) => Send(new SetTownPolicy(tv.Number, PolicyKind.GuardWeapons, "", (byte)Number(picked)) { Tick = 0 }), showSearch: false, requiresManage: true);
+                break;
+
+            case "guard-armour":
+                OpenDropdown("guard-armour", "Guard Armor from Storage", 360f, tv =>
+                [
+                    new(((int)GuardGearPolicy.Off).ToString(), "Off", "Guards use uniforms and their current armor only", Selected: tv.GuardArmour == GuardGearPolicy.Off),
+                    new(((int)GuardGearPolicy.EmptyOnly).ToString(), "Empty slots", "Guards fill uncovered armor slots from armories or Town Stock", Selected: tv.GuardArmour == GuardGearPolicy.EmptyOnly),
+                    new(((int)GuardGearPolicy.Upgrade).ToString(), "Equip & upgrade", "Guards fill empty slots first, then upgrade to better armor", Selected: tv.GuardArmour == GuardGearPolicy.Upgrade),
+                ], (tv, picked) => Send(new SetTownPolicy(tv.Number, PolicyKind.GuardArmour, "", (byte)Number(picked)) { Tick = 0 }), showSearch: false, requiresManage: true);
+                break;
+
             case "law":
                 OpenDropdown("law", "Town Law Policy", 320f, tv =>
                 [

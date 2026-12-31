@@ -6597,3 +6597,75 @@ msgstr "Патрулирует город на смене и собирает с
 
 msgid "Also covered by {1} resident(s) via Custom Jobs."
 msgstr "Также выполняется {1} жителем(-ями) через особые должности."
+
+msgid "Guard weapons"
+msgstr "Оружие стражи"
+
+msgid "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock."
+msgstr "Стражники вооружаются или улучшают оружие из оружейных и городского запаса по своему лучшему навыку (органические мастера рукопашного боя пропускают оружие и ищут защиту для кулаков). Униформа всегда в приоритете, если есть в наличии."
+
+msgid "When disarmed"
+msgstr "Если безоружны"
+
+msgid "Arm & upgrade"
+msgstr "Вооружать и улучшать"
+
+msgid "Guard armor"
+msgstr "Броня стражи"
+
+msgid "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor)."
+msgstr "Стражники заполняют пустые слоты брони или улучшают снаряжение из оружейных и городского запаса с учётом расовых ограничений и активной униформы (не беря броню с маскировкой других фракций)."
+
+msgid "Empty slots"
+msgstr "Пустые слоты"
+
+msgid "Equip & upgrade"
+msgstr "Надевать и улучшать"
+
+msgid "Guard Weapons from Storage"
+msgstr "Оружие стражи со склада"
+
+msgid "Guards use uniforms and their current weapons only"
+msgstr "Стражники используют только униформу и текущее оружие"
+
+msgid "Disarmed guards grab the best usable weapon from armories or Town Stock"
+msgstr "Безоружные стражники берут лучшее подходящее оружие из оружейных или городского запаса"
+
+msgid "Disarmed guards arm first, then guards upgrade to stronger usable weapons"
+msgstr "Сначала вооружаются безоружные стражники, затем стражники переходят на более сильное подходящее оружие"
+
+msgid "Guard Armor from Storage"
+msgstr "Броня стражи со склада"
+
+msgid "Guards use uniforms and their current armor only"
+msgstr "Стражники используют только униформу и текущую броню"
+
+msgid "Guards fill uncovered armor slots from armories or Town Stock"
+msgstr "Стражники заполняют пустые слоты брони из оружейных или городского запаса"
+
+msgid "Guards fill empty slots first, then upgrade to better armor"
+msgstr "Сначала заполняются пустые слоты, затем стражники переходят на лучшую броню"
+
+msgid "{1}guard weapons: {2}"
+msgstr "{1}оружие стражи: {2}"
+
+msgid "{1}guard armor: {2}"
+msgstr "{1}броня стражи: {2}"
+
+msgid "arm disarmed guards from storage"
+msgstr "вооружать безоружных стражников со склада"
+
+msgid "arm and upgrade guards from storage"
+msgstr "вооружать и улучшать оружие стражников со склада"
+
+msgid "uniforms and current weapons only"
+msgstr "только униформа и текущее оружие"
+
+msgid "fill empty armor slots from storage"
+msgstr "заполнять пустые слоты брони со склада"
+
+msgid "equip and upgrade armor from storage"
+msgstr "надевать и улучшать броню со склада"
+
+msgid "uniforms and current armor only"
+msgstr "только униформа и текущая броня"

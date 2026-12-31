@@ -317,6 +317,16 @@ public sealed class TownState
     public LootRule Loot { get; set; } = LootRule.Off;
 
     /// <summary>
+    /// Whether guards automatically arm themselves or upgrade weapons from guardhouse armories and Town Stock (saved in format 53).
+    /// </summary>
+    public GuardGearPolicy GuardWeapons { get; set; } = GuardGearPolicy.Off;
+
+    /// <summary>
+    /// Whether guards automatically equip or upgrade armour from guardhouse armories and Town Stock (saved in format 53).
+    /// </summary>
+    public GuardGearPolicy GuardArmour { get; set; } = GuardGearPolicy.Off;
+
+    /// <summary>
     /// Per-town worker shift wage override in cats (null: use global setting; saved in format 39).
     /// </summary>
     public int? WorkerWageOverride { get; set; }
@@ -604,6 +614,11 @@ public sealed class TownState
         }
         if (version >= 47) w.Write(PublicTownJobs);
         if (version >= 52) w.Write(OwnerFaction);
+        if (version >= 53)
+        {
+            w.Write((byte)GuardWeapons);
+            w.Write((byte)GuardArmour);
+        }
     }
 
     /// <summary>
@@ -736,6 +751,13 @@ public sealed class TownState
         }
         if (version >= 47) town.PublicTownJobs = r.ReadBoolean();
         if (version >= 52) town.OwnerFaction = r.ReadInt32();
+        if (version >= 53)
+        {
+            var rawWep = (GuardGearPolicy)r.ReadByte();
+            town.GuardWeapons = Enum.IsDefined(rawWep) ? rawWep : GuardGearPolicy.Off;
+            var rawArm = (GuardGearPolicy)r.ReadByte();
+            town.GuardArmour = Enum.IsDefined(rawArm) ? rawArm : GuardGearPolicy.Off;
+        }
         return town;
     }
 
@@ -826,6 +848,8 @@ public sealed class TownState
         h.Add(ArenaFreedomWins + 197);
         h.Add((int)ArenaFreedomReward + 199);
         h.Add(double.IsNaN(LastArenaBoutHours) ? -1L : (long)(LastArenaBoutHours * 10.0));
+        h.Add((int)GuardWeapons + 223);
+        h.Add((int)GuardArmour + 227);
     }
 }
 

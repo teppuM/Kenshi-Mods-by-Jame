@@ -82,6 +82,22 @@ public enum LootRule : byte
 }
 
 /// <summary>
+/// Whether town guards automatically equip or upgrade weapons or armour from guardhouse armories and Town Stock when a slot is not covered by an
+/// in-stock uniform piece. Saved as a byte: never renumber.
+/// </summary>
+public enum GuardGearPolicy : byte
+{
+    /// <summary>Off: guards only wear configured uniforms and keep whatever else they have (default).</summary>
+    Off = 0,
+
+    /// <summary>Fill empty slots only (weapons: arm disarmed guards; armour: fill bare slots).</summary>
+    EmptyOnly = 1,
+
+    /// <summary>Fill empty slots and upgrade existing non-uniform gear to better pieces from storage.</summary>
+    Upgrade = 2,
+}
+
+/// <summary>
 /// Which town policy a <see cref="SetTownPolicy"/> command sets. Sent between machines as a byte: never renumber.
 /// </summary>
 public enum PolicyKind : byte
@@ -112,6 +128,12 @@ public enum PolicyKind : byte
 
     /// <summary>Who may work a work line, guard line, town role, or custom job (key: work line key; value: <see cref="WorkSexRule"/>).</summary>
     LineSexRule = 9,
+
+    /// <summary>The town's <see cref="GuardGearPolicy"/> for automatic guard weapons.</summary>
+    GuardWeapons = 10,
+
+    /// <summary>The town's <see cref="GuardGearPolicy"/> for automatic guard armour.</summary>
+    GuardArmour = 11,
 }
 
 /// <summary>

@@ -6569,3 +6569,75 @@ msgstr "Patrouille la ville durant son quart et rassemble la garde et les tourel
 
 msgid "Also covered by {1} resident(s) via Custom Jobs."
 msgstr "Également assuré par {1} résident(s) via des postes personnalisés."
+
+msgid "Guard weapons"
+msgstr "Armes des gardes"
+
+msgid "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock."
+msgstr "Les gardes s'arment ou améliorent leur arme depuis les armureries et le stock de la ville selon leur meilleure compétence utilisable (les artistes martiaux organiques évitent les armes et cherchent une protection des poings). L'uniforme reste prioritaire s'il est disponible."
+
+msgid "When disarmed"
+msgstr "Si désarmés"
+
+msgid "Arm & upgrade"
+msgstr "Armer et améliorer"
+
+msgid "Guard armor"
+msgstr "Armure des gardes"
+
+msgid "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor)."
+msgstr "Les gardes remplissent les emplacements d'armure vides ou améliorent leur armure depuis les armureries et le stock de la ville en respectant les limites raciales et les uniformes actifs (sans prendre les déguisements de faction)."
+
+msgid "Empty slots"
+msgstr "Emplacements vides"
+
+msgid "Equip & upgrade"
+msgstr "Équiper et améliorer"
+
+msgid "Guard Weapons from Storage"
+msgstr "Armes des gardes depuis le stock"
+
+msgid "Guards use uniforms and their current weapons only"
+msgstr "Les gardes utilisent uniquement les uniformes et leurs armes actuelles"
+
+msgid "Disarmed guards grab the best usable weapon from armories or Town Stock"
+msgstr "Les gardes désarmés prennent la meilleure arme utilisable dans les armureries ou le stock de la ville"
+
+msgid "Disarmed guards arm first, then guards upgrade to stronger usable weapons"
+msgstr "Les gardes désarmés s'arment d'abord, puis les gardes passent à des armes utilisables plus puissantes"
+
+msgid "Guard Armor from Storage"
+msgstr "Armure des gardes depuis le stock"
+
+msgid "Guards use uniforms and their current armor only"
+msgstr "Les gardes utilisent uniquement les uniformes et leur armure actuelle"
+
+msgid "Guards fill uncovered armor slots from armories or Town Stock"
+msgstr "Les gardes remplissent les emplacements d'armure découverts depuis les armureries ou le stock de la ville"
+
+msgid "Guards fill empty slots first, then upgrade to better armor"
+msgstr "Les gardes remplissent d'abord les emplacements vides, puis passent à une meilleure armure"
+
+msgid "{1}guard weapons: {2}"
+msgstr "{1}armes des gardes : {2}"
+
+msgid "{1}guard armor: {2}"
+msgstr "{1}armure des gardes : {2}"
+
+msgid "arm disarmed guards from storage"
+msgstr "armer les gardes désarmés depuis le stock"
+
+msgid "arm and upgrade guards from storage"
+msgstr "armer et améliorer les gardes depuis le stock"
+
+msgid "uniforms and current weapons only"
+msgstr "uniformes et armes actuelles uniquement"
+
+msgid "fill empty armor slots from storage"
+msgstr "remplir les emplacements d'armure vides depuis le stock"
+
+msgid "equip and upgrade armor from storage"
+msgstr "équiper et améliorer l'armure depuis le stock"
+
+msgid "uniforms and current armor only"
+msgstr "uniformes et armure actuelle uniquement"

@@ -1003,6 +1003,10 @@ public sealed class FiefdomMod : IMod
             "freeafter" => new SetTownPolicy(town.Number, PolicyKind.FreeAfterDays, "", byte.TryParse(v, out byte d) ? d : (byte)0) { Tick = context.Tick },
             "loot" => new SetTownPolicy(town.Number, PolicyKind.Loot, "",
                 (byte)(v switch { "gear" => LootRule.Gear, "items" => LootRule.ItemsOnly, "all" => LootRule.Everything, _ => LootRule.Off })) { Tick = context.Tick },
+            "guardweapons" => new SetTownPolicy(town.Number, PolicyKind.GuardWeapons, "",
+                (byte)(v switch { "empty" or "disarmed" => GuardGearPolicy.EmptyOnly, "upgrade" or "all" => GuardGearPolicy.Upgrade, _ => GuardGearPolicy.Off })) { Tick = context.Tick },
+            "guardarmour" or "guardarmor" => new SetTownPolicy(town.Number, PolicyKind.GuardArmour, "",
+                (byte)(v switch { "empty" => GuardGearPolicy.EmptyOnly, "upgrade" or "all" => GuardGearPolicy.Upgrade, _ => GuardGearPolicy.Off })) { Tick = context.Tick },
             "ageslaves" => new AgeTownSlaves(town.Number, int.TryParse(v, out int days) ? days : 0) { Tick = context.Tick },
             _ => null,
         };
