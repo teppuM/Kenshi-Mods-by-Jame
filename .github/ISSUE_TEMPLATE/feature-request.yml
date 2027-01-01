@@ -18,6 +18,7 @@ body:
         - Amputations
         - Execution
         - Unified Food Storage
+        - Vae Victis
         - Other
     validations:
       required: true

@@ -1,0 +1,9 @@
+0.1.0: Initial release of Vae Victis - World State Overhaul.
+[list]
+[*]Preserves visited town residents, neutral third-party factions, squad animals, and player-owned houses across off-screen world-state takeovers instead of erasing populations.
+[*]Resolves town override ties, mod cut-offs, and version loops deterministically across both the original and active town override lists.
+[*]Reads faction racial attitudes, robotic-limb hostility, accepted races, slavery stance, and alliances directly from loaded game data with no hardcoded factions or manual overhaul patches required.
+[*]Routes displaced residents to friendly regular settlements ahead of slave camps or prisons, prioritizes named characters for free cages, places fallen defenders on first visit within a configurable day window and body cap, and populates empty standing homes with the new owner's residents.
+[*]Reconciles chained takeovers before first visit, leaves player towns and towns claimed or held by other code mods untouched, and safely adopts existing saves without re-running past takeovers.
+[*]Includes server-wide settings under Settings -> Mods -> Vae Victis, the vaevictis console inspection command, and modder customization via vae-victis.json and VaeVictisApi.
+[/list]

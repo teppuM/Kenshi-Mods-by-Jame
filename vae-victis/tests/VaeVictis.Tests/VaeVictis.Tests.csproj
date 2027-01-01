@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <MeitouBin Condition="'$(MeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../../official/Meitou-0.62.0-win-x64/Meitou-0.62.0-win-x64/</MeitouBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="MeitouClient" HintPath="$(MeitouBin)MeitouClient.dll" Private="true" />
+    <Reference Include="Meitou.Simulation" HintPath="$(MeitouBin)Meitou.Simulation.dll" Private="true" />
+    <Reference Include="Meitou.Core" HintPath="$(MeitouBin)Meitou.Core.dll" Private="true" />
+    <Reference Include="Meitou.Data" HintPath="$(MeitouBin)Meitou.Data.dll" Private="true" />
+    <ProjectReference Include="../../src/VaeVictis.csproj" />
+  </ItemGroup>
+
+</Project>

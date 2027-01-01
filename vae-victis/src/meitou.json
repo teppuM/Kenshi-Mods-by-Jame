@@ -1,0 +1,8 @@
+{
+  "id": "vae_victis",
+  "apiVersion": 9,
+  "version": "0.1.0",
+  "gameVersion": ">=0.62.0",
+  "assemblies": ["VaeVictis.dll"],
+  "entry": "VaeVictis.VaeVictisMod"
+}

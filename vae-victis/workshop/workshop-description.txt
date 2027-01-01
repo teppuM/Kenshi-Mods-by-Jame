@@ -1,0 +1,35 @@
+[b]Vae Victis - World State Overhaul 0.1.0[/b] overhauls how world-state town takeovers happen so settlements change hands with real survivors, refugees, captives, fallen defenders, and preserved player houses instead of wiping populations.
+
+[b]Requires [url=https://meitou.kenshi.wiki]MeitouClient[/url] 0.62.0 or newer.[/b] Original Kenshi ignores this mod.
+
+[h2]What it does[/h2]
+In stock Kenshi, when a world state changes a town, the entire town record is swapped out and the previous residents vanish while a brand-new set of people spawns from scratch. Mods that add overrides to the same towns can also cut each other off, resolve ties in reverse load order, or trap a town in a version loop.
+
+Vae Victis leaves mod authors in charge of who gets a town and handles how the takeover happens while the town is off-screen:
+[list]
+[*]Reads faction racial attitudes, robotic-limb hostility, accepted races, slavery stance, and alliances once at startup straight from your loaded game data with nothing hardcoded, so overhaul and faction mods work without manual compatibility patches.
+[*]Resolves version ties and loops cleanly across both the original town override list and the active version list, including large multi-overhaul load orders such as Reactive World and Universal Wasteland Expansion together.
+[*]Decides every former resident's fate on takeover: staying under the new owner, keeping neutral third-party factions (such as Shinobi Thieves, mercenaries, and bar drifters) in place, retreating to the nearest friendly regular town, village, outpost, or military base before spilling into slave camps, being caged with named characters prioritized first, being sent to a friendly slave camp, or falling in defense of the town with bodies waiting on your first visit.
+[*]Never kills a named character under default rules and guarantees every named resident has a tracked fate even when cages and refuges are full.
+[*]Preserves every player-owned house and its stored contents across all clans, leaves player outposts and towns held or claimed by other code mods untouched, and fills only empty standing non-player homes with the new owner's residents on first visit.
+[*]Keeps town squad animals with their squadmates, leaves pre-existing caged prisoners untouched, and frees pending captives if their own side or an anti-slavery faction retakes the town before your first visit.
+[/list]
+
+[h2]Settings, multiplayer, and existing saves[/h2]
+[list]
+[*]All settings live under Settings -> Mods -> Vae Victis and are server-wide in multiplayer so the host sets the rules for everyone automatically (casualty percent, maximum corpses on first visit, corpse aftermath window in days, refugee squad cap per town, and news banners).
+[*]Safe to add to an existing single-player or multiplayer save: already-changed towns are marked settled on first load so your campaign history stays intact and only future world-state changes are handled.
+[*]Deterministic across single-player, Cooperative multiplayer, and Free Clans multiplayer (both host and connecting players need the same Vae Victis folder enabled in load order).
+[*]Other data mods and code mods can customize fates, preferred refuges, version choices, and numeric tuning per faction, town, version, or character using a vae-victis.json rule file or the VaeVictisApi code interface.
+[*]Includes the [code]vaevictis[/code] console command ([code]status[/code], [code]history[/code], [code]pending[/code], [code]hatred[/code], [code]check[/code], [code]reply[/code]) to inspect what happened in your world.
+[/list]
+
+[h2]Bugs, feedback, and source[/h2]
+Comments are off here. Report issues on the [url=https://discord.gg/DVAHH2n9DR]MeitouClient Discord[/url] or on [url=https://github.com/teppuM/Kenshi-Mods-by-Jame/issues]GitHub[/url], with your MeitouClient version and [code]log.txt[/code].
+
+Public domain (the Unlicense). This mod contains code (VaeVictis.dll). Source: [url=https://github.com/teppuM/Kenshi-Mods-by-Jame/tree/main/vae-victis]github.com/teppuM/Kenshi-Mods-by-Jame[/url]
+
+[url=https://discord.gg/DVAHH2n9DR][img]https://raw.githubusercontent.com/VlcekM/MeitouClient/de994987a7360df10cb9b03fef81e37f4c032579/assets/branding/header.png[/img][/url]
+New to MeitouClient? Join the community on [url=https://discord.gg/DVAHH2n9DR]Discord[/url].
+
+[url=https://discord.com/users/134194201385500672]-thenamejame[/url]

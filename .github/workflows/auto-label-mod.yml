@@ -29,6 +29,7 @@ jobs:
               'amputations': 'mod:amputations',
               'execution': 'mod:execution',
               'unified food storage': 'mod:unified-food-storage',
+              'vae victis': 'mod:vae-victis',
               'other': 'mod:other',
             };
             const label = map[mod];

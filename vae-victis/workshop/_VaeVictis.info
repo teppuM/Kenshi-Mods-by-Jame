@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ModData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <id>3868329381</id>
+  <mod>VaeVictis</mod>
+  <title>[MeitouClient] Vae Victis - World State Overhaul</title>
+  <tags>
+    <string>Gameplay</string>
+    <string>Factions</string>
+  </tags>
+  <visibility>3</visibility>
+</ModData>

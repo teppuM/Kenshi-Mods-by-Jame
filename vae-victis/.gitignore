@@ -1,0 +1,10 @@
+bin/
+obj/
+out/
+probe/
+test/screenshots/
+test/fixtures/
+pr1-test-log.txt
+release/*.zip
+*.user
+.vs/
