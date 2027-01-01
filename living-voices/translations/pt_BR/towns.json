@@ -1,0 +1,799 @@
+{
+  "other": {
+    "in": "em {name}",
+    "to": "para {name}",
+    "from": "de {name}"
+  },
+  "towns": {
+    "A Cidade Livre": {
+      "in": "na Cidade Livre",
+      "to": "para a Cidade Livre",
+      "from": "da Cidade Livre"
+    },
+    "A Grande Fortaleza": {
+      "in": "na Grande Fortaleza",
+      "to": "para a Grande Fortaleza",
+      "from": "da Grande Fortaleza"
+    },
+    "A Prisão Antiga": {
+      "in": "na Prisão Antiga",
+      "to": "para a Prisão Antiga",
+      "from": "da Prisão Antiga"
+    },
+    "Abandoned Town": {
+      "in": "na Cidade Abandonada",
+      "to": "para a Cidade Abandonada",
+      "from": "da Cidade Abandonada"
+    },
+    "Acampamento de Escravistas": {
+      "in": "no Acampamento de Escravistas",
+      "to": "para o Acampamento de Escravistas",
+      "from": "do Acampamento de Escravistas"
+    },
+    "Acampamento de Exilados": {
+      "in": "no Acampamento de Exilados",
+      "to": "para o Acampamento de Exilados",
+      "from": "do Acampamento de Exilados"
+    },
+    "Acampamento dos Errantes": {
+      "in": "no Acampamento dos Errantes",
+      "to": "para o Acampamento dos Errantes",
+      "from": "do Acampamento dos Errantes"
+    },
+    "Aldeia Berserker": {
+      "in": "na Aldeia Berserker",
+      "to": "para a Aldeia Berserker",
+      "from": "da Aldeia Berserker"
+    },
+    "Aldeia Canibal": {
+      "in": "na Aldeia Canibal",
+      "to": "para a Aldeia Canibal",
+      "from": "da Aldeia Canibal"
+    },
+    "Aldeia Esfolagris": {
+      "in": "na Aldeia Esfolagris",
+      "to": "para a Aldeia Esfolagris",
+      "from": "da Aldeia Esfolagris"
+    },
+    "Aldeia Fantasma": {
+      "in": "na Aldeia Fantasma",
+      "to": "para a Aldeia Fantasma",
+      "from": "da Aldeia Fantasma"
+    },
+    "Aldeia Rural": {
+      "in": "na Aldeia Rural",
+      "to": "para a Aldeia Rural",
+      "from": "da Aldeia Rural"
+    },
+    "Aldeia Velha": {
+      "in": "na Aldeia Velha",
+      "to": "para a Aldeia Velha",
+      "from": "da Aldeia Velha"
+    },
+    "Aldeia da Colônia": {
+      "in": "na Aldeia da Colônia",
+      "to": "para a Aldeia da Colônia",
+      "from": "da Aldeia da Colônia"
+    },
+    "Aldeia da Colônia do Sul": {
+      "in": "na Aldeia da Colônia do Sul",
+      "to": "para a Aldeia da Colônia do Sul",
+      "from": "da Aldeia da Colônia do Sul"
+    },
+    "Aldeia de Nômades Assentados": {
+      "in": "na Aldeia de Nômades Assentados",
+      "to": "para a Aldeia de Nômades Assentados",
+      "from": "da Aldeia de Nômades Assentados"
+    },
+    "Aldeia de Pesca": {
+      "in": "na Aldeia de Pesca",
+      "to": "para a Aldeia de Pesca",
+      "from": "da Aldeia de Pesca"
+    },
+    "Aldeia de Pesca Deserta": {
+      "in": "na Aldeia de Pesca Deserta",
+      "to": "para a Aldeia de Pesca Deserta",
+      "from": "da Aldeia de Pesca Deserta"
+    },
+    "Aldeia do Culto": {
+      "in": "na Aldeia do Culto",
+      "to": "para a Aldeia do Culto",
+      "from": "da Aldeia do Culto"
+    },
+    "Aldeia do Despojo": {
+      "in": "na Aldeia do Despojo",
+      "to": "para a Aldeia do Despojo",
+      "from": "da Aldeia do Despojo"
+    },
+    "Aldeia do Império": {
+      "in": "na Aldeia do Império",
+      "to": "para a Aldeia do Império",
+      "from": "da Aldeia do Império"
+    },
+    "Aldeia do Pântano": {
+      "in": "na Aldeia do Pântano",
+      "to": "para a Aldeia do Pântano",
+      "from": "da Aldeia do Pântano"
+    },
+    "Aldeia dos Caranguejos": {
+      "in": "na Aldeia dos Caranguejos",
+      "to": "para a Aldeia dos Caranguejos",
+      "from": "da Aldeia dos Caranguejos"
+    },
+    "Aldeia dos Coletores": {
+      "in": "na Aldeia dos Coletores",
+      "to": "para a Aldeia dos Coletores",
+      "from": "da Aldeia dos Coletores"
+    },
+    "Aldeia dos Ratos de Pedra": {
+      "in": "na Aldeia dos Ratos de Pedra",
+      "to": "para a Aldeia dos Ratos de Pedra",
+      "from": "da Aldeia dos Ratos de Pedra"
+    },
+    "Anti-Slaver HQ": {
+      "in": "no Quartel-General dos Abolicionistas",
+      "to": "para o Quartel-General dos Abolicionistas",
+      "from": "do Quartel-General dos Abolicionistas"
+    },
+    "Ark": {
+      "in": "em Ark",
+      "to": "para Ark",
+      "from": "de Ark"
+    },
+    "Bad Teeth": {
+      "in": "em Dentes Podres",
+      "to": "para Dentes Podres",
+      "from": "de Dentes Podres"
+    },
+    "Bar de Contrabandistas": {
+      "in": "no Bar de Contrabandistas",
+      "to": "para o Bar de Contrabandistas",
+      "from": "do Bar de Contrabandistas"
+    },
+    "Base Militar Sagrada": {
+      "in": "na Base Militar Sagrada",
+      "to": "para a Base Militar Sagrada",
+      "from": "da Base Militar Sagrada"
+    },
+    "Base Rebelde": {
+      "in": "na Base Rebelde",
+      "to": "para a Base Rebelde",
+      "from": "da Base Rebelde"
+    },
+    "Base de Ninjas do Pântano": {
+      "in": "na Base de Ninjas do Pântano",
+      "to": "para a Base de Ninjas do Pântano",
+      "from": "da Base de Ninjas do Pântano"
+    },
+    "Berserker Village": {
+      "in": "na Aldeia Berserker",
+      "to": "para a Aldeia Berserker",
+      "from": "da Aldeia Berserker"
+    },
+    "Biblioteca Perdida": {
+      "in": "na Biblioteca Perdida",
+      "to": "para a Biblioteca Perdida",
+      "from": "da Biblioteca Perdida"
+    },
+    "Black Desert City": {
+      "in": "na Cidade do Deserto Negro",
+      "to": "para a Cidade do Deserto Negro",
+      "from": "da Cidade do Deserto Negro"
+    },
+    "Black Scratch": {
+      "in": "em Talho Negro",
+      "to": "para Talho Negro",
+      "from": "de Talho Negro"
+    },
+    "Black scratch": {
+      "in": "na Colônia do Sul",
+      "to": "para a Colônia do Sul",
+      "from": "da Colônia do Sul"
+    },
+    "Blister Hill": {
+      "in": "na Colina Empolada",
+      "to": "para a Colina Empolada",
+      "from": "da Colina Empolada"
+    },
+    "Campo das Pedras": {
+      "in": "no Campo das Pedras",
+      "to": "para o Campo das Pedras",
+      "from": "do Campo das Pedras"
+    },
+    "Cannibal Capital": {
+      "in": "na Capital Canibal",
+      "to": "para a Capital Canibal",
+      "from": "da Capital Canibal"
+    },
+    "Cannibal Village": {
+      "in": "na Aldeia Canibal",
+      "to": "para a Aldeia Canibal",
+      "from": "da Aldeia Canibal"
+    },
+    "Capital Canibal": {
+      "in": "na Capital Canibal",
+      "to": "para a Capital Canibal",
+      "from": "da Capital Canibal"
+    },
+    "Cidade Abandonada": {
+      "in": "na Cidade Abandonada",
+      "to": "para a Cidade Abandonada",
+      "from": "da Cidade Abandonada"
+    },
+    "Cidade da Lama": {
+      "in": "na Cidade da Lama",
+      "to": "para a Cidade da Lama",
+      "from": "da Cidade da Lama"
+    },
+    "Cidade do Deserto Negro": {
+      "in": "na Cidade do Deserto Negro",
+      "to": "para a Cidade do Deserto Negro",
+      "from": "da Cidade do Deserto Negro"
+    },
+    "Cidade dos Caranguejos": {
+      "in": "na Cidade dos Caranguejos",
+      "to": "para a Cidade dos Caranguejos",
+      "from": "da Cidade dos Caranguejos"
+    },
+    "Colina Empolada": {
+      "in": "na Colina Empolada",
+      "to": "para a Colina Empolada",
+      "from": "da Colina Empolada"
+    },
+    "Colônia do Sul": {
+      "in": "na Colônia do Sul",
+      "to": "para a Colônia do Sul",
+      "from": "da Colônia do Sul"
+    },
+    "Crab Town": {
+      "in": "na Cidade dos Caranguejos",
+      "to": "para a Cidade dos Caranguejos",
+      "from": "da Cidade dos Caranguejos"
+    },
+    "Crab Village": {
+      "in": "na Aldeia dos Caranguejos",
+      "to": "para a Aldeia dos Caranguejos",
+      "from": "da Aldeia dos Caranguejos"
+    },
+    "Cult Village": {
+      "in": "na Aldeia do Culto",
+      "to": "para a Aldeia do Culto",
+      "from": "da Aldeia do Culto"
+    },
+    "Dead Fishing Village": {
+      "in": "na Aldeia de Pesca Deserta",
+      "to": "para a Aldeia de Pesca Deserta",
+      "from": "da Aldeia de Pesca Deserta"
+    },
+    "Dentes Podres": {
+      "in": "em Dentes Podres",
+      "to": "para Dentes Podres",
+      "from": "de Dentes Podres"
+    },
+    "Distant Hive Village": {
+      "in": "na Aldeia Distante da Colônia",
+      "to": "para a Aldeia Distante da Colônia",
+      "from": "da Aldeia Distante da Colônia"
+    },
+    "Drifter's Last": {
+      "in": "na Última Parada do Andarilho",
+      "to": "para a Última Parada do Andarilho",
+      "from": "da Última Parada do Andarilho"
+    },
+    "Drifter's Rest": {
+      "in": "no Descanso do Andarilho",
+      "to": "para o Descanso do Andarilho",
+      "from": "do Descanso do Andarilho"
+    },
+    "Empire Village": {
+      "in": "na Aldeia do Império",
+      "to": "para a Aldeia do Império",
+      "from": "da Aldeia do Império"
+    },
+    "Esconderijo de Despojo": {
+      "in": "no Esconderijo de Despojo",
+      "to": "para o Esconderijo de Despojo",
+      "from": "do Esconderijo de Despojo"
+    },
+    "Escudo de Okran": {
+      "in": "no Escudo de Okran",
+      "to": "para o Escudo de Okran",
+      "from": "do Escudo de Okran"
+    },
+    "Exile Camp": {
+      "in": "no Acampamento de Exilados",
+      "to": "para o Acampamento de Exilados",
+      "from": "do Acampamento de Exilados"
+    },
+    "Farming Village": {
+      "in": "na Aldeia Rural",
+      "to": "para a Aldeia Rural",
+      "from": "da Aldeia Rural"
+    },
+    "Fazenda Sagrada": {
+      "in": "na Fazenda Sagrada",
+      "to": "para a Fazenda Sagrada",
+      "from": "da Fazenda Sagrada"
+    },
+    "Fazenda de Escravos": {
+      "in": "na Fazenda de Escravos",
+      "to": "para a Fazenda de Escravos",
+      "from": "da Fazenda de Escravos"
+    },
+    "Ferro-velho": {
+      "in": "no Ferro-velho",
+      "to": "para o Ferro-velho",
+      "from": "do Ferro-velho"
+    },
+    "Fim do Mundo": {
+      "in": "no Fim do Mundo",
+      "to": "para o Fim do Mundo",
+      "from": "do Fim do Mundo"
+    },
+    "First Village": {
+      "in": "na Primeira Aldeia",
+      "to": "para a Primeira Aldeia",
+      "from": "da Primeira Aldeia"
+    },
+    "Fish Isle": {
+      "in": "na Ilha de Peixes",
+      "to": "para a Ilha de Peixes",
+      "from": "da Ilha de Peixes"
+    },
+    "Fishing Village": {
+      "in": "na Aldeia de Pesca",
+      "to": "para a Aldeia de Pesca",
+      "from": "da Aldeia de Pesca"
+    },
+    "Flats Lagoon": {
+      "in": "na Lagoa Plana",
+      "to": "para a Lagoa Plana",
+      "from": "da Lagoa Plana"
+    },
+    "Flats lagoon": {
+      "in": "na Lagoa Plana",
+      "to": "para a Lagoa Plana",
+      "from": "da Lagoa Plana"
+    },
+    "Flotsam Safehouse": {
+      "in": "no Esconderijo de Despojo",
+      "to": "para o Esconderijo de Despojo",
+      "from": "do Esconderijo de Despojo"
+    },
+    "Flotsam Village": {
+      "in": "na Aldeia do Despojo",
+      "to": "para a Aldeia do Despojo",
+      "from": "da Aldeia do Despojo"
+    },
+    "Free Settlement": {
+      "in": "no Povoado Livre",
+      "to": "para o Povoado Livre",
+      "from": "do Povoado Livre"
+    },
+    "Gatherer Village": {
+      "in": "na Aldeia dos Coletores",
+      "to": "para a Aldeia dos Coletores",
+      "from": "da Aldeia dos Coletores"
+    },
+    "Ghost Village": {
+      "in": "na Aldeia Fantasma",
+      "to": "para a Aldeia Fantasma",
+      "from": "da Aldeia Fantasma"
+    },
+    "Grayflayer Village": {
+      "in": "na Aldeia Esfolagris",
+      "to": "para a Aldeia Esfolagris",
+      "from": "da Aldeia Esfolagris"
+    },
+    "Guard Outpost": {
+      "in": "no Posto Avançado de Guarda",
+      "to": "para o Posto Avançado de Guarda",
+      "from": "do Posto Avançado de Guarda"
+    },
+    "Heft": {
+      "in": "na Aldeia Rural",
+      "to": "para a Aldeia Rural",
+      "from": "da Aldeia Rural"
+    },
+    "Hive Village": {
+      "in": "na Aldeia da Colônia",
+      "to": "para a Aldeia da Colônia",
+      "from": "da Aldeia da Colônia"
+    },
+    "Holy Farm": {
+      "in": "na Fazenda Sagrada",
+      "to": "para a Fazenda Sagrada",
+      "from": "da Fazenda Sagrada"
+    },
+    "Holy Military Base": {
+      "in": "na Base Militar Sagrada",
+      "to": "para a Base Militar Sagrada",
+      "from": "da Base Militar Sagrada"
+    },
+    "Holy Mine": {
+      "in": "na Mina Sagrada",
+      "to": "para a Mina Sagrada",
+      "from": "da Mina Sagrada"
+    },
+    "Holy Mines": {
+      "in": "nas Minas Sagradas",
+      "to": "para as Minas Sagradas",
+      "from": "das Minas Sagradas"
+    },
+    "Ilha de Peixes": {
+      "in": "na Ilha de Peixes",
+      "to": "para a Ilha de Peixes",
+      "from": "da Ilha de Peixes"
+    },
+    "Ilha dos Raptores": {
+      "in": "na Ilha dos Raptores",
+      "to": "para a Ilha dos Raptores",
+      "from": "da Ilha dos Raptores"
+    },
+    "Iron HQ": {
+      "in": "no Quartel-General de Ferro",
+      "to": "para o Quartel-General de Ferro",
+      "from": "do Quartel-General de Ferro"
+    },
+    "Lagoa Plana": {
+      "in": "na Lagoa Plana",
+      "to": "para a Lagoa Plana",
+      "from": "da Lagoa Plana"
+    },
+    "Last Refuge": {
+      "in": "no Último Refúgio",
+      "to": "para o Último Refúgio",
+      "from": "do Último Refúgio"
+    },
+    "Last Stand": {
+      "in": "na Última Defesa",
+      "to": "para a Última Defesa",
+      "from": "da Última Defesa"
+    },
+    "Lost Library": {
+      "in": "na Biblioteca Perdida",
+      "to": "para a Biblioteca Perdida",
+      "from": "da Biblioteca Perdida"
+    },
+    "Mercados de Escravos": {
+      "in": "nos Mercados de Escravos",
+      "to": "para os Mercados de Escravos",
+      "from": "dos Mercados de Escravos"
+    },
+    "Minas Sagradas": {
+      "in": "nas Minas Sagradas",
+      "to": "para as Minas Sagradas",
+      "from": "das Minas Sagradas"
+    },
+    "Mud Town": {
+      "in": "na Cidade da Lama",
+      "to": "para a Cidade da Lama",
+      "from": "da Cidade da Lama"
+    },
+    "Nômades Assentados": {
+      "in": "nos Nômades Assentados",
+      "to": "para os Nômades Assentados",
+      "from": "dos Nômades Assentados"
+    },
+    "O Bastião": {
+      "in": "no Bastião",
+      "to": "para o Bastião",
+      "from": "do Bastião"
+    },
+    "O Centro": {
+      "in": "no Centro",
+      "to": "para o Centro",
+      "from": "do Centro"
+    },
+    "O Trono Esquecido": {
+      "in": "no Trono Esquecido",
+      "to": "para o Trono Esquecido",
+      "from": "do Trono Esquecido"
+    },
+    "Okran's Fist": {
+      "in": "no Punho de Okran",
+      "to": "para o Punho de Okran",
+      "from": "do Punho de Okran"
+    },
+    "Okran's Shield": {
+      "in": "no Escudo de Okran",
+      "to": "para o Escudo de Okran",
+      "from": "do Escudo de Okran"
+    },
+    "Old Village": {
+      "in": "na Aldeia Velha",
+      "to": "para a Aldeia Velha",
+      "from": "da Aldeia Velha"
+    },
+    "Police Barracks": {
+      "in": "no Quartel Policial",
+      "to": "para o Quartel Policial",
+      "from": "do Quartel Policial"
+    },
+    "Posto Avançado de Guarda": {
+      "in": "no Posto Avançado de Guarda",
+      "to": "para o Posto Avançado de Guarda",
+      "from": "do Posto Avançado de Guarda"
+    },
+    "Posto Intermediário Quatro": {
+      "in": "no Posto Intermediário Quatro",
+      "to": "para o Posto Intermediário Quatro",
+      "from": "do Posto Intermediário Quatro"
+    },
+    "Posto de Observação": {
+      "in": "no Posto de Observação",
+      "to": "para o Posto de Observação",
+      "from": "do Posto de Observação"
+    },
+    "Povoado Livre": {
+      "in": "no Povoado Livre",
+      "to": "para o Povoado Livre",
+      "from": "do Povoado Livre"
+    },
+    "Povoado Minúsculo": {
+      "in": "no Povoado Minúsculo",
+      "to": "para o Povoado Minúsculo",
+      "from": "do Povoado Minúsculo"
+    },
+    "Primeira Aldeia": {
+      "in": "na Primeira Aldeia",
+      "to": "para a Primeira Aldeia",
+      "from": "da Primeira Aldeia"
+    },
+    "Punho de Okran": {
+      "in": "no Punho de Okran",
+      "to": "para o Punho de Okran",
+      "from": "do Punho de Okran"
+    },
+    "QG da Skinhouse": {
+      "in": "no QG da Skinhouse",
+      "to": "para o QG da Skinhouse",
+      "from": "do QG da Skinhouse"
+    },
+    "Quartel Policial": {
+      "in": "no Quartel Policial",
+      "to": "para o Quartel Policial",
+      "from": "do Quartel Policial"
+    },
+    "Raptor Island": {
+      "in": "na Ilha dos Raptores",
+      "to": "para a Ilha dos Raptores",
+      "from": "da Ilha dos Raptores"
+    },
+    "Rebel Base": {
+      "in": "na Base Rebelde",
+      "to": "para a Base Rebelde",
+      "from": "da Base Rebelde"
+    },
+    "Rebirth": {
+      "in": "em Renascer",
+      "to": "para Renascer",
+      "from": "de Renascer"
+    },
+    "Recanto do Comerciante": {
+      "in": "no Recanto do Comerciante",
+      "to": "para o Recanto do Comerciante",
+      "from": "do Recanto do Comerciante"
+    },
+    "Renascer": {
+      "in": "em Renascer",
+      "to": "para Renascer",
+      "from": "de Renascer"
+    },
+    "Scavenger Village": {
+      "in": "na Aldeia dos Coletores",
+      "to": "para a Aldeia dos Coletores",
+      "from": "da Aldeia dos Coletores"
+    },
+    "Scout Post": {
+      "in": "no Posto de Observação",
+      "to": "para o Posto de Observação",
+      "from": "do Posto de Observação"
+    },
+    "Scraphouse": {
+      "in": "no Ferro-velho",
+      "to": "para o Ferro-velho",
+      "from": "do Ferro-velho"
+    },
+    "Settled Nomad Village": {
+      "in": "na Aldeia de Nômades Assentados",
+      "to": "para a Aldeia de Nômades Assentados",
+      "from": "da Aldeia de Nômades Assentados"
+    },
+    "Settled Nomads": {
+      "in": "nos Nômades Assentados",
+      "to": "para os Nômades Assentados",
+      "from": "dos Nômades Assentados"
+    },
+    "Seu Posto Avançado": {
+      "in": "no nosso Posto Avançado",
+      "to": "para o nosso Posto Avançado",
+      "from": "do nosso Posto Avançado"
+    },
+    "Skinhouse": {
+      "in": "na Skinhouse",
+      "to": "para a Skinhouse",
+      "from": "da Skinhouse"
+    },
+    "Skinhouse HQ": {
+      "in": "no QG da Skinhouse",
+      "to": "para o QG da Skinhouse",
+      "from": "do QG da Skinhouse"
+    },
+    "Skinner Village": {
+      "in": "na Aldeia dos Esfoladores",
+      "to": "para a Aldeia dos Esfoladores",
+      "from": "da Aldeia dos Esfoladores"
+    },
+    "Slave Farm": {
+      "in": "na Fazenda de Escravos",
+      "to": "para a Fazenda de Escravos",
+      "from": "da Fazenda de Escravos"
+    },
+    "Slave Market": {
+      "in": "no Mercado de Escravos",
+      "to": "para o Mercado de Escravos",
+      "from": "do Mercado de Escravos"
+    },
+    "Slave Markets": {
+      "in": "nos Mercados de Escravos",
+      "to": "para os Mercados de Escravos",
+      "from": "dos Mercados de Escravos"
+    },
+    "Slaver Camp": {
+      "in": "no Acampamento de Escravistas",
+      "to": "para o Acampamento de Escravistas",
+      "from": "do Acampamento de Escravistas"
+    },
+    "Smugglers Bar": {
+      "in": "no Bar de Contrabandistas",
+      "to": "para o Bar de Contrabandistas",
+      "from": "do Bar de Contrabandistas"
+    },
+    "South Hive Village": {
+      "in": "na Aldeia da Colônia do Sul",
+      "to": "para a Aldeia da Colônia do Sul",
+      "from": "da Aldeia da Colônia do Sul"
+    },
+    "South Slave Farm": {
+      "in": "na Fazenda de Escravos do Sul",
+      "to": "para a Fazenda de Escravos do Sul",
+      "from": "da Fazenda de Escravos do Sul"
+    },
+    "South Slave Market": {
+      "in": "no Mercado de Escravos do Sul",
+      "to": "para o Mercado de Escravos do Sul",
+      "from": "do Mercado de Escravos do Sul"
+    },
+    "South Stone Camp": {
+      "in": "no Campo das Pedras do Sul",
+      "to": "para o Campo das Pedras do Sul",
+      "from": "do Campo das Pedras do Sul"
+    },
+    "Southern Hive": {
+      "in": "na Colônia do Sul",
+      "to": "para a Colônia do Sul",
+      "from": "da Colônia do Sul"
+    },
+    "Southern Hive Village": {
+      "in": "na Aldeia da Colônia do Sul",
+      "to": "para a Aldeia da Colônia do Sul",
+      "from": "da Aldeia da Colônia do Sul"
+    },
+    "Stone Camp": {
+      "in": "no Campo das Pedras",
+      "to": "para o Campo das Pedras",
+      "from": "do Campo das Pedras"
+    },
+    "Stone Rat Village": {
+      "in": "na Aldeia dos Ratos de Pedra",
+      "to": "para a Aldeia dos Ratos de Pedra",
+      "from": "da Aldeia dos Ratos de Pedra"
+    },
+    "Swamp Ninja Base": {
+      "in": "na Base de Ninjas do Pântano",
+      "to": "para a Base de Ninjas do Pântano",
+      "from": "da Base de Ninjas do Pântano"
+    },
+    "Swamp Village": {
+      "in": "na Aldeia do Pântano",
+      "to": "para a Aldeia do Pântano",
+      "from": "da Aldeia do Pântano"
+    },
+    "Talho Negro": {
+      "in": "em Talho Negro",
+      "to": "para Talho Negro",
+      "from": "de Talho Negro"
+    },
+    "The Bastion": {
+      "in": "no Bastião",
+      "to": "para o Bastião",
+      "from": "do Bastião"
+    },
+    "The Forgotten Throne": {
+      "in": "no Trono Esquecido",
+      "to": "para o Trono Esquecido",
+      "from": "do Trono Esquecido"
+    },
+    "The Free City": {
+      "in": "na Cidade Livre",
+      "to": "para a Cidade Livre",
+      "from": "da Cidade Livre"
+    },
+    "The Great Fortress": {
+      "in": "na Grande Fortaleza",
+      "to": "para a Grande Fortaleza",
+      "from": "da Grande Fortaleza"
+    },
+    "The Hub": {
+      "in": "no Centro",
+      "to": "para o Centro",
+      "from": "do Centro"
+    },
+    "The Old Prison": {
+      "in": "na Prisão Antiga",
+      "to": "para a Prisão Antiga",
+      "from": "da Prisão Antiga"
+    },
+    "Tiny Settlement": {
+      "in": "no Povoado Minúsculo",
+      "to": "para o Povoado Minúsculo",
+      "from": "do Povoado Minúsculo"
+    },
+    "Trade outpost": {
+      "in": "na Aldeia de Pesca",
+      "to": "para a Aldeia de Pesca",
+      "from": "da Aldeia de Pesca"
+    },
+    "Trader's Edge": {
+      "in": "no Recanto do Comerciante",
+      "to": "para o Recanto do Comerciante",
+      "from": "do Recanto do Comerciante"
+    },
+    "Vagrant Camp": {
+      "in": "no Acampamento dos Errantes",
+      "to": "para o Acampamento dos Errantes",
+      "from": "do Acampamento dos Errantes"
+    },
+    "Watchtower": {
+      "in": "na Torre de Vigia",
+      "to": "para a Torre de Vigia",
+      "from": "da Torre de Vigia"
+    },
+    "Waystation": {
+      "in": "no Entreposto",
+      "to": "para o Entreposto",
+      "from": "do Entreposto"
+    },
+    "Waystation Four": {
+      "in": "no Posto Intermediário Quatro",
+      "to": "para o Posto Intermediário Quatro",
+      "from": "do Posto Intermediário Quatro"
+    },
+    "Western Hive": {
+      "in": "na Colônia do Oeste",
+      "to": "para a Colônia do Oeste",
+      "from": "da Colônia do Oeste"
+    },
+    "World's End": {
+      "in": "no Fim do Mundo",
+      "to": "para o Fim do Mundo",
+      "from": "do Fim do Mundo"
+    },
+    "Your Outpost": {
+      "in": "no nosso Posto Avançado",
+      "to": "para o nosso Posto Avançado",
+      "from": "do nosso Posto Avançado"
+    },
+    "Última Defesa": {
+      "in": "na Última Defesa",
+      "to": "para a Última Defesa",
+      "from": "da Última Defesa"
+    },
+    "Última Parada do Andarilho": {
+      "in": "na Última Parada do Andarilho",
+      "to": "para a Última Parada do Andarilho",
+      "from": "da Última Parada do Andarilho"
+    }
+  }
+}
