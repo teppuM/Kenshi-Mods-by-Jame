@@ -245,33 +245,31 @@ public sealed partial class FiefdomSystem
     /// Every two seconds: notes the races of everyone not of the player's faction in or near each town (for the Policies tab), lets the town's
     /// guard captain muster all guards when hostiles approach, sends guards after attack-on-sight races, and lets residents greet your people.
     /// </summary>
+    readonly List<(Vector2 Pos, string? Race, int Faction)> _citySeenCharacters = [];
+    readonly List<(Vector2 Centre, float Near2, int Owner, TownState State)> _citySeenTowns = [];
+
+    void NoteCitySeen(World world, TownState state, int owner, string? race, int faction)
+    {
+        if (race is { Length: > 0 } crace && (!state.Seen.TryGetValue(crace, out double lastR) || world.GameHours - lastR > 1))
+            state.Seen[crace] = world.GameHours;
+        if (faction != owner && FactionKey(faction) is { } cfac
+            && (!state.SeenFactions.TryGetValue(cfac, out double lastF) || world.GameHours - lastF > 1))
+            state.SeenFactions[cfac] = world.GameHours;
+    }
+
     void StepLife(World world)
     {
         if (world.Tick % 60 != 0) return;
         _liveTownKeys.Clear();
+        _citySeenTowns.Clear();
         foreach (var (town, state) in LiveTowns(world))
         {
             if (IsCityProperty(town))
             {
                 SyncCivilianPassive(world, state.Key);
-                if (world.Tick % 60 == 0)
-                {
-                    var ccentre = Centre(town);
-                    float cnear = town.Radius + 500f;
-                    float cnear2 = cnear * cnear;
-                    var ctable = world.Characters;
-                    for (int ci = 0; ci < ctable.HighWater; ci++)
-                    {
-                        if (!ctable.Next[ci].Alive || ctable.Cold(ci) is not { Medical.Dead: false } ccold) continue;
-                        var cat = ctable.Next[ci].Position;
-                        if (Vector2.DistanceSquared(new(cat.X, cat.Z), ccentre) > cnear2) continue;
-                        if (ccold.Race?.StringId is { Length: > 0 } crace && (!state.Seen.TryGetValue(crace, out double lastR) || world.GameHours - lastR > 1))
-                            state.Seen[crace] = world.GameHours;
-                        if (ccold.Faction != town.Owner && FactionKey(ccold.Faction) is { } cfac
-                            && (!state.SeenFactions.TryGetValue(cfac, out double lastF) || world.GameHours - lastF > 1))
-                            state.SeenFactions[cfac] = world.GameHours;
-                    }
-                }
+                var ccentre = Centre(town);
+                float cnear = town.Radius + 500f;
+                _citySeenTowns.Add((ccentre, cnear * cnear, town.Owner, state));
                 continue;
             }
             _liveTownKeys.Add(state.Key);
@@ -392,6 +390,41 @@ public sealed partial class FiefdomSystem
             if (runaways.Count > 0 || ((state.HasAnyAttackRace || state.AttackFactions.Count > 0) && outsiders.Count > 0))
                 Enforce(world, town, state, outsiders, runaways);
             if (mine.Count > 0) Greet(world, state, mine);
+        }
+
+        // City properties only record nearby races/factions for policies: one scan per property, or a single shared scan for several.
+        if (_citySeenTowns.Count == 1)
+        {
+            var (ccentre, cnear2, owner, state) = _citySeenTowns[0];
+            var ctable = world.Characters;
+            for (int ci = 0; ci < ctable.HighWater; ci++)
+            {
+                if (!ctable.Next[ci].Alive || ctable.Cold(ci) is not { Medical.Dead: false } ccold) continue;
+                var cat = ctable.Next[ci].Position;
+                if (Vector2.DistanceSquared(new(cat.X, cat.Z), ccentre) > cnear2) continue;
+                NoteCitySeen(world, state, owner, ccold.Race?.StringId, ccold.Faction);
+            }
+        }
+        else if (_citySeenTowns.Count > 1)
+        {
+            _citySeenCharacters.Clear();
+            var ctable = world.Characters;
+            for (int ci = 0; ci < ctable.HighWater; ci++)
+            {
+                if (!ctable.Next[ci].Alive || ctable.Cold(ci) is not { Medical.Dead: false } ccold) continue;
+                var cat = ctable.Next[ci].Position;
+                _citySeenCharacters.Add((new(cat.X, cat.Z), ccold.Race?.StringId, ccold.Faction));
+            }
+            for (int pi = 0; pi < _citySeenTowns.Count; pi++)
+            {
+                var (ccentre, cnear2, owner, state) = _citySeenTowns[pi];
+                for (int ci = 0; ci < _citySeenCharacters.Count; ci++)
+                {
+                    var (cat, race, faction) = _citySeenCharacters[ci];
+                    if (Vector2.DistanceSquared(cat, ccentre) > cnear2) continue;
+                    NoteCitySeen(world, state, owner, race, faction);
+                }
+            }
         }
 
         // Stand down any muster whose town was turned off or destroyed since the last tick.

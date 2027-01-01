@@ -82,9 +82,23 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Any ready weapon (melee weapon or crossbow) carried on the back or hip, preferring the primary <c>back</c> slot first.
     /// </summary>
-    internal static ItemInstance? GuardReadyWeapon(Inventory inv) =>
-        inv.Items.Find(i => i.Section == "back" && IsWeaponItem(i))
-        ?? inv.Items.Find(i => i.Section == "hip" && IsWeaponItem(i));
+    internal static ItemInstance? GuardReadyWeapon(Inventory inv)
+    {
+        var items = inv.Items;
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].Section == "back" && IsWeaponItem(items[i])) return items[i];
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].Section == "hip" && IsWeaponItem(items[i])) return items[i];
+        return null;
+    }
+
+    static bool HasIncinerateBack(Inventory inv)
+    {
+        var items = inv.Items;
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].TagOf(ModId) == IncinerateBackTag) return true;
+        return false;
+    }
 
     /// <summary>
     /// Whether <paramref name="item"/> is an equippable melee weapon or crossbow.
@@ -438,16 +452,77 @@ public sealed partial class FiefdomSystem
         return state.Uniform;
     }
 
+    /// <summary>Parses the "slot|record" uniform entries once per list per guard-gear step instead of once per guard and slot.</summary>
+    sealed class UniformEntryCache
+    {
+        static readonly (string Slot, string Record)[] NoEntries = [];
+        readonly Dictionary<IReadOnlyList<string>, List<(string Slot, string Record)>> _parsed = new(ReferenceEqualityComparer.Instance);
+
+        internal IReadOnlyList<(string Slot, string Record)> Get(IReadOnlyList<string>? entries)
+        {
+            if (entries is null || entries.Count == 0) return NoEntries;
+            if (_parsed.TryGetValue(entries, out var cached)) return cached;
+            var list = new List<(string Slot, string Record)>(entries.Count);
+            for (int i = 0; i < entries.Count; i++)
+            {
+                string entry = entries[i];
+                int bar = entry.IndexOf('|');
+                if (bar > 0) list.Add((entry[..bar], entry[(bar + 1)..]));
+            }
+            _parsed[entries] = list;
+            return list;
+        }
+    }
+
+    /// <summary>One storage box the guard gear step may draw from, with its relevant items cached until its stock changes.</summary>
+    sealed class GuardGearSource(string id, Inventory stock, string label)
+    {
+        internal readonly string Id = id;
+        internal readonly Inventory Stock = stock;
+        internal readonly string Label = label;
+        internal readonly List<ItemInstance> Weapons = [];
+        internal readonly List<ItemInstance>[] ArmourBySlot = [[], [], [], [], []];
+        internal readonly List<ItemInstance> Armour = [];
+        bool _dirty = true;
+
+        internal void MarkDirty() => _dirty = true;
+
+        internal GuardGearSource Ensure()
+        {
+            if (!_dirty) return this;
+            _dirty = false;
+            Weapons.Clear();
+            Armour.Clear();
+            for (int i = 0; i < ArmourBySlot.Length; i++) ArmourBySlot[i].Clear();
+            var items = Stock.Items;
+            for (int i = 0; i < items.Count; i++)
+            {
+                var it = items[i];
+                if (IsWeaponItem(it)) Weapons.Add(it);
+                if (it.Type == FcsRecordType.Armour)
+                {
+                    Armour.Add(it);
+                    int slot = Array.IndexOf(GuardArmourSlots, it.EquipmentSection);
+                    if (slot >= 0) ArmourBySlot[slot].Add(it);
+                }
+            }
+            return this;
+        }
+    }
+
     /// <summary>
     /// Whether guard <paramref name="inv"/> is already wearing their active uniform piece in <paramref name="slotName"/> (so auto-gear leaves it alone).
     /// When a uniform specifies a piece for <paramref name="slotName"/> that the guard does NOT currently wear (because it was out of stock when
     /// <see cref="StepGuardArmory"/> just ran), returns false so auto-gear may equip a temporary fallback until the uniform piece arrives.
     /// </summary>
-    static bool WearingActiveUniformInSlot(Inventory inv, IReadOnlyList<string> activeUniform, string slotName)
+    static bool WearingActiveUniformInSlot(Inventory inv, IReadOnlyList<(string Slot, string Record)> activeUniform, string slotName)
     {
-        foreach (var (slot, record) in UniformEntries(activeUniform))
+        for (int i = 0; i < activeUniform.Count; i++)
+        {
+            var (slot, record) = activeUniform[i];
             if (slot == slotName && UniformPieceOn(inv, slot, record) is not null)
                 return true;
+        }
         return false;
     }
 
@@ -455,18 +530,19 @@ public sealed partial class FiefdomSystem
     /// Counts how many living members of <paramref name="town"/> currently lack each exact uniform record (guards, workers, slaves) so automatic
     /// guard gear equipping never takes the last copy reserved for an active uniform.
     /// </summary>
-    Dictionary<string, int> CollectUniformDeficits(World world, PlayerTown town, TownState state)
+    Dictionary<string, int> CollectUniformDeficits(World world, PlayerTown town, TownState state, UniformEntryCache uniformEntries)
     {
         var deficits = new Dictionary<string, int>(StringComparer.Ordinal);
         bool anyUniform = state.Uniform.Count > 0 || state.JobUniforms.Count > 0;
         if (!anyUniform) return deficits;
 
         var table = world.Characters;
-        void AddMissing(CharacterCold cold, ulong id, IReadOnlyList<string> entries)
+        void AddMissing(CharacterCold cold, ulong id, IReadOnlyList<(string Slot, string Record)> entries)
         {
             if (entries.Count == 0 || cold.Inventory is not { } inv) return;
-            foreach (var (slotName, record) in UniformEntries(entries))
+            for (int i = 0; i < entries.Count; i++)
             {
+                var (slotName, record) = entries[i];
                 if (UniformPieceOn(inv, slotName, record) is not null) continue;
                 if (!CanWear(cold, id, slotName, record)) continue;
                 deficits[record] = deficits.GetValueOrDefault(record) + 1;
@@ -482,7 +558,7 @@ public sealed partial class FiefdomSystem
                 if (table.Cold(slot) is not { LastingId.IsNone: false, Medical.Dead: false } cold || cold.Faction != town.Owner) continue;
                 ulong id = cold.LastingId.Value;
                 if (!IsGuardOrCustomGuard(id) || !seen.Add(id)) continue;
-                AddMissing(cold, id, ActiveGuardUniformEntries(state, id));
+                AddMissing(cold, id, uniformEntries.Get(ActiveGuardUniformEntries(state, id)));
             }
         }
 
@@ -496,17 +572,18 @@ public sealed partial class FiefdomSystem
                 var c = world.LastingIds.Find(new LastingId(id));
                 if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                 if (table.Cold(slot) is not { Medical.Dead: false } cold || cold.Faction != town.Owner) continue;
-                AddMissing(cold, id, entries);
+                AddMissing(cold, id, uniformEntries.Get(entries));
             }
             if (state.JobUniforms.TryGetValue(SlaveUniformKey, out var slaveEntries) && slaveEntries.Count > 0)
             {
+                var parsedSlaves = uniformEntries.Get(slaveEntries);
                 foreach (var (sid, rec) in _slaves)
                 {
                     if (rec.Town != state.Key || rec.Gladiator) continue;
                     var c = world.LastingIds.Find(new LastingId(sid));
                     if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
                     if (table.Cold(slot) is not { Medical.Dead: false } cold || cold.SlaveState != 1 || cold.SlaveOwner != town.Owner) continue;
-                    AddMissing(cold, sid, slaveEntries);
+                    AddMissing(cold, sid, parsedSlaves);
                 }
             }
         }
@@ -514,35 +591,45 @@ public sealed partial class FiefdomSystem
         return deficits;
     }
 
+    readonly Dictionary<string, HashSet<string>?> _crossbowAmmoCache = new(StringComparer.Ordinal);
+
     /// <summary>
     /// Collects all usable ammo record ids for crossbow record <paramref name="crossbowRecord"/> from the game database.
     /// </summary>
     HashSet<string>? CrossbowAmmoRecordsOf(string crossbowRecord)
     {
-        if (_data.Db.Find(crossbowRecord) is not { Type: FcsRecordType.Crossbow } rec) return null;
+        if (_crossbowAmmoCache.TryGetValue(crossbowRecord, out var cached)) return cached;
         HashSet<string>? set = null;
-        foreach (var r in rec.GetReferences("ammo"))
-            if (!string.IsNullOrEmpty(r.TargetStringId)) (set ??= new(StringComparer.Ordinal)).Add(r.TargetStringId);
-        foreach (var r in rec.GetReferences("meitou ammo"))
-            if (!string.IsNullOrEmpty(r.TargetStringId)) (set ??= new(StringComparer.Ordinal)).Add(r.TargetStringId);
+        if (_data.Db.Find(crossbowRecord) is { Type: FcsRecordType.Crossbow } rec)
+        {
+            foreach (var r in rec.GetReferences("ammo"))
+                if (!string.IsNullOrEmpty(r.TargetStringId)) (set ??= new(StringComparer.Ordinal)).Add(r.TargetStringId);
+            foreach (var r in rec.GetReferences("meitou ammo"))
+                if (!string.IsNullOrEmpty(r.TargetStringId)) (set ??= new(StringComparer.Ordinal)).Add(r.TargetStringId);
+        }
+        _crossbowAmmoCache[crossbowRecord] = set;
         return set;
     }
 
-    bool HasMatchingCrossbowAmmo(Inventory guardInv, string crossbowRecord, List<(string Id, Inventory Stock, string Label)> sources)
+    bool HasMatchingCrossbowAmmo(Inventory guardInv, string crossbowRecord, IReadOnlyList<GuardGearSource> sources)
     {
         var ammo = CrossbowAmmoRecordsOf(crossbowRecord);
         if (ammo is null || ammo.Count == 0) return false;
         if (CountBoltCharges(guardInv, ammo) > 0f) return true;
         for (int i = 0; i < sources.Count; i++)
         {
-            foreach (var it in sources[i].Stock.Items)
+            var items = sources[i].Stock.Items;
+            for (int k = 0; k < items.Count; k++)
+            {
+                var it = items[k];
                 if (it.Quantity > 0 && it.Charges > 0f && ammo.Contains(it.Record))
                     return true;
+            }
         }
         return false;
     }
 
-    void TopUpCrossbowBoltsFromSources(Inventory guardInv, string crossbowRecord, List<(string Id, Inventory Stock, string Label)> sources)
+    void TopUpCrossbowBoltsFromSources(Inventory guardInv, string crossbowRecord, IReadOnlyList<GuardGearSource> sources)
     {
         var ammo = CrossbowAmmoRecordsOf(crossbowRecord);
         if (ammo is null || ammo.Count == 0) return;
@@ -556,7 +643,11 @@ public sealed partial class FiefdomSystem
                 var it = stock.Items[k];
                 if (it.Quantity <= 0 || it.Charges <= 0f || !ammo.Contains(it.Record)) continue;
                 int moved = ItemMoves.Move(stock, it, 1, guardInv, null);
-                if (moved > 0) movedQuivers++;
+                if (moved > 0)
+                {
+                    movedQuivers++;
+                    sources[i].MarkDirty();
+                }
             }
         }
     }
@@ -573,6 +664,7 @@ public sealed partial class FiefdomSystem
         var table = world.Characters;
         CombatDatabase? combat = null;
         StatsEnumerated[]? modWeaponSkills = null;
+        var uniformEntries = new UniformEntryCache();
 
         foreach (var (town, state) in LiveTowns(world))
         {
@@ -583,42 +675,45 @@ public sealed partial class FiefdomSystem
             modWeaponSkills ??= GetModWeaponSkills(combat);
 
             // Build ordered storage pool: guardhouse armories, Never-sell Town Stock, regular Town Stock (never Disposal or Keep for me).
-            var townArmories = new List<(string Id, Inventory Stock, string Label)>();
-            var armoryByHouse = new Dictionary<string, List<(string Id, Inventory Stock, string Label)>>(StringComparer.Ordinal);
+            var townArmories = new List<GuardGearSource>();
+            var armoryByHouse = new Dictionary<string, List<GuardGearSource>>(StringComparer.Ordinal);
             var armoryIds = new HashSet<string>(StringComparer.Ordinal);
+            var sourceById = new Dictionary<string, GuardGearSource>(StringComparer.Ordinal);
             foreach (var house in Guardhouses(world, town))
             {
-                var houseList = new List<(string Id, Inventory Stock, string Label)>();
+                var houseList = new List<GuardGearSource>();
                 foreach (var (aid, astock) in ArmoriesOf(world, house.Site))
                 {
                     if (!armoryIds.Add(aid)) continue;
-                    var entry = (aid, astock, $"the {house.Site.Name} armory");
+                    var entry = new GuardGearSource(aid, astock, $"the {house.Site.Name} armory");
+                    sourceById[aid] = entry;
                     houseList.Add(entry);
                     townArmories.Add(entry);
                 }
                 armoryByHouse[house.Site.Id] = houseList;
             }
 
-            var neverSellStock = new List<(string Id, Inventory Stock, string Label)>();
-            var regularStock = new List<(string Id, Inventory Stock, string Label)>();
+            var neverSellStock = new List<GuardGearSource>();
+            var regularStock = new List<GuardGearSource>();
             foreach (var (site, stock) in TownStock(world, town.Number))
             {
                 if (armoryIds.Contains(site.Id) || IsDisposalBox(site.Id)) continue;
-                var entry = (site.Id, stock, $"town stock {site.Id}");
+                var entry = new GuardGearSource(site.Id, stock, $"town stock {site.Id}");
+                sourceById[site.Id] = entry;
                 if (IsNeverSellBox(site.Id)) neverSellStock.Add(entry);
                 else regularStock.Add(entry);
             }
             neverSellStock.Sort((a, b) => StringComparer.Ordinal.Compare(a.Id, b.Id));
             regularStock.Sort((a, b) => StringComparer.Ordinal.Compare(a.Id, b.Id));
 
-            var allSources = new List<(string Id, Inventory Stock, string Label)>(townArmories.Count + neverSellStock.Count + regularStock.Count);
+            var allSources = new List<GuardGearSource>(townArmories.Count + neverSellStock.Count + regularStock.Count);
             allSources.AddRange(townArmories);
             allSources.AddRange(neverSellStock);
             allSources.AddRange(regularStock);
             if (allSources.Count == 0) continue;
 
             // Collect eligible awake, in-town, non-fighting guards in deterministic LastingId order.
-            var guards = new List<(ulong Id, CharacterCold Cold, Inventory Inv, string HomeId, IReadOnlyList<string> ActiveUniform)>();
+            var guards = new List<(ulong Id, CharacterCold Cold, Inventory Inv, string HomeId, IReadOnlyList<(string Slot, string Record)> ActiveUniform)>();
             var seenGuard = new HashSet<ulong>();
             foreach (var squad in AllGuardSquads(world, town))
             {
@@ -637,17 +732,17 @@ public sealed partial class FiefdomSystem
                         || IsResidentAwayCaptured(world, id, state.Key)
                         || IsInActiveSparById(id)) continue;
                     if (!InTown(world, table.Next[slot].Position, town)) continue;
-                    guards.Add((id, cold, inv, homeId, ActiveGuardUniformEntries(state, id)));
+                    guards.Add((id, cold, inv, homeId, uniformEntries.Get(ActiveGuardUniformEntries(state, id))));
                 }
             }
             if (guards.Count == 0) continue;
             guards.Sort((a, b) => a.Id.CompareTo(b.Id));
 
             // Count stock totals and active uniform deficits so auto-gear never steals a sleeping townsperson's last uniform piece.
-            var uniformDeficits = CollectUniformDeficits(world, town, state);
+            var uniformDeficits = CollectUniformDeficits(world, town, state, uniformEntries);
             var availableByRecord = new Dictionary<string, int>(StringComparer.Ordinal);
-            foreach (var (_, stock, _) in allSources)
-                foreach (var it in stock.Items)
+            foreach (var source in allSources)
+                foreach (var it in source.Stock.Items)
                     if (it.Quantity > 0)
                         availableByRecord[it.Record] = availableByRecord.GetValueOrDefault(it.Record) + it.Quantity;
 
@@ -663,14 +758,17 @@ public sealed partial class FiefdomSystem
                     availableByRecord[record] = c - 1;
             }
 
-            List<(string Id, Inventory Stock, string Label)> SourcesForGuard(string homeId)
+            var sourcesByHome = new Dictionary<string, List<GuardGearSource>>(StringComparer.Ordinal);
+            List<GuardGearSource> SourcesForGuard(string homeId)
             {
                 if (homeId.Length == 0 || !armoryByHouse.TryGetValue(homeId, out var ownArmories) || ownArmories.Count == 0)
                     return allSources;
-                var list = new List<(string Id, Inventory Stock, string Label)>(allSources.Count);
+                if (sourcesByHome.TryGetValue(homeId, out var cached)) return cached;
+                var list = new List<GuardGearSource>(allSources.Count);
                 var seen = new HashSet<string>(StringComparer.Ordinal);
                 foreach (var a in ownArmories) if (seen.Add(a.Id)) list.Add(a);
                 foreach (var s in allSources) if (seen.Add(s.Id)) list.Add(s);
+                sourcesByHome[homeId] = list;
                 return list;
             }
 
@@ -684,13 +782,13 @@ public sealed partial class FiefdomSystem
             {
                 foreach (var (id, cold, inv, homeId, activeUniform) in guards)
                 {
-                    if (inv.Items.Any(x => x.TagOf(ModId) == IncinerateBackTag)) continue;
+                    if (HasIncinerateBack(inv)) continue;
                     if (IsMartialArtsSpecialist(cold, modWeaponSkills))
                     {
                         if (NeedsFistProtection(cold, modWeaponSkills) && CurrentFistInjuryMult(inv, combat) > 0.25f)
                         {
                             bool allowReplace = state.GuardWeapons == GuardGearPolicy.Upgrade || state.GuardArmour == GuardGearPolicy.Upgrade;
-                            if (TryEquipFistProtection(world, town, cold, inv, activeUniform, SourcesForGuard(homeId), armoryIds, townArmories,
+                            if (TryEquipFistProtection(world, town, cold, inv, activeUniform, SourcesForGuard(homeId), armoryIds, townArmories, sourceById,
                                 combat, ownFactionRecordId, townHarms, modWeaponSkills, allowReplace, MayTakeFromPool, RecordPoolTaken))
                                 touched = true;
                         }
@@ -698,7 +796,7 @@ public sealed partial class FiefdomSystem
                     }
                     if (WearingActiveUniformInSlot(inv, activeUniform, WeaponSlot)) continue;
                     if (GuardReadyWeapon(inv) is not null) continue;
-                    if (TryEquipBestWeapon(world, town, cold, inv, current: null, SourcesForGuard(homeId), armoryIds, townArmories,
+                    if (TryEquipBestWeapon(world, town, cold, inv, current: null, SourcesForGuard(homeId), armoryIds, townArmories, sourceById,
                         combat, modWeaponSkills, MayTakeFromPool, RecordPoolTaken))
                         touched = true;
                 }
@@ -714,7 +812,7 @@ public sealed partial class FiefdomSystem
                     {
                         if (WearingActiveUniformInSlot(inv, activeUniform, slotName)) continue;
                         if (inv.Items.Any(i => i.Section == slotName)) continue;
-                        if (TryEquipBestArmourInSlot(world, town, cold, inv, slotName, current: null, SourcesForGuard(homeId), armoryIds, townArmories,
+                        if (TryEquipBestArmourInSlot(world, town, cold, inv, slotName, current: null, SourcesForGuard(homeId), armoryIds, townArmories, sourceById,
                             combat, ownFactionRecordId, townHarms, modWeaponSkills, MayTakeFromPool, RecordPoolTaken))
                             touched = true;
                     }
@@ -727,11 +825,11 @@ public sealed partial class FiefdomSystem
             {
                 foreach (var (id, cold, inv, homeId, activeUniform) in guards)
                 {
-                    if (inv.Items.Any(x => x.TagOf(ModId) == IncinerateBackTag)) continue;
+                    if (HasIncinerateBack(inv)) continue;
                     if (IsMartialArtsSpecialist(cold, modWeaponSkills)) continue;
                     if (WearingActiveUniformInSlot(inv, activeUniform, WeaponSlot)) continue;
                     if (GuardReadyWeapon(inv) is not { } current) continue;
-                    if (TryEquipBestWeapon(world, town, cold, inv, current, SourcesForGuard(homeId), armoryIds, townArmories,
+                    if (TryEquipBestWeapon(world, town, cold, inv, current, SourcesForGuard(homeId), armoryIds, townArmories, sourceById,
                         combat, modWeaponSkills, MayTakeFromPool, RecordPoolTaken))
                         touched = true;
                 }
@@ -748,7 +846,7 @@ public sealed partial class FiefdomSystem
                         var current = inv.Items.Find(i => i.Section == slotName);
                         if (current is null) continue;
                         if (current.LockedOn || LockSystem.IsShackles(current)) continue;
-                        if (TryEquipBestArmourInSlot(world, town, cold, inv, slotName, current, SourcesForGuard(homeId), armoryIds, townArmories,
+                        if (TryEquipBestArmourInSlot(world, town, cold, inv, slotName, current, SourcesForGuard(homeId), armoryIds, townArmories, sourceById,
                             combat, ownFactionRecordId, townHarms, modWeaponSkills, MayTakeFromPool, RecordPoolTaken))
                             touched = true;
                     }
@@ -760,8 +858,8 @@ public sealed partial class FiefdomSystem
     }
 
     bool TryEquipBestWeapon(World world, PlayerTown town, CharacterCold cold, Inventory inv, ItemInstance? current,
-        List<(string Id, Inventory Stock, string Label)> sources, HashSet<string> armoryIds,
-        List<(string Id, Inventory Stock, string Label)> townArmories, CombatDatabase combat,
+        List<GuardGearSource> sources, HashSet<string> armoryIds,
+        List<GuardGearSource> townArmories, Dictionary<string, GuardGearSource> sourceById, CombatDatabase combat,
         IReadOnlyList<StatsEnumerated> modWeaponSkills, Func<ItemInstance, bool> mayTake, Action<string> onTaken)
     {
         float currentScore = -1f;
@@ -784,25 +882,26 @@ public sealed partial class FiefdomSystem
         }
 
         ItemInstance? bestItem = null;
-        Inventory? bestSource = null;
+        GuardGearSource? bestSource = null;
         string bestLabel = "";
         float bestScore = -1f;
 
         for (int s = 0; s < sources.Count; s++)
         {
-            var (_, stock, label) = sources[s];
-            for (int k = 0; k < stock.Items.Count; k++)
+            var source = sources[s].Ensure();
+            var candidates = source.Weapons;
+            for (int k = 0; k < candidates.Count; k++)
             {
-                var cand = stock.Items[k];
-                if (!IsWeaponItem(cand) || !mayTake(cand)) continue;
+                var cand = candidates[k];
+                if (cand.Quantity <= 0 || !mayTake(cand)) continue;
                 bool hasAmmo = cand.Type != FcsRecordType.Crossbow || HasMatchingCrossbowAmmo(inv, cand.Record, sources);
                 float score = ScoreWeaponForGuard(cold, cand, combat, _data.Db, modWeaponSkills, hasAmmo);
                 if (score <= 0f) continue;
                 if (bestItem is null || IsBetterCandidate(cand, score, bestItem, bestScore))
                 {
                     bestItem = cand;
-                    bestSource = stock;
-                    bestLabel = label;
+                    bestSource = source;
+                    bestLabel = source.Label;
                     bestScore = score;
                 }
             }
@@ -814,8 +913,9 @@ public sealed partial class FiefdomSystem
         string pieceName = bestItem.Name;
         string pieceRecord = bestItem.Record;
         bool isCrossbow = bestItem.Type == FcsRecordType.Crossbow;
-        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, WeaponSlot, bestItem, bestSource, armoryIds, townArmories, out string movedSummary))
+        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, WeaponSlot, bestItem, bestSource, armoryIds, townArmories, sourceById, out string movedSummary))
             return false;
+        bestSource.MarkDirty();
 
         onTaken(pieceRecord);
         if (isCrossbow) TopUpCrossbowBoltsFromSources(inv, pieceRecord, sources);
@@ -827,8 +927,8 @@ public sealed partial class FiefdomSystem
     }
 
     bool TryEquipBestArmourInSlot(World world, PlayerTown town, CharacterCold cold, Inventory inv, string slotName, ItemInstance? current,
-        List<(string Id, Inventory Stock, string Label)> sources, HashSet<string> armoryIds,
-        List<(string Id, Inventory Stock, string Label)> townArmories, CombatDatabase combat, string? ownFactionRecordId,
+        List<GuardGearSource> sources, HashSet<string> armoryIds,
+        List<GuardGearSource> townArmories, Dictionary<string, GuardGearSource> sourceById, CombatDatabase combat, string? ownFactionRecordId,
         IReadOnlySet<WeatherAffecting>? townHarms, IReadOnlyList<StatsEnumerated> modWeaponSkills,
         Func<ItemInstance, bool> mayTake, Action<string> onTaken)
     {
@@ -837,17 +937,20 @@ public sealed partial class FiefdomSystem
             : -1f;
 
         ItemInstance? bestItem = null;
-        Inventory? bestSource = null;
+        GuardGearSource? bestSource = null;
         string bestLabel = "";
         float bestScore = -1f;
+        int slotIndex = Array.IndexOf(GuardArmourSlots, slotName);
+        if (slotIndex < 0) return false;
 
         for (int s = 0; s < sources.Count; s++)
         {
-            var (_, stock, label) = sources[s];
-            for (int k = 0; k < stock.Items.Count; k++)
+            var source = sources[s].Ensure();
+            var candidates = source.ArmourBySlot[slotIndex];
+            for (int k = 0; k < candidates.Count; k++)
             {
-                var cand = stock.Items[k];
-                if (cand.Type != FcsRecordType.Armour || cand.EquipmentSection != slotName || !mayTake(cand)) continue;
+                var cand = candidates[k];
+                if (cand.Quantity <= 0 || !mayTake(cand)) continue;
                 if (current is not null && WouldDegradeRequiredFistProtection(cold, inv, slotName, current, cand, combat, modWeaponSkills))
                     continue;
                 float score = ScoreArmourForGuard(cold, cand, combat, ownFactionRecordId, townHarms, modWeaponSkills);
@@ -855,8 +958,8 @@ public sealed partial class FiefdomSystem
                 if (bestItem is null || IsBetterCandidate(cand, score, bestItem, bestScore))
                 {
                     bestItem = cand;
-                    bestSource = stock;
-                    bestLabel = label;
+                    bestSource = source;
+                    bestLabel = source.Label;
                     bestScore = score;
                 }
             }
@@ -867,8 +970,9 @@ public sealed partial class FiefdomSystem
 
         string pieceName = bestItem.Name;
         string pieceRecord = bestItem.Record;
-        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, slotName, bestItem, bestSource, armoryIds, townArmories, out string movedSummary))
+        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, slotName, bestItem, bestSource, armoryIds, townArmories, sourceById, out string movedSummary))
             return false;
+        bestSource.MarkDirty();
 
         onTaken(pieceRecord);
         RefreshCharacterEquipment(cold);
@@ -882,31 +986,34 @@ public sealed partial class FiefdomSystem
     /// Equips fist-protection armor (<see cref="ArmourData.FistInjuryMult"/> &lt; 1) on an organic Martial Arts specialist when no active uniform
     /// already covers that armor slot.
     /// </summary>
-    bool TryEquipFistProtection(World world, PlayerTown town, CharacterCold cold, Inventory inv, IReadOnlyList<string> activeUniform,
-        List<(string Id, Inventory Stock, string Label)> sources, HashSet<string> armoryIds,
-        List<(string Id, Inventory Stock, string Label)> townArmories, CombatDatabase combat, string? ownFactionRecordId,
+    bool TryEquipFistProtection(World world, PlayerTown town, CharacterCold cold, Inventory inv, IReadOnlyList<(string Slot, string Record)> activeUniform,
+        List<GuardGearSource> sources, HashSet<string> armoryIds,
+        List<GuardGearSource> townArmories, Dictionary<string, GuardGearSource> sourceById, CombatDatabase combat, string? ownFactionRecordId,
         IReadOnlySet<WeatherAffecting>? townHarms, IReadOnlyList<StatsEnumerated> modWeaponSkills, bool allowReplace,
         Func<ItemInstance, bool> mayTake, Action<string> onTaken)
     {
         ItemInstance? bestItem = null;
-        Inventory? bestSource = null;
+        GuardGearSource? bestSource = null;
         string bestLabel = "";
         string bestSlot = "";
         float bestScore = -1f;
 
         for (int s = 0; s < sources.Count; s++)
         {
-            var (_, stock, label) = sources[s];
-            for (int k = 0; k < stock.Items.Count; k++)
+            var source = sources[s].Ensure();
+            var candidates = source.Armour;
+            for (int k = 0; k < candidates.Count; k++)
             {
-                var cand = stock.Items[k];
-                if (cand.Type != FcsRecordType.Armour || !mayTake(cand)) continue;
+                var cand = candidates[k];
+                if (cand.Quantity <= 0 || !mayTake(cand)) continue;
                 if (combat.Armour(cand.Record) is not { FistInjuryMult: < 1f } ad) continue;
                 string slotName = cand.EquipmentSection;
                 if (Array.IndexOf(GuardArmourSlots, slotName) < 0) continue;
                 if (WearingActiveUniformInSlot(inv, activeUniform, slotName)) continue;
 
-                var existing = inv.Items.Find(i => i.Section == slotName);
+                ItemInstance? existing = null;
+                for (int ei = 0; ei < inv.Items.Count; ei++)
+                    if (inv.Items[ei].Section == slotName) { existing = inv.Items[ei]; break; }
                 if (existing is not null)
                 {
                     if (!allowReplace || existing.LockedOn || LockSystem.IsShackles(existing)) continue;
@@ -920,8 +1027,8 @@ public sealed partial class FiefdomSystem
                 if (bestItem is null || IsBetterCandidate(cand, score, bestItem, bestScore))
                 {
                     bestItem = cand;
-                    bestSource = stock;
-                    bestLabel = label;
+                    bestSource = source;
+                    bestLabel = source.Label;
                     bestSlot = slotName;
                     bestScore = score;
                 }
@@ -932,8 +1039,9 @@ public sealed partial class FiefdomSystem
 
         string pieceName = bestItem.Name;
         string pieceRecord = bestItem.Record;
-        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, bestSlot, bestItem, bestSource, armoryIds, townArmories, out string movedSummary))
+        if (!TryEquipGuardPieceReplacingSlot(world, town, cold, inv, bestSlot, bestItem, bestSource, armoryIds, townArmories, sourceById, out string movedSummary))
             return false;
+        bestSource.MarkDirty();
 
         onTaken(pieceRecord);
         RefreshCharacterEquipment(cold);
@@ -957,7 +1065,8 @@ public sealed partial class FiefdomSystem
     /// Rolls back cleanly to exact original coordinates on failure.
     /// </summary>
     bool TryEquipGuardPieceReplacingSlot(World world, PlayerTown town, CharacterCold cold, Inventory inv, string slotName, ItemInstance piece,
-        Inventory source, HashSet<string> armoryIds, List<(string Id, Inventory Stock, string Label)> townArmories, out string movedSummary)
+        GuardGearSource source, HashSet<string> armoryIds, List<GuardGearSource> townArmories, IReadOnlyDictionary<string, GuardGearSource> sourceById,
+        out string movedSummary)
     {
         movedSummary = "";
         List<ItemInstance> conflicts;
@@ -978,7 +1087,8 @@ public sealed partial class FiefdomSystem
         string srcSection = piece.Section ?? Carried;
         int srcX = piece.X, srcY = piece.Y;
         var one = piece.Quantity == 1 ? piece : piece.WithQuantity(1);
-        if (one == piece) source.Remove(piece);
+        var stock = source.Stock;
+        if (one == piece) stock.Remove(piece);
         else piece.Quantity -= 1;
 
         var moved = new List<(ItemInstance Item, Inventory? Box, string Section, int X, int Y, string Where)>(conflicts.Count);
@@ -989,7 +1099,7 @@ public sealed partial class FiefdomSystem
                 piece.Section = srcSection;
                 piece.X = srcX;
                 piece.Y = srcY;
-                source.Items.Add(piece);
+                stock.Items.Add(piece);
             }
             else
             {
@@ -1024,23 +1134,25 @@ public sealed partial class FiefdomSystem
                 old.X = bx;
                 old.Y = by;
                 box.Items.Add(old);
+                if (sourceById.TryGetValue(boxId, out var boxSource)) boxSource.MarkDirty();
                 destBox = box;
                 where = $"town stock {boxId}";
             }
             // 2. Fallback to a guardhouse armory box when a town only keeps weapon/armor storage inside barracks.
             if (where is null)
             {
-                foreach (var (aid, astock, alabel) in townArmories)
+                foreach (var armory in townArmories)
                 {
-                    if (world.Machines.Find(aid) is not { Closed: false } am || !BoxAcceptsWorkerItem(am, old)) continue;
-                    if (!astock.FindCell(Carried, old.Width, old.Height, out int ax, out int ay)) continue;
+                    if (world.Machines.Find(armory.Id) is not { Closed: false } am || !BoxAcceptsWorkerItem(am, old)) continue;
+                    if (!armory.Stock.FindCell(Carried, old.Width, old.Height, out int ax, out int ay)) continue;
                     inv.Remove(old);
                     old.Section = Carried;
                     old.X = ax;
                     old.Y = ay;
-                    astock.Items.Add(old);
-                    destBox = astock;
-                    where = alabel;
+                    armory.Stock.Items.Add(old);
+                    armory.MarkDirty();
+                    destBox = armory.Stock;
+                    where = armory.Label;
                     break;
                 }
             }
