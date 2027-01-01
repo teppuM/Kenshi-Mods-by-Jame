@@ -1493,6 +1493,7 @@ public sealed partial class FiefdomSystem
         if (_roadGuards.Count == 0) return;
         var table = world.Characters;
         var rescuerAssigned = new HashSet<ulong>();
+        foreach (var rj in _rescueJobs.Values) rescuerAssigned.Add(rj.TargetId);
         foreach (var (gid, _) in _roadGuards)
         {
             var gc = world.LastingIds.Find(new LastingId(gid));
@@ -1617,9 +1618,10 @@ public sealed partial class FiefdomSystem
         bool needsAid = Meitou.Simulation.FirstAid.FirstAidSystem.NeedsFirstAid(world, dcold);
         if (needsAid && !_treatRetry.ContainsKey(downed) && !_kitTrips.ContainsKey(id) && Vector3.DistanceSquared(pos, dpos) <= 450f * 450f
             && cold.Inventory is { } inv && HasFirstAidKit(inv)) return true;   // bandaged first (StepCaravanFirstAid)
+        if (!StartRoadRescueLift(world, town, id, c, downed, dc, dcold.Name, fromCage: false,
+            $"{town.Name}: road guard {cold.Name} carries {dcold.Name} home"))
+            return false;
         rescuerAssigned.Add(downed);
-        EnqueueOrderForChar(world, c, new PickUpOrder([c], dc) { Tick = world.Tick + 1 });
-        Log($"{town.Name}: road guard {cold.Name} carries {dcold.Name} home");
         return true;
     }
 

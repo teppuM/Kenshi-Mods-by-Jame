@@ -136,7 +136,7 @@ public sealed partial class FiefdomSystem
                 foreach (var site in _data.Sites)
                 {
                     if (!string.Equals(SiteStableId(site), entry.SiteId, StringComparison.Ordinal)) continue;
-                    if (world.Fixtures.OwnsPropertyIn(site.Index, entry.OwnerFaction))
+                    if (OwnsAnyBuildingInSite(world, site, entry.OwnerFaction))
                     {
                         anyCityDeed = true;
                         break;
@@ -169,7 +169,7 @@ public sealed partial class FiefdomSystem
                     foreach (var site in _data.Sites)
                     {
                         if (!string.Equals(SiteStableId(site), entry.SiteId, StringComparison.Ordinal)) continue;
-                        if (!world.Fixtures.IsRegistered(site.Index) || world.Fixtures.OwnsPropertyIn(site.Index, entry.OwnerFaction))
+                        if (!world.Fixtures.IsRegistered(site.Index) || OwnsAnyBuildingInSite(world, site, entry.OwnerFaction))
                             keepCity = true;
                         break;
                     }
@@ -304,8 +304,8 @@ public sealed partial class FiefdomSystem
         else
         {
             bool hasUnregisteredCity = false;
-            foreach (string k in _cityProperties.Keys)
-                if (IsCityPropertyHostUnregistered(world, k)) { hasUnregisteredCity = true; break; }
+            foreach (var entry in _cityProperties.Values)
+                if (entry.Active && IsCityPropertyHostUnregistered(world, entry.Key)) { hasUnregisteredCity = true; break; }
 
             if (!hasUnregisteredCity)
             {

@@ -16,7 +16,7 @@ namespace Fiefdom;
 public static class EngineHooks
 {
     static readonly Vector4 SlaveSubtitleColour = new(0.86f, 0.72f, 0.42f, 1f);
-    static readonly Vector4 MobileMapColour = new(0.12f, 0.92f, 0.98f, 1f);
+    internal static readonly Vector4 MobileMapColour = new(0.12f, 0.92f, 0.98f, 1f);
 
     /// <summary>
     /// Host-thread map of characters whose interior opening was refused during the current frame to the building id they stand in, paired with
@@ -40,6 +40,34 @@ public static class EngineHooks
     static readonly Func<Meitou.Simulation.Production.ProductionSystem, string, BuildSite?>? s_resolveNaturalSite = BindResolveNaturalSite();
     static readonly Func<Meitou.Simulation.Production.ProductionSystem, World, string, string>? s_canonicalSiteId = BindCanonicalSiteId();
     static readonly Func<World, long>? s_clockTick = BindClockTick();
+    static readonly Func<BuildSite, bool>? s_siteTownBuilt = BindBoolProperty<BuildSite>("TownBuilt");
+    static readonly Func<BuildSite, int>? s_siteTownSiteIndex = BindIntProperty<BuildSite>("TownSiteIndex");
+
+    internal static bool IsTownBuiltSite(BuildSite site) => s_siteTownBuilt is not null && s_siteTownBuilt(site);
+
+    internal static int TownSiteIndexOf(BuildSite site) => s_siteTownSiteIndex is not null ? s_siteTownSiteIndex(site) : -1;
+
+    static Func<T, bool>? BindBoolProperty<T>(string name)
+    {
+        try
+        {
+            var prop = typeof(T).GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (prop?.PropertyType != typeof(bool) || prop.GetMethod is null) return null;
+            return (Func<T, bool>)Delegate.CreateDelegate(typeof(Func<T, bool>), prop.GetMethod);
+        }
+        catch { return null; }
+    }
+
+    static Func<T, int>? BindIntProperty<T>(string name)
+    {
+        try
+        {
+            var prop = typeof(T).GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (prop?.PropertyType != typeof(int) || prop.GetMethod is null) return null;
+            return (Func<T, int>)Delegate.CreateDelegate(typeof(Func<T, int>), prop.GetMethod);
+        }
+        catch { return null; }
+    }
 
     /// <summary>
     /// Natural <see cref="Meitou.Simulation.Bodies.ExperienceSource"/> for probing <see cref="Meitou.Simulation.Bodies.IExperienceFilter"/>

@@ -329,7 +329,8 @@ public sealed partial class FiefdomSystem
     }
 
     string DisplayItemName(string record) =>
-        _data.Db.Find(record) is { Name.Length: > 0 } rec ? rec.Name : record;
+        record == DesiredAnyFoodKey ? "Any Food (Collective)"
+        : _data.Db.Find(record) is { Name.Length: > 0 } rec ? rec.Name : record;
 
     /// <summary>
     /// Checks whether a staffed machine at <paramref name="siteId"/> is currently stalled (no power, full output with nowhere to unload,

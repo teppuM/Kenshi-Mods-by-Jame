@@ -1432,7 +1432,8 @@ public sealed partial class FiefdomSystem
                         var boughtRecs = new List<string>();
                         var (bought, spent) = ExecuteShopPurchases(
                             world, town, st, shopSquad, round.BuyShopName ?? "Shop", town.Name, 0,
-                            cold.Name, id, inv, packBags: null, deficits, trackInCarrying: true, boughtManifest: boughtRecs);
+                            cold.Name, id, inv, packBags: null, deficits, trackInCarrying: true, boughtManifest: boughtRecs,
+                            townNumberForUnloadCheck: town.Number);
                         if (bought > 0)
                         {
                             round.BuyShopSquadId = 0;

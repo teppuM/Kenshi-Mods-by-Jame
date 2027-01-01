@@ -54,7 +54,8 @@ public sealed class FiefdomMod : IMod
         var viewCodec = new FiefdomViewCodec();
         if (MpBridge.Available)
         {
-            MpBridge.TryRegisterSnapshotExtra(context, FiefdomViewCodec.ExtraName, viewCodec);
+            if (MpBridge.TryRegisterSnapshotExtra(context, FiefdomViewCodec.ExtraName, viewCodec))
+                FiefdomSystem.ServerCodec = viewCodec;
             FiefdomCommandCodecs.RegisterAll(context);
             context.Log("multiplayer bridge active (networked commands, snapshot view, faction roles)");
         }
@@ -439,9 +440,10 @@ public sealed class FiefdomMod : IMod
             if (raw.Length == 0)
                 return $"{town.Name}: desired ({town.DesiredGoods.Count}) = {string.Join(", ", town.DesiredGoods.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => $"{kv.Key}:{kv.Value}"))}";
             var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2 || !int.TryParse(parts[1], out int target)) return "Use: <itemRecord> <target>.";
-            context.Enqueue(new SetDesiredGood(town.Number, parts[0], target) { Tick = context.Tick });
-            return $"{town.Name}: desired {parts[0]} = {target}.";
+            if (parts.Length < 2 || !int.TryParse(parts[1], out int target)) return "Use: <itemRecord|food> <target>.";
+            string rec = parts[0].Equals("food", StringComparison.OrdinalIgnoreCase) ? FiefdomSystem.DesiredAnyFoodKey : parts[0];
+            context.Enqueue(new SetDesiredGood(town.Number, rec, target) { Tick = context.Tick });
+            return $"{town.Name}: desired {rec} = {target}.";
         }, hasField: true);
         AddRow(context, "Fiefdom: natural veins (testing)", context =>
         {
@@ -465,6 +467,51 @@ public sealed class FiefdomMod : IMod
                 return $"{town.Name}: vein {parts[1]} allowed = {allow}.";
             }
             return "Use: inside on|off | allow <siteId> | ignore <siteId>.";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: city property check (testing)", context =>
+        {
+            string raw = (context.Field ?? "").Trim();
+            var v = FiefdomSystem.View;
+            if (raw.Length == 0)
+            {
+                var cities = v.Details.Values.Where(t => t.IsCityProperty).OrderBy(t => t.Number).ToList();
+                var cParts = cities.Select(t =>
+                {
+                    var cnt = v.Counts.GetValueOrDefault(t.Number);
+                    var siteIds = v.SiteTown.Where(kv => kv.Value == t.Number).Select(kv => kv.Key).OrderBy(s => s, StringComparer.Ordinal).ToList();
+                    var rules = siteIds.Where(id => v.Rules.ContainsKey(id)).Select(id => $"{id}={v.Rules[id]}").ToList();
+                    return $"{t.Name}(#{t.Number},site={t.CitySiteIndex},bld={cnt?.Buildings ?? 0},homes={cnt?.Homes ?? 0},stores={cnt?.Storehouses ?? 0},sites=[{string.Join(",", siteIds)}],rules=[{string.Join(",", rules)}])";
+                });
+                return $"Cities({cities.Count}) allRules({v.Rules.Count}): " + string.Join(" | ", cParts);
+            }
+            var parts = raw.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
+            string verb = parts[0].ToLowerInvariant();
+            if (verb == "make" && parts.Length >= 2 && int.TryParse(parts[1], out int townNum))
+            {
+                context.Enqueue(new SetCityProperty(townNum, true) { Tick = context.Tick });
+                return $"SetCityProperty({townNum}, true).";
+            }
+            if (verb == "residents" && parts.Length >= 2)
+            {
+                context.Enqueue(new SetLiving(parts[1], Living.Residents) { Tick = context.Tick });
+                return $"SetLiving({parts[1]}, Residents).";
+            }
+            if (verb == "guests" && parts.Length >= 2)
+            {
+                context.Enqueue(new SetLiving(parts[1], Living.Guests) { Tick = context.Tick });
+                return $"SetLiving({parts[1]}, Guests).";
+            }
+            if (verb == "townstock" && parts.Length >= 2)
+            {
+                context.Enqueue(new SetRule(parts[1], BuildingRule.TownStock, true) { Tick = context.Tick });
+                return $"SetRule({parts[1]}, TownStock, true).";
+            }
+            if (verb == "mobile")
+            {
+                var pins = v.MobileMapPins.Select(p => $"{p.Character}@({p.Pos.X:0},{p.Pos.Y:0})[f={p.OwnerFaction}]:{p.Label}");
+                return $"MobilePins({v.MobileMapPins.Count}) MapMobile({v.MapMobile.Count}): {string.Join(" | ", pins)}";
+            }
+            return "Use: make <negTownNum> | residents <siteId> | guests <siteId> | townstock <siteId> | mobile.";
         }, hasField: true);
         context.Log($"{FiefdomSystem.RuleRecords.Count} buildings can take rules, {FiefdomSystem.StorageRecords.Count} are storage; {settlers}");
     }

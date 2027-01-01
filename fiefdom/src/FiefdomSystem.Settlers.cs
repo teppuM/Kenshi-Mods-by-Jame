@@ -644,6 +644,8 @@ public sealed partial class FiefdomSystem
         _bedRedirected.Remove(id);
         _captiveJobs.Remove(id);
         _corpseJobs.Remove(id);
+        _rescueJobs.Remove(id);
+        _rescueRetry.Remove(id);
         _executions.Remove(id);
         _errands.Remove(id);
         _idleSince.Remove(id);

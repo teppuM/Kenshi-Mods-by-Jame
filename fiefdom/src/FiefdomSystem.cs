@@ -82,6 +82,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
 
     static int s_viewRequested;
     static FiefdomSystem? s_uiSystem;
+    internal static FiefdomViewCodec? ServerCodec;
     long _lastViewBuildTick = -1000;
     volatile FiefdomView _publishedView = FiefdomView.Empty;
     bool _loadedFromRead;
@@ -467,6 +468,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             int townNum = TownOf(world, site);
             if (townNum != 0) PruneNeverSellBoxesOutsideTownStock(world, townNum);
         }
+        if (TownOf(world, site) < 0) _cityPropertyRev++;
         InvalidatePosts();
         _dirty = true;
     }
@@ -665,6 +667,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             StepSlaves(world);
             StepCorpseDisposal(world);
             StepCaptives(world);
+            StepRescueJobs(world);
             StepTraders(world);
             StepPrisonerConvoys(world);
             StepRelocations(world);
@@ -704,15 +707,16 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         _seenRevision = world.Buildings.Revision;
         _dirty = false;
         Forget(world);
-        BuildStores(world, rebuildBoxes: true);
-        RebuildBedFilter();
-
         bool viewDue = dirtyOrBuilt
             || viewRequested
             || (IsUiSystem && FiefdomUi.IsWindowOpen)
             || MpBridge.SeatCount(world) > 1
+            || (ServerCodec?.HasWritten == true && HasMobileMapCharacters())
             || world.Tick < _lastViewBuildTick
             || world.Tick - _lastViewBuildTick >= ClosedWindowRefreshEvery;
+        BuildStores(world, rebuildBoxes: true, publishMapSets: !viewDue);
+        RebuildBedFilter();
+
         if (viewDue)
         {
             _lastViewBuildTick = world.Tick;
@@ -730,11 +734,11 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         bool postsDirty = false;
         bool holdRulesForUnregisteredTwin = IsUnregisteredTwinSite(world);
         if (!holdRulesForUnregisteredTwin)
-            foreach (string id in _rules.Keys.Where(id => FindSiteOrShell(world, id) is null && !IsInactiveCityBuildingKey(world, id)).ToList()) { _rules.Remove(id); postsDirty = true; }
-        foreach (string id in _marks.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _marks.Remove(id);
-        foreach (string id in _shops.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _shops.Remove(id);
-        foreach (string id in _sells.Keys.Where(id => world.Buildings.Find(id) is null).ToList()) _sells.Remove(id);
-        foreach (string id in _cosmeticPosts.Where(id => world.Buildings.Find(id) is null).ToList()) { _cosmeticPosts.Remove(id); postsDirty = true; }
+            foreach (string id in _rules.Keys.Where(id => (FindSiteOrShell(world, id) is not { } rs || !IsHumanFaction(world, rs.Owner)) && !IsPreservedCityBuildingKey(world, id)).ToList()) { _rules.Remove(id); postsDirty = true; }
+        foreach (string id in _marks.Keys.Where(id => world.Buildings.Find(id) is not { } ms || !IsHumanFaction(world, ms.Owner)).ToList()) _marks.Remove(id);
+        foreach (string id in _shops.Keys.Where(id => world.Buildings.Find(id) is not { } ss || !IsHumanFaction(world, ss.Owner)).ToList()) _shops.Remove(id);
+        foreach (string id in _sells.Keys.Where(id => world.Buildings.Find(id) is not { } ls || !IsHumanFaction(world, ls.Owner)).ToList()) _sells.Remove(id);
+        foreach (string id in _cosmeticPosts.Where(id => world.Buildings.Find(id) is not { } cs || !IsHumanFaction(world, cs.Owner)).ToList()) { _cosmeticPosts.Remove(id); postsDirty = true; }
         if (postsDirty) InvalidatePosts();
         PruneBeds(world);
         PruneDemolishedGateGuards(world);
@@ -768,22 +772,14 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
                 _cityNextInnAt.Remove(ckey);
         }
         if (_disposalBoxes.Count > 0)
-            foreach (string id in _disposalBoxes.Where(id => world.Buildings.Find(id) is not { } dbs || IsArmory(dbs)).ToList())
+            foreach (string id in _disposalBoxes.Where(id => world.Buildings.Find(id) is not { } dbs || !IsHumanFaction(world, dbs.Owner) || IsArmory(dbs)).ToList())
                 _disposalBoxes.Remove(id);
         if (_neverSellBoxes.Count > 0)
-            foreach (string id in _neverSellBoxes.Where(id => world.Buildings.Find(id) is not { } nsb || IsArmory(nsb) || IsDisposalBox(nsb.Id) || IsDropBox(nsb.Id) || !IsTownStock(world, nsb)).ToList())
+            foreach (string id in _neverSellBoxes.Where(id => world.Buildings.Find(id) is not { } nsb || !IsHumanFaction(world, nsb.Owner) || IsArmory(nsb) || IsDisposalBox(nsb.Id) || IsDropBox(nsb.Id) || (!IsTownStock(world, nsb) && !IsPreservedNeverSellBox(world, nsb, holdRulesForUnregisteredTwin))).ToList())
                 _neverSellBoxes.Remove(id);
         if (_dropBoxes.Count > 0)
-            foreach (string id in _dropBoxes.Where(id => world.Buildings.Find(id) is not { } dpb || IsArmory(dpb)).ToList())
+            foreach (string id in _dropBoxes.Where(id => world.Buildings.Find(id) is not { } dpb || !IsHumanFaction(world, dpb.Owner) || IsArmory(dpb)).ToList())
                 _dropBoxes.Remove(id);
-    }
-
-    bool IsInactiveCityBuildingKey(World world, string buildingId)
-    {
-        if (_cityProperties.Count == 0) return false;
-        foreach (var entry in _cityProperties.Values)
-            if (world.Fixtures.OwnsBuilding(buildingId, entry.OwnerFaction)) return true;
-        return false;
     }
 
     /// <summary>

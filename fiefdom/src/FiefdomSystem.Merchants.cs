@@ -696,9 +696,10 @@ public sealed partial class FiefdomSystem : IChooserOwner
             foreach (var (rec, floor) in state.ItemReserveFloors)
                 if (floor > 0) needs[rec] = Math.Max(needs.GetValueOrDefault(rec), floor);
             foreach (var (rec, target) in state.DesiredGoods)
-                if (target > 0) needs[rec] = Math.Max(needs.GetValueOrDefault(rec), target);
+                if (target > 0 && rec != DesiredAnyFoodKey) needs[rec] = Math.Max(needs.GetValueOrDefault(rec), target);
         }
-        int humanFood = Math.Max(HumanFoodReserve(key), state?.CategoryReserveFloors.GetValueOrDefault("food") ?? 0);
+        int foodDesired = state?.DesiredGoods.GetValueOrDefault(DesiredAnyFoodKey) ?? 0;
+        int humanFood = Math.Max(Math.Max(HumanFoodReserve(key), state?.CategoryReserveFloors.GetValueOrDefault("food") ?? 0), foodDesired);
         int animalOnly = AnimalFoodReserve(world, key);
         int animalFood = animalOnly > 0 ? humanFood + animalOnly : 0;
         int kits = Math.Max(KitReserve(key), state?.CategoryReserveFloors.GetValueOrDefault("medkits") ?? 0);

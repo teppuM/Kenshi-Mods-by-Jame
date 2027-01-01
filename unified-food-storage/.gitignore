@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+release/
+test/
+workshop/
+FEATURES.md
+__pycache__/

@@ -17,6 +17,7 @@ body:
         - Building Variety
         - Amputations
         - Execution
+        - Unified Food Storage
         - Other
     validations:
       required: true

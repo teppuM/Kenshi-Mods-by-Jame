@@ -263,7 +263,7 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
     /// Refreshes lock-free character sets every second, and rebuilds the town squad/box snapshot when buildings, rules, marks, squads, slaves,
     /// custom hauling duties, or the periodic safety interval require it.
     /// </summary>
-    void BuildStores(World world, bool rebuildBoxes = true)
+    void BuildStores(World world, bool rebuildBoxes = true, bool publishMapSets = true)
     {
         if (_traders.Count == 0 && _traderTrips.Count == 0 && _rounds.Count == 0 && _jailorRounds.Count == 0 && _handlerRounds.Count == 0 && _unloadRounds.Count == 0 && _butcherRounds.Count == 0 && _incinerateRounds.Count == 0 && _carrying.Count == 0)
         {
@@ -314,7 +314,8 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
         }
 
         // Only publish world-map marker hiding and cyan mobile tracking from the active UI world when multiple World instances exist.
-        if (IsUiSystem)
+        // Skip when PublishBuiltView is about to publish the exact same sets on the same tick.
+        if (IsUiSystem && publishMapSets)
         {
             if (_residents.Count == 0 && _animals.Count == 0 && _slaves.Count == 0
                 && _prisonerConvoys.Count == 0 && _relocations.Count == 0)
@@ -364,18 +365,24 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
         || _relocations.ContainsKey(lastingId)
         || HasCustomDuty(lastingId, CustomDutyKind.Bodyguard);
 
+    bool HasMobileMapCharacters() =>
+        _patrolLeaders.Count > 0 || _roadGuards.Count > 0 || _traders.Count > 0 || _caravanGuards.Count > 0
+        || _animals.Count > 0 || _activeConvoyEscorts.Count > 0 || _activeConvoyAnimals.Count > 0
+        || _inTransitCaptives.Count > 0 || _relocations.Count > 0 || _customJobHolders.Count > 0;
+
     /// <summary>
     /// Maps every live mobile Fiefdom character (patrols, caravans, pack/caravan-guard animals, prisoner convoy escorts, in-transit captives,
-    /// and relocating residents) to its owning town's faction index for cyan world-map highlighting.
+    /// relocating residents, and bodyguards) to its owning town's faction index for cyan world-map highlighting, along with replicated world-map
+    /// coordinates and labels when <paramref name="includePins"/> is true so multiplayer clients keep seeing them outside streamed zones.
     /// </summary>
-    internal Dictionary<CharacterId, int> BuildMapMobileMap(World world)
+    internal (Dictionary<CharacterId, int> Map, List<MobileMapPin> Pins) BuildMapMobileData(World world, bool includePins = true)
     {
-        if (_patrolLeaders.Count == 0 && _roadGuards.Count == 0 && _traders.Count == 0 && _caravanGuards.Count == 0
-            && _animals.Count == 0 && _activeConvoyEscorts.Count == 0 && _activeConvoyAnimals.Count == 0 && _inTransitCaptives.Count == 0
-            && _relocations.Count == 0 && _customJobHolders.Count == 0)
-            return [];
+        if (!HasMobileMapCharacters())
+            return ([], []);
 
         var map = new Dictionary<CharacterId, int>();
+        var pins = includePins ? new List<MobileMapPin>() : null;
+        var table = world.Characters;
         var ownerByTown = new Dictionary<string, int>(StringComparer.Ordinal);
         int OwnerOfTown(string townKey)
         {
@@ -385,33 +392,64 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
             return owner;
         }
 
-        void AddMobile(ulong id, string townKey)
+        void AddMobile(ulong id, string townKey, string? roleLabel)
         {
             int owner = OwnerOfTown(townKey);
             if (owner < 0) return;
             if (world.LastingIds.Find(new LastingId(id)) is not { IsNone: false } c) return;
-            map[c] = owner;
+            if (!table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive || table.Cold(slot) is not { DiedTick: < 0 } cold) return;
+            if (!map.TryAdd(c, owner)) return;
+            if (pins is null) return;
+            // Suppress stacked fallback pin when carried by an already-tracked mobile escort so no duplicate dot draws on top of the carrier.
+            if (!cold.CarriedBy.IsNone && map.ContainsKey(cold.CarriedBy)) return;
+            var pos = table.Next[slot].Position;
+            if (!float.IsFinite(pos.X) || !float.IsFinite(pos.Z)) return;
+            string role = roleLabel ?? "";
+            string name = string.IsNullOrEmpty(cold.Name) ? role : (role.Length > 0 ? $"{cold.Name} ({role})" : cold.Name);
+            pins.Add(new MobileMapPin(c, owner, new System.Numerics.Vector2(pos.X, pos.Z), name));
         }
 
-        foreach (var (id, tk) in _patrolLeaders) AddMobile(id, tk);
-        foreach (var (id, tk) in _roadGuards) AddMobile(id, tk);
-        foreach (var (id, tk) in _traders) AddMobile(id, tk);
-        foreach (var (id, tk) in _caravanGuards) AddMobile(id, tk);
-        foreach (var (id, a) in _animals)
-            if (a.Role is AnimalRole.Pack or AnimalRole.CaravanGuard) AddMobile(id, a.Town);
+        // Active trips take label priority over standing roles, and convoy escorts are added before captives so carried captives suppress stacked dots.
+        foreach (var (id, rel) in _relocations) AddMobile(id, rel.OriginTown, includePins ? "Relocating" : null);
         foreach (ulong id in _activeConvoyEscorts)
-            if (_residents.TryGetValue(id, out var res)) AddMobile(id, res.Town);
+            if (_residents.TryGetValue(id, out var res)) AddMobile(id, res.Town, includePins ? "Prisoner convoy" : null);
         foreach (ulong id in _activeConvoyAnimals)
-            if (_animals.TryGetValue(id, out var ca)) AddMobile(id, ca.Town);
+            if (_animals.TryGetValue(id, out var ca)) AddMobile(id, ca.Town, includePins ? "Prisoner convoy" : null);
         foreach (var cv in _prisonerConvoys.Values)
             foreach (var cap in cv.Captives)
-                if (cap.CaptiveId != 0 && !cap.Delivered) AddMobile(cap.CaptiveId, cv.OriginTown);
-        foreach (var (id, rel) in _relocations) AddMobile(id, rel.OriginTown);
+                if (cap.CaptiveId != 0 && !cap.Delivered) AddMobile(cap.CaptiveId, cv.OriginTown, includePins ? "Prisoner in transit" : null);
+        foreach (var (id, tk) in _traders)
+        {
+            string? role = null;
+            if (includePins)
+            {
+                string stage = TripStage(id);
+                role = stage.Length > 0 ? $"Caravan trader: {stage}" : "Caravan trader";
+            }
+            AddMobile(id, tk, role);
+        }
+        foreach (var (id, tk) in _caravanGuards) AddMobile(id, tk, includePins ? "Caravan guard" : null);
+        foreach (var (id, tk) in _patrolLeaders) AddMobile(id, tk, includePins ? "Road patrol" : null);
+        foreach (var (id, tk) in _roadGuards) AddMobile(id, tk, includePins ? "Road patrol" : null);
+        foreach (var (id, a) in _animals)
+        {
+            if (a.Role == AnimalRole.Pack) AddMobile(id, a.Town, includePins ? "Pack animal" : null);
+            else if (a.Role == AnimalRole.CaravanGuard) AddMobile(id, a.Town, includePins ? "Caravan guard animal" : null);
+        }
         foreach (var (id, _) in _customJobHolders)
             if (HasCustomDuty(id, CustomDutyKind.Bodyguard) && _residents.TryGetValue(id, out var bgRes))
-                AddMobile(id, bgRes.Town);
-        return map;
+                AddMobile(id, bgRes.Town, includePins ? "Bodyguard" : null);
+
+        if (pins is { Count: > 1 })
+            pins.Sort(static (a, b) =>
+            {
+                int cmp = a.Character.Slot.CompareTo(b.Character.Slot);
+                return cmp != 0 ? cmp : a.Character.Generation.CompareTo(b.Character.Generation);
+            });
+        return (map, pins ?? []);
     }
+
+    internal Dictionary<CharacterId, int> BuildMapMobileMap(World world) => BuildMapMobileData(world, includePins: false).Map;
 
     /// <summary>
     /// Builds the current set of living, non-captive, non-mobile Fiefdom town residents, town animals, and town slaves whose map pins hide when

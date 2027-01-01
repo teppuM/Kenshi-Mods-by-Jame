@@ -2241,9 +2241,11 @@ public sealed partial class FiefdomSystem
                 Log($"{town.Name}: migrated legacy farm-post worker {r!.Name} to the Farmers town role");
                 return;
             }
-            // Keep public town-machine assignments intact while the host NPC city is unloaded or still registering.
-            if (IsCityProperty(town) && ProductionSystem.IsTownWork(holder.Site) && TownOf(holder.Town).PublicTownJobs
-                && IsCityPropertyHostUnregistered(world, holder.Town))
+            // Keep City Property assignments (standing indoor stations and public town machines) intact while the host NPC city is unloaded or still registering.
+            if (IsCityProperty(town) && IsCityPropertyHostUnregistered(world, holder.Town)
+                && (ProductionSystem.IsTownWork(holder.Site)
+                    ? TownOf(holder.Town).PublicTownJobs
+                    : world.Buildings.Find(holder.Site) is { Dismantling: false } hsite && IsHumanFaction(world, hsite.Owner)))
                 return;
             LosePost(world, id, holder, resident ? r : null, town);
             return;

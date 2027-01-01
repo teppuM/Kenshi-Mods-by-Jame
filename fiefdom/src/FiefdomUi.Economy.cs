@@ -346,14 +346,19 @@ sealed partial class FiefdomUi
                 Enabled = canManage && sr.Key.Length > 0,
                 Action = keys.TextAction, Argument = $"num:{floorKey}", MaxLength = 5,
             });
-            if (!sr.IsCategory && sr.Key.Length > 0)
+            bool isCollectiveFoodRow = sr.IsCategory && sr.Key == "food";
+            if ((!sr.IsCategory && sr.Key.Length > 0) || isCollectiveFoodRow)
             {
-                string desKey = $"desired:{sr.Key}";
+                string desiredRec = isCollectiveFoodRow ? FiefdomSystem.DesiredAnyFoodKey : sr.Key;
+                string desKey = $"desired:{desiredRec}";
+                string desTip = isCollectiveFoodRow
+                    ? FiefdomText.T("Type collective Desired food target (0 = off). Caravans and local porters buy any regular edible food (best nutrition per cat first) until total town food reaches this count.")
+                    : FiefdomText.T($"Type Desired stock target for {sr.Label} (0 = off). Caravans and local porters buy up to this count using the Buying budget.");
                 row.Children.Add(new UiNode(keys.Node($"ec-sr-d-{i}"), UiNodeKind.TextBox)
                 {
                     Placement = P(66f, 20f, Right: 4f, Top: 2f), Style = keys.Input,
                     Text = NumDraft(desKey, sr.DesiredTarget.ToString(CultureInfo.InvariantCulture)),
-                    Tooltip = FiefdomText.T($"Type Desired stock target for {sr.Label} (0 = off). Caravans and local porters buy up to this count using the Buying budget."),
+                    Tooltip = desTip,
                     Enabled = canManage,
                     Action = keys.TextAction, Argument = $"num:{desKey}", MaxLength = 5,
                 });

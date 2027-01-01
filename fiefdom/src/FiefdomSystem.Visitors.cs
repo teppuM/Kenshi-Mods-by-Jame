@@ -1539,15 +1539,28 @@ public sealed partial class FiefdomSystem
     void AdoptReloadedCityInnGuests(World world, bool clearPending)
     {
         if (!_cityInnReloadPending) return;
-        if (clearPending) _cityInnReloadPending = false;
-        if (_cityProperties.Count == 0) return;
+        if (_cityProperties.Count == 0)
+        {
+            if (clearPending) _cityInnReloadPending = false;
+            return;
+        }
 
         var rt = EnsureCityPropertyRuntime(world);
-        if (rt.ActiveList.Count == 0) return;
+        if (rt.ActiveList.Count == 0)
+        {
+            if (clearPending) _cityInnReloadPending = false;
+            return;
+        }
 
+        bool anyUnregistered = false;
         var cityBeds = new Dictionary<string, (PlayerTown Town, string TownKey, string BuildingId, string BedSiteId)>(StringComparer.Ordinal);
         foreach (var (town, entry) in rt.ActiveList)
         {
+            if (IsCityPropertyHostUnregistered(world, entry.Key))
+            {
+                anyUnregistered = true;
+                continue;
+            }
             foreach (var site in GetWorldIndex(world).ForTown(town.Number).CompleteSites)
             {
                 if (site.Ruined || string.IsNullOrEmpty(site.Parent) || _refusedBeds.Contains(site.Id)) continue;
@@ -1558,6 +1571,7 @@ public sealed partial class FiefdomSystem
                 cityBeds[fixtureId] = (town, entry.Key, bldId, site.Id);
             }
         }
+        if (clearPending && !anyUnregistered) _cityInnReloadPending = false;
         if (cityBeds.Count == 0) return;
 
         double now = world.GameHours;
@@ -1655,6 +1669,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     void StepCityPropertyInnGuests(World world, PlayerTown town, TownState state)
     {
+        if (IsCityPropertyHostUnregistered(world, state.Key)) return;
         double now = world.GameHours;
         var table = world.Characters;
 

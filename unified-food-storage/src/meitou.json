@@ -1,0 +1,10 @@
+{
+  "id": "unified_food_storage",
+  "apiVersion": 4,
+  "version": "0.1.0",
+  "gameVersion": ">=0.27.0",
+  "assemblies": [
+    "UnifiedFoodStorage.dll"
+  ],
+  "entry": "UnifiedFoodStorage.UnifiedFoodStorageMod"
+}

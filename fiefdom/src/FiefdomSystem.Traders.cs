@@ -828,9 +828,10 @@ public sealed partial class FiefdomSystem
         foreach (var (rec, floor) in targetState.ItemReserveFloors)
             if (floor > 0) itemNeeds[rec] = Math.Max(itemNeeds.GetValueOrDefault(rec), floor);
         foreach (var (rec, target) in targetState.DesiredGoods)
-            if (target > 0) itemNeeds[rec] = Math.Max(itemNeeds.GetValueOrDefault(rec), target);
+            if (target > 0 && rec != DesiredAnyFoodKey) itemNeeds[rec] = Math.Max(itemNeeds.GetValueOrDefault(rec), target);
 
-        int foodFloor = Math.Max(HumanFoodReserve(targetState.Key), targetState.CategoryReserveFloors.GetValueOrDefault("food"));
+        int foodDesired = targetState.DesiredGoods.GetValueOrDefault(DesiredAnyFoodKey);
+        int foodFloor = Math.Max(Math.Max(HumanFoodReserve(targetState.Key), targetState.CategoryReserveFloors.GetValueOrDefault("food")), foodDesired);
         int animalOnly = AnimalFoodReserve(world, targetState.Key);
         int animalFoodFloor = animalOnly > 0 ? foodFloor + animalOnly : 0;
         int aidFloor = Math.Max(KitReserve(targetState.Key), targetState.CategoryReserveFloors.GetValueOrDefault("medkits"));
@@ -1336,6 +1337,7 @@ public sealed partial class FiefdomSystem
 
         // Track traders already being carried or picked up by a rescuer so only one guard lifts them.
         var rescuerAssigned = new HashSet<ulong>();
+        foreach (var rj in _rescueJobs.Values) rescuerAssigned.Add(rj.TargetId);
         foreach (var (gid, _) in _caravanGuards)
         {
             var gc = world.LastingIds.Find(new LastingId(gid));
@@ -1511,10 +1513,11 @@ public sealed partial class FiefdomSystem
                     if (!PlayerOrders.Holds(world, slot))
                         world.GiveOrder(c, TaskType.PickLock, site: cageId);
                 }
-                else if (cold.Carrying.IsNone && rescuerAssigned.Add(target.TraderId))
+                else if (cold.Carrying.IsNone && !PlayerOrders.Holds(world, slot) && !rescuerAssigned.Contains(target.TraderId)
+                    && StartRoadRescueLift(world, town, id, c, target.TraderId, target.CharId, tc.Name, fromCage: true,
+                        $"{town.Name}: caravan guard {r.Name} lifting {tc.Name} from unlocked cage {cageId}"))
                 {
-                    EnqueueOrderForChar(world, c, new PickUpOrder([c], target.CharId) { Tick = world.Tick + 1 });
-                    Log($"{town.Name}: caravan guard {r.Name} lifting {tc.Name} from unlocked cage {cageId}");
+                    rescuerAssigned.Add(target.TraderId);
                 }
                 continue;
             }
@@ -1552,10 +1555,11 @@ public sealed partial class FiefdomSystem
                     && cold.Inventory is { } ginv && HasFirstAidKit(ginv);
                 if (canRoadBandage)
                     continue; // StepCaravanFirstAid will bandage them first.
-                if (cold.Carrying.IsNone && !PlayerOrders.Holds(world, slot) && rescuerAssigned.Add(target.TraderId))
+                if (cold.Carrying.IsNone && !PlayerOrders.Holds(world, slot) && !rescuerAssigned.Contains(target.TraderId)
+                    && StartRoadRescueLift(world, town, id, c, target.TraderId, target.CharId, tc.Name, fromCage: false,
+                        $"{town.Name}: caravan guard {r.Name} rescuing downed trader {tc.Name}"))
                 {
-                    EnqueueOrderForChar(world, c, new PickUpOrder([c], target.CharId) { Tick = world.Tick + 1 });
-                    Log($"{town.Name}: caravan guard {r.Name} rescuing downed trader {tc.Name}");
+                    rescuerAssigned.Add(target.TraderId);
                     continue;
                 }
             }
@@ -1581,10 +1585,11 @@ public sealed partial class FiefdomSystem
                     if (canRoadBandage)
                         break; // StepCaravanFirstAid will bandage the downed guard first.
 
-                    if (rescuerAssigned.Add(otherId))
+                    if (!rescuerAssigned.Contains(otherId)
+                        && StartRoadRescueLift(world, town, id, c, otherId, oc, ocold.Name, fromCage: false,
+                            $"{town.Name}: caravan guard {r.Name} rescuing downed caravan guard {ocold.Name}"))
                     {
-                        EnqueueOrderForChar(world, c, new PickUpOrder([c], oc) { Tick = world.Tick + 1 });
-                        Log($"{town.Name}: caravan guard {r.Name} rescuing downed caravan guard {ocold.Name}");
+                        rescuerAssigned.Add(otherId);
                         break;
                     }
                 }
@@ -3187,11 +3192,9 @@ public sealed partial class FiefdomSystem
             }
         }
 
-        int totalBought = 0;
-        long totalSpent = 0;
+        var eligibleShops = new List<(Squad Squad, string Name)>();
         foreach (var squad in world.Squads.All)
         {
-            if (state.BuyingBudget <= 0 || deficits.Count == 0) break;
             if (squad.Dead || squad.Shop is not { } shop) continue;
             if (squad.Faction < 0 || squad.Faction == town.Owner || IsHumanFaction(world, squad.Faction) || IsLiveEnemy(town.Owner, squad.Faction)) continue;
             if (_aggro is not null && (_aggro.Relations.IsHostile(town.Owner, squad.Faction) || _aggro.Relations.AtWar(town.Owner, squad.Faction)))
@@ -3216,11 +3219,26 @@ public sealed partial class FiefdomSystem
             if (anyLoaded && !anyAwake) continue;
 
             string sName = !string.IsNullOrWhiteSpace(squad.Name) ? squad.Name : "Shop";
-            var (bought, spent) = ExecuteShopPurchases(
-                world, town, state, squad, sName, trip.DestinationName, cvNum, cold.Name, traderLid,
-                buyInv, packBags, deficits, trackInCarrying: false, boughtManifest: trip.Manifest);
-            totalBought += bought;
-            totalSpent += spent;
+            eligibleShops.Add((squad, sName));
+        }
+
+        int totalBought = 0;
+        long totalSpent = 0;
+        // Buy specific desired items across all shops in the destination town before spending budget on collective food.
+        for (int pass = 0; pass < 2 && state.BuyingBudget > 0 && deficits.Count > 0; pass++)
+        {
+            bool specificPass = pass == 0;
+            if (!specificPass && (!deficits.TryGetValue(DesiredAnyFoodKey, out int fNeed) || fNeed <= 0)) break;
+            for (int si = 0; si < eligibleShops.Count && state.BuyingBudget > 0 && deficits.Count > 0; si++)
+            {
+                var (squad, sName) = eligibleShops[si];
+                var (bought, spent) = ExecuteShopPurchases(
+                    world, town, state, squad, sName, trip.DestinationName, cvNum, cold.Name, traderLid,
+                    buyInv, packBags, deficits, trackInCarrying: false, boughtManifest: trip.Manifest,
+                    allowSpecific: specificPass, allowCollective: !specificPass);
+                totalBought += bought;
+                totalSpent += spent;
+            }
         }
 
         if (totalBought > 0)

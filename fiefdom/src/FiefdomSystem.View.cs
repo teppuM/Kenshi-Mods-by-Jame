@@ -11,6 +11,13 @@ using Meitou.Simulation.Population;
 namespace Fiefdom;
 
 /// <summary>
+/// Replicated world-map coordinates and tooltip label for a live mobile Fiefdom character (caravan trader/guard, pack/guard animal, road patrol,
+/// prisoner convoy escort/animal/captive, relocating resident, or bodyguard), so multiplayer clients keep seeing their cyan map dots even when
+/// the character walks outside the client's streamed camera and led-squad zones.
+/// </summary>
+public readonly record struct MobileMapPin(CharacterId Character, int OwnerFaction, Vector2 Pos, string Label);
+
+/// <summary>
 /// What the interface reads: the Fiefdom towns, and for every player building in one of them its town, its rules and its storage mark; each
 /// town's settlers and residents; which characters are residents; and where each town lies. Made whole by the system and swapped in at once, so
 /// the interface's thread always reads one consistent picture.
@@ -71,6 +78,9 @@ public sealed record FiefdomView(
 
     /// <summary>Live mobile Fiefdom characters (patrols, caravans, pack/guard animals, convoys, relocating residents) mapped to owning faction index for cyan map dots.</summary>
     public IReadOnlyDictionary<CharacterId, int> MapMobile { get; init; } = s_emptyMapMobile;
+
+    /// <summary>Replicated world-map coordinates and labels for live mobile Fiefdom teams so multiplayer clients keep seeing their cyan dots outside streamed zones.</summary>
+    public IReadOnlyList<MobileMapPin> MobileMapPins { get; init; } = [];
 
     /// <summary>Per-character job uniform targets for right-click menus (only characters holding a job; omitted when unassigned).</summary>
     public IReadOnlyDictionary<CharacterId, (int Town, string UniformKey, string JobLabel)> CharJobUniforms { get; init; } = s_emptyCharJobUniforms;
@@ -796,7 +806,7 @@ public sealed partial class FiefdomSystem
         var marks = EffectiveMarks(world, siteTown, inStorehouse);
         var hireTalks = BuildHireTalkViews(world);
         var mapHidden = BuildMapHiddenSet(world);
-        var mapMobile = BuildMapMobileMap(world);
+        var (mapMobile, mobileMapPins) = BuildMapMobileData(world);
         var charJobUniforms = BuildCharJobUniforms(world);
         if (IsUiSystem)
         {
@@ -818,6 +828,7 @@ public sealed partial class FiefdomSystem
             CharTitles = _charTitles,
             MapHidden = mapHidden,
             MapMobile = mapMobile,
+            MobileMapPins = mobileMapPins,
             CharJobUniforms = charJobUniforms,
             DisposalBoxes = new HashSet<string>(_disposalBoxes, StringComparer.Ordinal),
             NeverSellBoxes = new HashSet<string>(_neverSellBoxes, StringComparer.Ordinal),

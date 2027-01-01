@@ -623,6 +623,7 @@ public sealed partial class FiefdomSystem
         if (command.Living == Living.Guests) rules |= BuildingRule.Guests;
         if (rules == BuildingRule.None) _rules.Remove(site.Id);
         else _rules[site.Id] = rules;
+        if (IsCityProperty(town)) _cityPropertyRev++;
 
         int movedTotal = residentPlan.Count + guardPlan.Count;
         if (movedTotal > 0)
@@ -2301,6 +2302,7 @@ public sealed partial class FiefdomSystem
     {
         foreach (var lent in _lent.Values.ToList())
         {
+            if (IsCityPropertyHostUnregistered(world, lent.TownKey)) continue;
             bool ok = FindSiteOrShell(world, lent.HomeSite) is { Complete: true, Destroyed: false, Ruined: false }
                 && (lent.Role == LendRole.Guards
                     ? (_rules.GetValueOrDefault(lent.HomeSite) & (BuildingRule.Guards | BuildingRule.Residents)) != 0
@@ -2471,9 +2473,151 @@ public sealed partial class FiefdomSystem
         public bool Stopping;
     }
 
+    sealed class RescueJob
+    {
+        public CharacterId Target;
+        public ulong TargetId;
+        public string Town = "";
+        public string TargetName = "";
+        public bool FromCage;
+        public long StartedAt;
+        public long WalkLimit;
+    }
+
+    /// <summary>Road patrol and caravan guards walking to lift a downed or caged ally, by rescuer lasting id. Not saved.</summary>
+    readonly Dictionary<ulong, RescueJob> _rescueJobs = [];
+
+    /// <summary>Downed/caged allies skipped after a rescuer could not reach them, by target lasting id -> retry tick. Not saved.</summary>
+    readonly Dictionary<ulong, long> _rescueRetry = [];
+
     /// <summary>Whom each hauler was last sent to lift, by lasting id, until their haul is over and its orders are done. Not saved.</summary>
     readonly Dictionary<ulong, HaulWatch> _hauls = [];
     readonly List<ulong> _haulEndScratch = [];
+
+    /// <summary>
+    /// Starts a tracked lift of a downed or caged road-patrol/caravan ally through <see cref="SendToLift"/> so
+    /// <see cref="StepRescueJobs"/> and <see cref="StepHaulEnds"/> cancel the pick-up order if no path reaches them.
+    /// </summary>
+    bool StartRoadRescueLift(World world, PlayerTown town, ulong rescuerId, CharacterId rescuerChar, ulong targetId, CharacterId targetChar,
+        string targetName, bool fromCage, string logMessage)
+    {
+        if (_rescueJobs.ContainsKey(rescuerId)) return false;
+        if (_rescueRetry.TryGetValue(targetId, out long until) && world.Tick < until) return false;
+        _rescueJobs[rescuerId] = new RescueJob
+        {
+            Target = targetChar,
+            TargetId = targetId,
+            Town = KeyOf(town) ?? "",
+            TargetName = targetName,
+            FromCage = fromCage,
+            StartedAt = world.Tick,
+            WalkLimit = world.Tick + 3600,
+        };
+        SendToLift(world, rescuerId, rescuerChar, targetChar);
+        Log(logMessage);
+        return true;
+    }
+
+    /// <summary>
+    /// Checks active road patrol and caravan rescue lifts every <see cref="SettlerEvery"/> ticks using <see cref="HaulWalkStuck"/>.
+    /// When a rescuer cannot reach the downed ally or the rescue is no longer needed, removes the job so <see cref="StepHaulEnds"/>
+    /// cancels the lingering pick-up order cleanly.
+    /// </summary>
+    void StepRescueJobs(World world)
+    {
+        if (_rescueRetry.Count > 0)
+        {
+            List<ulong>? expired = null;
+            foreach (var (tid, until) in _rescueRetry)
+                if (world.Tick >= until) (expired ??= []).Add(tid);
+            if (expired is not null)
+                foreach (ulong tid in expired) _rescueRetry.Remove(tid);
+        }
+
+        if (_rescueJobs.Count == 0) return;
+        var table = world.Characters;
+        var ids = _rescueJobs.Keys.ToList();
+        ids.Sort();
+        foreach (ulong rescuerId in ids)
+        {
+            if (!_rescueJobs.TryGetValue(rescuerId, out var job)) continue;
+            bool isEscort = _roadGuards.ContainsKey(rescuerId) || _caravanGuards.ContainsKey(rescuerId) || _patrolLeaders.ContainsKey(rescuerId);
+            var gc = world.LastingIds.Find(new LastingId(rescuerId));
+            if (!isEscort || gc.IsNone || !table.TryResolveNext(gc, out int slot) || !table.Next[slot].Alive
+                || table.Cold(slot) is not { Medical: { Dead: false, Incapacitated: false }, InCombat: false, IsImprisoned: false, CarriedBy.IsNone: true } cold
+                || !IsHumanMember(world, cold))
+            {
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+                continue;
+            }
+
+            // Pick-up succeeded: hand off to the normal carry-home step in StepRoadGuards / StepCaravanGuards.
+            if (cold.Carrying == job.Target)
+            {
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+                continue;
+            }
+            if (!cold.Carrying.IsNone)
+            {
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+                continue;
+            }
+
+            // Target no longer valid for this rescue lift.
+            if (!table.TryResolveNext(job.Target, out int ts) || !table.Next[ts].Alive
+                || table.Cold(ts) is not { Medical.Dead: false, CarriedBy.IsNone: true } tcold)
+            {
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+                continue;
+            }
+            if (job.FromCage)
+            {
+                if (!tcold.IsImprisoned || tcold.InWhat is not { Length: > 0 } cageId
+                    || world.Fixtures.Find(cageId) is not { } cage || cage.Lock is { EffectivelyLocked: true })
+                {
+                    _rescueJobs.Remove(rescuerId);
+                    _walkWatch.Remove(rescuerId);
+                    continue;
+                }
+            }
+            else
+            {
+                var town = FindTown(world, job.Town);
+                if (tcold.Medical is not { Incapacitated: true } || tcold.IsImprisoned
+                    || (town is not null && InTown(world, table.Next[ts].Position, town)))
+                {
+                    _rescueJobs.Remove(rescuerId);
+                    _walkWatch.Remove(rescuerId);
+                    continue;
+                }
+            }
+
+            // If the pick-up order was rejected (unliftable) or canceled externally while carrying nothing, release the rescue slot at once.
+            if (world.Tick >= job.StartedAt + 2
+                && table.Next[slot].Task != (byte)CharacterTask.PickUp
+                && !PlayerOrders.Holds(world, slot))
+            {
+                if (world.Tick <= job.StartedAt + SettlerEvery)
+                    _rescueRetry[job.TargetId] = world.Tick + 300;
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+                continue;
+            }
+
+            bool stuck = HaulWalkStuck(world, rescuerId, slot, cold, job.Target);
+            if (stuck || world.Tick > job.WalkLimit)
+            {
+                Log($"{TownName(world, job.Town)}: {cold.Name} gave up reaching {job.TargetName} ({(stuck ? "no way there" : "walk too long")}); will try again later");
+                _rescueRetry[job.TargetId] = world.Tick + 900;
+                _rescueJobs.Remove(rescuerId);
+                _walkWatch.Remove(rescuerId);
+            }
+        }
+    }
 
     /// <summary>
     /// The one way to send someone to lift a body, never a bare <see cref="PickUpOrder"/>: the order outlives the job behind it, so
@@ -2489,7 +2633,8 @@ public sealed partial class FiefdomSystem
     bool HaulOn(ulong id, CharacterId body) =>
         (_corpseJobs.TryGetValue(id, out var corpse) && corpse.Corpse == body)
         || (_captiveJobs.TryGetValue(id, out var captive) && captive.Target == body)
-        || (_jailorRounds.TryGetValue(id, out var round) && round.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && round.Target == body);
+        || (_jailorRounds.TryGetValue(id, out var round) && round.Task is JailorTask.CageHostile or JailorTask.ReturnGladiatorToCage && round.Target == body)
+        || (_rescueJobs.TryGetValue(id, out var rescue) && rescue.Target == body);
 
     /// <summary>
     /// Every tick while haulers are out: once a haul is over, however it ended (given up, mustered, hurt, unpaid, the body gone), the pick-up order

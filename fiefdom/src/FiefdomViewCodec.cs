@@ -12,11 +12,14 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 19;
+    const byte WireVersion = 20;
 
     readonly object _encodeLock = new();
+    volatile bool _hasWritten;
     FiefdomView? _lastEncodedView;
     byte[]? _lastEncodedBytes;
+
+    internal bool HasWritten => _hasWritten;
 
     // Client-side fallback decode cache when running on a build whose ReplicaAssembler has not yet populated WorldSnapshot.Extras from ModExtras.
     static byte[]? s_lastDecodedPayload;
@@ -78,6 +81,7 @@ public sealed class FiefdomViewCodec
 
     public void Write(BinaryWriter w, FiefdomView view)
     {
+        _hasWritten = true;
         byte[] bytes;
         lock (_encodeLock)
         {
@@ -101,7 +105,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or 15 or 16 or 17 or 18 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or 16 or 17 or 18 or 19 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -250,6 +254,19 @@ public sealed class FiefdomViewCodec
                 buyableItems.Add(new BuyableItemOption(r.ReadString(), r.ReadString(), r.ReadString()));
         }
 
+        List<MobileMapPin> mobileMapPins;
+        if (ver >= 20)
+        {
+            n = r.ReadInt32();
+            mobileMapPins = new List<MobileMapPin>(n);
+            for (int i = 0; i < n; i++)
+                mobileMapPins.Add(new MobileMapPin(ReadCharId(r), r.ReadInt32(), new Vector2(r.ReadSingle(), r.ReadSingle()), r.ReadString()));
+        }
+        else
+        {
+            mobileMapPins = [];
+        }
+
         return new FiefdomView(towns, siteTown, rules, marks, inStorehouse, counts, details, residents, reclaimable, areas, shops, titles,
             cosmeticPosts, cosmeticEligible, hireTalks.GetValueOrDefault(0), slaves, animals, beds, settleable)
         {
@@ -258,6 +275,7 @@ public sealed class FiefdomViewCodec
             CharTitles = charTitles,
             MapHidden = mapHidden,
             MapMobile = mapMobile,
+            MobileMapPins = mobileMapPins,
             CharJobUniforms = charJobUniforms,
             DisposalBoxes = disposalBoxes,
             NeverSellBoxes = neverSellBoxes,
@@ -368,6 +386,16 @@ public sealed class FiefdomViewCodec
         foreach (var bi in v.BuyableItems)
         {
             w.Write(bi.Record); w.Write(bi.Name); w.Write(bi.Category);
+        }
+
+        w.Write(v.MobileMapPins.Count);
+        foreach (var pin in v.MobileMapPins)
+        {
+            WriteCharId(w, pin.Character);
+            w.Write(pin.OwnerFaction);
+            w.Write(pin.Pos.X);
+            w.Write(pin.Pos.Y);
+            w.Write(pin.Label);
         }
     }
 

@@ -28,6 +28,7 @@ jobs:
               'building variety': 'mod:building-variety',
               'amputations': 'mod:amputations',
               'execution': 'mod:execution',
+              'unified food storage': 'mod:unified-food-storage',
               'other': 'mod:other',
             };
             const label = map[mod];

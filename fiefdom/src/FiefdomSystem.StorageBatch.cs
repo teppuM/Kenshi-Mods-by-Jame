@@ -249,6 +249,7 @@ public sealed partial class FiefdomSystem
             if (rules == BuildingRule.None) _rules.Remove(bld.Id);
             else _rules[bld.Id] = rules;
             if (!command.TownStock) PruneNeverSellBoxesOutsideTownStock(world, town.Number);
+            if (IsCityProperty(town)) _cityPropertyRev++;
             state.Tell(world.GameHours, $"{ActorPrefix(world, command)}{(command.TownStock ? "marked all boxes in" : "reverted boxes in")} {EngineHooks.SiteDisplayName(bld)}");
             ResetStoreCache();
             _dirty = true;
@@ -285,6 +286,7 @@ public sealed partial class FiefdomSystem
                 }
             }
             PruneNeverSellBoxesOutsideTownStock(world, town.Number);
+            if (IsCityProperty(town) && changed > 0) _cityPropertyRev++;
         }
         if (changed > 0)
         {
@@ -376,7 +378,8 @@ public sealed partial class FiefdomSystem
         IReadOnlyDictionary<Goods, int>? goodsTotals,
         IReadOnlyList<MeasuredStockItem> items,
         int humanFoodAutoKept = -1,
-        int animalOnlyAutoKept = -1)
+        int animalOnlyAutoKept = -1,
+        int foodDesiredTarget = 0)
     {
         static int CalcSurplus(int total, int neverSell, int autoKept, int customFloor, int poolCap = int.MaxValue)
         {
@@ -388,7 +391,7 @@ public sealed partial class FiefdomSystem
 
         int hAuto = humanFoodAutoKept >= 0 ? humanFoodAutoKept : foodAutoKept;
         int aOnly = animalOnlyAutoKept >= 0 ? animalOnlyAutoKept : 0;
-        int humanFoodEff = Math.Max(hAuto, foodCustomFloor);
+        int humanFoodEff = Math.Max(Math.Max(hAuto, foodCustomFloor), foodDesiredTarget);
         int animalEff = aOnly > 0 ? humanFoodEff + aOnly : animalFoodAutoKept;
         int foodPoolSpare = Math.Max(0, foodTotal - humanFoodEff);
         int animalFeedPoolSpare = animalEff > 0 ? Math.Max(0, animalFoodTotal - animalEff) : int.MaxValue;
@@ -403,7 +406,8 @@ public sealed partial class FiefdomSystem
         var list = new List<StockReserveLine>
         {
             new("Food / Meals", "Essentials", foodTotal, foodTotal - foodSurplus, foodSurplus,
-                Key: "food", IsCategory: true, AutoReserve: foodAutoKept, CustomFloor: foodCustomFloor, NeverSellHeld: foodNeverSell),
+                Key: "food", IsCategory: true, AutoReserve: foodAutoKept, CustomFloor: foodCustomFloor, NeverSellHeld: foodNeverSell,
+                DesiredTarget: foodDesiredTarget),
             new("First Aid Kits", "Medical", firstAidTotal, firstAidTotal - aidSurplus, aidSurplus,
                 Key: "medkits", IsCategory: true, AutoReserve: firstAidAutoKept, CustomFloor: firstAidCustomFloor, NeverSellHeld: firstAidNeverSell),
         };
@@ -521,6 +525,7 @@ public sealed partial class FiefdomSystem
         allKeys.UnionWith(needs.Keys);
         allKeys.UnionWith(state.ItemReserveFloors.Keys);
         allKeys.UnionWith(state.DesiredGoods.Keys);
+        allKeys.Remove(DesiredAnyFoodKey);
 
         var measured = new List<MeasuredStockItem>(allKeys.Count);
         foreach (string rec in allKeys)
@@ -546,7 +551,8 @@ public sealed partial class FiefdomSystem
             firstAidTotal, firstAidAutoKept, firstAidCustomFloor, firstAidNeverSell,
             robotKitTotal, robotKitAutoKept, robotKitCustomFloor, robotKitNeverSell,
             robotic > 0, goodsFloors, goodsTotals, measured,
-            humanFoodAutoKept: humanFoodKept, animalOnlyAutoKept: animalOnly);
+            humanFoodAutoKept: humanFoodKept, animalOnlyAutoKept: animalOnly,
+            foodDesiredTarget: state.DesiredGoods.GetValueOrDefault(DesiredAnyFoodKey));
     }
 
     /// <summary>

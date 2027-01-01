@@ -556,12 +556,12 @@ public sealed partial class FiefdomSystem : IBedFilter
     {
         _bedPruneScratch.Clear();
         foreach (string id in _forbiddenBeds)
-            if (world.Buildings.Find(id) is null) _bedPruneScratch.Add(id);
+            if (world.Buildings.Find(id) is not { } bs || !IsHumanFaction(world, bs.Owner)) _bedPruneScratch.Add(id);
         foreach (string id in _bedPruneScratch) _forbiddenBeds.Remove(id);
 
         _bedPruneScratch.Clear();
         foreach (string id in _bedOwners.Keys)
-            if (world.Buildings.Find(id) is null) _bedPruneScratch.Add(id);
+            if (world.Buildings.Find(id) is not { } bs || !IsHumanFaction(world, bs.Owner)) _bedPruneScratch.Add(id);
         foreach (string id in _bedPruneScratch)
         {
             _bedOwners.Remove(id);

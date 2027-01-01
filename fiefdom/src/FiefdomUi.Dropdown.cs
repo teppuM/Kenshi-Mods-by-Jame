@@ -26,8 +26,10 @@ sealed partial class FiefdomUi
         public required bool ShowSearch;
         public required bool KeepOpenOnPick;
         public required bool RequiresManage;
+        public required bool CollapsibleGroups;
         public required Func<TownView, IReadOnlyList<DropdownOption>> BuildOptions;
         public required Action<TownView, string> OnPick;
+        public HashSet<string> ExpandedGroups = new(StringComparer.Ordinal);
         public string Query = "";
         public int OpenGen;
     }
@@ -50,7 +52,8 @@ sealed partial class FiefdomUi
         Action<TownView, string> onPick,
         bool showSearch = true,
         bool keepOpenOnPick = false,
-        bool requiresManage = false)
+        bool requiresManage = false,
+        bool collapsibleGroups = false)
     {
         if (s_dropdown is { Id: var cur } && cur == id)
         {
@@ -65,11 +68,53 @@ sealed partial class FiefdomUi
             ShowSearch = showSearch,
             KeepOpenOnPick = keepOpenOnPick,
             RequiresManage = requiresManage,
+            CollapsibleGroups = collapsibleGroups,
             BuildOptions = buildOptions,
             OnPick = onPick,
             Query = "",
             OpenGen = ++s_dropdownGen,
         };
+    }
+
+    internal readonly record struct AccordionGroup(
+        string Group,
+        int TotalCount,
+        int SelectedCount,
+        bool Expanded,
+        IReadOnlyList<DropdownOption> VisibleItems);
+
+    /// <summary>
+    /// Groups already-ordered dropdown options into collapsible accordion sections. When <paramref name="searchActive"/> is true, every
+    /// matching section auto-expands so filtered items appear immediately; otherwise only sections present in <paramref name="expandedGroups"/>
+    /// expand.
+    /// </summary>
+    internal static List<AccordionGroup> BuildAccordionGroups(
+        IReadOnlyList<DropdownOption> filtered,
+        IReadOnlySet<string> expandedGroups,
+        bool searchActive)
+    {
+        var result = new List<AccordionGroup>();
+        int i = 0;
+        while (i < filtered.Count)
+        {
+            string grp = filtered[i].Group;
+            int start = i;
+            int selected = 0;
+            while (i < filtered.Count && filtered[i].Group == grp)
+            {
+                if (filtered[i].Selected) selected++;
+                i++;
+            }
+            int count = i - start;
+            bool expanded = grp.Length == 0 || searchActive || expandedGroups.Contains(grp);
+            List<DropdownOption> visible = expanded ? new List<DropdownOption>(count) : [];
+            if (expanded)
+            {
+                for (int k = start; k < i; k++) visible.Add(filtered[k]);
+            }
+            result.Add(new AccordionGroup(grp, count, selected, expanded, visible));
+        }
+        return result;
     }
 
     /// <summary>
@@ -147,14 +192,34 @@ sealed partial class FiefdomUi
         var allOptions = dd.BuildOptions(town);
         var filtered = FilterDropdownOptions(allOptions, dd.Query);
         bool showSearch = dd.ShowSearch || allOptions.Count >= 6;
+        bool searchActive = dd.Query.Trim().Length > 0;
 
-        int distinctGroups = 0;
-        string lastG = "";
-        foreach (var o in filtered)
+        List<AccordionGroup>? accordions = dd.CollapsibleGroups
+            ? BuildAccordionGroups(filtered, dd.ExpandedGroups, searchActive)
+            : null;
+
+        float contentH;
+        if (accordions is not null)
         {
-            if (o.Group.Length > 0 && o.Group != lastG) { distinctGroups++; lastG = o.Group; }
+            int visibleRows = 0;
+            int headerRows = 0;
+            for (int gi = 0; gi < accordions.Count; gi++)
+            {
+                if (accordions[gi].Group.Length > 0) headerRows++;
+                visibleRows += accordions[gi].VisibleItems.Count;
+            }
+            contentH = Math.Max(32f, visibleRows * 28f + headerRows * 26f + 8f);
         }
-        float contentH = Math.Max(32f, filtered.Count * 28f + distinctGroups * 22f + 6f);
+        else
+        {
+            int distinctGroups = 0;
+            string lastG = "";
+            foreach (var o in filtered)
+            {
+                if (o.Group.Length > 0 && o.Group != lastG) { distinctGroups++; lastG = o.Group; }
+            }
+            contentH = Math.Max(32f, filtered.Count * 28f + distinctGroups * 22f + 6f);
+        }
         float chromeH = 34f + (showSearch ? 32f : 4f) + 12f;
         float desiredH = Math.Min(460f, chromeH + contentH);
 
@@ -251,6 +316,81 @@ sealed partial class FiefdomUi
                 Style = keys.Note,
                 Text = allOptions.Count == 0 ? "  No choices available." : "  No choices match your search.",
             });
+        }
+        else if (accordions is not null)
+        {
+            float rowInnerW = Math.Max(140f, w - 34f);
+            int rowIdx = 0;
+            for (int gi = 0; gi < accordions.Count; gi++)
+            {
+                var grp = accordions[gi];
+                if (grp.Group.Length > 0)
+                {
+                    string arrow = grp.Expanded ? "v" : ">";
+                    string selPart = grp.SelectedCount > 0 ? $" · {HexGold}{FiefdomText.T($"{grp.SelectedCount} active")}" : "";
+                    string hdrText = $"{HexBright}{arrow} {Esc(FiefdomText.T(grp.Group).ToUpperInvariant())} {HexDim}({grp.TotalCount}){selPart}";
+                    var hdrRow = new UiNode(keys.Node($"dd-acc-{gi}"))
+                    {
+                        Placement = P(UiLength.Fill, 24f),
+                        Style = keys.HeaderBar,
+                    };
+                    if (searchActive)
+                    {
+                        hdrRow.Children.Add(new UiNode(keys.Node($"dd-acc-lbl-{gi}"), UiNodeKind.Label)
+                        {
+                            Placement = P(UiLength.Fill, 22f, 6f, 1f),
+                            Style = keys.GroupHead,
+                            Text = hdrText,
+                            Tooltip = FiefdomText.T($"Matching items in {grp.Group} (clear search to collapse)"),
+                        });
+                    }
+                    else
+                    {
+                        hdrRow.Children.Add(new UiNode(keys.Node($"dd-acc-btn-{gi}"), UiNodeKind.Button)
+                        {
+                            Placement = P(UiLength.Fill, 22f, 0f, 1f),
+                            Style = grp.SelectedCount > 0 ? keys.RowBtnSelected : keys.RowBtn,
+                            Text = hdrText,
+                            Tooltip = FiefdomText.T($"Click to {(grp.Expanded ? "collapse" : "expand")} {grp.Group}"),
+                            Action = keys.Do,
+                            Argument = $"dd-grp-toggle:{grp.Group}",
+                        });
+                    }
+                    scroll.Children.Add(hdrRow);
+                }
+
+                for (int oi = 0; oi < grp.VisibleItems.Count; oi++)
+                {
+                    var opt = grp.VisibleItems[oi];
+                    string rawFull = opt.SubLabel.Length > 0 ? $"{opt.Label} · {opt.SubLabel}" : opt.Label;
+                    string fit = FitText(rawFull, rowInnerW - 14f, 0.90f);
+                    int dot = fit.IndexOf(" · ", StringComparison.Ordinal);
+                    string mainHex = opt.Alert ? HexBad : opt.Selected ? HexGold : HexBright;
+                    string styled = dot >= 0
+                        ? $"{mainHex}{Esc(fit[..dot])} {HexDim}{Esc(fit[(dot + 1)..])}"
+                        : $"{mainHex}{Esc(fit)}";
+
+                    var row = new UiNode(keys.Node($"dd-row-{rowIdx}"))
+                    {
+                        Placement = P(UiLength.Fill, 26f),
+                        Style = opt.Selected ? keys.RowSelected : (rowIdx % 2 == 0 ? keys.RowEven : keys.RowOdd),
+                    };
+                    string optTip = opt.Tooltip.Length > 0
+                        ? (fit != rawFull ? $"{Esc(rawFull)}\n{Esc(opt.Tooltip)}" : Esc(opt.Tooltip))
+                        : Esc(rawFull);
+                    row.Children.Add(new UiNode(keys.Node($"dd-opt-{rowIdx}"), UiNodeKind.Button)
+                    {
+                        Placement = P(UiLength.Fill, 24f, 0f, 1f),
+                        Style = opt.Selected ? keys.RowBtnSelected : keys.RowBtn,
+                        Text = styled,
+                        Tooltip = optTip,
+                        Action = keys.Do,
+                        Argument = $"dd-pick:{opt.Key}",
+                    });
+                    scroll.Children.Add(row);
+                    rowIdx++;
+                }
+            }
         }
         else
         {
@@ -1075,7 +1215,16 @@ sealed partial class FiefdomUi
             case "add-desired":
                 OpenDropdown("add-desired", "Add Desired Item (Buy Orders)", 440f, tv =>
                 {
-                    var list = new List<DropdownOption>(FiefdomSystem.View.BuyableItems.Count);
+                    var list = new List<DropdownOption>(FiefdomSystem.View.BuyableItems.Count + 1);
+                    int foodCur = tv.DesiredGoods.GetValueOrDefault(FiefdomSystem.DesiredAnyFoodKey);
+                    list.Add(new DropdownOption(
+                        FiefdomSystem.DesiredAnyFoodKey,
+                        FiefdomText.T("Any Food (Collective)"),
+                        foodCur > 0 ? FiefdomText.T($"Desired: {foodCur}") : FiefdomText.T("Buy any regular food up to total target"),
+                        Group: "Food",
+                        Selected: foodCur > 0,
+                        SearchExtra: "food meals collective any food cat:food",
+                        Tooltip: FiefdomText.T("Caravan traders and local porters buy any regular edible food (preferring best nutrition per cat) until total town food reaches this target.")));
                     foreach (var it in FiefdomSystem.View.BuyableItems)
                     {
                         int cur = tv.DesiredGoods.GetValueOrDefault(it.Record);
@@ -1092,10 +1241,10 @@ sealed partial class FiefdomUi
                 {
                     if (string.IsNullOrEmpty(picked)) return;
                     int cur = tv.DesiredGoods.GetValueOrDefault(picked);
-                    int next = cur > 0 ? cur : 10;
+                    int next = cur > 0 ? cur : (picked == FiefdomSystem.DesiredAnyFoodKey ? 30 : 10);
                     s_numDrafts.Remove($"desired:{picked}");
                     Send(new SetDesiredGood(tv.Number, picked, next) { Tick = 0 });
-                }, showSearch: true, requiresManage: true);
+                }, showSearch: true, requiresManage: true, collapsibleGroups: true);
                 break;
 
             case "trader-wep-grade":

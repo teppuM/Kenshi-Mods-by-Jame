@@ -1108,6 +1108,9 @@ sealed partial class FiefdomUi : IUiExtension
             case "dd-close":
                 CloseDropdown();
                 break;
+            case "dd-grp-toggle" when s_dropdown is { CollapsibleGroups: true } accDd && accDd.Query.Trim().Length == 0:
+                if (!accDd.ExpandedGroups.Remove(value)) accDd.ExpandedGroups.Add(value);
+                break;
             case "dd-pick" when s_dropdown is { } activeDd && town is not null:
                 if (activeDd.RequiresManage && !FiefdomSystem.LocalViewer.CanManage(town))
                 {
@@ -2593,32 +2596,90 @@ sealed partial class FiefdomUi : IUiExtension
     /// Places a gold map marker on the world map for every Road patrol that has a destination town picked, so settlements with duplicate names
     /// (such as Waystations or Slave Farms) are unmistakable on the map.
     /// </summary>
-    static IEnumerable<UiMapMarker> PatrolMapMarkers(UiMapContext _)
+    static IEnumerable<UiMapMarker> PatrolMapMarkers(UiMapContext ctx)
     {
         var view = FiefdomSystem.View;
-        if (view.Details.Count == 0) yield break;
         var viewer = FiefdomSystem.LocalViewer;
-        var colour = new Vector4(1f, 0.82f, 0.25f, 1f);
-        foreach (var town in view.Details.Values)
+        if (view.Details.Count > 0)
         {
-            if (!viewer.OwnsFaction(town.OwnerFaction)) continue;
-            foreach (var line in town.Lines)
+            var colour = new Vector4(1f, 0.82f, 0.25f, 1f);
+            foreach (var town in view.Details.Values)
             {
-                if (line.Kind != PostKind.PatrolLeader) continue;
-                foreach (var pt in line.Patrols)
+                if (!viewer.OwnsFaction(town.OwnerFaction)) continue;
+                foreach (var line in town.Lines)
                 {
-                    if (pt.Road.Length == 0 || pt.RoadPos == Vector2.Zero) continue;
-                    string region = pt.RoadRegion.Length > 0 ? $" ({FiefdomText.T(pt.RoadRegion)})" : "";
-                    yield return new UiMapMarker(
-                        pt.RoadPos,
-                        "Movement",
-                        colour,
-                        Label: FiefdomText.T($"Patrol {pt.Number}: {pt.RoadName}"),
-                        Tooltip: FiefdomText.T($"{town.Name} - Road patrol {pt.Number} ({pt.Stage})\nDestination: {pt.RoadName}{region}"),
-                        FromLevel: 0,
-                        Scale: 1.15f);
+                    if (line.Kind != PostKind.PatrolLeader) continue;
+                    foreach (var pt in line.Patrols)
+                    {
+                        if (pt.Road.Length == 0 || pt.RoadPos == Vector2.Zero) continue;
+                        string region = pt.RoadRegion.Length > 0 ? $" ({FiefdomText.T(pt.RoadRegion)})" : "";
+                        yield return new UiMapMarker(
+                            pt.RoadPos,
+                            "Movement",
+                            colour,
+                            Label: FiefdomText.T($"Patrol {pt.Number}: {pt.RoadName}"),
+                            Tooltip: FiefdomText.T($"{town.Name} - Road patrol {pt.Number} ({pt.Stage})\nDestination: {pt.RoadName}{region}"),
+                            FromLevel: 0,
+                            Scale: 1.15f);
+                    }
                 }
             }
+        }
+
+        // Fallback cyan map dots for live mobile Fiefdom teams (caravans, patrols, pack animals, convoys, relocating residents, bodyguards)
+        // when the character is not currently in ctx.Snapshot.Characters (e.g. outside a multiplayer client's streamed camera/squad zones).
+        var mobilePins = view.MobileMapPins;
+        if (mobilePins.Count == 0) yield break;
+
+        s_presentMobileScratch.Clear();
+        var snapChars = ctx.Snapshot.Characters;
+        var mobileSet = view.MapMobile;
+        for (int i = 0; i < snapChars.Count; i++)
+        {
+            var sc = snapChars[i];
+            if (sc.IsPlayer && mobileSet.ContainsKey(sc.Id))
+                s_presentMobileScratch.Add(sc.Id);
+        }
+
+        float dotScale = ctx.Level == 0 ? 1.56f : 1.18f;
+        for (int i = 0; i < mobilePins.Count; i++)
+        {
+            var pin = mobilePins[i];
+            if (!ShouldShowOffscreenMobilePin(pin, s_presentMobileScratch, viewer.OwnsFaction(pin.OwnerFaction))) continue;
+            yield return new UiMapMarker(
+                pin.Pos,
+                "Character",
+                EngineHooks.MobileMapColour,
+                Label: null,
+                Tooltip: pin.Label,
+                FromLevel: 0,
+                Scale: dotScale);
+        }
+    }
+
+    // Reused on the UI render thread across world-map frames so the common all-on-screen path allocates nothing per frame.
+    static readonly HashSet<CharacterId> s_presentMobileScratch = [];
+
+    internal static bool ShouldShowOffscreenMobilePin(
+        MobileMapPin pin,
+        IReadOnlySet<CharacterId>? presentInSnapshot,
+        bool ownsFaction)
+    {
+        if (!ownsFaction) return false;
+        if (presentInSnapshot is not null && presentInSnapshot.Contains(pin.Character)) return false;
+        return true;
+    }
+
+    internal static IEnumerable<MobileMapPin> FilterOffscreenMobilePins(
+        IReadOnlyList<MobileMapPin> pins,
+        IReadOnlySet<CharacterId>? presentInSnapshot,
+        Func<int, bool> ownsFaction)
+    {
+        for (int i = 0; i < pins.Count; i++)
+        {
+            var pin = pins[i];
+            if (ShouldShowOffscreenMobilePin(pin, presentInSnapshot, ownsFaction(pin.OwnerFaction)))
+                yield return pin;
         }
     }
 

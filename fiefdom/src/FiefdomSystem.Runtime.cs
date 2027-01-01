@@ -107,6 +107,8 @@ public sealed partial class FiefdomSystem
         _corpseCarryFails.Clear();
         _cageFails.Clear();
         _corpseJobs.Clear();
+        _rescueJobs.Clear();
+        _rescueRetry.Clear();
         _hauls.Clear();
         _walkWatch.Clear();
         _corpseRetry.Clear();

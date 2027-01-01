@@ -36,6 +36,37 @@ public sealed partial class FiefdomSystem
     public const long MaxBuyingBudgetCap = 10_000_000;
 
     /// <summary>
+    /// Sentinel key in <see cref="TownState.DesiredGoods"/> for a collective food buy order (buy any regular edible food until total town
+    /// food stock reaches the configured target). Never collides with real Kenshi record ids and requires no save or wire format bump.
+    /// </summary>
+    public const string DesiredAnyFoodKey = "cat:food";
+
+    /// <summary>
+    /// Display order of item categories in the "+ Add desired item" buy-order picker and accordion groups.
+    /// </summary>
+    internal static int BuyableCategorySortOrder(string category) => category switch
+    {
+        "Food" => 0,
+        "Medicine" => 1,
+        "Drinks & Drugs" => 2,
+        "Weapons" => 3,
+        "Armor" => 4,
+        "Bags" => 5,
+        "Robotics" => 6,
+        _ => 7,
+    };
+
+    /// <summary>
+    /// Returns true when <paramref name="item"/> is a live regular edible food item eligible for a collective food buy order
+    /// (<see cref="DesiredAnyFoodKey"/>). Excludes raw/restricted animal food, locked items, and nested containers.
+    /// </summary>
+    internal static bool MatchesCollectiveFood(ItemInstance item) =>
+        item.IsFood && item.Quantity > 0 && item.Charges > 0f && !item.LockedOn && item.Contents is null;
+
+    bool IsRegularFoodRecord(string record) =>
+        _data?.Db.Find(record) is { } rec && ItemInfo.From(rec).IsFood;
+
+    /// <summary>
     /// Cached sorted list of buyable item records from the merged game database for the UI's "+ Add desired item" picker.
     /// </summary>
     List<BuyableItemOption>? _cachedBuyableItems;
@@ -231,6 +262,8 @@ public sealed partial class FiefdomSystem
         }
         list.Sort(static (a, b) =>
         {
+            int cat = BuyableCategorySortOrder(a.Category).CompareTo(BuyableCategorySortOrder(b.Category));
+            if (cat != 0) return cat;
             int c = StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name);
             return c != 0 ? c : StringComparer.Ordinal.Compare(a.Record, b.Record);
         });
@@ -251,13 +284,17 @@ public sealed partial class FiefdomSystem
     };
 
     /// <summary>
-    /// Counts how many units of each Desired item record <paramref name="town"/> still needs (subtracting current Town Stock, Drop Storage, and
-    /// incoming purchased cargo already in transit on this town's caravans and porters).
+    /// Counts how many units of each Desired item record (and <see cref="DesiredAnyFoodKey"/> for collective food) <paramref name="town"/>
+    /// still needs (subtracting current Town Stock, Drop Storage, and incoming purchased cargo already in transit on this town's caravans and
+    /// porters).
     /// </summary>
     internal Dictionary<string, int> ComputeDesiredDeficits(World world, PlayerTown town, TownState state)
     {
         var deficits = new Dictionary<string, int>(StringComparer.Ordinal);
         if (state.DesiredGoods.Count == 0) return deficits;
+
+        bool trackAnyFood = state.DesiredGoods.TryGetValue(DesiredAnyFoodKey, out int anyFoodTarget) && anyFoodTarget > 0;
+        int anyFoodHave = 0;
 
         var have = new Dictionary<string, int>(StringComparer.Ordinal);
         foreach (var (m, site) in GetWorldIndex(world).ForTown(town.Number).CompleteMachines)
@@ -266,16 +303,21 @@ public sealed partial class FiefdomSystem
             if ((!IsTownStock(world, site) && !IsDropBox(site.Id)) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
             foreach (var it in stock.Items)
             {
-                if (it.Quantity <= 0 || !state.DesiredGoods.ContainsKey(it.Record)) continue;
-                have[it.Record] = have.GetValueOrDefault(it.Record) + it.Quantity;
+                if (it.Quantity <= 0) continue;
+                if (trackAnyFood && it.IsFood) anyFoodHave += it.Quantity;
+                if (state.DesiredGoods.ContainsKey(it.Record))
+                    have[it.Record] = have.GetValueOrDefault(it.Record) + it.Quantity;
             }
         }
         foreach (var (traderId, trip) in _traderTrips)
         {
             if (trip.Town != state.Key || !trip.CarryingReturnCargo) continue;
             foreach (string rec in trip.Manifest)
+            {
+                if (trackAnyFood && IsRegularFoodRecord(rec)) anyFoodHave++;
                 if (state.DesiredGoods.ContainsKey(rec))
                     have[rec] = have.GetValueOrDefault(rec) + 1;
+            }
             if (CaravanLedBy(traderId) is { } cv)
             {
                 foreach (ulong aid in cv.Animals)
@@ -283,8 +325,11 @@ public sealed partial class FiefdomSystem
                     if (!_animals.TryGetValue(aid, out var animal) || animal.Role != AnimalRole.Pack) continue;
                     if (!_packManifests.TryGetValue(aid, out var pm)) continue;
                     foreach (string rec in pm)
+                    {
+                        if (trackAnyFood && IsRegularFoodRecord(rec)) anyFoodHave++;
                         if (state.DesiredGoods.ContainsKey(rec))
                             have[rec] = have.GetValueOrDefault(rec) + 1;
+                    }
                 }
             }
         }
@@ -292,14 +337,20 @@ public sealed partial class FiefdomSystem
         {
             if (!_residents.TryGetValue(rid, out var r) || r.Town != state.Key) continue;
             foreach (var (rec, qty) in goods)
-                if (qty > 0 && state.DesiredGoods.ContainsKey(rec))
+            {
+                if (qty <= 0) continue;
+                if (trackAnyFood && IsRegularFoodRecord(rec)) anyFoodHave += qty;
+                if (state.DesiredGoods.ContainsKey(rec))
                     have[rec] = have.GetValueOrDefault(rec) + qty;
+            }
         }
 
         foreach (var (rec, target) in state.DesiredGoods)
         {
             if (target <= 0) continue;
-            int need = target - have.GetValueOrDefault(rec);
+            int need = rec == DesiredAnyFoodKey
+                ? target - anyFoodHave
+                : target - have.GetValueOrDefault(rec);
             if (need > 0) deficits[rec] = need;
         }
         return deficits;
@@ -309,8 +360,8 @@ public sealed partial class FiefdomSystem
         state.BuyingBudget > 0 && state.DesiredGoods.Count > 0 && ComputeDesiredDeficits(world, town, state).Count > 0;
 
     /// <summary>
-    /// Checks whether <paramref name="shopSquad"/> currently stocks at least one item matching <paramref name="deficits"/> that fits within
-    /// <paramref name="budget"/> and <paramref name="buyerInv"/> (or any pack bag).
+    /// Checks whether <paramref name="shopSquad"/> currently stocks at least one item matching <paramref name="deficits"/> (including
+    /// <see cref="DesiredAnyFoodKey"/>) that fits within <paramref name="budget"/> and <paramref name="buyerInv"/>.
     /// </summary>
     bool ShopHasAffordableDesiredItem(World world, Squad shopSquad, Dictionary<string, int> deficits, long budget, int buyerFaction,
         Inventory? buyerInv = null, int townNumberForUnloadCheck = 0)
@@ -319,13 +370,16 @@ public sealed partial class FiefdomSystem
         var grids = new List<Inventory>(4);
         CollectNpcShopInventories(world, shop, grids);
         if (grids.Count == 0) return false;
+        bool wantAnyFood = deficits.TryGetValue(DesiredAnyFoodKey, out int anyFoodNeed) && anyFoodNeed > 0;
         var market = TraderMarket(world);
         for (int gi = 0; gi < grids.Count; gi++)
         {
             foreach (var it in grids[gi].Items)
             {
                 if (it.Quantity <= 0 || it.LockedOn || it.Contents is not null) continue;
-                if (!deficits.TryGetValue(it.Record, out int need) || need <= 0) continue;
+                bool wanted = (deficits.TryGetValue(it.Record, out int need) && need > 0)
+                    || (wantAnyFood && MatchesCollectiveFood(it));
+                if (!wanted) continue;
                 long unitPrice = ShopBuyUnitPrice(market, shop.Terms, it, buyerFaction);
                 if (unitPrice <= 0 || unitPrice > budget) continue;
                 var sample = it.Quantity == 1 ? it : it.WithQuantity(1);
@@ -346,8 +400,8 @@ public sealed partial class FiefdomSystem
 
     /// <summary>
     /// Executes desired-good purchases from <paramref name="shopSquad"/> using ONLY <see cref="TownState.BuyingBudget"/>, moving bought items into
-    /// <paramref name="buyerInv"/> (and optional <paramref name="packBags"/> for caravan pack animals). Returns total units bought and total cats
-    /// spent.
+    /// <paramref name="buyerInv"/> (and optional <paramref name="packBags"/> for caravan pack animals). Buys specific item orders first, then
+    /// fulfills any remaining collective food order (<see cref="DesiredAnyFoodKey"/>) preferring highest nutrition per cat.
     /// </summary>
     (int UnitsBought, long CatsSpent) ExecuteShopPurchases(
         World world,
@@ -363,7 +417,10 @@ public sealed partial class FiefdomSystem
         List<(ulong AnimalId, Inventory Bag)>? packBags,
         Dictionary<string, int> deficits,
         bool trackInCarrying,
-        List<string>? boughtManifest)
+        List<string>? boughtManifest,
+        int townNumberForUnloadCheck = 0,
+        bool allowSpecific = true,
+        bool allowCollective = true)
     {
         if (state.BuyingBudget <= 0 || deficits.Count == 0 || shopSquad.Shop is not { } shop) return (0, 0);
         var grids = new List<Inventory>(4);
@@ -375,61 +432,114 @@ public sealed partial class FiefdomSystem
         long totalCats = 0;
         var summaryByKey = new Dictionary<(string Record, string Name, byte Grade), (int Qty, long Cats)>();
 
-        for (int gi = 0; gi < grids.Count && state.BuyingBudget > 0; gi++)
+        void BuyItemFromGrid(Inventory grid, ItemInstance item, int maxWant, long unitPrice)
         {
-            var grid = grids[gi];
-            for (int ii = grid.Items.Count - 1; ii >= 0 && state.BuyingBudget > 0; ii--)
+            if (maxWant <= 0 || unitPrice <= 0 || unitPrice > state.BuyingBudget || item.Quantity <= 0 || !grid.Items.Contains(item)) return;
+            if (townNumberForUnloadCheck != 0)
             {
-                var item = grid.Items[ii];
-                if (item.Quantity <= 0 || item.LockedOn || item.Contents is not null) continue;
-                if (!deficits.TryGetValue(item.Record, out int need) || need <= 0) continue;
+                var sample = item.Quantity == 1 ? item : item.WithQuantity(1);
+                if (FindPurchaseUnloadBox(world, townNumberForUnloadCheck, sample) is null) return;
+            }
+            int maxAffordable = (int)Math.Min(maxWant, Math.Min(item.Quantity, state.BuyingBudget / unitPrice));
+            if (maxAffordable <= 0) return;
 
-                long unitPrice = ShopBuyUnitPrice(market, shop.Terms, item, town.Owner);
-                if (unitPrice <= 0 || unitPrice > state.BuyingBudget) continue;
-                int maxAffordable = (int)Math.Min(need, Math.Min(item.Quantity, state.BuyingBudget / unitPrice));
-                if (maxAffordable <= 0) continue;
+            string rec = item.Record;
+            string itemName = item.Name;
+            byte grade = GearGradeBucket(item);
+            bool isFood = item.IsFood;
 
-                string rec = item.Record;
-                string itemName = item.Name;
-                byte grade = GearGradeBucket(item);
+            int boughtHere = 0;
+            int movedToBuyer = MoveIntoCarrier(grid, item, maxAffordable, buyerInv);
+            if (movedToBuyer > 0)
+            {
+                boughtHere += movedToBuyer;
+                if (trackInCarrying) Carry(buyerId, rec, movedToBuyer);
+                if (boughtManifest is not null)
+                    for (int k = 0; k < movedToBuyer; k++) boughtManifest.Add(rec);
+            }
 
-                int boughtHere = 0;
-                int movedToBuyer = MoveIntoCarrier(grid, item, maxAffordable, buyerInv);
-                if (movedToBuyer > 0)
+            // Overflow into nearby caravan pack animal backpacks when the trader's own inventory is full.
+            if (boughtHere < maxAffordable && packBags is { Count: > 0 } && item.Quantity > 0 && grid.Items.Contains(item))
+            {
+                for (int pi = 0; pi < packBags.Count && boughtHere < maxAffordable && item.Quantity > 0 && grid.Items.Contains(item); pi++)
                 {
-                    boughtHere += movedToBuyer;
-                    if (trackInCarrying) Carry(buyerId, rec, movedToBuyer);
-                    if (boughtManifest is not null)
-                        for (int k = 0; k < movedToBuyer; k++) boughtManifest.Add(rec);
-                }
-
-                // Overflow into nearby caravan pack animal backpacks when the trader's own inventory is full.
-                if (boughtHere < maxAffordable && packBags is { Count: > 0 } && item.Quantity > 0 && grid.Items.Contains(item))
-                {
-                    for (int pi = 0; pi < packBags.Count && boughtHere < maxAffordable && item.Quantity > 0 && grid.Items.Contains(item); pi++)
+                    var (animalId, bag) = packBags[pi];
+                    int rem = maxAffordable - boughtHere;
+                    int movedToAnimal = ItemMoves.Move(grid, item, rem, bag, "backpack_content");
+                    if (movedToAnimal > 0)
                     {
-                        var (animalId, bag) = packBags[pi];
-                        int rem = maxAffordable - boughtHere;
-                        int movedToAnimal = ItemMoves.Move(grid, item, rem, bag, "backpack_content");
-                        if (movedToAnimal > 0)
-                        {
-                            boughtHere += movedToAnimal;
-                            if (!_packManifests.TryGetValue(animalId, out var pm)) _packManifests[animalId] = pm = [];
-                            for (int k = 0; k < movedToAnimal; k++) pm.Add(rec);
-                        }
+                        boughtHere += movedToAnimal;
+                        if (!_packManifests.TryGetValue(animalId, out var pm)) _packManifests[animalId] = pm = [];
+                        for (int k = 0; k < movedToAnimal; k++) pm.Add(rec);
                     }
                 }
+            }
 
-                if (boughtHere <= 0) continue;
-                long cost = unitPrice * boughtHere;
-                state.BuyingBudget = Math.Max(0, state.BuyingBudget - cost);
-                shopSquad.Money += cost;
-                totalUnits += boughtHere;
-                totalCats += cost;
-                deficits[rec] = Math.Max(0, need - boughtHere);
-                var skey = (rec, itemName, grade);
-                var prev = summaryByKey.GetValueOrDefault(skey);
-                summaryByKey[skey] = (prev.Qty + boughtHere, prev.Cats + cost);
+            if (boughtHere <= 0) return;
+            long cost = unitPrice * boughtHere;
+            state.BuyingBudget = Math.Max(0, state.BuyingBudget - cost);
+            shopSquad.Money += cost;
+            totalUnits += boughtHere;
+            totalCats += cost;
+            if (deficits.TryGetValue(rec, out int prevRecNeed))
+                deficits[rec] = Math.Max(0, prevRecNeed - boughtHere);
+            if (isFood && deficits.TryGetValue(DesiredAnyFoodKey, out int prevFoodNeed))
+                deficits[DesiredAnyFoodKey] = Math.Max(0, prevFoodNeed - boughtHere);
+            var skey = (rec, itemName, grade);
+            var prev = summaryByKey.GetValueOrDefault(skey);
+            summaryByKey[skey] = (prev.Qty + boughtHere, prev.Cats + cost);
+        }
+
+        // Pass 1: fulfill specific item buy orders first.
+        if (allowSpecific)
+        {
+            for (int gi = 0; gi < grids.Count && state.BuyingBudget > 0; gi++)
+            {
+                var grid = grids[gi];
+                for (int ii = grid.Items.Count - 1; ii >= 0 && state.BuyingBudget > 0; ii--)
+                {
+                    var item = grid.Items[ii];
+                    if (item.Quantity <= 0 || item.LockedOn || item.Contents is not null) continue;
+                    if (!deficits.TryGetValue(item.Record, out int need) || need <= 0) continue;
+                    long unitPrice = ShopBuyUnitPrice(market, shop.Terms, item, town.Owner);
+                    BuyItemFromGrid(grid, item, need, unitPrice);
+                }
+            }
+        }
+
+        // Pass 2: fulfill collective food buy order (DesiredAnyFoodKey), preferring best remaining nutrition per cat deterministically.
+        if (allowCollective && state.BuyingBudget > 0 && deficits.TryGetValue(DesiredAnyFoodKey, out int foodDeficit) && foodDeficit > 0)
+        {
+            var foodCandidates = new List<(Inventory Grid, ItemInstance Item, long UnitPrice, float NutPerCat, int GridIdx, int ItemIdx)>();
+            for (int gi = 0; gi < grids.Count; gi++)
+            {
+                var grid = grids[gi];
+                for (int ii = 0; ii < grid.Items.Count; ii++)
+                {
+                    var item = grid.Items[ii];
+                    if (!MatchesCollectiveFood(item)) continue;
+                    long unitPrice = ShopBuyUnitPrice(market, shop.Terms, item, town.Owner);
+                    if (unitPrice <= 0 || unitPrice > state.BuyingBudget) continue;
+                    float nut = item.Charges > 0f ? item.Charges : (item.MaxCharges > 0f ? item.MaxCharges : 1f);
+                    foodCandidates.Add((grid, item, unitPrice, nut / unitPrice, gi, ii));
+                }
+            }
+            foodCandidates.Sort(static (a, b) =>
+            {
+                int cmp = b.NutPerCat.CompareTo(a.NutPerCat);
+                if (cmp != 0) return cmp;
+                cmp = a.UnitPrice.CompareTo(b.UnitPrice);
+                if (cmp != 0) return cmp;
+                cmp = StringComparer.Ordinal.Compare(a.Item.Record, b.Item.Record);
+                if (cmp != 0) return cmp;
+                cmp = a.GridIdx.CompareTo(b.GridIdx);
+                return cmp != 0 ? cmp : a.ItemIdx.CompareTo(b.ItemIdx);
+            });
+            for (int ci = 0; ci < foodCandidates.Count && state.BuyingBudget > 0; ci++)
+            {
+                if (!deficits.TryGetValue(DesiredAnyFoodKey, out int curNeed) || curNeed <= 0) break;
+                var cand = foodCandidates[ci];
+                BuyItemFromGrid(cand.Grid, cand.Item, curNeed, cand.UnitPrice);
             }
         }
 

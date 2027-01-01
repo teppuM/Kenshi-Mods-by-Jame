@@ -2830,9 +2830,13 @@ public sealed partial class FiefdomSystem
         foreach (var def in _customJobs.Values)
         {
             var defTown = FindTown(world, def.Town);
+            bool holdCitySpar = _cityProperties.TryGetValue(def.Town, out var cpSpar)
+                && (!cpSpar.Active || IsCityPropertyHostUnregistered(world, def.Town));
             if (def.SparRingSite.Length > 0
-                && (FindSiteOrShell(world, def.SparRingSite) is not { Complete: true, Destroyed: false, Ruined: false, Dismantling: false }
-                    || (defTown is not null && FindSiteOrShell(world, def.SparRingSite) is { } ringSite && TownOf(world, ringSite) != defTown.Number)))
+                && !holdCitySpar
+                && (FindSiteOrShell(world, def.SparRingSite) is not { Complete: true, Destroyed: false, Ruined: false, Dismantling: false } ringSite
+                    || !IsHumanFaction(world, ringSite.Owner)
+                    || (defTown is not null && TownOf(world, ringSite) != defTown.Number)))
             {
                 def.SparRingSite = "";
                 TownOf(def.Town).Tell(world.GameHours, $"{def.Name}: sparring spot was dismantled; switched to free brawling in town");
@@ -2858,8 +2862,9 @@ public sealed partial class FiefdomSystem
                                 || (!IsCityPropertyHostUnregistered(world, def.Town)
                                     && (defTown is null || (PostAt(world, defTown.Number, d.Site) is null && !IsTownFarmSite(world, defTown.Number, d.Site))))))
                             : true)
-                    : world.Buildings.Find(d.Site) is not { } bsite
+                    : (d.Kind == CustomDutyKind.ModOffer ? FindSiteOrShell(world, d.Site) : world.Buildings.Find(d.Site)) is not { } bsite
                       || bsite.Dismantling
+                      || !IsHumanFaction(world, bsite.Owner)
                       || (d.Kind == CustomDutyKind.GuardGate && (bsite.Destroyed || bsite.Ruined || !GateRecords.Contains(bsite.Record)))
                       || (d.Kind == CustomDutyKind.OperateMachine && defTown is not null && !IsCityProperty(defTown)
                           && string.IsNullOrEmpty(bsite.Parent) && bsite.Town > 0 && bsite.Town != defTown.Number);

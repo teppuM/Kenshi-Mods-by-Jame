@@ -17,6 +17,7 @@ Have a bug report or suggestion for any mod listed here? [Open an issue](https:/
 | [Building Variety](building-variety/) | Original Swamp, Ancient, Hive, Metal, and Desert player-buildable buildings for MeitouClient and original Kenshi with RE_Kenshi. | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3846561746) | [The Unlicense](building-variety/LICENSE) |
 | [Amputations](amputations/) | Operating tables for surgical amputations and limb replacements. | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3842289155) | [The Unlicense](amputations/LICENSE) (code and scripts) |
 | [Execution](execution/) | Adds execute and maim orders and an autonomous Executing job for downed enemies. | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3838346946) | [The Unlicense](execution/LICENSE) |
+| [Unified Food Storage](unified-food-storage/) | Dynamically unifies stock Kenshi Food Stores, modded general food stores, and Animal Feeders across all loaded food mods. | [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3868145307) | [The Unlicense](unified-food-storage/LICENSE) |
 
 ## Releases
 
