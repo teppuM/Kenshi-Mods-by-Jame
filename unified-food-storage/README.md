@@ -1,6 +1,6 @@
 # Unified Food Storage
 
-<img src="art/unified-food-storage-icon.jpg" alt="Unified Food Storage" width="320">
+<img src="art/unified-food-storage.png" alt="Unified Food Storage" width="320">
 
 A lightweight [MeitouClient](https://meitou.kenshi.wiki) code mod that dynamically unifies general food storage containers and animal feeders across all loaded food mods. Original Kenshi ignores it.
 
