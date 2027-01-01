@@ -66,6 +66,9 @@ public sealed partial class FiefdomSystem
     /// <summary>Game-hour breather a fighter takes after finishing a spar before pairing again.</summary>
     internal const double SparCooldownGameHours = 1.5;
 
+    /// <summary>Short game-hour breather (12 in-game minutes) a healthy Combat Instructor takes between trainee drills so one instructor can rotate through a whole class.</summary>
+    internal const double InstructorCooldownGameHours = 0.2;
+
     /// <summary>Selectable graduation skill thresholds (0 = Off).</summary>
     internal static readonly int[] GraduationSkillSteps = [0, 20, 25, 30, 35, 40, 50];
 
@@ -227,6 +230,79 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
+    /// Game-hour cooldown applied to a fighter after a bout ends. Healthy Combat Instructors take a short breather so one instructor can rotate
+    /// through an entire class of trainees (falling back to the normal cooldown on injury or a failed no-contact walk).
+    /// </summary>
+    internal static double ComputeSparCooldownHours(CustomDutyKind role, bool stillHealthy, string reason = "") =>
+        role == CustomDutyKind.CombatInstructor && stillHealthy && !string.Equals(reason, "no contact", StringComparison.Ordinal)
+            ? InstructorCooldownGameHours
+            : SparCooldownGameHours;
+
+    /// <summary>
+    /// Whether a Combat Instructor's remaining cooldown is just the short between-trainee breather rather than a full 1.5-hour cooldown
+    /// (from injury or a failed no-contact walk), during which trainees should fall back to sparring each other.
+    /// </summary>
+    internal static bool IsInstructorCooldownShort(double remainingHours) =>
+        remainingHours <= InstructorCooldownGameHours + 0.05;
+
+    /// <summary>
+    /// Whether a Combat Instructor's current arbiter priority band counts them as actively on duty for holding trainees: ready to start
+    /// assigned duty, or briefly bandaging (without carrying anyone) or eating (without bed-healing). Player orders, carrying, exclusive
+    /// duties, combat, and bed-healing all return false so trainees never stall waiting for an unavailable instructor.
+    /// </summary>
+    internal static bool IsInstructorPriorityBandAvailable(
+        ResidentPriorityBand band, bool carryingAnyone, bool inBedHealing) =>
+        BandCanStart(band, ResidentPriorityBand.AssignedDuty)
+        || (band == ResidentPriorityBand.MedicalAndRescue && !carryingAnyone)
+        || (band == ResidentPriorityBand.SurvivalAndRecovery && !inBedHealing);
+
+    /// <summary>
+    /// Whether two custom jobs' optional sparring rings are compatible for pairing (either may be empty, or both name the same site).
+    /// </summary>
+    internal static bool SparRingsCompatible(string ringA, string ringB) =>
+        ringA.Length == 0 || ringB.Length == 0 || string.Equals(ringA, ringB, StringComparison.Ordinal);
+
+    /// <summary>
+    /// Whether a non-instructor pair should be held back because at least one fighter is a Guard Trainee whose sparring ring is covered by an
+    /// active on-duty Combat Instructor in the same town. Regular Sparring Partner pairs are never held back, and trainees still fall back to
+    /// sparring each other whenever no compatible Combat Instructor is currently on duty and healthy.
+    /// </summary>
+    internal static bool ShouldHoldTraineeForInstructor(
+        CustomDutyKind roleA, string ringA, CustomDutyKind roleB, string ringB, IReadOnlyList<string>? activeInstructorRings)
+    {
+        if (activeInstructorRings is null || activeInstructorRings.Count == 0) return false;
+        if (roleA == CustomDutyKind.CombatInstructor || roleB == CustomDutyKind.CombatInstructor) return false;
+        if (roleA != CustomDutyKind.GuardTrainee && roleB != CustomDutyKind.GuardTrainee) return false;
+        for (int i = 0; i < activeInstructorRings.Count; i++)
+        {
+            string instRing = activeInstructorRings[i];
+            if ((roleA == CustomDutyKind.GuardTrainee && SparRingsCompatible(instRing, ringA))
+                || (roleB == CustomDutyKind.GuardTrainee && SparRingsCompatible(instRing, ringB)))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Compares a candidate sparring pair against the current best match. Priority 1 (Combat Instructor + Guard Trainee) rotates round-robin by
+    /// preferring trainees who have never drilled with an instructor yet, then those who went longest since their last instructor drill, breaking
+    /// ties by widest skill gap. Lower-priority pairs break ties by closest distance.
+    /// </summary>
+    internal static bool IsBetterSparPair(
+        int prio, bool hasLastDrill, double lastDrillHours, float tie,
+        int bestPrio, bool bestHasLastDrill, double bestLastDrillHours, float bestTie)
+    {
+        if (prio != bestPrio) return prio < bestPrio;
+        if (prio == 1)
+        {
+            if (hasLastDrill != bestHasLastDrill) return !hasLastDrill;
+            if (hasLastDrill && Math.Abs(lastDrillHours - bestLastDrillHours) > 1e-6)
+                return lastDrillHours < bestLastDrillHours;
+        }
+        return tie < bestTie;
+    }
+
+    /// <summary>
     /// Whether two arena gladiator candidates may be paired. Supports all three matchups: slave vs slave, free townsperson vs slave, and free
     /// townsperson vs free townsperson.
     /// </summary>
@@ -314,6 +390,7 @@ public sealed partial class FiefdomSystem
     readonly List<SparBout> _sparBouts = [];
     readonly Dictionary<ulong, SparBout> _sparByResident = [];
     readonly SortedDictionary<ulong, double> _sparCooldownUntil = [];
+    readonly SortedDictionary<ulong, double> _lastInstructorDrillHours = [];
     readonly List<SparCare> _sparCare = [];
     readonly List<SparPeace> _sparPeace = [];
     readonly Dictionary<ulong, ArenaSpectator> _arenaSpectators = [];
@@ -423,6 +500,7 @@ public sealed partial class FiefdomSystem
         _sparBouts.Clear();
         _sparByResident.Clear();
         _sparCooldownUntil.Clear();
+        _lastInstructorDrillHours.Clear();
         _sparCare.Clear();
         _sparPeace.Clear();
         _arenaSpectators.Clear();
@@ -1098,9 +1176,12 @@ public sealed partial class FiefdomSystem
         _sparByResident.Remove(bout.B.LastingId);
 
         long now = world.Tick;
-        double coolUntil = world.GameHours + SparCooldownGameHours;
-        _sparCooldownUntil[bout.A.LastingId] = coolUntil;
-        _sparCooldownUntil[bout.B.LastingId] = coolUntil;
+        bool aHealthy = world.Characters.TryResolveNext(bout.A.Id, out int sa)
+            && world.Characters.Cold(sa) is { Medical: { } ma } && IsHealthyEnoughToSpar(ma);
+        bool bHealthy = world.Characters.TryResolveNext(bout.B.Id, out int sb)
+            && world.Characters.Cold(sb) is { Medical: { } mb } && IsHealthyEnoughToSpar(mb);
+        _sparCooldownUntil[bout.A.LastingId] = world.GameHours + ComputeSparCooldownHours(bout.A.Role, aHealthy, reason);
+        _sparCooldownUntil[bout.B.LastingId] = world.GameHours + ComputeSparCooldownHours(bout.B.Role, bHealthy, reason);
 
         // Brief post-spar peace window so CombatSystem drops the partner target on the next tick without lingering blows.
         _sparPeace.Add(new SparPeace(bout.A.Id, bout.B.Id, now + SparPeaceTicks));
@@ -1379,7 +1460,7 @@ public sealed partial class FiefdomSystem
         if (_customJobHolders.Count > 0)
             StepTraineeGraduation(world);
 
-        // 2. Prune expired cooldown entries (residents and gladiator slaves alike).
+        // 2. Prune expired cooldown and stale instructor-rotation entries (residents and gladiator slaves alike).
         if (_sparCooldownUntil.Count > 0)
         {
             double nowHours = world.GameHours;
@@ -1389,34 +1470,31 @@ public sealed partial class FiefdomSystem
                     _customStaleScratch.Add(rid);
             foreach (ulong rid in _customStaleScratch) _sparCooldownUntil.Remove(rid);
         }
+        if (_lastInstructorDrillHours.Count > 0)
+        {
+            _customStaleScratch.Clear();
+            foreach (ulong rid in _lastInstructorDrillHours.Keys)
+                if (!_residents.ContainsKey(rid))
+                    _customStaleScratch.Add(rid);
+            foreach (ulong rid in _customStaleScratch) _lastInstructorDrillHours.Remove(rid);
+        }
 
         // 3. Pair gladiator arena bouts (slave vs slave, free vs slave, free vs free) inside towns with a configured arena ring.
         StepArenaPairing(world);
 
         if (_customJobHolders.Count == 0) return;
 
-        // 4. Collect ready practice-sparring candidates per town.
+        // 4. Collect ready practice-sparring candidates and active on-duty Combat Instructors per town.
         var table = world.Characters;
         Dictionary<string, List<SparCandidate>>? byTown = null;
+        Dictionary<string, List<string>>? activeInstructorsByTown = null;
         foreach (var (rid, jobId) in _customJobHolders)
         {
-            if (_sparByResident.ContainsKey(rid)) continue;
-            if (_hauls.ContainsKey(rid)) continue;
             if (!_customJobs.TryGetValue(jobId, out var def) || !def.HasSparDuty) continue;
             if (!_residents.TryGetValue(rid, out var res)) continue;
             if (_mustered.ContainsKey(res.Town)) continue;
-            if (_sparCooldownUntil.TryGetValue(rid, out double until) && world.GameHours < until) continue;
             if (StoppedUnpaid(rid, PayOf(rid).Unpaid)) continue;
             if (!OnShiftFor(world, rid, CustomJobShiftOf(def, rid), world.GameHours, healthyAndFed: true)) continue;
-
-            var c = world.LastingIds.Find(new LastingId(rid));
-            if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
-            if (table.Cold(slot) is not { Medical: { } med, Fighter: { IsAnimal: false } } cold) continue;
-            if (InLentSquad(cold) || FindTown(world, res.Town) is not { } resTown || cold.Faction != resTown.Owner) continue;
-            if (!InTown(world, table.Next[slot].Position, resTown)) continue;
-            if (TooHungry(cold, PayOf(rid), res.Name)) continue;
-            if (!IsHealthyEnoughToSpar(med)) continue;
-            if (cold.InCombat || cold.Fleeing || cold.OrderQueue.Front is { Row: TaskType.FocusedMeleeAttack or TaskType.UnprovokedFocusedMeleeAttack }) continue;
 
             // Pick the highest-priority sparring duty on this custom job.
             CustomDutyKind sparRole = default;
@@ -1431,6 +1509,53 @@ public sealed partial class FiefdomSystem
                 }
             }
             if (sparRank < 0) continue;
+
+            var c = world.LastingIds.Find(new LastingId(rid));
+            if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
+            if (table.Cold(slot) is not { Medical: { } med, Fighter: { IsAnimal: false } } cold) continue;
+            if (InLentSquad(cold) || FindTown(world, res.Town) is not { } resTown || cold.Faction != resTown.Owner) continue;
+            if (!InTown(world, table.Next[slot].Position, resTown)) continue;
+            if (TooHungry(cold, PayOf(rid), res.Name)) continue;
+
+            // Track healthy on-duty Combat Instructors (including those currently drilling a trainee, on their short breather, or briefly bandaging)
+            // using the unified priority arbiter so manual orders, carrying, exclusive duties, or long 1.5h cooldowns never stall trainees.
+            bool hasCooldown = _sparCooldownUntil.TryGetValue(rid, out double until) && world.GameHours < until;
+            bool onAttackOrder = cold.OrderQueue.Front is { Row: TaskType.FocusedMeleeAttack or TaskType.UnprovokedFocusedMeleeAttack };
+            bool healthyToSpar = IsHealthyEnoughToSpar(med);
+
+            if (sparRole == CustomDutyKind.CombatInstructor)
+            {
+                bool inInstructorDrill = _sparByResident.TryGetValue(rid, out var activeBout)
+                    && activeBout.OfLasting(rid)?.Role == CustomDutyKind.CombatInstructor;
+                bool instructorAvailable = inInstructorDrill;
+                if (!instructorAvailable
+                    && !_sparByResident.ContainsKey(rid)
+                    && !_hauls.ContainsKey(rid)
+                    && healthyToSpar
+                    && !cold.InCombat && !cold.Fleeing && !onAttackOrder
+                    && (!hasCooldown || IsInstructorCooldownShort(until - world.GameHours))
+                    && (sparRank == 0 || !HasHigherRankedCustomDutyActive(def, sparRank, rid, cold, ignoreMedical: true)))
+                {
+                    var instBand = CurrentPriorityBand(world, res.Town, rid, c, slot, cold,
+                        allowYieldRoutineForCleanup: false, allowWakeFromBedOrder: true,
+                        exclusiveDutyRoundsOnly: true, requestingCustomDuty: sparRole);
+                    instructorAvailable = IsInstructorPriorityBandAvailable(
+                        instBand, carryingAnyone: !cold.Carrying.IsNone, inBedHealing: _bedHealing.ContainsKey(rid));
+                }
+                if (instructorAvailable)
+                {
+                    activeInstructorsByTown ??= new Dictionary<string, List<string>>(StringComparer.Ordinal);
+                    if (!activeInstructorsByTown.TryGetValue(res.Town, out var instList))
+                        activeInstructorsByTown[res.Town] = instList = [];
+                    instList.Add(def.SparRingSite);
+                }
+            }
+
+            if (_sparByResident.ContainsKey(rid)) continue;
+            if (_hauls.ContainsKey(rid)) continue;
+            if (hasCooldown) continue;
+            if (!healthyToSpar) continue;
+            if (cold.InCombat || cold.Fleeing || onAttackOrder) continue;
             if (sparRank > 0 && HasHigherRankedCustomDutyActive(def, sparRank, rid, cold)) continue;
 
             if (!CanStartAssignedDuty(world, res.Town, rid, c, slot, cold,
@@ -1452,6 +1577,8 @@ public sealed partial class FiefdomSystem
             if (candidates.Count < 2) continue;
             if (FindTown(world, townKey) is not { } town) continue;
             if (TownInActiveFight(world, town, TownOf(townKey))) continue;
+            List<string>? activeInstructors = null;
+            activeInstructorsByTown?.TryGetValue(townKey, out activeInstructors);
 
             // Deterministic ordering by LastingId before greedy best-match selection.
             candidates.Sort(static (x, y) => x.LastingId.CompareTo(y.LastingId));
@@ -1461,6 +1588,8 @@ public sealed partial class FiefdomSystem
             {
                 int bestI = -1, bestJ = -1;
                 int bestScore = int.MaxValue;
+                bool bestHasLastDrill = true;
+                double bestLastDrill = double.MaxValue;
                 float bestTie = float.MaxValue;
 
                 for (int i = 0; i < candidates.Count; i++)
@@ -1472,20 +1601,29 @@ public sealed partial class FiefdomSystem
                         var b = candidates[j];
                         if (used.Contains(b.LastingId)) continue;
                         if (!TryMatchSparRoles(a.Role, b.Role, out int prio)) continue;
-
-                        // Prefer matching ring sites when both specify a ring; skip if both specify different explicit rings.
-                        if (a.Def.SparRingSite.Length > 0 && b.Def.SparRingSite.Length > 0
-                            && !string.Equals(a.Def.SparRingSite, b.Def.SparRingSite, StringComparison.Ordinal))
+                        if (!SparRingsCompatible(a.Def.SparRingSite, b.Def.SparRingSite)) continue;
+                        if (ShouldHoldTraineeForInstructor(a.Role, a.Def.SparRingSite, b.Role, b.Def.SparRingSite, activeInstructors))
                             continue;
 
-                        // Prefer wider skill gap for Instructor+Trainee; closer distance for general spars.
-                        float tie = prio == 1
-                            ? -MathF.Abs(a.CombatAvg - b.CombatAvg)
-                            : Vector3.DistanceSquared(table.Next[a.Slot].Position, table.Next[b.Slot].Position);
+                        bool hasLastDrill = false;
+                        double lastDrill = 0.0;
+                        float tie;
+                        if (prio == 1)
+                        {
+                            ulong traineeId = a.Role == CustomDutyKind.GuardTrainee ? a.LastingId : b.LastingId;
+                            hasLastDrill = _lastInstructorDrillHours.TryGetValue(traineeId, out lastDrill);
+                            tie = -MathF.Abs(a.CombatAvg - b.CombatAvg);
+                        }
+                        else
+                        {
+                            tie = Vector3.DistanceSquared(table.Next[a.Slot].Position, table.Next[b.Slot].Position);
+                        }
 
-                        if (prio < bestScore || (prio == bestScore && tie < bestTie))
+                        if (IsBetterSparPair(prio, hasLastDrill, lastDrill, tie, bestScore, bestHasLastDrill, bestLastDrill, bestTie))
                         {
                             bestScore = prio;
+                            bestHasLastDrill = hasLastDrill;
+                            bestLastDrill = lastDrill;
                             bestTie = tie;
                             bestI = i;
                             bestJ = j;
@@ -1554,6 +1692,10 @@ public sealed partial class FiefdomSystem
         _sparBouts.Add(bout);
         _sparByResident[a.LastingId] = bout;
         _sparByResident[b.LastingId] = bout;
+        if (a.Role == CustomDutyKind.CombatInstructor && b.Role == CustomDutyKind.GuardTrainee)
+            _lastInstructorDrillHours[b.LastingId] = world.GameHours;
+        else if (b.Role == CustomDutyKind.CombatInstructor && a.Role == CustomDutyKind.GuardTrainee)
+            _lastInstructorDrillHours[a.LastingId] = world.GameHours;
         PublishSparSnapshots(world);
 
         if (ringRadius > 0f)
@@ -2004,7 +2146,7 @@ public sealed partial class FiefdomSystem
         };
     }
 
-    bool HasHigherRankedCustomDutyActive(CustomJobDef def, int sparRank, ulong rid, CharacterCold cold)
+    bool HasHigherRankedCustomDutyActive(CustomJobDef def, int sparRank, ulong rid, CharacterCold cold, bool ignoreMedical = false)
     {
         for (int i = 0; i < sparRank; i++)
         {
@@ -2017,6 +2159,9 @@ public sealed partial class FiefdomSystem
         if (row is (TaskType)SparRow or (TaskType)IdleRestRow or (TaskType)UnloadRow) return false;
         for (int i = 0; i < sparRank; i++)
         {
+            var kind = def.Duties[i].Kind;
+            if (ignoreMedical && kind is CustomDutyKind.FirstAid or CustomDutyKind.Robotics or CustomDutyKind.Rescue)
+                continue;
             if (RunningRowMatchesCustomDuty(def.Duties[i], row, run.Site))
                 return true;
         }
@@ -2585,6 +2730,27 @@ public sealed partial class FiefdomSystem
         }
     }
 
+    void WriteInstructorRotation(BinaryWriter w)
+    {
+        w.Write(_lastInstructorDrillHours.Count);
+        foreach (var (rid, hours) in _lastInstructorDrillHours)
+        {
+            w.Write(rid);
+            w.Write(hours);
+        }
+    }
+
+    void ReadInstructorRotation(BinaryReader r)
+    {
+        _lastInstructorDrillHours.Clear();
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            ulong rid = r.ReadUInt64();
+            double hours = r.ReadDouble();
+            if (rid != 0 && double.IsFinite(hours)) _lastInstructorDrillHours[rid] = hours;
+        }
+    }
+
     void HashSparring(ref StateHasher h)
     {
         h.Add(_sparBouts.Count + 5100);
@@ -2608,6 +2774,12 @@ public sealed partial class FiefdomSystem
         {
             h.Add(rid);
             h.Add((long)(until * 100));
+        }
+        h.Add(_lastInstructorDrillHours.Count + 5150);
+        foreach (var (rid, hours) in _lastInstructorDrillHours)
+        {
+            h.Add(rid);
+            h.Add((long)(hours * 100));
         }
         h.Add(_sparCare.Count + 5120);
         h.Add(_sparPeace.Count + 5130);
