@@ -407,11 +407,47 @@ sealed partial class FiefdomUi : IUiExtension
     /// <summary>
     /// Opens the window on a town, on its Overview tab.
     /// </summary>
+    static readonly Dictionary<string, string> s_numDrafts = new(StringComparer.Ordinal);
+    static int s_numDraftTown = int.MinValue;
+
+    static void SyncNumDraftTown(int townNumber)
+    {
+        if (s_numDraftTown != townNumber)
+        {
+            s_numDrafts.Clear();
+            s_numDraftTown = townNumber;
+        }
+    }
+
+    static string NumDraft(string key, string fallback) =>
+        s_numDrafts.TryGetValue(key, out var d) ? d : fallback;
+
+    static long EffectiveBudgetCap(TownView town) =>
+        s_numDrafts.TryGetValue("budget-cap", out var raw) && long.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out long v)
+            ? Math.Clamp(v, 0, FiefdomSystem.MaxBuyingBudgetCap)
+            : town.BuyingBudgetCap;
+
+    static int EffectiveBudgetShare(TownView town) =>
+        s_numDrafts.TryGetValue("budget-share", out var raw) && int.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out int v)
+            ? Math.Clamp(v, 0, 100)
+            : town.BudgetSharePercent;
+
+    internal static string DigitsOnly(string raw, int maxLen = 8)
+    {
+        if (string.IsNullOrEmpty(raw)) return "";
+        var chars = new char[Math.Min(raw.Length, maxLen)];
+        int n = 0;
+        for (int i = 0; i < raw.Length && n < chars.Length; i++)
+            if (raw[i] >= '0' && raw[i] <= '9') chars[n++] = raw[i];
+        return new string(chars, 0, n);
+    }
+
     static void ClearTitleUiState()
     {
         s_editCaptainTitle = false;
         s_titlePlacesKey = null;
         s_titleDrafts.Clear();
+        s_numDrafts.Clear();
         s_statsLastingId = 0;
     }
 
@@ -444,7 +480,27 @@ sealed partial class FiefdomUi : IUiExtension
         var building = context.Building;
         var view = FiefdomSystem.View;
         string? site = building.SiteId ?? building.Instance;
-        if (!building.Owned || string.IsNullOrEmpty(site) || !view.SiteTown.TryGetValue(site, out int townNum)) return [];
+        if (string.IsNullOrEmpty(site)) return [];
+
+        if (view.NaturalResources.TryGetValue(site, out var natRes)
+            && view.Details.TryGetValue(natRes.Town, out var natTown)
+            && FiefdomSystem.LocalViewer.OwnsFaction(natTown.OwnerFaction)
+            && FiefdomSystem.LocalViewer.CanManage(natTown))
+        {
+            string posNote = natRes.OutsideWalls ? " (outside walls)" : "";
+            string natTip = natRes.Allowed
+                ? $"Fiefdom miners may work this {natRes.Name} ({natRes.YieldPercent}% yield{posNote}). Press to ignore this vein so townspeople do not mine here."
+                : $"Ignored by Fiefdom miners ({natRes.YieldPercent}% yield{posNote}). Press to allow townspeople to mine this vein again.";
+            return
+            [
+                new UiBuildingAction(
+                    natRes.Allowed ? "Fiefdom mining: Allowed" : "Fiefdom mining: Ignored",
+                    natTip,
+                    () => context.Enqueue(new SetNaturalResourceAllowed(natRes.Town, natRes.SiteId, !natRes.Allowed) { Tick = context.Tick })),
+            ];
+        }
+
+        if (!building.Owned || !view.SiteTown.TryGetValue(site, out int townNum)) return [];
         bool isCity = view.Details.TryGetValue(townNum, out var townDetail) && townDetail.IsCityProperty;
         if (townDetail is not null
             && (!FiefdomSystem.LocalViewer.OwnsFaction(townDetail.OwnerFaction) || !FiefdomSystem.LocalViewer.CanManage(townDetail)))
@@ -454,7 +510,7 @@ sealed partial class FiefdomUi : IUiExtension
         if (view.Beds.TryGetValue(site, out var bed)) return BedButtons(context, bed);
         if (view.Marks.TryGetValue(site, out var mark))
         {
-            if (mark == StorageMark.TownStock && !view.DisposalBoxes.Contains(site))
+            if (mark == StorageMark.TownStock && !view.DisposalBoxes.Contains(site) && !view.DropBoxes.Contains(site))
                 return [MarkButton(context, site, mark), NeverSellButton(context, site, view.NeverSellBoxes.Contains(site))];
             return [MarkButton(context, site, mark)];
         }
@@ -586,14 +642,28 @@ sealed partial class FiefdomUi : IUiExtension
     {
         if (FiefdomSystem.View.DisposalBoxes.Contains(site))
             return new UiBuildingAction("Storage: Disposal box (furnace)", "Marked as an Item Furnace disposal box (excluded from Town Stock). Change it under Disposal boxes on an Item Furnace work line.", static () => { });
+        if (FiefdomSystem.View.DropBoxes.Contains(site))
+        {
+            bool inStore = FiefdomSystem.View.InStorehouse.Contains(site);
+            string dropTip = inStore
+                ? "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to revert to this building's Town stock rule."
+                : "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to switch back to Keep for me.";
+            return new UiBuildingAction("Storage: Drop storage", dropTip,
+                () => context.Enqueue(new SetDropStorage(site, false) { Tick = context.Tick }));
+        }
         if (FiefdomSystem.View.InStorehouse.Contains(site))
-            return new UiBuildingAction("Storage: Town stock (building)", "Every box in this building is town stock: change it on the building's own panel.", static () => { });
+            return new UiBuildingAction("Storage: Town stock (building)",
+                "Every box in this building is town stock. Press to mark this single box as Drop storage (for player dumps and caravan deliveries sorted out by porters).",
+                () => context.Enqueue(new SetDropStorage(site, true) { Tick = context.Tick }));
 
-        var next = mark == StorageMark.TownStock ? StorageMark.KeepForMe : StorageMark.TownStock;
-        string tip = mark == StorageMark.TownStock
-            ? "Town stock: townspeople eat from it, fetch their machines' goods from it and put what they make in it; merchants stock their counters from it. Press to keep it for yourself."
-            : "Kept for you: townspeople and guards never take from it or put anything in it. Press to make it town stock.";
-        return new UiBuildingAction(FiefdomText.T($"Storage: {Names.Of(mark)}"), tip, () => context.Enqueue(new SetMark(site, next) { Tick = context.Tick }));
+        if (mark == StorageMark.TownStock)
+            return new UiBuildingAction(FiefdomText.T("Storage: Town stock"),
+                "Town stock: townspeople eat from it, fetch machine inputs from it and store outputs in it; merchants stock counters from it. Press to switch to Drop storage.",
+                () => context.Enqueue(new SetDropStorage(site, true) { Tick = context.Tick }));
+
+        return new UiBuildingAction(FiefdomText.T("Storage: Keep for me"),
+            "Kept for you: townspeople and guards never take from it or put anything in it. Press to make it Town stock.",
+            () => context.Enqueue(new SetMark(site, StorageMark.TownStock) { Tick = context.Tick }));
     }
 
     static UiBuildingAction NeverSellButton(UiBuildingContext context, string site, bool neverSell)
@@ -920,10 +990,46 @@ sealed partial class FiefdomUi : IUiExtension
                 Send(new SetOpen(town.Number, !town.Open) { Tick = 0 });
                 break;
             case "cap" when town is not null:
+                s_numDrafts.Remove("cap");
                 Send(new SetCap(town.Number, town.Cap + Number(value)) { Tick = 0 });
                 break;
             case "animal-cap" when town is not null:
+                s_numDrafts.Remove("animal-cap");
                 Send(new SetAnimalCap(town.Number, town.AnimalCap + Number(value)) { Tick = 0 });
+                break;
+            case "vein-toggle" when town is not null:
+            {
+                var vein = town.NaturalVeins.FirstOrDefault(v => v.SiteId == value);
+                if (vein is not null)
+                    Send(new SetNaturalResourceAllowed(town.Number, vein.SiteId, !vein.Allowed) { Tick = 0 });
+                break;
+            }
+            case "mine-inside-walls" when town is not null:
+                Send(new SetInsideWallsMiningOnly(town.Number, !town.InsideWallsMiningOnly) { Tick = 0 });
+                break;
+            case "budget-deposit" when town is not null:
+            {
+                string rawAmt = NumDraft("budget-xfer", "1000");
+                if (long.TryParse(rawAmt, NumberStyles.None, CultureInfo.InvariantCulture, out long amt) && amt > 0)
+                    Send(new TransferTownBudget(town.Number, amt) { Tick = 0 });
+                break;
+            }
+            case "budget-withdraw" when town is not null:
+            {
+                string rawAmt = NumDraft("budget-xfer", "1000");
+                if (long.TryParse(rawAmt, NumberStyles.None, CultureInfo.InvariantCulture, out long amt) && amt > 0)
+                    Send(new TransferTownBudget(town.Number, -amt) { Tick = 0 });
+                break;
+            }
+            case "budget-withdraw-all" when town is not null && town.BuyingBudget > 0:
+                Send(new TransferTownBudget(town.Number, -town.BuyingBudget) { Tick = 0 });
+                break;
+            case "budget-shop-counters" when town is not null:
+                Send(new SetTownBudgetPolicy(
+                    town.Number,
+                    EffectiveBudgetCap(town),
+                    EffectiveBudgetShare(town),
+                    !town.BudgetShareIncludesShopCounters) { Tick = 0 });
                 break;
             case "reclaim-animal" when town is not null && Pick(town.Animals, Number(value)) is { FromPlayer: true } settledAnimal:
                 Send(new ReclaimAnimal(settledAnimal.Id) { Tick = 0 });
@@ -1145,6 +1251,7 @@ sealed partial class FiefdomUi : IUiExtension
                 break;
             case "set-places" when town is not null && ActiveLine(town) is { AllPlaces: >= 0 } limited:
             {
+                s_numDrafts.Remove($"places:{limited.Key}");
                 if (limited.Kind is PostKind.Steward or PostKind.Captain)
                 {
                     int want = value == "all" ? limited.AllPlaces : Math.Clamp(Number(value), 0, limited.AllPlaces);
@@ -1760,6 +1867,43 @@ sealed partial class FiefdomUi : IUiExtension
             else if (target == "dd" && s_dropdown is not null) s_dropdown.Query = raw;
             return;
         }
+        if (kind == "num" && s_window is { } numWin && FiefdomSystem.View.Details.TryGetValue(numWin.Town, out var numTown))
+        {
+            if (!FiefdomSystem.LocalViewer.CanManage(numTown)) return;
+            string digits = DigitsOnly(raw, target.StartsWith("budget-", StringComparison.Ordinal) ? 8 : 5);
+            s_numDrafts[target] = digits;
+            if (digits.Length == 0 || !long.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out long val))
+                return;
+            if (target == "cap")
+                Send(new SetCap(numTown.Number, (int)Math.Clamp(val, 1, 200)) { Tick = 0 });
+            else if (target == "animal-cap" && !numTown.IsCityProperty)
+                Send(new SetAnimalCap(numTown.Number, (int)Math.Clamp(val, 0, 100)) { Tick = 0 });
+            else if (target == "budget-cap")
+                Send(new SetTownBudgetPolicy(numTown.Number, Math.Clamp(val, 0, FiefdomSystem.MaxBuyingBudgetCap), EffectiveBudgetShare(numTown), numTown.BudgetShareIncludesShopCounters) { Tick = 0 });
+            else if (target == "budget-share")
+                Send(new SetTownBudgetPolicy(numTown.Number, EffectiveBudgetCap(numTown), (int)Math.Clamp(val, 0, 100), numTown.BudgetShareIncludesShopCounters) { Tick = 0 });
+            else if (target.StartsWith("floor:c:", StringComparison.Ordinal))
+                Send(new SetReserveFloor(numTown.Number, true, target["floor:c:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
+            else if (target.StartsWith("floor:i:", StringComparison.Ordinal))
+                Send(new SetReserveFloor(numTown.Number, false, target["floor:i:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
+            else if (target.StartsWith("desired:", StringComparison.Ordinal))
+                Send(new SetDesiredGood(numTown.Number, target["desired:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
+            else if (target.StartsWith("places:", StringComparison.Ordinal) && ActiveLine(numTown) is { AllPlaces: >= 0 } pLine
+                && string.Equals(target["places:".Length..], pLine.Key, StringComparison.Ordinal))
+            {
+                if (pLine.Kind is PostKind.Steward or PostKind.Captain)
+                {
+                    int want = (int)Math.Clamp(val, 0, pLine.AllPlaces);
+                    Send(new SetLinePlaces(numTown.Number, pLine.Key, want) { Tick = 0 });
+                }
+                else
+                {
+                    int want = val >= pLine.AllPlaces ? -1 : (int)Math.Clamp(val, 0, pLine.AllPlaces);
+                    Send(new SetLinePlaces(numTown.Number, pLine.Key, want) { Tick = 0 });
+                }
+            }
+            return;
+        }
         if (kind == "cj-new-name")
         {
             s_newCustomName = raw.Length > 36 ? raw[..36] : raw;
@@ -2030,14 +2174,14 @@ sealed partial class FiefdomUi : IUiExtension
         // built again without it.
         if (FiefdomWindow.HasHooks) return BuildShapedWindow(frame, keys, fiefdom, window, town, panel, body, winW, bodyW, bodyH) ?? BuildWindow(frame, keys, hidden);
 
-        // Seven top-level tabs (six on a scoped City Property: Law & Defense is omitted)
+        // Seven top-level tabs (on a scoped City Property, Law & Defense shows prisoner & slavery policies as "Policies")
+        SyncNumDraftTown(town.Number);
         var shownTabIds = new List<string>(TabIds.Length);
         var shownTabNames = new List<string>(Tabs.Length);
         for (int i = 0; i < TabIds.Length; i++)
         {
-            if (town.IsCityProperty && TabIds[i] == FiefdomWindow.PoliciesTab) continue;
             shownTabIds.Add(TabIds[i]);
-            shownTabNames.Add(Tabs[i]);
+            shownTabNames.Add(town.IsCityProperty && TabIds[i] == FiefdomWindow.PoliciesTab ? "Policies" : Tabs[i]);
         }
         int shownIdx = shownTabIds.IndexOf(s_tabId);
         if (shownIdx < 0)
@@ -2135,16 +2279,15 @@ sealed partial class FiefdomUi : IUiExtension
     static UiNode? BuildShapedWindow(UiFrameContext frame, Keys keys, FiefdomView fiefdom, Window window, TownView town, UiNode panel, UiNode body,
         float winW, float bodyW, float bodyH)
     {
+        SyncNumDraftTown(town.Number);
         var hooks = FiefdomWindow.Hooks;
         int shapeFrame = FiefdomWindow.NextFrame();
-        if (town.IsCityProperty && s_tabId == FiefdomWindow.PoliciesTab)
-            s_tabId = FiefdomWindow.OverviewTab;
         var context = new FiefdomWindowContext(frame, town, body, bodyW, bodyH, s_tabId);
         var tabs = new List<FiefdomWindowTab>(Tabs.Length + 2);
         for (int i = 0; i < Tabs.Length; i++)
         {
-            if (town.IsCityProperty && TabIds[i] == FiefdomWindow.PoliciesTab) continue;
-            tabs.Add(new FiefdomWindowTab(TabIds[i], Tabs[i]));
+            string label = town.IsCityProperty && TabIds[i] == FiefdomWindow.PoliciesTab ? "Policies" : Tabs[i];
+            tabs.Add(new FiefdomWindowTab(TabIds[i], label));
         }
 
         foreach (var (id, hook) in hooks)

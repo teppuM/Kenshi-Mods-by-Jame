@@ -339,7 +339,9 @@ public sealed partial class FiefdomSystem
         if (FindTownByNumber(world, number) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return null;
         if (IsCityProperty(town) && command is not (
             SetOpen or SetCap or SetPace or SetAllowHarmed or SetRaceBlocked or AppointSteward or BringSettlers
-            or SettleMember or SetJobUniform or LogMinds or TakePosts or FillTownStock or FillTownShops or RestockTownShops or PlanBeds or PlanFurniture or BringVisitors))
+            or SettleMember or SetJobUniform or LogMinds or TakePosts or FillTownStock or FillTownShops or RestockTownShops or PlanBeds or PlanFurniture or BringVisitors
+            or SetPatrolRoad or SetRoadGuardPatrol or ArrangePatrols
+            or SetEnslavePolicy or SetRecruitPolicy or FreeTownSlave or SetSentence or SpawnTestPrisoner))
             return null;
         return (town, TownOf(key));
     }

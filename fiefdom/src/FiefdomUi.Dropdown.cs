@@ -1063,10 +1063,40 @@ sealed partial class FiefdomUi
                     foreach (int preset in new[] { 5, 10, 25, 50, 100, 250, 500, 1000 })
                         list.Add(new DropdownOption(preset.ToString(), FiefdomText.T($"Keep {preset}"), FiefdomText.T($"Never sell or export below {preset}"), Selected: cur == preset));
                     return list;
-                }, (tv, picked) => Send(new SetReserveFloor(tv.Number, isCat, key, Math.Clamp(Number(picked), 0, 99999)) { Tick = 0 }),
+                }, (tv, picked) =>
+                {
+                    s_numDrafts.Remove($"floor:{(isCat ? "c" : "i")}:{key}");
+                    Send(new SetReserveFloor(tv.Number, isCat, key, Math.Clamp(Number(picked), 0, 99999)) { Tick = 0 });
+                },
                 showSearch: false, requiresManage: true);
                 break;
             }
+
+            case "add-desired":
+                OpenDropdown("add-desired", "Add Desired Item (Buy Orders)", 440f, tv =>
+                {
+                    var list = new List<DropdownOption>(FiefdomSystem.View.BuyableItems.Count);
+                    foreach (var it in FiefdomSystem.View.BuyableItems)
+                    {
+                        int cur = tv.DesiredGoods.GetValueOrDefault(it.Record);
+                        list.Add(new DropdownOption(
+                            it.Record,
+                            it.Name,
+                            cur > 0 ? FiefdomText.T($"Desired: {cur}") : it.Category,
+                            Group: it.Category,
+                            Selected: cur > 0,
+                            SearchExtra: it.Record));
+                    }
+                    return list;
+                }, (tv, picked) =>
+                {
+                    if (string.IsNullOrEmpty(picked)) return;
+                    int cur = tv.DesiredGoods.GetValueOrDefault(picked);
+                    int next = cur > 0 ? cur : 10;
+                    s_numDrafts.Remove($"desired:{picked}");
+                    Send(new SetDesiredGood(tv.Number, picked, next) { Tick = 0 });
+                }, showSearch: true, requiresManage: true);
+                break;
 
             case "trader-wep-grade":
                 OpenDropdown("trader-wep-grade", "Max Caravan Weapon Quality", 320f, tv =>

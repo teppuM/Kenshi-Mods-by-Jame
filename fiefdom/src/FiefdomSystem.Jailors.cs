@@ -261,7 +261,7 @@ public sealed partial class FiefdomSystem
         switch (command)
         {
             case SetEnslavePolicy policy:
-                if (world.Buildings.FindTown(policy.Town) is not { } pt || !IsFiefdom(world, pt) || KeyOf(pt) is not { } pkey) return true;
+                if (FindTownByNumber(world, policy.Town) is not { } pt || !IsFiefdom(world, pt) || KeyOf(pt) is not { } pkey) return true;
                 var st = TownOf(pkey);
                 if (st.EnslavePrisoners != policy.On) ForgetStewardSentences(world, pt.Number);
                 st.EnslavePrisoners = policy.On;
@@ -273,7 +273,7 @@ public sealed partial class FiefdomSystem
                 return true;
 
             case SetRecruitPolicy recPolicy:
-                if (world.Buildings.FindTown(recPolicy.Town) is not { } rtPol || !IsFiefdom(world, rtPol) || KeyOf(rtPol) is not { } rPolKey) return true;
+                if (FindTownByNumber(world, recPolicy.Town) is not { } rtPol || !IsFiefdom(world, rtPol) || KeyOf(rtPol) is not { } rPolKey) return true;
                 var rst = TownOf(rPolKey);
                 if (rst.RecruitPrisoners != recPolicy.On)
                 {
@@ -304,7 +304,7 @@ public sealed partial class FiefdomSystem
                 return true;
 
             case AddWorker add when add.Line.StartsWith(JailorLine, StringComparison.Ordinal):
-                if (world.Buildings.FindTown(add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 ulong id = add.Character.IsNone ? FirstEligibleIdle(world, key, add.Line) : ResidentLasting(world, add.Character);
                 if (id == 0 || _residents[id].Town != key || _jailors.ContainsKey(id) || (add.Character.IsNone && IsGuard(id))
                     || !EligibleForLine(world, key, add.Line, id)) return true;
@@ -324,7 +324,7 @@ public sealed partial class FiefdomSystem
                 return true;
 
             case RemoveWorker remove when remove.Line.StartsWith(JailorLine, StringComparison.Ordinal):
-                if (world.Buildings.FindTown(remove.Town) is not { } rt || KeyOf(rt) is not { } rkey) return true;
+                if (FindTownByNumber(world, remove.Town) is not { } rt || KeyOf(rt) is not { } rkey) return true;
                 var last = _jailors.Where(j => j.Value == rkey).Select(j => j.Key).DefaultIfEmpty(0UL).Last();
                 if (last != 0) StopJailor(world, last);
                 return true;
@@ -346,7 +346,7 @@ public sealed partial class FiefdomSystem
         if (!table.TryResolveNext(cmd.Character, out int slot) || table.Cold(slot) is not { } cold) return;
         ulong lid = cold.LastingId.IsNone ? 0 : cold.LastingId.Value;
 
-        int ownerFaction = world.Buildings.FindTown(cmd.Town)?.Owner ?? world.Player.Faction;
+        int ownerFaction = FindTownByNumber(world, cmd.Town)?.Owner ?? world.Player.Faction;
         bool tracked = lid != 0 && _slaves.ContainsKey(lid);
         bool ownedByPlayer = cold.SlaveState != 0 && cold.SlaveOwner == ownerFaction;
         if (!tracked && !ownedByPlayer) return;
@@ -358,7 +358,7 @@ public sealed partial class FiefdomSystem
             _slaveUnwatchedSince.Remove(lid);
             CancelSparForResident(world, lid, "freed");
         }
-        else if (world.Buildings.FindTown(cmd.Town) is { } ft && KeyOf(ft) is { } fk)
+        else if (FindTownByNumber(world, cmd.Town) is { } ft && KeyOf(ft) is { } fk)
         {
             townKey = fk;
         }
@@ -485,7 +485,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     void ApplySpawnTestPrisoner(World world, SpawnTestPrisoner cmd)
     {
-        if (world.Buildings.FindTown(cmd.Town) is not { } town || !IsFiefdom(world, town)) return;
+        if (FindTownByNumber(world, cmd.Town) is not { } town || !IsFiefdom(world, town)) return;
         var cage = FreeTownCage(world, town.Number);
         if (cage is null) { Log($"{town.Name}: no free cage to spawn test prisoner"); return; }
 
@@ -679,7 +679,7 @@ public sealed partial class FiefdomSystem
             (rec, qty) => _data.Items.Create(rec, qty),
             blocking =>
             {
-                if (town >= 0 && FindTidyBox(world, town, blocking) is { } destId && world.Machines.Find(destId)?.Storage is { } stock
+                if (town != 0 && FindTidyBox(world, town, blocking) is { } destId && world.Machines.Find(destId)?.Storage is { } stock
                     && ItemMoves.Move(target.Inventory!, blocking, blocking.Quantity, stock, null) > 0)
                 {
                     world.Machines.Touch();
@@ -1135,6 +1135,9 @@ public sealed partial class FiefdomSystem
     /// </summary>
     string? KeepOrPickSlaveMachine(World world, int town, ulong slaveId, string currentSite)
     {
+        var townObj = FindTownByNumber(world, town);
+        bool isCity = townObj is not null && IsCityProperty(townObj);
+        int cityOwner = townObj?.Owner ?? -1;
         var posts = PostsOf(world, town);
         var farms = TownFarmSites(world, town);
         if (currentSite.Length > 0)
@@ -1142,6 +1145,7 @@ public sealed partial class FiefdomSystem
             foreach (var post in posts)
             {
                 if (post.Kind != PostKind.Machine || post.Site.Id != currentSite) continue;
+                if (isCity && post.Site.Owner != cityOwner) break;
                 if (world.Machines.Find(post.Site.Id) is { Output.Full: true }) break;
                 if (SlaveFits(world, town, posts, post, slaveId)) return currentSite;
                 break;
@@ -1149,6 +1153,7 @@ public sealed partial class FiefdomSystem
             foreach (var (fsite, fm) in farms)
             {
                 if (fsite.Id != currentSite) continue;
+                if (isCity && fsite.Owner != cityOwner) break;
                 if (fm.Output is { Full: true }) break;
                 if (SlaveFitsFarm(world, town, farms, fsite, fm, slaveId)) return currentSite;
                 break;
@@ -1159,6 +1164,7 @@ public sealed partial class FiefdomSystem
         foreach (var post in posts)
         {
             if (post.Kind != PostKind.Machine) continue;
+            if (isCity && post.Site.Owner != cityOwner) continue;
             if (!SlaveFits(world, town, posts, post, slaveId)) continue;
             if (world.Machines.Find(post.Site.Id) is { Output.Full: true })
             {
@@ -1169,6 +1175,7 @@ public sealed partial class FiefdomSystem
         }
         foreach (var (fsite, fm) in farms)
         {
+            if (isCity && fsite.Owner != cityOwner) continue;
             if (!SlaveFitsFarm(world, town, farms, fsite, fm, slaveId)) continue;
             if (fm.Output is { Full: true })
             {
@@ -1208,7 +1215,7 @@ public sealed partial class FiefdomSystem
     bool SlaveFits(World world, int town, IEnumerable<WorkPost> posts, WorkPost post, ulong slaveId)
     {
         if (SlaveAndResidentCountOn(post, slaveId) >= post.Places) return false;
-        if (_linePlaces.Count == 0 || world.Buildings.FindTown(town) is not { } t || KeyOf(t) is not { } key) return true;
+        if (_linePlaces.Count == 0 || FindTownByNumber(world, town) is not { } t || KeyOf(t) is not { } key) return true;
         string line = LineOf(post);
         if (PlacesLimit(key, line) is not { } n) return true;
         if (n == 0) return false;
@@ -1411,7 +1418,7 @@ public sealed partial class FiefdomSystem
     HashSet<string> ReservedSlaveCages(World world, int town, int townOwner, ulong exceptSlaveId = 0)
     {
         var reserved = new HashSet<string>(StringComparer.Ordinal);
-        if (world.Buildings.FindTown(town) is { } pt && KeyOf(pt) is { } ptKey)
+        if (FindTownByNumber(world, town) is { } pt && KeyOf(pt) is { } ptKey)
             AddReservedTransferCages(ptKey, reserved);
         if (_slaves.Count == 0) return reserved;
         var table = world.Characters;
@@ -1440,7 +1447,7 @@ public sealed partial class FiefdomSystem
     Fixture? FreeTownCage(World world, int town, ulong exceptSlaveId = 0)
     {
         var table = world.Characters;
-        int townOwner = world.Buildings.FindTown(town)?.Owner ?? world.Player.Faction;
+        int townOwner = FindTownByNumber(world, town)?.Owner ?? world.Player.Faction;
         var reserved = ReservedSlaveCages(world, town, townOwner, exceptSlaveId);
         foreach (var cage in TownCages(world, town))
         {
@@ -1459,6 +1466,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     CharacterId FindDownedHostile(World world, PlayerTown town, TownState state)
     {
+        if (IsCityProperty(town)) return CharacterId.None;
         var centre = Centre(town);
         var table = world.Characters;
         int playerFaction = town.Owner;
@@ -1497,7 +1505,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     (CharacterId Prisoner, string CageId)? FindPrisonerToEnslave(World world, int town)
     {
-        if (world.Buildings.FindTown(town) is not { } pt) return null;
+        if (FindTownByNumber(world, town) is not { } pt) return null;
         int townOwner = pt.Owner;
         var table = world.Characters;
         for (int s = 0; s < table.HighWater; s++)
@@ -1548,7 +1556,7 @@ public sealed partial class FiefdomSystem
     List<(CharacterId Prisoner, string? CageId, float Hunger)> FindHungryPrisoners(World world, int town, string townKey, ulong jailorId = 0, float maxHunger = BringFoodBelow)
     {
         var list = new List<(CharacterId Prisoner, string? CageId, float Hunger)>();
-        int townOwner = world.Buildings.FindTown(town)?.Owner ?? TownOwnerIndex(world, townKey);
+        int townOwner = FindTownByNumber(world, town)?.Owner ?? TownOwnerIndex(world, townKey);
         bool asked = jailorId != 0 && FiefdomApi.DecisionHooks.Length > 0;
         var table = world.Characters;
         for (int s = 0; s < table.HighWater; s++)

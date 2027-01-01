@@ -359,7 +359,8 @@ public sealed class TownState
     public bool PublicTownJobs { get; set; } = true;
 
     /// <summary>
-    /// One itemized sale completed by a town caravan trader at a friendly NPC shop (saved in format 46).
+    /// One itemized sale (or buy-order purchase when <paramref name="IsPurchase"/> is true) completed by a town caravan trader or local-buying
+    /// porter at a friendly NPC shop (saved in format 46; <paramref name="IsPurchase"/> saved from format 55).
     /// </summary>
     public sealed record TraderSaleEntry(
         string ItemRecord,
@@ -372,7 +373,8 @@ public sealed class TownState
         string ShopName,
         string DestinationName,
         int Day,
-        float Hour);
+        float Hour,
+        bool IsPurchase = false);
 
     /// <summary>
     /// Maximum number of itemized caravan sales retained per town.
@@ -430,7 +432,40 @@ public sealed class TownState
     public bool ForwardAllPrisoners { get; set; }
 
     /// <summary>
-    /// Appends an itemized caravan sale, merging with the tail entry when the same caravan sold the same item/grade at the same shop within 0.05 game hours.
+    /// When true, natural resource mining in this outpost skips veins lying outside the town's walls (saved in format 55).
+    /// </summary>
+    public bool InsideWallsMiningOnly { get; set; }
+
+    /// <summary>
+    /// Cats currently stored in this town's dedicated Buying budget for caravan and local-porter Desired-good purchases (saved in format 55).
+    /// </summary>
+    public long BuyingBudget { get; set; }
+
+    /// <summary>
+    /// Maximum cats that automatic income Budget share may accumulate into <see cref="BuyingBudget"/> (saved in format 55).
+    /// </summary>
+    public long BuyingBudgetCap { get; set; }
+
+    /// <summary>
+    /// Whole-number percentage (0..100) of Fiefdom town income automatically set aside into <see cref="BuyingBudget"/> up to
+    /// <see cref="BuyingBudgetCap"/> (saved in format 55).
+    /// </summary>
+    public int BudgetSharePercent { get; set; }
+
+    /// <summary>
+    /// When true, normal player-stocked shop counter sales in this town also contribute <see cref="BudgetSharePercent"/> to
+    /// <see cref="BuyingBudget"/> (default false; saved in format 55).
+    /// </summary>
+    public bool BudgetShareIncludesShopCounters { get; set; }
+
+    /// <summary>
+    /// Desired item stock targets for caravan and local-porter buy orders, keyed by item record id (saved in format 55).
+    /// </summary>
+    public SortedDictionary<string, int> DesiredGoods { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Appends an itemized caravan sale or buy-order purchase, merging with the tail entry when the same caravan traded the same item/grade at
+    /// the same shop within 0.05 game hours.
     /// </summary>
     public void RecordTraderSale(TraderSaleEntry entry)
     {
@@ -445,6 +480,7 @@ public sealed class TownState
                 && last.ShopName == entry.ShopName
                 && last.DestinationName == entry.DestinationName
                 && last.Day == entry.Day
+                && last.IsPurchase == entry.IsPurchase
                 && MathF.Abs(last.Hour - entry.Hour) <= 0.05f)
             {
                 TraderSales[^1] = last with
@@ -619,6 +655,18 @@ public sealed class TownState
             w.Write((byte)GuardWeapons);
             w.Write((byte)GuardArmour);
         }
+        if (version >= 55)
+        {
+            w.Write(InsideWallsMiningOnly);
+            w.Write(BuyingBudget);
+            w.Write(BuyingBudgetCap);
+            w.Write(BudgetSharePercent);
+            w.Write(BudgetShareIncludesShopCounters);
+            w.Write(DesiredGoods.Count);
+            foreach (var (k, v) in DesiredGoods) { w.Write(k); w.Write(v); }
+            w.Write(TraderSales.Count);
+            foreach (var s in TraderSales) w.Write(s.IsPurchase);
+        }
     }
 
     /// <summary>
@@ -758,6 +806,27 @@ public sealed class TownState
             var rawArm = (GuardGearPolicy)r.ReadByte();
             town.GuardArmour = Enum.IsDefined(rawArm) ? rawArm : GuardGearPolicy.Off;
         }
+        if (version >= 55)
+        {
+            town.InsideWallsMiningOnly = r.ReadBoolean();
+            town.BuyingBudget = Math.Max(0, r.ReadInt64());
+            town.BuyingBudgetCap = Math.Clamp(r.ReadInt64(), 0, FiefdomSystem.MaxBuyingBudgetCap);
+            town.BudgetSharePercent = Math.Clamp(r.ReadInt32(), 0, 100);
+            town.BudgetShareIncludesShopCounters = r.ReadBoolean();
+            for (int n = r.ReadInt32(); n > 0; n--)
+            {
+                string dk = r.ReadString();
+                int dv = Math.Clamp(r.ReadInt32(), 0, 99999);
+                if (dv > 0) town.DesiredGoods[dk] = dv;
+            }
+            int pFlags = r.ReadInt32();
+            for (int i = 0; i < pFlags; i++)
+            {
+                bool isBuy = r.ReadBoolean();
+                if (i < town.TraderSales.Count && isBuy)
+                    town.TraderSales[i] = town.TraderSales[i] with { IsPurchase = true };
+            }
+        }
         return town;
     }
 
@@ -850,6 +919,14 @@ public sealed class TownState
         h.Add(double.IsNaN(LastArenaBoutHours) ? -1L : (long)(LastArenaBoutHours * 10.0));
         h.Add((int)GuardWeapons + 223);
         h.Add((int)GuardArmour + 227);
+        h.Add(InsideWallsMiningOnly ? 229 : 233);
+        h.Add(BuyingBudget + 239);
+        h.Add(BuyingBudgetCap + 241);
+        h.Add(BudgetSharePercent + 251);
+        h.Add(BudgetShareIncludesShopCounters ? 257 : 263);
+        h.Add(DesiredGoods.Count + 269);
+        foreach (var (k, v) in DesiredGoods) { h.Add(Meitou.Simulation.Rng.StableHash(k) + 271); h.Add(v); }
+        foreach (var s in TraderSales) h.Add(s.IsPurchase ? 277 : 281);
     }
 }
 

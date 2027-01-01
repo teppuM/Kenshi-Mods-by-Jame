@@ -45,6 +45,8 @@ public sealed record FiefdomView(
     static readonly IReadOnlyDictionary<CharacterId, (int Town, string UniformKey, string JobLabel)> s_emptyCharJobUniforms =
         new Dictionary<CharacterId, (int, string, string)>();
     static readonly IReadOnlySet<string> s_emptyDisposalBoxes = new HashSet<string>(StringComparer.Ordinal);
+    static readonly IReadOnlyDictionary<string, NaturalResourceVeinView> s_emptyNaturalResources =
+        new Dictionary<string, NaturalResourceVeinView>(StringComparer.Ordinal);
 
     /// <summary>
     /// Nothing yet: no towns.
@@ -78,6 +80,15 @@ public sealed record FiefdomView(
 
     /// <summary>Town Stock building ids marked Never sell (usable by workers, excluded from sales and exports).</summary>
     public IReadOnlySet<string> NeverSellBoxes { get; init; } = s_emptyDisposalBoxes;
+
+    /// <summary>Storage box ids marked as Drop Storage (unloaded into by players and returning caravans, sorted out by porters and haulers).</summary>
+    public IReadOnlySet<string> DropBoxes { get; init; } = s_emptyDisposalBoxes;
+
+    /// <summary>Natural resource veins belonging to Fiefdom outposts, keyed by site id, for building-panel Allow/Ignore controls.</summary>
+    public IReadOnlyDictionary<string, NaturalResourceVeinView> NaturalResources { get; init; } = s_emptyNaturalResources;
+
+    /// <summary>Buyable item catalog from the merged database for the "+ Add desired item" picker.</summary>
+    public IReadOnlyList<BuyableItemOption> BuyableItems { get; init; } = [];
 
     /// <summary>
     /// Formats a whole number with ASCII comma thousands separators using <see cref="CultureInfo.InvariantCulture"/>, avoiding locale-specific
@@ -239,6 +250,33 @@ public sealed record TownView(
 
     /// <summary>Whether guards automatically equip or upgrade armor from town storage.</summary>
     public GuardGearPolicy GuardArmour { get; init; }
+
+    /// <summary>When true, natural resource mining in this outpost skips veins outside the town's walls.</summary>
+    public bool InsideWallsMiningOnly { get; init; }
+
+    /// <summary>Whether this outpost currently has a wall enclosure around its buildings.</summary>
+    public bool HasWallEnclosure { get; init; }
+
+    /// <summary>All discovered natural resource veins in this outpost's reach (both allowed and ignored).</summary>
+    public IReadOnlyList<NaturalResourceVeinView> NaturalVeins { get; init; } = [];
+
+    /// <summary>Current cats stored in this town's Buying budget.</summary>
+    public long BuyingBudget { get; init; }
+
+    /// <summary>Maximum cats that automatic income Budget share may accumulate into <see cref="BuyingBudget"/>.</summary>
+    public long BuyingBudgetCap { get; init; }
+
+    /// <summary>Whole-number percentage (0..100) of Fiefdom town income routed into <see cref="BuyingBudget"/> up to <see cref="BuyingBudgetCap"/>.</summary>
+    public int BudgetSharePercent { get; init; }
+
+    /// <summary>Whether normal player-stocked shop counter sales also contribute <see cref="BudgetSharePercent"/> into <see cref="BuyingBudget"/>.</summary>
+    public bool BudgetShareIncludesShopCounters { get; init; }
+
+    /// <summary>Desired item stock targets keyed by item record id.</summary>
+    public IReadOnlyDictionary<string, int> DesiredGoods { get; init; } = new Dictionary<string, int>(StringComparer.Ordinal);
+
+    /// <summary>Number of storage boxes currently marked as Drop Storage in this town.</summary>
+    public int DropBoxCount { get; init; }
 
     /// <summary>Per-town wage and inn bed price overrides, effective rates, fair ceiling, and status labels.</summary>
     public TownEconomyView Economy { get; init; } = TownEconomyView.Empty;
@@ -765,6 +803,11 @@ public sealed partial class FiefdomSystem
             MapHiddenCharacters = mapHidden;
             MapMobileCharacters = mapMobile;
         }
+        var naturalResources = new Dictionary<string, NaturalResourceVeinView>(StringComparer.Ordinal);
+        foreach (var tv in details.Values)
+            foreach (var v in tv.NaturalVeins)
+                naturalResources[v.SiteId] = v;
+
         return new FiefdomView(towns, siteTown, new Dictionary<string, BuildingRule>(_rules), marks, inStorehouse, Count(siteTown, marks), details,
             ResidentIds(world), ReclaimableIds(world), areas, shops, SnapshotTitles(),
             new HashSet<string>(_cosmeticPosts, StringComparer.Ordinal), cosmeticEligible, hireTalks.GetValueOrDefault(0), SlaveIds(world), AnimalIds(world),
@@ -778,6 +821,9 @@ public sealed partial class FiefdomSystem
             CharJobUniforms = charJobUniforms,
             DisposalBoxes = new HashSet<string>(_disposalBoxes, StringComparer.Ordinal),
             NeverSellBoxes = new HashSet<string>(_neverSellBoxes, StringComparer.Ordinal),
+            DropBoxes = new HashSet<string>(_dropBoxes, StringComparer.Ordinal),
+            NaturalResources = naturalResources,
+            BuyableItems = BuyableItemOptions(),
         };
     }
 
@@ -813,8 +859,8 @@ public sealed partial class FiefdomSystem
                 if (string.IsNullOrEmpty(uniKey)) continue;
                 label = UniformLabel(uniKey);
             }
-            if (IsCityProperty(town) && uniKey is GuardUniformKey or GateGuardUniformKey or SlaveUniformKey
-                or JailorTitleKey or HandlerTitleKey or PatrolLeaderTitleKey or RoadGuardTitleKey)
+            if (IsCityProperty(town) && uniKey is GuardUniformKey or GateGuardUniformKey
+                or CaptainTitleKey or HandlerTitleKey)
                 continue;
             var cid = world.LastingIds.Find(new LastingId(id));
             if (cid.IsNone) continue;
@@ -1110,16 +1156,23 @@ public sealed partial class FiefdomSystem
             int cmp = StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name);
             return cmp != 0 ? cmp : StringComparer.Ordinal.Compare(a.SiteId, b.SiteId);
         });
+        var naturalVeins = BuildTownNaturalVeins(world, town, state);
+        int dropBoxCount = 0;
+        if (_dropBoxes.Count > 0)
+        {
+            foreach (var (_, dsite) in GetWorldIndex(world).ForTown(town.Number).CompleteMachines)
+                if (IsDropBox(dsite.Id) && !IsArmory(dsite) && !IsDisposalBox(dsite.Id)) dropBoxCount++;
+        }
         return new TownView(town.Number, town.Name, region?.Name ?? "unknown", state.Open, state.Cap, state.Pace, state.AllowHarmed,
             region is { Harms.Count: > 0 } ? string.Join(", ", region.Harms.Select(SettlerData.NameOf)) : "",
             races, steward, note, pull, reasons, NextGroupText(world, state, settlerComing, homes.Count > 0, free, residents, pull, anyCandidate, wouldFitWithBeds, isCity), residents,
             homes.Sum(h => h.Beds), free, [.. homes.Select(h => new HomeLine(EngineHooks.SiteDisplayName(h.Site), h.BedUsers, h.Beds))], groups, [.. state.News], stewardId,
             PostLines(world, town, state, out var unposted), unposted, WorkLines(world, town, state), people,
-            _lastBill.GetValueOrDefault(state.Key).Paid, _lastBill.GetValueOrDefault(state.Key).Unpaid, isCity ? [] : PolicyLines(world, town, state), captain, captainId,
-            state.Uniform.Count == 0 ? "" : UniformNames(state), ComputeBudget(world, state), !isCity && state.EnslavePrisoners,
-            state.TraderDestination, state.TraderGoods, tradeTowns, isCity ? [] : SlaveLines(world, state),
-            isCity ? "" : UniformNames(state.JobUniforms.GetValueOrDefault(SlaveUniformKey)),
-            isCity ? 0 : state.AnimalCap, animalLines, freeAnimals, visitorNote, isCity ? [] : PrisonerLines(world, town, state),
+            _lastBill.GetValueOrDefault(state.Key).Paid, _lastBill.GetValueOrDefault(state.Key).Unpaid, PolicyLines(world, town, state), captain, captainId,
+            state.Uniform.Count == 0 ? "" : UniformNames(state), ComputeBudget(world, state), state.EnslavePrisoners,
+            state.TraderDestination, state.TraderGoods, tradeTowns, SlaveLines(world, state),
+            UniformNames(state.JobUniforms.GetValueOrDefault(SlaveUniformKey)),
+            isCity ? 0 : state.AnimalCap, animalLines, freeAnimals, visitorNote, PrisonerLines(world, town, state),
             state.Law, !isCity && (CrimeActive || _crimes.Values.Any(c => c.Town == state.Key)), isCity ? [] : CrimeLines(world, state), TownBedViews(world, town), BedEligibleResidentList(world, state),
             TownCustomJobViews(world, state), TownCustomDutyOptionList(world, town), TownCustomJobBaselineList(world, town, state))
         {
@@ -1141,7 +1194,7 @@ public sealed partial class FiefdomSystem
             CitySiteIndex = isCity ? CitySiteIndexOf(world, town.Number) : -1,
             PublicTownJobs = state.PublicTownJobs,
             StewardUniform = UniformNames(state.JobUniforms.GetValueOrDefault(StewardTitleKey)),
-            RecruitPrisoners = !isCity && state.RecruitPrisoners,
+            RecruitPrisoners = state.RecruitPrisoners,
             StewardRawName = stewardRaw,
             CaptainRawName = captainRaw,
             TraderSales = [.. state.TraderSales],
@@ -1163,6 +1216,15 @@ public sealed partial class FiefdomSystem
             ArenaFreedomReward = state.ArenaFreedomReward,
             GuardWeapons = isCity ? GuardGearPolicy.Off : state.GuardWeapons,
             GuardArmour = isCity ? GuardGearPolicy.Off : state.GuardArmour,
+            InsideWallsMiningOnly = !isCity && state.InsideWallsMiningOnly,
+            HasWallEnclosure = !isCity && TownHasWallEnclosure(world, town),
+            NaturalVeins = naturalVeins,
+            BuyingBudget = state.BuyingBudget,
+            BuyingBudgetCap = state.BuyingBudgetCap,
+            BudgetSharePercent = state.BudgetSharePercent,
+            BudgetShareIncludesShopCounters = state.BudgetShareIncludesShopCounters,
+            DesiredGoods = new Dictionary<string, int>(state.DesiredGoods, StringComparer.Ordinal),
+            DropBoxCount = dropBoxCount,
         };
     }
 
@@ -1566,6 +1628,21 @@ public sealed partial class FiefdomSystem
                 });
             }
         }
+        if (!isCity)
+        {
+            var existingLineKeys = new HashSet<string>(lines.Select(l => l.Key), StringComparer.Ordinal);
+            foreach (var vgroup in BuildTownNaturalVeins(world, town, state).GroupBy(v => v.LineKey))
+            {
+                if (existingLineKeys.Contains(vgroup.Key)) continue;
+                var veins = vgroup.ToList();
+                string vName = veins.Count == 1 ? veins[0].Name : FiefdomText.T($"{veins[0].Name} x{veins.Count}");
+                lines.Add(new WorkLine(vgroup.Key, vName, "outside", PostKind.Machine, 0, HoursOf(state.Key, vgroup.Key),
+                    [], [.. veins.Select(v => v.SiteId)], Goods.None)
+                {
+                    AllPlaces = 0,
+                });
+            }
+        }
         var runners = new List<HolderLine>();
         foreach (var (id, key) in _runners)
         {
@@ -1633,9 +1710,9 @@ public sealed partial class FiefdomSystem
                 Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(FarmerTitleKey)),
             });
         }
-        int jailorPlaces = isCity ? 0 : JailorPlaces(world, town.Number);
+        int jailorPlaces = JailorPlaces(world, town.Number);
         int? jailorLim = PlacesLimit(state.Key, JailorLine + state.Key);
-        if (!isCity && (jailorPlaces > 0 || _jailors.Values.Contains(state.Key) || jailorLim is not null))
+        if (jailorPlaces > 0 || _jailors.Values.Contains(state.Key) || jailorLim is not null)
         {
             var jailors = new List<HolderLine>();
             foreach (var (id, key) in _jailors)
@@ -1740,90 +1817,90 @@ public sealed partial class FiefdomSystem
             UniformKey = CaravanGuardTitleKey,
             Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(CaravanGuardTitleKey)),
         });
+        var patrolLines = new List<PatrolLine>();
+        foreach (var pt in _patrols)
+            if (pt.Town == state.Key)
+            {
+                var end = RoadEnd(world, pt);
+                string roadName = end?.Name ?? "";
+                var roadPos = end is { Pos: var rp } ? new Vector2(rp.X, rp.Z) : Vector2.Zero;
+                string roadRegion = "";
+                if (end is { Pos: var rp2 })
+                {
+                    if (IsPlayerTownDestination(pt.Road, out string pDestKey) && FindTown(world, pDestKey) is { } pDestTown)
+                        roadRegion = IsCityProperty(pDestTown) ? "City property" : "Your town";
+                    else
+                        roadRegion = RegionNameAt(rp2);
+                }
+                patrolLines.Add(new PatrolLine(pt.Number, pt.Leader != 0 && _residents.TryGetValue(pt.Leader, out var pr) ? WindowDisplayName(pt.Leader, pr.Name) : "",
+                    pt.Members.Count, pt.Road, roadName, PatrolStageText(pt, roadName))
+                {
+                    Away = PatrolAway(world, pt, town),
+                    RoadPos = roadPos,
+                    RoadRegion = roadRegion,
+                });
+            }
+        var patrolLeaders = new List<HolderLine>();
+        foreach (var (id, key) in _patrolLeaders)
+        {
+            if (key == state.Key && _residents.TryGetValue(id, out var r))
+            {
+                var c = world.LastingIds.Find(new LastingId(id));
+                var led = PatrolLedBy(id);
+                patrolLeaders.Add(new HolderLine(c, WindowDisplayName(id, r.Name), Shift.Always, false,
+                    _pay.GetValueOrDefault(id)?.Unpaid > 0)
+                {
+                    Group = led?.Number ?? 0,
+                    GroupSize = led?.Members.Count ?? 0,
+                    LastingId = id,
+                    Status = ResidentStatusOf(world, id, state.Key),
+                    RawName = r.Name,
+                });
+            }
+        }
+        int allPatrolLeaderPlaces = PatrolLeaderPlaces(state.Key);
+        int? plLim = PlacesLimit(state.Key, PatrolLeaderLine + state.Key);
+        lines.Add(new WorkLine(PatrolLeaderLine + state.Key, "Road patrol leaders", "road patrols", PostKind.PatrolLeader, Math.Min(allPatrolLeaderPlaces, plLim ?? allPatrolLeaderPlaces),
+            PatrolHours(state.Key), patrolLeaders, [], Goods.None)
+        {
+            AllPlaces = allPatrolLeaderPlaces,
+            Limited = plLim is not null,
+            Patrols = patrolLines,
+            PatrolsDefend = !isCity && PatrolsDefend(state.Key),
+            TitleKey = PatrolLeaderTitleKey,
+            UniformKey = PatrolLeaderTitleKey,
+            Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(PatrolLeaderTitleKey)),
+        });
+        var roadGuards = new List<HolderLine>();
+        foreach (var (id, key) in _roadGuards)
+        {
+            if (key == state.Key && _residents.TryGetValue(id, out var r))
+            {
+                var c = world.LastingIds.Find(new LastingId(id));
+                var of = PatrolOfGuard(id);
+                roadGuards.Add(new HolderLine(c, WindowDisplayName(id, r.Name), Shift.Always, false, _pay.GetValueOrDefault(id)?.Unpaid > 0)
+                {
+                    Group = of?.Number ?? 0,
+                    Pinned = of?.Pinned.Contains(id) ?? _benchedRoadGuards.Contains(id),
+                    LastingId = id,
+                    Status = ResidentStatusOf(world, id, state.Key),
+                    RawName = r.Name,
+                });
+            }
+        }
+        int? rgLim = PlacesLimit(state.Key, RoadGuardLine + state.Key);
+        lines.Add(new WorkLine(RoadGuardLine + state.Key, "Road patrol guards", "walking the roads", PostKind.RoadGuard,
+            rgLim is { } rgl ? Math.Clamp(rgl, 0, Math.Max(0, state.Cap)) : int.MaxValue, PatrolHours(state.Key), roadGuards, [], Goods.None)
+        {
+            AllPlaces = Math.Max(1, state.Cap),
+            Limited = rgLim is not null,
+            Patrols = patrolLines,
+            TitleKey = RoadGuardTitleKey,
+            UniformKey = RoadGuardTitleKey,
+            Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(RoadGuardTitleKey)),
+        });
         if (!isCity)
         {
-            var patrolLines = new List<PatrolLine>();
-            foreach (var pt in _patrols)
-                if (pt.Town == state.Key)
-                {
-                    var end = RoadEnd(world, pt);
-                    string roadName = end?.Name ?? "";
-                    var roadPos = end is { Pos: var rp } ? new Vector2(rp.X, rp.Z) : Vector2.Zero;
-                    string roadRegion = "";
-                    if (end is { Pos: var rp2 })
-                    {
-                        if (IsPlayerTownDestination(pt.Road, out string pDestKey) && FindTown(world, pDestKey) is { } pDestTown)
-                            roadRegion = IsCityProperty(pDestTown) ? "City property" : "Your town";
-                        else
-                            roadRegion = RegionNameAt(rp2);
-                    }
-                    patrolLines.Add(new PatrolLine(pt.Number, pt.Leader != 0 && _residents.TryGetValue(pt.Leader, out var pr) ? WindowDisplayName(pt.Leader, pr.Name) : "",
-                        pt.Members.Count, pt.Road, roadName, PatrolStageText(pt, roadName))
-                    {
-                        Away = PatrolAway(world, pt, town),
-                        RoadPos = roadPos,
-                        RoadRegion = roadRegion,
-                    });
-                }
-            var patrolLeaders = new List<HolderLine>();
-            foreach (var (id, key) in _patrolLeaders)
-            {
-                if (key == state.Key && _residents.TryGetValue(id, out var r))
-                {
-                    var c = world.LastingIds.Find(new LastingId(id));
-                    var led = PatrolLedBy(id);
-                    patrolLeaders.Add(new HolderLine(c, WindowDisplayName(id, r.Name), Shift.Always, false,
-                        _pay.GetValueOrDefault(id)?.Unpaid > 0)
-                    {
-                        Group = led?.Number ?? 0,
-                        GroupSize = led?.Members.Count ?? 0,
-                        LastingId = id,
-                        Status = ResidentStatusOf(world, id, state.Key),
-                        RawName = r.Name,
-                    });
-                }
-            }
-            int allPatrolLeaderPlaces = PatrolLeaderPlaces(state.Key);
-            int? plLim = PlacesLimit(state.Key, PatrolLeaderLine + state.Key);
-            lines.Add(new WorkLine(PatrolLeaderLine + state.Key, "Road patrol leaders", "road patrols", PostKind.PatrolLeader, Math.Min(allPatrolLeaderPlaces, plLim ?? allPatrolLeaderPlaces),
-                PatrolHours(state.Key), patrolLeaders, [], Goods.None)
-            {
-                AllPlaces = allPatrolLeaderPlaces,
-                Limited = plLim is not null,
-                Patrols = patrolLines,
-                PatrolsDefend = PatrolsDefend(state.Key),
-                TitleKey = PatrolLeaderTitleKey,
-                UniformKey = PatrolLeaderTitleKey,
-                Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(PatrolLeaderTitleKey)),
-            });
-            var roadGuards = new List<HolderLine>();
-            foreach (var (id, key) in _roadGuards)
-            {
-                if (key == state.Key && _residents.TryGetValue(id, out var r))
-                {
-                    var c = world.LastingIds.Find(new LastingId(id));
-                    var of = PatrolOfGuard(id);
-                    roadGuards.Add(new HolderLine(c, WindowDisplayName(id, r.Name), Shift.Always, false, _pay.GetValueOrDefault(id)?.Unpaid > 0)
-                    {
-                        Group = of?.Number ?? 0,
-                        Pinned = of?.Pinned.Contains(id) ?? _benchedRoadGuards.Contains(id),
-                        LastingId = id,
-                        Status = ResidentStatusOf(world, id, state.Key),
-                        RawName = r.Name,
-                    });
-                }
-            }
-            int? rgLim = PlacesLimit(state.Key, RoadGuardLine + state.Key);
-            lines.Add(new WorkLine(RoadGuardLine + state.Key, "Road patrol guards", "walking the roads", PostKind.RoadGuard,
-                rgLim is { } rgl ? Math.Clamp(rgl, 0, Math.Max(0, state.Cap)) : int.MaxValue, PatrolHours(state.Key), roadGuards, [], Goods.None)
-            {
-                AllPlaces = Math.Max(1, state.Cap),
-                Limited = rgLim is not null,
-                Patrols = patrolLines,
-                TitleKey = RoadGuardTitleKey,
-                UniformKey = RoadGuardTitleKey,
-                Uniform = UniformNames(state.JobUniforms.GetValueOrDefault(RoadGuardTitleKey)),
-            });
             int handlerPlaces = HandlerPlaces(state);
             int? handlerLim = PlacesLimit(state.Key, HandlerLine + state.Key);
             if (handlerPlaces > 0 || _handlers.Values.Contains(state.Key) || handlerLim is not null)
@@ -2146,6 +2223,7 @@ public sealed partial class FiefdomSystem
         var races = new SortedSet<string>(state.Seen.Keys, StringComparer.Ordinal);
         races.UnionWith(state.AttackOnSight);
         races.UnionWith(state.AttackRaceSexes.Keys);
+        races.UnionWith(state.RaceFates.Keys);
         var own = PlayerRaces(world, town.Owner);
         races.UnionWith(own);
         return [.. races.Select(id =>
@@ -2167,6 +2245,7 @@ public sealed partial class FiefdomSystem
     {
         var factions = new SortedSet<string>(state.SeenFactions.Keys, StringComparer.Ordinal);
         factions.UnionWith(state.AttackFactions);
+        factions.UnionWith(state.FactionFates.Keys);
         return factions.Select(id =>
         {
             string seen = state.SeenFactions.TryGetValue(id, out double at)
@@ -2422,14 +2501,14 @@ public sealed partial class FiefdomSystem
         {
             if (world.Buildings.Find(id) is not { } site || !StorageRecords.Contains(site.Record)) continue;
 
-            if (IsDisposalBox(id))
+            bool stored = (site.Parent is { } parent && (_rules.GetValueOrDefault(parent) & BuildingRule.TownStock) != 0)
+                || (ResolveCanonicalParentKey(world, site) is { } canon && (_rules.GetValueOrDefault(canon) & BuildingRule.TownStock) != 0);
+            if (stored) inStorehouse.Add(id);
+            if (IsDisposalBox(id) || IsDropBox(id))
             {
                 marks[id] = StorageMark.KeepForMe;
                 continue;
             }
-            bool stored = (site.Parent is { } parent && (_rules.GetValueOrDefault(parent) & BuildingRule.TownStock) != 0)
-                || (ResolveCanonicalParentKey(world, site) is { } canon && (_rules.GetValueOrDefault(canon) & BuildingRule.TownStock) != 0);
-            if (stored) inStorehouse.Add(id);
             marks[id] = stored ? StorageMark.TownStock : _marks.GetValueOrDefault(id);
         }
         return marks;

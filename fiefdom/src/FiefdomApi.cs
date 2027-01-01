@@ -922,7 +922,7 @@ public static partial class FiefdomApi
 
     /// <summary>
     /// Returns Fiefdom's storage role for building <paramref name="siteId"/> using primitive integers for zero-dependency reflection callers:
-    /// <c>0</c> = None / Personal, <c>1</c> = Town Stock, <c>2</c> = Guardhouse Armory, <c>3</c> = Disposal Box, <c>4</c> = Never-Sell Town Stock.
+    /// <c>0</c> = None / Personal, <c>1</c> = Town Stock, <c>2</c> = Guardhouse Armory, <c>3</c> = Disposal Box, <c>4</c> = Never-Sell Town Stock, <c>5</c> = Drop Storage.
     /// </summary>
     public static int GetStorageRole(World world, string siteId)
     {

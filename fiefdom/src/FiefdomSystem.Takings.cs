@@ -70,6 +70,7 @@ public sealed partial class FiefdomSystem : ITradeObserver
             && (world.Squads.Find(bc.SquadId) is not { OwnPurse: true }))
             return;
         RecordDirectTaking(key, sale.Price);
+        ApplyShopCounterBudgetShare(world, key, sale.Price);
     }
 
     /// <summary>
@@ -175,7 +176,7 @@ public sealed partial class FiefdomSystem : ITradeObserver
                 if (cut > 0)
                 {
                     merchantSquad.Money -= cut;
-                    AddTownMoney(world, town, cut);
+                    CreditTownIncome(world, town, TownOf(townKey), cut);
                     RecordPlayerCut(townKey, cut);
                 }
                 TownOf(townKey)?.Tell(world.GameHours, $"{customerName} bought {item} from {mcold.Name} for {FiefdomView.FormatNum(totalCats)} cats");

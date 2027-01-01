@@ -469,6 +469,8 @@ public sealed partial class FiefdomSystem
                 for (int i = 0; i < move.Count; i++)
                     SetHolder(move[i], _holders[move[i]] with { Site = canonId });
         }
+        if (_ignoredNaturalResources.Remove(rawId))
+            _ignoredNaturalResources.Add(canonId);
         foreach (var def in _customJobs.Values)
         {
             for (int i = 0; i < def.Duties.Count; i++)

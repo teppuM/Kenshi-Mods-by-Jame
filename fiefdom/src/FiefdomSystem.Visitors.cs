@@ -572,7 +572,7 @@ public sealed partial class FiefdomSystem
                             ReportOrHideCrime(world, town, state, mlid, mc.Name, world.Characters.Next[ms].Position, CrimeKind.Skimming, skim);
                         }
                     }
-                    AddTownMoney(world, town, cut);
+                    CreditTownIncome(world, town, state, cut);
                     merchantSquad.Money += price - cut;
                     plan.PlayerCutTotal += cut;
                     RecordPlayerCut(state.Key, cut);
@@ -583,7 +583,8 @@ public sealed partial class FiefdomSystem
                 }
                 else
                 {
-                    AddTownMoney(world, town, price);
+                    if (state.BudgetShareIncludesShopCounters) CreditTownIncome(world, town, state, price);
+                    else AddTownMoney(world, town, price);
                     RecordDirectTaking(state.Key, price);
                     if (FiefdomApi.HasTownEventListeners)
                         EmitTownEvent(world, FiefdomTownEventKind.SaleMade, state.Key, town.Name, targetLastingId: BuyerLid(table, slot), detail: one.Name,
@@ -764,7 +765,7 @@ public sealed partial class FiefdomSystem
         if (paid > 0)
         {
             squad.Money -= paid;
-            AddTownMoney(world, state.Key, paid);
+            CreditTownIncome(world, state.Key, paid);
             RecordDirectTaking(state.Key, paid);
         }
         for (int i = 0; i < count; i++) world.GiveOrder(sleepers[i], TaskType.UseBed, site: freeBeds[i].Id);
@@ -1409,7 +1410,7 @@ public sealed partial class FiefdomSystem
                     if (pass == 0) extraItems = Math.Min(extra, 5);
                 }
 
-                AddTownMoney(world, town, cut);
+                CreditTownIncome(world, town, state, cut);
                 merchantSquad.Money += price - cut;
                 playerCutTotal += cut;
                 RecordPlayerCut(state.Key, cut);
@@ -1714,7 +1715,7 @@ public sealed partial class FiefdomSystem
                         if (price > 0 && sq is not null)
                         {
                             sq.Money -= price;
-                            AddTownMoney(world, town, price);
+                            CreditTownIncome(world, town, state, price);
                             RecordDirectTaking(state.Key, price);
                         }
                         stay.Paid = true;

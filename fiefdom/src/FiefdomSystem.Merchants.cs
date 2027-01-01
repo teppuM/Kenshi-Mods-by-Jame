@@ -695,6 +695,8 @@ public sealed partial class FiefdomSystem : IChooserOwner
             }
             foreach (var (rec, floor) in state.ItemReserveFloors)
                 if (floor > 0) needs[rec] = Math.Max(needs.GetValueOrDefault(rec), floor);
+            foreach (var (rec, target) in state.DesiredGoods)
+                if (target > 0) needs[rec] = Math.Max(needs.GetValueOrDefault(rec), target);
         }
         int humanFood = Math.Max(HumanFoodReserve(key), state?.CategoryReserveFloors.GetValueOrDefault("food") ?? 0);
         int animalOnly = AnimalFoodReserve(world, key);
@@ -937,7 +939,8 @@ public sealed partial class FiefdomSystem : IChooserOwner
 
                     long cost = unitWholesale * units;
                     squad.Money -= cost;
-                    if (FindTownByNumber(world, town) is { } shopTown) AddTownMoney(world, shopTown, cost);
+                    if (FindTownByNumber(world, town) is { } shopTown && KeyOf(shopTown) is { } skey) CreditTownIncome(world, shopTown, TownOf(skey), cost);
+                    else if (FindTownByNumber(world, town) is { } shopTown2) AddTownMoney(world, shopTown2, cost);
                     else world.Player.Money += cost;
                     Carry(id, item.Record, units);
                     taken += units;

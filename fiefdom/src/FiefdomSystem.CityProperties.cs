@@ -196,6 +196,8 @@ public sealed partial class FiefdomSystem
         or CustomDutyKind.Rescue
         or CustomDutyKind.Engineer
         or CustomDutyKind.DeliverMeals
+        or CustomDutyKind.TidyItems
+        or CustomDutyKind.Jailor
         or CustomDutyKind.OperateMachine
         or CustomDutyKind.StandPost
         or CustomDutyKind.HaulStorage

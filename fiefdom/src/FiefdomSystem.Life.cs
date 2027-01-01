@@ -254,6 +254,24 @@ public sealed partial class FiefdomSystem
             if (IsCityProperty(town))
             {
                 SyncCivilianPassive(world, state.Key);
+                if (world.Tick % 60 == 0)
+                {
+                    var ccentre = Centre(town);
+                    float cnear = town.Radius + 500f;
+                    float cnear2 = cnear * cnear;
+                    var ctable = world.Characters;
+                    for (int ci = 0; ci < ctable.HighWater; ci++)
+                    {
+                        if (!ctable.Next[ci].Alive || ctable.Cold(ci) is not { Medical.Dead: false } ccold) continue;
+                        var cat = ctable.Next[ci].Position;
+                        if (Vector2.DistanceSquared(new(cat.X, cat.Z), ccentre) > cnear2) continue;
+                        if (ccold.Race?.StringId is { Length: > 0 } crace && (!state.Seen.TryGetValue(crace, out double lastR) || world.GameHours - lastR > 1))
+                            state.Seen[crace] = world.GameHours;
+                        if (ccold.Faction != town.Owner && FactionKey(ccold.Faction) is { } cfac
+                            && (!state.SeenFactions.TryGetValue(cfac, out double lastF) || world.GameHours - lastF > 1))
+                            state.SeenFactions[cfac] = world.GameHours;
+                    }
+                }
                 continue;
             }
             _liveTownKeys.Add(state.Key);

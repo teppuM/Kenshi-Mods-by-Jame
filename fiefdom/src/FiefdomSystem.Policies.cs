@@ -108,13 +108,17 @@ public sealed partial class FiefdomSystem
     /// What happens to <paramref name="cold"/> once down: the stricter of the fates of their race and their faction, counting only marks the town
     /// attacks on sight (Execute over Enslave over Recruit over Cage).
     /// </summary>
-    DownedFate FateOf(TownState state, CharacterCold cold)
+    DownedFate FateOf(TownState state, CharacterCold cold, bool isCity = false) =>
+        FateOfCore(state, cold.Race?.StringId, CharacterIsFemale(cold), FactionKey(cold.Faction), isCity);
+
+    internal static DownedFate FateOfCore(TownState state, string? race, bool isFemale, string? faction, bool isCity)
     {
         var fate = DownedFate.Cage;
-        if (state.RaceFates.Count > 0 && cold.Race is { StringId: { } race }
-            && SettlerData.MatchesRaceMask(race, CharacterIsFemale(cold), state.AttackMaskOf(race))
+        if (state.RaceFates.Count > 0 && race is not null
+            && (isCity || SettlerData.MatchesRaceMask(race, isFemale, state.AttackMaskOf(race)))
             && state.RaceFates.TryGetValue(race, out var rf)) fate = rf;
-        if (state.FactionFates.Count > 0 && FactionKey(cold.Faction) is { } faction && state.AttackFactions.Contains(faction)
+        if (state.FactionFates.Count > 0 && faction is not null
+            && (isCity || state.AttackFactions.Contains(faction))
             && state.FactionFates.TryGetValue(faction, out var ff) && FateSeverity(ff) > FateSeverity(fate)) fate = ff;
         return fate;
     }
@@ -145,7 +149,7 @@ public sealed partial class FiefdomSystem
     {
         if (command is AgeTownSlaves age)
         {
-            if (world.Buildings.FindTown(age.Town) is not { } at || KeyOf(at) is not { } ak) return true;
+            if (FindTownByNumber(world, age.Town) is not { } at || KeyOf(at) is not { } ak) return true;
             foreach (var (id, rec) in _slaves)
                 if (rec.Town == ak && _enslavedAt.TryGetValue(id, out double since)) _enslavedAt[id] = since - age.Days * 24.0;
             Log($"{at.Name}: slaves counted as enslaved {age.Days} days earlier (testing)");
@@ -153,11 +157,12 @@ public sealed partial class FiefdomSystem
             return true;
         }
         if (command is not SetTownPolicy set) return false;
-        var town = set.Kind is PolicyKind.LineSexRule or PolicyKind.SettlerRaceSex
-            ? FindTownByNumber(world, set.Town)
-            : world.Buildings.FindTown(set.Town);
+        var town = FindTownByNumber(world, set.Town);
         if (town is null || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
-        if (IsCityProperty(town) && set.Kind is not (PolicyKind.LineSexRule or PolicyKind.SettlerRaceSex)) return true;
+        if (IsCityProperty(town) && set.Kind is not (PolicyKind.LineSexRule or PolicyKind.SettlerRaceSex
+            or PolicyKind.RaceFate or PolicyKind.FactionFate or PolicyKind.NoStewardSentence
+            or PolicyKind.Runaways or PolicyKind.FreeAfterDays))
+            return true;
         var state = TownOf(key);
         string actor = ActorPrefix(world, command);
         switch (set.Kind)
@@ -413,10 +418,10 @@ public sealed partial class FiefdomSystem
     /// The sentence the town's policies give a caged prisoner, or <see cref="Sentence.None"/> for none: a runaway slave's rule, then the fate of
     /// their race or faction, then (with no steward, for prisoners nobody sentenced) the no-steward sentence.
     /// </summary>
-    Sentence PolicySentence(TownState state, CharacterCold cold, bool runaway, bool stewardSentenced)
+    Sentence PolicySentence(TownState state, CharacterCold cold, bool runaway, bool stewardSentenced, bool isCity = false)
     {
         if (runaway) return state.Runaways == RunawayRule.Execute ? Sentence.Execute : Sentence.None;
-        switch (FateOf(state, cold))
+        switch (FateOf(state, cold, isCity))
         {
             case DownedFate.Recruit: return Sentence.Recruit;
             case DownedFate.Enslave: return Sentence.Enslave;
@@ -455,9 +460,13 @@ public sealed partial class FiefdomSystem
             if (cold.Medical is { Dead: true } || SquadRegistry.IsAnimal(cold)) continue;
             if (CageBuildingOf(world, cageId) is not { Complete: true, Destroyed: false } site || cold.Faction == site.Owner || !CageAllowed(world, cageId)) continue;
             int number = TownOf(world, site);
-            if (number <= 0 || world.Buildings.FindTown(number) is not { } town || town.Owner != site.Owner || !IsFiefdom(world, town)
+            if (number == 0 || FindTownByNumber(world, number) is not { } town || town.Owner != site.Owner || !IsFiefdom(world, town)
                 || KeyOf(town) is not { } key) continue;
             var state = TownOf(key);
+            if (cold.Race?.StringId is { Length: > 0 } pRace && (!state.Seen.TryGetValue(pRace, out double srAt) || world.GameHours - srAt > 1))
+                state.Seen[pRace] = world.GameHours;
+            if (cold.Faction != town.Owner && FactionKey(cold.Faction) is { } pFac && (!state.SeenFactions.TryGetValue(pFac, out double sfAt) || world.GameHours - sfAt > 1))
+                state.SeenFactions[pFac] = world.GameHours;
             var cid = table.IdOf(s);
             ulong lid = world.LastingIds.GetOrGive(cid).Value;
             bool runaway = _slaves.ContainsKey(lid) && cold.SlaveState == 2;
@@ -475,7 +484,7 @@ public sealed partial class FiefdomSystem
             }
 
             bool byPolicy = _policySentences.Contains(lid);
-            var want = PolicySentence(state, cold, runaway, marked && !byPolicy);
+            var want = PolicySentence(state, cold, runaway, marked && !byPolicy, IsCityProperty(town));
             if (want == Sentence.None)
             {
                 if (byPolicy)
@@ -621,10 +630,10 @@ public sealed partial class FiefdomSystem
 
         foreach (var (town, state) in LiveTowns(world))
         {
-            if (IsCityProperty(town)) continue;
+            bool isCity = IsCityProperty(town);
             bool quiet = !_mustered.ContainsKey(state.Key)
                 && !(_lastFight.TryGetValue(state.Key, out long last) && world.Tick - last < FightOverTicks);
-            bool fates = (state.RaceFates.Count > 0 || state.FactionFates.Count > 0) && AutoCagingAllowed(state);
+            bool fates = !isCity && (state.RaceFates.Count > 0 || state.FactionFates.Count > 0) && AutoCagingAllowed(state);
             float reach = town.Radius + CaptiveReach, reach2 = reach * reach;
             List<(CharacterId Id, Vector3 Pos, string Name, bool Caged)>? condemned = null;
 
@@ -675,7 +684,11 @@ public sealed partial class FiefdomSystem
         var list = new List<(ulong, CharacterId, int, Vector3)>();
         foreach (var (id, resident) in _residents)
         {
-            if (resident.Town != state.Key || !IsGuardOrCustomGuard(id) || _executions.ContainsKey(id)) continue;
+            if (resident.Town != state.Key || _executions.ContainsKey(id)) continue;
+            bool canExec = IsCityProperty(town)
+                ? (_jailors.ContainsKey(id) || HasCustomDuty(id, CustomDutyKind.Jailor))
+                : IsGuardOrCustomGuard(id);
+            if (!canExec) continue;
             var c = world.LastingIds.Find(new LastingId(id));
             if (c.IsNone || !table.TryResolveNext(c, out int slot) || !table.Next[slot].Alive) continue;
             if (table.Cold(slot) is not { InCombat: false, Medical: { Dead: false, Incapacitated: false } } cold || cold.Faction != town.Owner || !cold.Carrying.IsNone) continue;

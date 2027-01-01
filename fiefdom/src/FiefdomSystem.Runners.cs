@@ -185,6 +185,12 @@ public sealed partial class FiefdomSystem
         public string? Box;
         public List<ulong> To = [];
         public int GroundId;
+        public string? DropSourceBox;
+        public int BuyShopSquadId;
+        public string? BuyShopBuilding;
+        public string? BuyShopName;
+        public Vector3 BuyTargetPos;
+        public bool PreferDropUnload;
         public string? TidyBox;
         public string? TidyRecord;
         public List<string>? TidyRecords;
@@ -206,6 +212,16 @@ public sealed partial class FiefdomSystem
     /// Ground items skipped until a given tick (unreachable or no room left when reached). Not saved.
     /// </summary>
     readonly Dictionary<int, long> _tidySkip = [];
+
+    /// <summary>
+    /// Drop storage boxes skipped until a given tick after a timed-out walk or no room in destination boxes. Not saved.
+    /// </summary>
+    readonly Dictionary<string, long> _dropBoxSkip = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// Local shop squads skipped until a given tick after a timed-out walk or empty purchase attempt. Not saved.
+    /// </summary>
+    readonly Dictionary<int, long> _localBuySkip = [];
 
     /// <summary>
     /// Porters whose armory or unload rounds wait until a given tick after one failed (no room in the pack, a walk that timed out), by lasting
@@ -262,6 +278,8 @@ public sealed partial class FiefdomSystem
     void ClearRunnersRuntime()
     {
         _tidySkip.Clear();
+        _dropBoxSkip.Clear();
+        _localBuySkip.Clear();
         _supplySkip.Clear();
         _mealSkip.Clear();
         _foodBoxSkip.Clear();
@@ -297,7 +315,7 @@ public sealed partial class FiefdomSystem
         if (!inRange) return false;
 
         var sites = GetWorldIndex(world).ForTown(town.Number).CompleteSites;
-        if (sites.Count > 0)
+        if (sites.Count > 0 && !IsCityProperty(town))
         {
             float nearestSq = float.MaxValue;
             for (int i = 0; i < sites.Count; i++)
@@ -308,7 +326,7 @@ public sealed partial class FiefdomSystem
             }
             if (nearestSq > ScavengeBuildingReach * ScavengeBuildingReach) return false;
 
-            if (!IsCityProperty(town) && area != true && nearestSq > RuinOwnedOverrideReach * RuinOwnedOverrideReach)
+            if (area != true && nearestSq > RuinOwnedOverrideReach * RuinOwnedOverrideReach)
             {
                 for (int i = 0; i < _data.Sites.Count; i++)
                 {
@@ -838,6 +856,22 @@ public sealed partial class FiefdomSystem
         return bestSite is not null && bestStock is not null ? (bestSite, bestStock) : null;
     }
 
+    bool IsCityGroundItemSafeToSweep(World world, PlayerTown town, GroundItem g)
+    {
+        if (g.Slot is not null || g.Camp is not null) return false;
+        if (g.OwnedBy >= 0 && g.OwnedBy != town.Owner) return false;
+        string? room = world.Walkability.InteriorNear(g.Position, 4f);
+        if (!string.IsNullOrEmpty(room))
+        {
+            // Inside a building in an NPC town: only sweep inside our own bought property, never inside NPC shops or homes.
+            if (TownOf(world, room) != town.Number) return false;
+        }
+        return true;
+    }
+
+    int TownOf(World world, string siteId) =>
+        FindSiteOrShell(world, siteId) is { } s ? TownOf(world, s) : 0;
+
     /// <summary>
     /// Picks the nearest loose ground item in <paramref name="town"/> (or safely outside its gates) that a porter at <paramref name="from"/> with
     /// inventory <paramref name="inv"/> can pick up and store in town stock, skipping junk, claimed items, and items on retry cooldown.
@@ -846,6 +880,7 @@ public sealed partial class FiefdomSystem
         HashSet<int> claimed, in TownIncineratorGroundFilter incFilter)
     {
         int playerFaction = town.Owner;
+        bool isCity = IsCityProperty(town);
         var from2 = new Vector2(from.X, from.Z);
         int bestId = -1;
         string? bestBox = null;
@@ -855,7 +890,9 @@ public sealed partial class FiefdomSystem
         {
             if (claimed.Contains(g.Id)) continue;
             if (_tidySkip.TryGetValue(g.Id, out long until) && until > world.Tick) continue;
-            if (IsTidyJunk(g, playerFaction) || !InTownOrNearGate(world, g.Position, town) || !OutsideSpotSafe(world, town, key, g.Position)) continue;
+            if (IsTidyJunk(g, playerFaction)) continue;
+            if (isCity && !IsCityGroundItemSafeToSweep(world, town, g)) continue;
+            if (!InTownOrNearGate(world, g.Position, town) || !OutsideSpotSafe(world, town, key, g.Position)) continue;
             if (incFilter.ShouldLeaveForIncinerator(g.Item)) continue;
             if (!HasRoomForItem(inv, g.Item)) continue;
             float d2 = Vector2.DistanceSquared(from2, new(g.Position.X, g.Position.Z));
@@ -869,10 +906,144 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// The serial part of the porters: gives each porter the job (they keep it day and night), plans a meal round first when anyone in town is
-    /// hungry, or a ground-tidying round when loose items lie inside the town and a town-stock container can take them.
+    /// Picks the nearest Drop Storage container in <paramref name="town"/> holding at least one unsorted, non-locked, non-shackle item that fits
+    /// in <paramref name="inv"/> and has an accepting Town Stock destination box.
     /// </summary>
-    readonly List<(ulong Id, string Key, bool IsCustom, bool Meals, bool Tidy)> _runnerStepScratch = [];
+    string? FindDropSortBox(World world, PlayerTown town, Vector3 from, Inventory inv, HashSet<string> claimedDropBoxes)
+    {
+        if (_dropBoxes.Count == 0) return null;
+        var from2 = new Vector2(from.X, from.Z);
+        string? bestId = null;
+        float bestD2 = float.MaxValue;
+
+        foreach (var (m, site) in GetWorldIndex(world).ForTown(town.Number).CompleteMachines)
+        {
+            if (!m.Data.IsStorage || m.Closed || m.Storage is not { Items.Count: > 0 } stock) continue;
+            if (!IsDropBox(site.Id) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
+            if (claimedDropBoxes.Contains(site.Id)) continue;
+            if (_dropBoxSkip.TryGetValue(site.Id, out long skipUntil) && skipUntil > world.Tick) continue;
+
+            bool hasSortable = false;
+            foreach (var it in stock.Items)
+            {
+                if (it.Quantity <= 0 || it.LockedOn || it.Contents is not null || Meitou.Simulation.Locks.LockSystem.IsShackles(it)) continue;
+                if (!HasRoomForItem(inv, it)) continue;
+                if (FindTidyBox(world, town.Number, it, site.Position) is null) continue;
+                hasSortable = true;
+                break;
+            }
+            if (!hasSortable) continue;
+
+            float d2 = Vector2.DistanceSquared(from2, new(site.Position.X, site.Position.Z));
+            if (bestId is null || d2 < bestD2 || (MathF.Abs(d2 - bestD2) < 1f && StringComparer.Ordinal.Compare(site.Id, bestId) < 0))
+            {
+                bestId = site.Id;
+                bestD2 = d2;
+            }
+        }
+        return bestId;
+    }
+
+    /// <summary>
+    /// Finds the nearest open, non-hostile local shop (host NPC city shops for City Properties, or non-hostile traveling/visiting merchant squads
+    /// in or near either City Properties or Player Outposts) that carries at least one affordable Desired item for <paramref name="town"/>.
+    /// </summary>
+    (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? FindLocalBuyShop(
+        World world, PlayerTown town, TownState state, Vector3 from, Inventory inv, HashSet<int> claimedShops)
+    {
+        if (state.BuyingBudget <= 0 || state.DesiredGoods.Count == 0) return null;
+        var deficits = ComputeDesiredDeficits(world, town, state);
+        if (deficits.Count == 0) return null;
+
+        bool isCity = IsCityProperty(town);
+        int citySiteIndex = isCity ? CitySiteIndexOf(world, town.Number) : -1;
+        Dictionary<string, Vector3>? hostBuildings = null;
+        if (isCity && citySiteIndex >= 0 && citySiteIndex < _data.Sites.Count)
+        {
+            hostBuildings = new Dictionary<string, Vector3>(StringComparer.Ordinal);
+            foreach (var b in _data.Sites[citySiteIndex].Buildings)
+                if (!string.IsNullOrEmpty(b.InstanceId)) hostBuildings[b.InstanceId] = b.Position;
+        }
+
+        var centre = Centre(town);
+        float maxMobileR = MathF.Max(town.Radius, 400f) + 350f;
+        float maxMobileR2 = maxMobileR * maxMobileR;
+        var from2 = new Vector2(from.X, from.Z);
+        var table = world.Characters;
+
+        (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? best = null;
+        float bestD2 = float.MaxValue;
+
+        foreach (var squad in world.Squads.All)
+        {
+            if (squad.Dead || squad.Shop is not { } shop) continue;
+            if (claimedShops.Contains(squad.Id)) continue;
+            if (_localBuySkip.TryGetValue(squad.Id, out long skipUntil) && skipUntil > world.Tick) continue;
+            if (squad.Faction < 0 || squad.Faction == town.Owner || IsHumanFaction(world, squad.Faction)) continue;
+            if (IsLiveEnemy(town.Owner, squad.Faction)) continue;
+            if (_aggro is not null && (_aggro.Relations.IsHostile(town.Owner, squad.Faction) || _aggro.Relations.AtWar(town.Owner, squad.Faction)))
+                continue;
+
+            string bId = shop.Building ?? squad.HomeBuilding?.InstanceId ?? "";
+            bool isHostShop = isCity && ((citySiteIndex >= 0 && shop.Terms.Site == citySiteIndex)
+                || (bId.Length > 0 && hostBuildings is not null && hostBuildings.ContainsKey(bId)));
+
+            Vector3 shopPos = default;
+            bool hasPos = false;
+            bool anyLoaded = false, anyAwake = false;
+            foreach (var m in squad.Members)
+            {
+                if (!table.TryResolveNext(m, out int ms) || !table.Next[ms].Alive || table.Cold(ms) is not { Medical.Dead: false } mc) continue;
+                anyLoaded = true;
+                if (!mc.Medical.Incapacitated && !mc.IsImprisoned && table.Next[ms].Task != (byte)CharacterTask.Sleep)
+                {
+                    anyAwake = true;
+                    if (!hasPos) { shopPos = table.Next[ms].Position; hasPos = true; }
+                }
+            }
+            if (anyLoaded && !anyAwake) continue;
+
+            if (isHostShop)
+            {
+                if (bId.Length > 0 && (world.Fixtures.IsShut(bId) || world.Fixtures.AllDoorsLocked(bId))) continue;
+                if (bId.Length > 0 && hostBuildings is not null && hostBuildings.TryGetValue(bId, out var bp))
+                {
+                    shopPos = bp;
+                    hasPos = true;
+                }
+                else if (bId.Length > 0 && world.Buildings.Find(bId) is { } bs)
+                {
+                    shopPos = bs.Position;
+                    hasPos = true;
+                }
+                if (!hasPos) continue;
+            }
+            else
+            {
+                // Traveling or visiting merchant squad currently inside/near the town (works in both outposts and City Properties).
+                if (!anyLoaded || !hasPos) continue;
+                if (Vector2.DistanceSquared(new(shopPos.X, shopPos.Z), centre) > maxMobileR2) continue;
+                if (!OutsideSpotSafe(world, town, state.Key, shopPos)) continue;
+            }
+
+            if (!ShopHasAffordableDesiredItem(world, squad, deficits, state.BuyingBudget, town.Owner, inv, townNumberForUnloadCheck: town.Number)) continue;
+
+            float d2 = Vector2.DistanceSquared(from2, new(shopPos.X, shopPos.Z));
+            if (best is null || d2 < bestD2 || (MathF.Abs(d2 - bestD2) < 1f && squad.Id < best.Value.SquadId))
+            {
+                string sName = !string.IsNullOrWhiteSpace(squad.Name) ? squad.Name : "Shop";
+                best = (squad.Id, isHostShop && bId.Length > 0 ? bId : null, sName, shopPos);
+                bestD2 = d2;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// The serial part of the porters: gives each porter the job (they keep it day and night), plans a meal round first when anyone in town is
+    /// hungry, or a drop-box sorting, ground-tidying, or local buy round.
+    /// </summary>
+    readonly List<(ulong Id, string Key, bool IsCustom, bool Meals, bool Tidy, bool DropSort)> _runnerStepScratch = [];
 
     void StepRunners(World world)
     {
@@ -880,6 +1051,12 @@ public sealed partial class FiefdomSystem
         if (_tidySkip.Count > 0)
             foreach (var (gid, until) in _tidySkip.ToList())
                 if (until <= world.Tick || world.GroundItems.Find(gid) is null) _tidySkip.Remove(gid);
+        if (_dropBoxSkip.Count > 0)
+            foreach (var (bid, until) in _dropBoxSkip.ToList())
+                if (until <= world.Tick) _dropBoxSkip.Remove(bid);
+        if (_localBuySkip.Count > 0)
+            foreach (var (sid, until) in _localBuySkip.ToList())
+                if (until <= world.Tick) _localBuySkip.Remove(sid);
         if (_supplySkip.Count > 0)
             foreach (var (pid, until) in _supplySkip.ToList())
                 if (until <= world.Tick) _supplySkip.Remove(pid);
@@ -896,6 +1073,8 @@ public sealed partial class FiefdomSystem
 
         var served = new HashSet<ulong>(_rounds.Values.SelectMany(r => r.To));
         var claimedGround = new HashSet<int>(_rounds.Values.Where(r => r.GroundId > 0).Select(r => r.GroundId));
+        var claimedDropBoxes = new HashSet<string>(_rounds.Values.Where(r => r.DropSourceBox is not null).Select(r => r.DropSourceBox!), StringComparer.Ordinal);
+        var claimedBuyShops = new HashSet<int>(_rounds.Values.Where(r => r.BuyShopSquadId > 0).Select(r => r.BuyShopSquadId));
         foreach (var ir in _incinerateRounds.Values)
             if (ir.TargetGroundId >= 0) claimedGround.Add(ir.TargetGroundId);
         var incFiltersByTown = new Dictionary<string, TownIncineratorGroundFilter>(StringComparer.Ordinal);
@@ -909,18 +1088,19 @@ public sealed partial class FiefdomSystem
             return f;
         }
         _runnerStepScratch.Clear();
-        foreach (var (rid, rkey) in _runners) _runnerStepScratch.Add((rid, rkey, false, true, true));
+        foreach (var (rid, rkey) in _runners) _runnerStepScratch.Add((rid, rkey, false, true, true, true));
         foreach (var (cid, _) in _customJobHolders)
         {
             bool meals = HasCustomDuty(cid, CustomDutyKind.DeliverMeals);
             bool tidy = HasCustomDuty(cid, CustomDutyKind.TidyItems);
-            if (!meals && !tidy) continue;
-            if (_residents.TryGetValue(cid, out var cr)) _runnerStepScratch.Add((cid, cr.Town, true, meals, tidy));
+            bool dropSort = tidy || (_dropBoxes.Count > 0 && (HasCustomDuty(cid, CustomDutyKind.HaulAllStorage) || HasCustomDuty(cid, CustomDutyKind.FillWorkstations)));
+            if (!meals && !tidy && !dropSort) continue;
+            if (_residents.TryGetValue(cid, out var cr)) _runnerStepScratch.Add((cid, cr.Town, true, meals, tidy, dropSort));
         }
         if (_runnerStepScratch.Count == 0) return;
 
         IReadOnlySet<LastingId>? kept = null;
-        foreach (var (id, key, isCustom, canMeals, canTidy) in _runnerStepScratch)
+        foreach (var (id, key, isCustom, canMeals, canTidy, canDropSort) in _runnerStepScratch)
         {
             if (!_residents.ContainsKey(id))
             {
@@ -954,8 +1134,13 @@ public sealed partial class FiefdomSystem
                 _rounds.Remove(id);
                 continue;
             }
+            bool customDropActive = isCustom && canDropSort && (
+                (canTidy && CustomDutyActive(world, id, CustomDutyKind.TidyItems))
+                || CustomDutyActive(world, id, CustomDutyKind.HaulAllStorage)
+                || CustomDutyActive(world, id, CustomDutyKind.FillWorkstations));
             if (isCustom && !(canMeals && CustomDutyActive(world, id, CustomDutyKind.DeliverMeals))
-                && !(canTidy && CustomDutyActive(world, id, CustomDutyKind.TidyItems)))
+                && !(canTidy && CustomDutyActive(world, id, CustomDutyKind.TidyItems))
+                && !customDropActive)
             {
                 DropRunnerJob(world, c, slot, cold);
                 _rounds.Remove(id);
@@ -1005,20 +1190,26 @@ public sealed partial class FiefdomSystem
                     }
                 }
 
-                // Nobody needs a meal: bring uniform pieces the guards lack from town stock to their armory, then tidy loose items off the
-                // ground into matching town-stock storage.
-                if (!canTidy || !CanStartAssignedDuty(world, key, id, c, slot, cold, requestingCustomDuty: isCustom ? CustomDutyKind.TidyItems : null)) continue;
+                // Nobody needs a meal: unload carried goods, stock guard armories, sort Drop Storage boxes, tidy loose ground items, or buy local Desired stock.
                 bool supplyRest = _supplySkip.ContainsKey(id);
+                bool canRunTidy = canTidy && CanStartAssignedDuty(world, key, id, c, slot, cold, requestingCustomDuty: isCustom ? CustomDutyKind.TidyItems : null);
+                CustomDutyKind? dropDuty = !isCustom ? null
+                    : canTidy && CustomDutyActive(world, id, CustomDutyKind.TidyItems) ? CustomDutyKind.TidyItems
+                    : CustomDutyActive(world, id, CustomDutyKind.HaulAllStorage) ? CustomDutyKind.HaulAllStorage
+                    : CustomDutyKind.FillWorkstations;
+                bool canRunDropSort = canDropSort && (!isCustom || CanStartAssignedDuty(world, key, id, c, slot, cold, requestingCustomDuty: dropDuty));
+                if (!canRunTidy && !canRunDropSort) continue;
+
                 if (!supplyRest && UnloadRound(world, town, id, inv) is { } unload)
                 {
-                    if (isCustom) CancelLowerRankedDutyRounds(world, id, slot, cold, CustomDutyKind.TidyItems);
+                    if (isCustom && dropDuty is { } dd) CancelLowerRankedDutyRounds(world, id, slot, cold, dd);
                     round = new Round { TidyBox = unload.Box, TidyRecord = unload.Record, LastActiveTick = world.Tick };
                     _rounds[id] = round;
                     Log($"{cold.Name}: unload round for {_data.Db.Find(unload.Record)?.Name ?? unload.Record} -> {unload.Box}");
                     if (!WakeForDuty(world, c, slot, cold, id)) DecisionSystem.Request(world, slot);
                     continue;
                 }
-                if (!supplyRest && !IsCityProperty(town) && ArmoryNeed(world, town, TownOf(key), inv) is { } need)
+                if (canRunTidy && !supplyRest && !IsCityProperty(town) && ArmoryNeed(world, town, TownOf(key), inv) is { } need)
                 {
                     if (isCustom) CancelLowerRankedDutyRounds(world, id, slot, cold, CustomDutyKind.TidyItems);
                     round = new Round { SupplyBox = need.From, SupplyRecord = need.Record, TidyBox = need.To, TidyRecord = need.Record, PlannedUnits = need.Count, LastActiveTick = world.Tick };
@@ -1027,14 +1218,44 @@ public sealed partial class FiefdomSystem
                     if (!WakeForDuty(world, c, slot, cold, id)) DecisionSystem.Request(world, slot);
                     continue;
                 }
-                var incFilter = GetIncFilter(town, key);
-                if (!IsCityProperty(town) && FindGroundItem(world, town, key, table.Next[slot].Position, inv, claimedGround, in incFilter) is { } pick)
+                if (canRunDropSort && FindDropSortBox(world, town, table.Next[slot].Position, inv, claimedDropBoxes) is { } dropBoxId)
                 {
-                    if (isCustom) CancelLowerRankedDutyRounds(world, id, slot, cold, CustomDutyKind.TidyItems);
-                    round = new Round { GroundId = pick.GroundId, TidyBox = pick.BoxId, LastActiveTick = world.Tick };
+                    if (isCustom && dropDuty is { } dd) CancelLowerRankedDutyRounds(world, id, slot, cold, dd);
+                    round = new Round { DropSourceBox = dropBoxId, LastActiveTick = world.Tick };
                     _rounds[id] = round;
-                    claimedGround.Add(pick.GroundId);
-                    Log($"{cold.Name}: tidy round for ground item {pick.GroundId} -> {pick.BoxId}");
+                    claimedDropBoxes.Add(dropBoxId);
+                    Log($"{cold.Name}: drop-storage sort round from {dropBoxId}");
+                    if (!WakeForDuty(world, c, slot, cold, id)) DecisionSystem.Request(world, slot);
+                    continue;
+                }
+                if (canRunTidy)
+                {
+                    var incFilter = GetIncFilter(town, key);
+                    if (FindGroundItem(world, town, key, table.Next[slot].Position, inv, claimedGround, in incFilter) is { } pick)
+                    {
+                        if (isCustom) CancelLowerRankedDutyRounds(world, id, slot, cold, CustomDutyKind.TidyItems);
+                        round = new Round { GroundId = pick.GroundId, TidyBox = pick.BoxId, LastActiveTick = world.Tick };
+                        _rounds[id] = round;
+                        claimedGround.Add(pick.GroundId);
+                        Log($"{cold.Name}: tidy round for ground item {pick.GroundId} -> {pick.BoxId}");
+                        if (!WakeForDuty(world, c, slot, cold, id)) DecisionSystem.Request(world, slot);
+                        continue;
+                    }
+                }
+                if (!isCustom && !supplyRest && FindLocalBuyShop(world, town, TownOf(key), table.Next[slot].Position, inv, claimedBuyShops) is { } localShop)
+                {
+                    round = new Round
+                    {
+                        BuyShopSquadId = localShop.SquadId,
+                        BuyShopBuilding = localShop.BuildingId,
+                        BuyShopName = localShop.ShopName,
+                        BuyTargetPos = localShop.Pos,
+                        PreferDropUnload = true,
+                        LastActiveTick = world.Tick,
+                    };
+                    _rounds[id] = round;
+                    claimedBuyShops.Add(localShop.SquadId);
+                    Log($"{cold.Name}: local buy round to {localShop.ShopName} (squad {localShop.SquadId})");
                     if (!WakeForDuty(world, c, slot, cold, id)) DecisionSystem.Request(world, slot);
                 }
                 continue;
@@ -1064,10 +1285,190 @@ public sealed partial class FiefdomSystem
             if (!round.Walking) continue;
             var at = table.Next[slot].Position;
 
-            if (round.GroundId > 0)
+            if (round.DropSourceBox is { } dropSrcId)
+            {
+                if (world.Buildings.Find(dropSrcId) is not { Complete: true, Destroyed: false } dropSite
+                    || !IsDropBox(dropSrcId)
+                    || world.Machines.Find(dropSrcId) is not { Closed: false, Storage: { } dropStock })
+                {
+                    _rounds.Remove(id);
+                }
+                else if (!AtSiteStandSpot(world, slot, dropSite))
+                {
+                    bool pathFailed = round.WalkStarted > 0 && cold.PathFailed && world.Tick > round.WalkStarted;
+                    if (pathFailed || (round.WalkStarted > 0 && world.Tick - round.WalkStarted > round.WalkLimit))
+                    {
+                        cold.PathFailed = false;
+                        _dropBoxSkip[dropSrcId] = world.Tick + TidySkipTicks;
+                        Log($"{cold.Name}: walk to drop storage {dropSrcId} {(pathFailed ? "failed to find path" : "timed out")}; skipping");
+                        _rounds.Remove(id);
+                    }
+                    else
+                    {
+                        if (table.Next[slot].Task != (byte)CharacterTask.GoTo)
+                        {
+                            round.Walking = false;
+                            DecisionSystem.Request(world, slot);
+                        }
+                        continue;
+                    }
+                }
+                else
+                {
+                    int scooped = 0;
+                    string? firstRec = null;
+                    string? firstDest = null;
+                    for (int di = dropStock.Items.Count - 1; di >= 0; di--)
+                    {
+                        var it = dropStock.Items[di];
+                        if (it.Quantity <= 0 || it.LockedOn || it.Contents is not null || Meitou.Simulation.Locks.LockSystem.IsShackles(it)) continue;
+                        if (!HasRoomForItem(inv, it)) continue;
+                        if (FindTidyBox(world, town.Number, it, at) is not { } destId) continue;
+                        string rec = it.Record;
+                        int moved = MoveIntoCarrier(dropStock, it, it.Quantity, inv);
+                        if (moved <= 0) continue;
+                        Carry(id, rec, moved);
+                        round.TidyRecords ??= [];
+                        if (!round.TidyRecords.Contains(rec)) round.TidyRecords.Add(rec);
+                        firstRec ??= rec;
+                        firstDest ??= destId;
+                        scooped += moved;
+                    }
+                    if (scooped > 0 && firstDest is not null)
+                    {
+                        world.Machines.Touch();
+                        round.DropSourceBox = null;
+                        round.TidyBox = firstDest;
+                        round.TidyRecord = firstRec;
+                        round.WalkStarted = 0;
+                        round.Walking = false;
+                        TaskStart.End(world, slot, TaskEnd.Done);
+                        DecisionSystem.Request(world, slot);
+                        Log($"{cold.Name}: pulled x{scooped} unsorted item(s) from drop storage {dropSrcId} -> {firstDest}");
+                    }
+                    else
+                    {
+                        _dropBoxSkip[dropSrcId] = world.Tick + TidySkipTicks;
+                        _rounds.Remove(id);
+                    }
+                }
+            }
+            else if (round.BuyShopSquadId > 0)
+            {
+                var shopSquad = world.Squads.Find(round.BuyShopSquadId);
+                bool hostileShop = shopSquad is null || shopSquad.Dead || shopSquad.Shop is null
+                    || IsLiveEnemy(town.Owner, shopSquad.Faction)
+                    || (_aggro is not null && (_aggro.Relations.IsHostile(town.Owner, shopSquad.Faction) || _aggro.Relations.AtWar(town.Owner, shopSquad.Faction)));
+                if (hostileShop)
+                {
+                    _rounds.Remove(id);
+                }
+                else
+                {
+                    string? shopBldId = !string.IsNullOrEmpty(round.BuyShopBuilding) ? round.BuyShopBuilding : null;
+                    bool bldClosed = shopBldId is not null && (world.Fixtures.IsShut(shopBldId) || world.Fixtures.AllDoorsLocked(shopBldId));
+                    bool anyLoaded = false, anyAwake = false;
+                    Vector3 targetPos = round.BuyTargetPos;
+                    BuildSite? shopSite = shopBldId is not null ? world.Buildings.Find(shopBldId) : null;
+                    foreach (var m in shopSquad!.Members)
+                    {
+                        if (!table.TryResolveNext(m, out int ms) || !table.Next[ms].Alive || table.Cold(ms) is not { Medical.Dead: false } mc) continue;
+                        anyLoaded = true;
+                        if (!mc.Medical.Incapacitated && !mc.IsImprisoned && table.Next[ms].Task != (byte)CharacterTask.Sleep)
+                        {
+                            if (!anyAwake && shopSite is null)
+                            {
+                                targetPos = table.Next[ms].Position;
+                                round.BuyTargetPos = targetPos;
+                            }
+                            anyAwake = true;
+                        }
+                    }
+
+                    bool mobileInvalid = shopBldId is null
+                        && (!anyLoaded || !anyAwake
+                            || Vector2.Distance(new(targetPos.X, targetPos.Z), Centre(town)) > MathF.Max(town.Radius, 400f) + 450f
+                            || !OutsideSpotSafe(world, town, key, targetPos));
+                    if (bldClosed || (anyLoaded && !anyAwake) || mobileInvalid)
+                    {
+                        _localBuySkip[round.BuyShopSquadId] = world.Tick + TidySkipTicks;
+                        _rounds.Remove(id);
+                        continue;
+                    }
+
+                    bool arrived = shopSite is not null
+                        ? AtSiteStandSpot(world, slot, shopSite) || Vector2.Distance(new(at.X, at.Z), new(targetPos.X, targetPos.Z)) <= 85f
+                        : Vector2.Distance(new(at.X, at.Z), new(targetPos.X, targetPos.Z)) <= 65f;
+                    if (!arrived)
+                    {
+                        bool pathFailed = round.WalkStarted > 0 && cold.PathFailed && world.Tick > round.WalkStarted;
+                        if (pathFailed || (round.WalkStarted > 0 && world.Tick - round.WalkStarted > round.WalkLimit))
+                        {
+                            cold.PathFailed = false;
+                            _localBuySkip[round.BuyShopSquadId] = world.Tick + TidySkipTicks;
+                            Log($"{cold.Name}: local buy walk to {round.BuyShopName} {(pathFailed ? "failed to find path" : "timed out")}; skipping");
+                            _rounds.Remove(id);
+                        }
+                        else
+                        {
+                            if (table.Next[slot].Task != (byte)CharacterTask.GoTo)
+                            {
+                                round.Walking = false;
+                                DecisionSystem.Request(world, slot);
+                            }
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        var st = TownOf(key);
+                        var deficits = ComputeDesiredDeficits(world, town, st);
+                        if (!ShopHasAffordableDesiredItem(world, shopSquad, deficits, st.BuyingBudget, town.Owner, inv, townNumberForUnloadCheck: town.Number))
+                        {
+                            _localBuySkip[round.BuyShopSquadId] = world.Tick + TidySkipTicks;
+                            _rounds.Remove(id);
+                            continue;
+                        }
+                        var boughtRecs = new List<string>();
+                        var (bought, spent) = ExecuteShopPurchases(
+                            world, town, st, shopSquad, round.BuyShopName ?? "Shop", town.Name, 0,
+                            cold.Name, id, inv, packBags: null, deficits, trackInCarrying: true, boughtManifest: boughtRecs);
+                        if (bought > 0)
+                        {
+                            round.BuyShopSquadId = 0;
+                            round.BuyShopBuilding = null;
+                            round.TidyRecords = [.. boughtRecs.Distinct(StringComparer.Ordinal)];
+                            var firstItem = CarriedItems(inv).FirstOrDefault(p => round.TidyRecords.Contains(p.Item.Record)).Item;
+                            string? unloadBox = firstItem is not null ? FindPurchaseUnloadBox(world, town.Number, firstItem, at) : null;
+                            st.Tell(world.GameHours, $"{cold.Name} bought {bought} desired goods locally at {round.BuyShopName} for {FiefdomView.FormatNum(spent)} cats");
+                            Log($"{town.Name}: porter {cold.Name} bought {bought} desired unit(s) at {round.BuyShopName} for {spent}c -> {unloadBox ?? "carried"}");
+                            if (unloadBox is not null)
+                            {
+                                round.TidyBox = unloadBox;
+                                round.TidyRecord = firstItem!.Record;
+                                round.WalkStarted = 0;
+                                round.Walking = false;
+                                TaskStart.End(world, slot, TaskEnd.Done);
+                                DecisionSystem.Request(world, slot);
+                            }
+                            else
+                            {
+                                _rounds.Remove(id);
+                            }
+                        }
+                        else
+                        {
+                            _localBuySkip[round.BuyShopSquadId] = world.Tick + TidySkipTicks;
+                            _rounds.Remove(id);
+                        }
+                    }
+                }
+            }
+            else if (round.GroundId > 0)
             {
                 var g = world.GroundItems.Find(round.GroundId);
-                if (g is null || IsTidyJunk(g, town.Owner) || !InTownOrNearGate(world, g.Position, town) || !OutsideSpotSafe(world, town, key, g.Position))
+                if (g is null || IsTidyJunk(g, town.Owner) || (IsCityProperty(town) && !IsCityGroundItemSafeToSweep(world, town, g))
+                    || !InTownOrNearGate(world, g.Position, town) || !OutsideSpotSafe(world, town, key, g.Position))
                 {
                     _rounds.Remove(id);
                 }
@@ -1133,6 +1534,7 @@ public sealed partial class FiefdomSystem
                                 if (claimedGround.Contains(other.Id)) continue;
                                 if (_tidySkip.TryGetValue(other.Id, out long skipUntil) && skipUntil > world.Tick) continue;
                                 if (IsTidyJunk(other, town.Owner)) continue;
+                                if (IsCityProperty(town) && !IsCityGroundItemSafeToSweep(world, town, other)) continue;
                                 if (pileIncFilter.ShouldLeaveForIncinerator(other.Item)) continue;
                                 float d2 = Vector2.DistanceSquared(new(other.Position.X, other.Position.Z), new(pilePos.X, pilePos.Z));
                                 if (d2 > pileR2) continue;
@@ -1355,7 +1757,10 @@ public sealed partial class FiefdomSystem
                         {
                             if (CarriedUnits(id, rem.Record) <= 0) continue;
                             if (round.TidyRecords is { Count: > 0 } recs && !recs.Contains(rem.Record)) continue;
-                            if (FindTidyBox(world, town.Number, rem, at, excludeBox: tidyBoxId) is not { } candId) continue;
+                            string? candId = round.PreferDropUnload
+                                ? FindPurchaseUnloadBox(world, town.Number, rem, at, excludeBox: tidyBoxId)
+                                : FindTidyBox(world, town.Number, rem, at, excludeBox: tidyBoxId);
+                            if (candId is null) continue;
                             if (world.Buildings.Find(candId) is not { } candSite) continue;
                             float d2 = Vector2.DistanceSquared(new(at.X, at.Z), new(candSite.Position.X, candSite.Position.Z));
                             if (d2 < nextD2 || (d2 == nextD2 && StringComparer.Ordinal.Compare(candId, nextBox) < 0))
@@ -1457,7 +1862,11 @@ public sealed partial class FiefdomSystem
                 else
                 {
                     var there = table.Next[ts].Position;
-                    if (Vector2.Distance(new(at.X, at.Z), new(there.X, there.Z)) > PorterReach)
+                    bool reachedRecipient = them.IsImprisoned && CageBuildingOf(world, them.InWhat) is { } cageSite
+                        ? AtSiteStandSpot(world, slot, cageSite)
+                            || (MathF.Abs(at.Y - there.Y) <= 22f && Vector2.Distance(new(at.X, at.Z), new(there.X, there.Z)) <= 42f)
+                        : Vector2.Distance(new(at.X, at.Z), new(there.X, there.Z)) <= PorterReach;
+                    if (!reachedRecipient)
                     {
                         bool pathFailed = round.WalkStarted > 0 && cold.PathFailed && world.Tick > round.WalkStarted;
                         if (pathFailed || (round.WalkStarted > 0 && world.Tick - round.WalkStarted > round.WalkLimit))
@@ -1633,7 +2042,7 @@ public sealed partial class FiefdomSystem
             if (units <= 0) continue;
             var item = CarriedItems(inv).FirstOrDefault(p => p.Item.Record == record).Item;
             if (item is null) continue;
-            if (FindTidyBox(world, town.Number, item) is { } box) return (box, record);
+            if ((FindTidyBox(world, town.Number, item) ?? FindDropStorageBox(world, town.Number, item)) is { } box) return (box, record);
         }
         return null;
     }
@@ -1670,7 +2079,19 @@ public sealed partial class FiefdomSystem
         var from = table.Next[slot].Position;
         Vector3 point;
         string what;
-        if (round.GroundId > 0 && world.GroundItems.Find(round.GroundId) is { } ground)
+        if (round.DropSourceBox is { } dropSrc && world.Buildings.Find(dropSrc) is { } dropSrcSite)
+        {
+            point = FindSiteStandSpot(world, dropSrcSite, from);
+            what = dropSrcSite.Name;
+        }
+        else if (round.BuyShopSquadId > 0)
+        {
+            point = !string.IsNullOrEmpty(round.BuyShopBuilding) && world.Buildings.Find(round.BuyShopBuilding) is { } buySite
+                ? FindSiteStandSpot(world, buySite, from)
+                : round.BuyTargetPos;
+            what = round.BuyShopName ?? "local shop";
+        }
+        else if (round.GroundId > 0 && world.GroundItems.Find(round.GroundId) is { } ground)
         {
             point = ground.Position;
             what = ground.Item.Name;
@@ -1692,8 +2113,11 @@ public sealed partial class FiefdomSystem
         }
         else if (round.To.Count > 0 && world.LastingIds.Find(new LastingId(round.To[0])) is { IsNone: false } to && table.TryResolveNext(to, out int ts))
         {
-            point = table.Next[ts].Position;
-            what = table.Cold(ts)?.Name ?? "someone";
+            var targetCold = table.Cold(ts);
+            point = targetCold is { IsImprisoned: true } && CageBuildingOf(world, targetCold.InWhat) is { } targetCage
+                ? FindSiteStandSpot(world, targetCage, from)
+                : table.Next[ts].Position;
+            what = targetCold?.Name ?? "someone";
         }
         else return;
 

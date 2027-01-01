@@ -1409,7 +1409,10 @@ public sealed partial class FiefdomSystem
     /// </summary>
     List<(string SiteId, float Yield, int FreeSlots, string? Line)> TownMinesByYield(World world, int townNumber, string townKey, Shift currentShift)
     {
-        var list = new List<(string SiteId, float Yield, int FreeSlots, string? Line)>();
+        var townObj = FindTownByNumber(world, townNumber);
+        var (anchor, walls) = townObj is not null ? TownWallGeometry(world, townObj) : (Vector2.Zero, []);
+        var centre = townObj is not null ? Centre(townObj) : Vector2.Zero;
+        var scored = new List<(string SiteId, bool OutsideWalls, float Yield, float DistSq, int FreeSlots, string? Line)>();
         foreach (var post in PostsOf(world, townNumber))
         {
             if (post.Kind != PostKind.Machine) continue;
@@ -1419,13 +1422,23 @@ public sealed partial class FiefdomSystem
             if (_linePlaces.Count > 0 && PlacesLimit(townKey, LineOf(post)) is { } limit && limit > 0)
                 line = LineOf(post);
             int free = Math.Max(0, post.Places - HoldersOn(post, currentShift));
-            list.Add((post.Site.Id, m.Yield, free, line));
+            var p2 = new Vector2(post.Site.Position.X, post.Site.Position.Z);
+            bool outside = townObj is not null && IsNaturalResourceSite(post.Site) && IsOutsideTownWallsCore(anchor, walls, p2);
+            float d2 = townObj is not null ? Vector2.DistanceSquared(centre, p2) : 0f;
+            scored.Add((post.Site.Id, outside, m.Yield, d2, free, line));
         }
-        list.Sort(static (a, b) =>
+        scored.Sort(static (a, b) =>
         {
-            int cmp = b.Yield.CompareTo(a.Yield);
+            int cmp = a.OutsideWalls.CompareTo(b.OutsideWalls);
+            if (cmp != 0) return cmp;
+            cmp = b.Yield.CompareTo(a.Yield);
+            if (cmp != 0) return cmp;
+            cmp = a.DistSq.CompareTo(b.DistSq);
             return cmp != 0 ? cmp : StringComparer.Ordinal.Compare(a.SiteId, b.SiteId);
         });
+        var list = new List<(string SiteId, float Yield, int FreeSlots, string? Line)>(scored.Count);
+        for (int i = 0; i < scored.Count; i++)
+            list.Add((scored[i].SiteId, scored[i].Yield, scored[i].FreeSlots, scored[i].Line));
         return list;
     }
 

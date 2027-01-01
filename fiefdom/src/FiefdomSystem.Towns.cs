@@ -224,7 +224,7 @@ public sealed partial class FiefdomSystem
             if (!useUp) inv.AddTo(Carried, one);
             buyerSquad.Money -= price;
             long cut = price * cutPercent / 100;
-            AddTownMoney(world, town, cut);
+            CreditTownIncome(world, town, state, cut);
             merchantSquad.Money += price - cut;
             RecordPlayerCut(state.Key, cut);
             EmitTownEvent(world, FiefdomTownEventKind.SaleMade, state.Key, town.Name, actorLastingId: MerchantOf(world, siteId) ?? 0,

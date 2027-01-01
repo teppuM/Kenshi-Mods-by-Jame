@@ -876,25 +876,89 @@ sealed partial class FiefdomUi
                     FiefdomText.T($"Waters, tends, and harvests all farms in town and hauls crops to Town stock ({farmerShiftWage}c/shift). To dedicate someone to one specific field, create a Custom job."),
                     inspW, keys.Note, 0.85f, 17f);
             }
+            if (line.Kind == PostKind.Machine && !town.IsCityProperty)
+            {
+                var lineVeins = town.NaturalVeins.Where(v => v.LineKey == line.Key).ToList();
+                if (lineVeins.Count > 0)
+                {
+                    if (town.HasWallEnclosure || town.InsideWallsMiningOnly)
+                    {
+                        var wallRow = new UiNode(keys.Node("insp-mine-walls")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
+                        const string wTip = "When On, Fiefdom skips natural resource veins outside your town walls. Veins inside your walls are always preferred first.";
+                        wallRow.Children.Add(new UiNode(keys.Node("insp-mine-walls-lbl"), UiNodeKind.Label)
+                        {
+                            Placement = P(new UiLength(-72f, 1f), 22f, 0f, 1f), Style = keys.Text,
+                            Text = FitText("Inside walls only", inspW - 76f, 0.90f), Tooltip = wTip,
+                        });
+                        wallRow.Children.Add(new UiNode(keys.Node("people-mine-walls"), UiNodeKind.Button)
+                        {
+                            Placement = P(66f, 22f, Right: 0f, Top: 1f),
+                            Style = town.InsideWallsMiningOnly ? keys.SmallChosen : keys.Small,
+                            Text = town.InsideWallsMiningOnly ? "On" : "Off", Tooltip = wTip,
+                            Enabled = FiefdomSystem.LocalViewer.CanManage(town),
+                            Action = keys.Do, Argument = "mine-inside-walls",
+                        });
+                        into.Children.Add(wallRow);
+                    }
+                    into.Children.Add(new UiNode(keys.Node("insp-veins-head"), UiNodeKind.Label)
+                    {
+                        Placement = P(UiLength.Fill, 18f), Style = keys.CardTitle,
+                        Text = FiefdomText.T($"RESOURCE VEINS ({lineVeins.Count})"),
+                    });
+                    for (int vi = 0; vi < lineVeins.Count; vi++)
+                    {
+                        var v = lineVeins[vi];
+                        bool blockedByWalls = town.InsideWallsMiningOnly && v.OutsideWalls;
+                        var vrow = new UiNode(keys.Node($"insp-vein-{vi}"))
+                        {
+                            Placement = P(UiLength.Fill, 24f), Style = vi % 2 == 0 ? keys.RowEven : keys.RowOdd,
+                        };
+                        string locTag = v.OutsideWalls ? "Outside" : (town.HasWallEnclosure ? "Inside" : "Near");
+                        string vFull = FiefdomText.T($"{v.Name} · {v.YieldPercent}% · {v.Distance}m · {locTag} ({v.Workers}/{v.MaxOperators})");
+                        string vFit = FitText(vFull, Math.Max(60f, inspW - 86f), 0.85f);
+                        string vColor = (!v.Allowed || blockedByWalls) ? HexDim : (v.OutsideWalls ? HexGold : HexGood);
+                        vrow.Children.Add(new UiNode(keys.Node($"insp-vein-lbl-{vi}"), UiNodeKind.Label)
+                        {
+                            Placement = P(new UiLength(-80f, 1f), 22f, 4f, 1f), Style = keys.Text,
+                            Text = $"{vColor}{Esc(vFit)}", Tooltip = vFull,
+                        });
+                        vrow.Children.Add(new UiNode(keys.Node($"insp-vein-btn-{vi}"), UiNodeKind.Button)
+                        {
+                            Placement = P(72f, 20f, Right: 2f, Top: 2f),
+                            Style = v.Allowed ? keys.SmallChosen : keys.Small,
+                            Text = v.Allowed ? "Allowed" : "Ignored",
+                            Tooltip = v.Allowed
+                                ? "Press to ignore this specific vein so miners skip it."
+                                : "Ignored by miners. Press to allow mining this vein again.",
+                            Enabled = FiefdomSystem.LocalViewer.CanManage(town),
+                            Action = keys.Do, Argument = $"vein-toggle:{v.SiteId}",
+                        });
+                        into.Children.Add(vrow);
+                    }
+                }
+            }
         }
         else if (line.Kind == PostKind.PatrolLeader)
         {
             into.Children.Add(MakeShiftRow(keys, line.Hours, inspW));
             if (line.AllPlaces >= 0) into.Children.Add(MakePlacesRow(keys, line, inspW));
-            var defendRow = new UiNode(keys.Node("insp-patrol-defend")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
-            const string defFull = "Come home to defend the town in a raid";
-            string defFit = FitText(defFull, inspW - 74f, 0.90f);
-            defendRow.Children.Add(new UiNode(keys.Node("insp-patrol-defend-lbl"), UiNodeKind.Label)
+            if (!town.IsCityProperty)
             {
-                Placement = P(new UiLength(-72f, 1f), 22f, 0f, 1f), Style = keys.Text,
-                Text = defFit, Tooltip = defFit != defFull ? defFull : "",
-            });
-            defendRow.Children.Add(new UiNode(keys.Node("people-patrol-defend"), UiNodeKind.Button)
-            {
-                Placement = P(66f, 22f, Right: 0f, Top: 1f), Style = line.PatrolsDefend ? keys.SmallChosen : keys.Small,
-                Text = line.PatrolsDefend ? "On" : "Off", Action = keys.Do, Argument = "patrol-defend",
-            });
-            into.Children.Add(defendRow);
+                var defendRow = new UiNode(keys.Node("insp-patrol-defend")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
+                const string defFull = "Come home to defend the town in a raid";
+                string defFit = FitText(defFull, inspW - 74f, 0.90f);
+                defendRow.Children.Add(new UiNode(keys.Node("insp-patrol-defend-lbl"), UiNodeKind.Label)
+                {
+                    Placement = P(new UiLength(-72f, 1f), 22f, 0f, 1f), Style = keys.Text,
+                    Text = defFit, Tooltip = defFit != defFull ? defFull : "",
+                });
+                defendRow.Children.Add(new UiNode(keys.Node("people-patrol-defend"), UiNodeKind.Button)
+                {
+                    Placement = P(66f, 22f, Right: 0f, Top: 1f), Style = line.PatrolsDefend ? keys.SmallChosen : keys.Small,
+                    Text = line.PatrolsDefend ? "On" : "Off", Action = keys.Do, Argument = "patrol-defend",
+                });
+                into.Children.Add(defendRow);
+            }
             int patrolDayWage = town.Economy.EffectivePatrolWage;
             AddWrappedLines(into, keys, "people-patrol-note",
                 FiefdomText.T($"Each leader takes a Road patrol along the road to the town you pick (click a leader's road to change it) and fights what it meets ({patrolDayWage}c/day). A short road is walked back and forth all shift; a long one once a shift, resting at the far end."),
@@ -917,10 +981,14 @@ sealed partial class FiefdomUi
             int roadGuardDayWage = town.Economy.EffectivePatrolWage;
             string roleNote = line.Kind switch
             {
-                PostKind.Jailor => FiefdomText.T($"Cages hostiles, feeds prisoners, and attempts recruitment on prisoners marked to recruit ({roleDayWage}c/day)."),
+                PostKind.Jailor => town.IsCityProperty
+                    ? FiefdomText.T($"Feeds prisoners in your cages, carries out Policies sentences, recruits eligible prisoners, and manages slaves inside your owned buildings ({roleDayWage}c/day).")
+                    : FiefdomText.T($"Cages hostiles, feeds prisoners, and attempts recruitment on prisoners marked to recruit ({roleDayWage}c/day)."),
                 PostKind.CaravanGuard => FiefdomText.T($"Each walks with their own caravan and rescues its downed ({roleDayWage}c/day). Click a guard's caravan to move them (* = set by hand)."),
                 PostKind.BeastHandler => FiefdomText.T($"Feeds, heals, repairs, trains town animals up to skill {FiefdomSettings.Current.BeastTrainingCap}, and butchers fallen wild animals ({roleDayWage}c/day)."),
-                PostKind.Runner => FiefdomText.T($"Delivers food, tidies loose items, fills and empties automatic machines (Auto-Looms, ovens, refineries, drills, wells, generators), fills workstations, and hauls to storage ({roleDayWage}c/day)."),
+                PostKind.Runner => town.IsCityProperty
+                    ? FiefdomText.T($"Delivers food to residents and caged prisoners, sorts Drop storage, collects unowned loose items around town, buys Desired items locally using Buying budget, and services machines ({roleDayWage}c/day).")
+                    : FiefdomText.T($"Delivers food, sorts Drop storage, tidies loose items, buys Desired items from visiting traders using Buying budget, fills and empties automatic machines, and hauls to storage ({roleDayWage}c/day)."),
                 PostKind.RoadGuard => FiefdomText.T($"Each walks the road with their own Road patrol, keeping its hours, and carries its downed home ({roadGuardDayWage}c/day). Click a guard's patrol to move them (* = set by hand)."),
                 _ when line.Key.StartsWith(FiefdomSystem.PackAnimalLine, StringComparison.Ordinal) => "Pack animals wearing a backpack haul extra goods for their own caravan's trader. Click an animal's caravan to move it (* = set by hand).",
                 _ when line.Key.StartsWith(FiefdomSystem.GuardAnimalLine, StringComparison.Ordinal) => "Guard animals patrol and muster with your town guards.",
@@ -1119,6 +1187,7 @@ sealed partial class FiefdomUi
     /// </summary>
     static UiNode MakePlacesRow(Keys keys, WorkLine line, float rowWidthPx)
     {
+        bool canManage = s_window is { } w && FiefdomSystem.View.Details.TryGetValue(w.Town, out var tv) && FiefdomSystem.LocalViewer.CanManage(tv);
         bool unlimitedDefault = line.Kind is PostKind.Guard or PostKind.CaravanGuard or PostKind.RoadGuard;
         var row = new UiNode(keys.Node("insp-places")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
         string text = !line.Limited ? (unlimitedDefault ? FiefdomText.T("Places a shift: unlimited") : FiefdomText.T($"Places a shift: all {line.AllPlaces}"))
@@ -1127,23 +1196,30 @@ sealed partial class FiefdomUi
         int minusTarget = PlacesMinusTarget(line);
         row.Children.Add(new UiNode(keys.Node("people-places"), UiNodeKind.Label)
         {
-            Placement = P(new UiLength(-122f, 1f), 22f, 0f, 1f), Style = keys.Text, Text = text,
-            Tooltip = "How many are sent to this work on each shift. Lower it to keep people off it; 0 closes it.",
+            Placement = P(new UiLength(-166f, 1f), 22f, 0f, 1f), Style = keys.Text, Text = text,
+            Tooltip = "How many are sent to this work on each shift. Type a number, or use -, +, or All; 0 closes it.",
         });
         row.Children.Add(new UiNode(keys.Node("people-places-minus"), UiNodeKind.Button)
         {
-            Placement = P(26f, 22f, Right: 92f, Top: 1f), Style = keys.Small, Text = "-", Action = keys.Do,
-            Argument = $"set-places:{minusTarget}", Enabled = !line.Limited || line.Places > 0,
+            Placement = P(24f, 22f, Right: 138f, Top: 1f), Style = keys.Small, Text = "-", Action = keys.Do,
+            Argument = $"set-places:{minusTarget}", Enabled = canManage && (!line.Limited || line.Places > 0),
+        });
+        row.Children.Add(new UiNode(keys.Node("people-places-input"), UiNodeKind.TextBox)
+        {
+            Placement = P(42f, 22f, Right: 92f, Top: 1f), Style = keys.Input,
+            Text = NumDraft($"places:{line.Key}", (line.Limited ? line.Places : line.AllPlaces).ToString(CultureInfo.InvariantCulture)),
+            Tooltip = FiefdomText.T($"Type exact places (0 to {line.AllPlaces})."),
+            Enabled = canManage, Action = keys.TextAction, Argument = $"num:places:{line.Key}", MaxLength = 4,
         });
         row.Children.Add(new UiNode(keys.Node("people-places-plus"), UiNodeKind.Button)
         {
-            Placement = P(26f, 22f, Right: 62f, Top: 1f), Style = keys.Small, Text = "+", Action = keys.Do,
-            Argument = $"set-places:{line.Places + 1}", Enabled = line.Limited,
+            Placement = P(24f, 22f, Right: 64f, Top: 1f), Style = keys.Small, Text = "+", Action = keys.Do,
+            Argument = $"set-places:{line.Places + 1}", Enabled = canManage && line.Limited,
         });
         row.Children.Add(new UiNode(keys.Node("people-places-all"), UiNodeKind.Button)
         {
             Placement = P(58f, 22f, Right: 0f, Top: 1f), Style = line.Limited ? keys.Small : keys.SmallChosen, Text = "All", Action = keys.Do,
-            Argument = "set-places:all", Enabled = line.Limited,
+            Argument = "set-places:all", Enabled = canManage && line.Limited,
         });
         return row;
     }
@@ -1178,7 +1254,7 @@ sealed partial class FiefdomUi
     {
         int total = town.TraderSales.Count;
         var hdr = new UiNode(keys.Node("sales-hdr-row")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
-        string toggleLbl = FiefdomText.T($"Sales history ({total}) {(s_salesOpen ? "^" : "v")}");
+        string toggleLbl = FiefdomText.T($"Trade history ({total}) {(s_salesOpen ? "^" : "v")}");
         float clearW = total > 0 && s_salesOpen ? 92f : 0f;
         hdr.Children.Add(new UiNode(keys.Node("sales-toggle"), UiNodeKind.Button)
         {
@@ -1242,7 +1318,9 @@ sealed partial class FiefdomUi
             string cvTag = s.CaravanNumber > 0 ? FiefdomText.T($"Caravan {s.CaravanNumber}") : s.TraderName;
             float dispHour = s.Hour >= 23.95f ? 0f : Math.Clamp(s.Hour, 0f, 23.9f);
             int dispDay = s.Hour >= 23.95f ? s.Day + 1 : s.Day;
-            string lineText = FiefdomText.T($"{s.Quantity}x {s.ItemName}{grade} · {FiefdomView.FormatNum(s.CatsEarned)}c");
+            string lineText = s.IsPurchase
+                ? FiefdomText.T($"[BOUGHT] {s.Quantity}x {s.ItemName}{grade} · -{FiefdomView.FormatNum(s.CatsEarned)}c")
+                : FiefdomText.T($"{s.Quantity}x {s.ItemName}{grade} · +{FiefdomView.FormatNum(s.CatsEarned)}c");
             string subText = FiefdomText.T($"{cvTag} · {s.ShopName}, {s.DestinationName} · D{dispDay} {dispHour:0.0}h");
             if (q.Length > 0
                 && !lineText.Contains(q, StringComparison.OrdinalIgnoreCase)
@@ -1256,7 +1334,7 @@ sealed partial class FiefdomUi
             row.Children.Add(new UiNode(keys.Node($"sales-t1-{i}"), UiNodeKind.Label)
             {
                 Placement = P(new UiLength(-8f, 1f), 17f, 4f, 1f), Style = keys.Text,
-                Text = $"{HexBright}{Esc(FitText(lineText, inspW - 28f, 0.86f))}", Tooltip = lineText,
+                Text = $"{(s.IsPurchase ? HexGold : HexBright)}{Esc(FitText(lineText, inspW - 28f, 0.86f))}", Tooltip = lineText,
             });
             row.Children.Add(new UiNode(keys.Node($"sales-t2-{i}"), UiNodeKind.Label)
             {

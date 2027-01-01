@@ -688,7 +688,11 @@ public sealed partial class FiefdomSystem
                     || site.Owner != town.Owner || TownOf(world, site) != town.Number || !StorageRecords.Contains(site.Record) || IsArmory(site))
                     return true;
                 bool added = _disposalBoxes.Add(site.Id);
-                if (added) _neverSellBoxes.Remove(site.Id);
+                if (added)
+                {
+                    _neverSellBoxes.Remove(site.Id);
+                    _dropBoxes.Remove(site.Id);
+                }
                 else _disposalBoxes.Remove(site.Id);
                 TownOf(key).Tell(world.GameHours, added
                     ? $"{EngineHooks.SiteDisplayName(site)} marked as disposal box"

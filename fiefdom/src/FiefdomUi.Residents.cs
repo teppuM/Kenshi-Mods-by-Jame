@@ -13,13 +13,13 @@ sealed partial class FiefdomUi
     static void BuildResidentsTab(UiNode parent, float w, float h, Keys keys, TownView town)
     {
         bool showAnimals = !town.IsCityProperty;
-        bool showSlaves = !town.IsCityProperty && (town.Slaves.Count > 0 || town.EnslavePrisoners);
+        bool showSlaves = town.Slaves.Count > 0 || town.EnslavePrisoners;
         if (!showSlaves && s_resSubTab == 3) s_resSubTab = 0;
-        bool showPrisoners = !town.IsCityProperty && town.Prisoners.Count > 0;
+        bool showPrisoners = town.Prisoners.Count > 0;
         if (!showPrisoners && s_resSubTab == 4) s_resSubTab = 0;
         bool showLaw = !town.IsCityProperty && town.Crimes.Count > 0;
         if (!showLaw && s_resSubTab == 5) s_resSubTab = 0;
-        if (town.IsCityProperty && s_resSubTab >= 2) s_resSubTab = 0;
+        if (town.IsCityProperty && s_resSubTab == 2) s_resSubTab = 0;
 
         // Top sub-tabs + People search/filter (drops search/filter to row 2 whenever sub-tabs would collide with it)
         const float barH = 26f;

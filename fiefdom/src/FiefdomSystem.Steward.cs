@@ -310,7 +310,7 @@ public sealed partial class FiefdomSystem
             if (CageBuildingOf(world, cageId) is not { Complete: true, Destroyed: false } site || !IsHumanFaction(world, site.Owner)
                 || cold.Faction == site.Owner || !CageAllowed(world, cageId)) continue;
             int town = TownOf(world, site);
-            if (town <= 0) continue;
+            if (town == 0) continue;
             _caged.Add((s, town, cageId));
         }
     }
@@ -399,7 +399,7 @@ public sealed partial class FiefdomSystem
             if (LeaderSlot(world, squad) is null) continue;
             if (++count >= 2) return count;
         }
-        if (StewardSentencingAllowed && !IsCityProperty(town))
+        if (StewardSentencingAllowed)
             foreach (var (s, townNumber, cageId) in _caged)
             {
                 if (townNumber != town.Number || table.Cold(s) is not { } pc) continue;
@@ -438,7 +438,7 @@ public sealed partial class FiefdomSystem
         }
 
         // 2. A prisoner in one of the town's cages with no sentence.
-        if (StewardSentencingAllowed && !IsCityProperty(town))
+        if (StewardSentencingAllowed)
         foreach (var (s, townNumber, cageId) in _caged)
         {
             if (townNumber != town.Number || table.Cold(s) is not { } pc) continue;
@@ -647,7 +647,7 @@ public sealed partial class FiefdomSystem
     bool ApplySteward(World world, SettlerCommand command)
     {
         if (command is not SetSentence set) return false;
-        if (world.Buildings.FindTown(set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+        if (FindTownByNumber(world, set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
         var table = world.Characters;
         if (!table.TryResolveNext(set.Character, out int slot) || table.Cold(slot) is not { IsImprisoned: true, InWhat: { } cageId } cold || cold.Faction == town.Owner)
             return true;

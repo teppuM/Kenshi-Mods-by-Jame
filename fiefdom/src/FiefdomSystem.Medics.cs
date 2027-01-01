@@ -499,7 +499,7 @@ public sealed partial class FiefdomSystem
             inv.AddTo(Carried, one);
             guardSquad.Money -= price;
             long cut = price * cutPercent / 100;
-            AddTownMoney(world, town, cut);
+            CreditTownIncome(world, town, TownOf(townKey), cut);
             merchantSquad.Money += price - cut;
             RecordPlayerCut(townKey, cut);
             ReportSale(world, townKey, town.Name, counter.Id, cold, one.Name, price);
@@ -526,7 +526,7 @@ public sealed partial class FiefdomSystem
                 if (moved <= 0) continue;
                 guardSquad.Money -= price;
                 long cut = price * cutPercent / 100;
-                AddTownMoney(world, town, cut);
+                CreditTownIncome(world, town, TownOf(townKey), cut);
                 merchantSquad.Money += price - cut;
                 RecordPlayerCut(townKey, cut);
                 ReportSale(world, townKey, town.Name, counter.Id, cold, quiver.Name, price);

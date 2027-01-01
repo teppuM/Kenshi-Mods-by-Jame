@@ -22,7 +22,7 @@ sealed class TownStores
     /// <summary>
     /// None: no Fiefdom squads or town slaves, so every storage is allowed.
     /// </summary>
-    public static readonly TownStores Empty = new([], [], new Dictionary<string, int>(StringComparer.Ordinal), new HashSet<string>(StringComparer.Ordinal));
+    public static readonly TownStores Empty = new([], [], new Dictionary<string, int>(StringComparer.Ordinal), new HashSet<string>(StringComparer.Ordinal), new HashSet<string>(StringComparer.Ordinal));
 
     /// <summary>
     /// Each of the mod's squads, by squad id, with its town's number (<see cref="NoTown"/> when its building is gone).
@@ -45,14 +45,21 @@ sealed class TownStores
     readonly HashSet<string> _specialized;
 
     /// <summary>
-    /// A snapshot of the squads, town slaves, boxes, and specialized box ids; the collections are never changed afterwards.
+    /// Complete player storage boxes marked as Drop Storage: autonomous workers may take inputs out of them, never put items back into them.
     /// </summary>
-    public TownStores(Dictionary<int, int> squadTown, Dictionary<CharacterId, int> slaveTown, Dictionary<string, int> boxTown, HashSet<string> specialized)
+    readonly HashSet<string> _dropBoxes;
+
+    /// <summary>
+    /// A snapshot of the squads, town slaves, boxes, specialized box ids, and drop boxes; the collections are never changed afterwards.
+    /// </summary>
+    public TownStores(Dictionary<int, int> squadTown, Dictionary<CharacterId, int> slaveTown, Dictionary<string, int> boxTown,
+        HashSet<string> specialized, HashSet<string>? dropBoxes = null)
     {
         _squadTown = squadTown;
         _slaveTown = slaveTown;
         _boxTown = boxTown;
         _specialized = specialized;
+        _dropBoxes = dropBoxes ?? new HashSet<string>(StringComparer.Ordinal);
     }
 
     bool TryTownOf(World world, CharacterId who, out int town)
@@ -74,12 +81,17 @@ sealed class TownStores
     /// someone else's container) and, of the player's boxes, only the town stock of their own town. Reads only the last finished tick's state
     /// (<see cref="CharacterTable.IsAlive"/> and the character's cold data, which the parallel steps do not change). Thread-safe, and allocates nothing.
     /// </summary>
-    public bool Allows(World world, CharacterId who, string storage)
+    public bool Allows(World world, CharacterId who, string storage, StorageUse use = StorageUse.Take)
     {
         if (_squadTown.Count == 0 && _slaveTown.Count == 0) return true;
-        if (!_boxTown.TryGetValue(storage, out int boxTown)) return true;
         if (!TryTownOf(world, who, out int town)) return true;
+        return AllowsForTown(town, storage, use);
+    }
 
+    internal bool AllowsForTown(int town, string storage, StorageUse use)
+    {
+        if (!_boxTown.TryGetValue(storage, out int boxTown)) return true;
+        if (use == StorageUse.Put && _dropBoxes.Contains(storage)) return false;
         return boxTown == town;
     }
 
@@ -93,10 +105,14 @@ sealed class TownStores
     public StoragePriority Priority(World world, CharacterId who, string storage, StorageUse use)
     {
         if (use != StorageUse.Put || (_squadTown.Count == 0 && _slaveTown.Count == 0)) return StoragePriority.Normal;
-        if (!_boxTown.TryGetValue(storage, out int boxTown)) return StoragePriority.Normal;
         if (!TryTownOf(world, who, out int town)) return StoragePriority.Normal;
-        if (boxTown != town) return StoragePriority.Forbidden;
+        return PriorityForTown(town, storage, use);
+    }
 
+    internal StoragePriority PriorityForTown(int town, string storage, StorageUse use)
+    {
+        if (use != StorageUse.Put || !_boxTown.TryGetValue(storage, out int boxTown)) return StoragePriority.Normal;
+        if (boxTown != town || _dropBoxes.Contains(storage)) return StoragePriority.Forbidden;
         return _specialized.Contains(storage) ? StoragePriority.Normal : StoragePriority.Deferred;
     }
 }
@@ -192,7 +208,7 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
     /// stays the player's. The player's own characters, other squads and what the player does by hand are never refused. Called on the AI's
     /// worker threads, up to many times a tick; with no Fiefdom squads it is one count check.
     /// </summary>
-    public bool Allows(World world, CharacterId who, string storage, StorageUse use, string? record) => _stores.Allows(world, who, storage);
+    public bool Allows(World world, CharacterId who, string storage, StorageUse use, string? record) => _stores.Allows(world, who, storage, use);
 
     /// <summary>
     /// Ranks specialized town-stock storage ahead of general storage chests when a Fiefdom townsperson deposits items (<see cref="StorageUse.Put"/>),
@@ -327,8 +343,8 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
             return;
         }
 
-        var (boxes, specialized) = BoxTowns(world);
-        _stores = new TownStores(squads, slaves, boxes, specialized);
+        var (boxes, specialized, dropBoxes) = BoxTowns(world);
+        _stores = new TownStores(squads, slaves, boxes, specialized, dropBoxes);
         TellNoStock(world, squads, boxes);
     }
 
@@ -492,10 +508,11 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
     /// Each of the player's complete storage boxes, with the number of the town whose town stock it is (0 when kept for the player or standing in
     /// no town), and the set of boxes that are specialized (restricted by item list or item type).
     /// </summary>
-    (Dictionary<string, int> Boxes, HashSet<string> Specialized) BoxTowns(World world)
+    (Dictionary<string, int> Boxes, HashSet<string> Specialized, HashSet<string> DropBoxes) BoxTowns(World world)
     {
         var boxes = new Dictionary<string, int>(StringComparer.Ordinal);
         var specialized = new HashSet<string>(StringComparer.Ordinal);
+        var dropBoxes = new HashSet<string>(StringComparer.Ordinal);
         var customHaulSites = new HashSet<string>(StringComparer.Ordinal);
         foreach (var def in _customJobs.Values)
             foreach (var d in def.Duties)
@@ -504,19 +521,26 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
 
         foreach (var (m, site) in GetWorldIndex(world).HumanStorageMachines)
         {
+            if (IsDropBox(site.Id) && !IsArmory(site) && !IsDisposalBox(site.Id))
+            {
+                boxes[site.Id] = TownOf(world, site);
+                dropBoxes.Add(site.Id);
+                continue;
+            }
             boxes[site.Id] = IsDisposalBox(site.Id) ? 0
                 : (IsTownStock(world, site) || customHaulSites.Contains(site.Id) ? TownOf(world, site) : 0);
             if (!IsArmory(site) && (m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != FcsRecordType.Item))
                 specialized.Add(site.Id);
         }
-        return (boxes, specialized);
+        return (boxes, specialized, dropBoxes);
     }
 
     /// <summary>
-    /// Whether a box is town stock: marked so, or standing in a building whose boxes are all town stock.
+    /// Whether a box is town stock: marked so, or standing in a building whose boxes are all town stock (never Disposal or Drop Storage).
     /// </summary>
     bool IsTownStock(World world, BuildSite box) =>
         !IsDisposalBox(box.Id)
+        && !IsDropBox(box.Id)
         && (_marks.GetValueOrDefault(box.Id) == StorageMark.TownStock
             || (box.Parent is { } parent && (_rules.GetValueOrDefault(parent) & BuildingRule.TownStock) != 0)
             || (ResolveCanonicalParentKey(world, box) is { } canon && (_rules.GetValueOrDefault(canon) & BuildingRule.TownStock) != 0));

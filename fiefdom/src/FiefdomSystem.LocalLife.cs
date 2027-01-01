@@ -856,7 +856,7 @@ public sealed partial class FiefdomSystem
         else
         {
             long cut = choice.Price * cutPercent / 100;
-            AddTownMoney(world, town, cut);
+            CreditTownIncome(world, town, state, cut);
             choice.Merchant.Money += choice.Price - cut;
             RecordPlayerCut(state.Key, cut);
             ReportSale(world, state.Key, town.Name, choice.Site.Id, cold, chosenName, choice.Price);

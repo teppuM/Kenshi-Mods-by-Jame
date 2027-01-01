@@ -5792,783 +5792,8 @@ msgstr "Recoger objetos como vendas y comida, dejando armas y armaduras"
 msgid "take non-gear items from fallen attackers"
 msgstr "tomar los objetos que no son equipo de los atacantes caídos"
 
-msgid "CASH"
-msgstr "DINERO"
-
-msgid "ACTIONS"
-msgstr "ACCIONES"
-
-msgid "Stats"
-msgstr "Stats"
-
-msgid "Open full stats and cash sheet for this resident"
-msgstr "Abrir la ficha completa de estadísticas y dinero de este residente"
-
-msgid "Move v"
-msgstr "Mover v"
-
-msgid "Rejoin"
-msgstr "Unir"
-
-msgid "Back to People"
-msgstr "Volver a Gente"
-
-msgid "Next >"
-msgstr "Sig. >"
-
-msgid "< Prev"
-msgstr "< Ant."
-
-msgid "Cash available:"
-msgstr "Dinero disponible:"
-
-msgid "Stats are unavailable while this resident's area is unloaded. Move closer or wait for their zone to load."
-msgstr "Las estadísticas no están disponibles mientras la zona de este residente no esté cargada. Acércate o espera a que se cargue."
-
-msgid "ATTRIBUTES & ATHLETIC"
-msgstr "ATRIBUTOS Y ATLETISMO"
-
-msgid "MELEE & WEAPONS"
-msgstr "CUERPO A CUERPO Y ARMAS"
-
-msgid "RANGED & STEALTH"
-msgstr "A DISTANCIA Y SIGILO"
-
-msgid "MEDICAL, SCIENCE & TRADES"
-msgstr "MEDICINA, CIENCIA Y OFICIOS"
-
-msgid "Strength"
-msgstr "Fuerza"
-
-msgid "Toughness"
-msgstr "Resistencia"
-
-msgid "Dexterity"
-msgstr "Destreza"
-
-msgid "Perception"
-msgstr "Percepción"
-
-msgid "Athletics"
-msgstr "Atletismo"
-
-msgid "Swimming"
-msgstr "Natación"
-
-msgid "Dodge"
-msgstr "Esquivar"
-
-msgid "Melee Attack"
-msgstr "Ataque cuerpo a cuerpo"
-
-msgid "Melee Defense"
-msgstr "Defensa cuerpo a cuerpo"
-
-msgid "Martial Arts"
-msgstr "Artes marciales"
-
-msgid "Katanas"
-msgstr "Katanas"
-
-msgid "Sabres"
-msgstr "Sables"
-
-msgid "Hackers"
-msgstr "Cuchillas"
-
-msgid "Heavy Weapons"
-msgstr "Armas pesadas"
-
-msgid "Blunt"
-msgstr "Contundentes"
-
-msgid "Polearms"
-msgstr "Armas de asta"
-
-msgid "Turrets"
-msgstr "Torretas"
-
-msgid "Crossbows"
-msgstr "Ballestas"
-
-msgid "Precision Shooting"
-msgstr "Tiro de precisión"
-
-msgid "Stealth"
-msgstr "Sigilo"
-
-msgid "Lockpicking"
-msgstr "Cerrajería"
-
-msgid "Thieving"
-msgstr "Robo"
-
-msgid "Assassination"
-msgstr "Asesinato"
-
-msgid "Field Medic"
-msgstr "Medicina de campo"
-
-msgid "Science"
-msgstr "Ciencia"
-
-msgid "Engineering"
-msgstr "Ingeniería"
-
-msgid "Farming"
-msgstr "Agricultura"
-
-msgid "Cooking"
-msgstr "Cocina"
-
-msgid "Labouring"
-msgstr "Trabajo"
-
-msgid "Weapon Smith"
-msgstr "Herrería de armas"
-
-msgid "Armor Smith"
-msgstr "Herrería de armaduras"
-
-msgid "Crossbow Smith"
-msgstr "Fabricación de ballestas"
-
-msgid "Purse unavailable while unloaded"
-msgstr "Bolsa no disponible mientras no esté cargado"
-
-msgid "No personal or squad purse"
-msgstr "Sin bolsa personal ni de escuadrón"
-
-msgid "Shop counter purse: c.{1} | Household purse (shared): c.{2}"
-msgstr "Bolsa del mostrador: c.{1} | Bolsa del hogar (compartida): c.{2}"
-
-msgid "Shop counter purse: c.{1}"
-msgstr "Bolsa del mostrador: c.{1}"
-
-msgid "Guard squad purse (shared): c.{1}"
-msgstr "Bolsa del escuadrón de guardia (compartida): c.{1}"
-
-msgid "Robot residents purse (shared): c.{1}"
-msgstr "Bolsa de residentes robóticos (compartida): c.{1}"
-
-msgid "Road squad purse (shared): c.{1}"
-msgstr "Bolsa del escuadrón de ruta (compartida): c.{1}"
-
-msgid "Household purse ({1}, shared): c.{2}"
-msgstr "Bolsa del hogar ({1}, compartida): c.{2}"
-
-msgid "Squad purse (shared): c.{1}"
-msgstr "Bolsa del escuadrón (compartida): c.{1}"
-
-msgid "home"
-msgstr "hogar"
-
 msgid "kept by another mod"
 msgstr "retenido por otro mod"
-
-msgid "Fill & empty machines (all)"
-msgstr "Llenar y vaciar máquinas (todas)"
-
-msgid "Farmers"
-msgstr "Granjeros"
-
-msgid "{1} farms (owned & public)"
-msgstr "{1} granjas (propias y públicas)"
-
-msgid "{1} farms in town"
-msgstr "{1} granjas en el pueblo"
-
-msgid "farmer, {1}"
-msgstr "granjero, {1}"
-
-msgid "Waters, tends, and harvests all farms in town and hauls crops to Town stock ({1}c/shift). To dedicate someone to one specific field, create a Custom job."
-msgstr "Riega, cuida y cosecha todas las granjas del pueblo y lleva los cultivos al almacén del pueblo ({1} c/turno). Para dedicar a alguien a un campo concreto, crea un trabajo personalizado."
-
-msgid "Delivers food, tidies loose items, fills and empties automatic machines (Auto-Looms, ovens, refineries, drills, wells, generators), fills workstations, and hauls to storage ({1}c/day)."
-msgstr "Entrega comida, recoge objetos del suelo, llena y vacía máquinas automáticas (telares auto, hornos, refinerías, taladros, pozos, generadores), abastece estaciones y lleva al almacén ({1} c/día)."
-
-msgid "Assign a Porter on the Work tab (or a custom job with Fill & empty machines) to keep inputs filled and outputs emptied for: {1}."
-msgstr "Asigna un porteador en la pestaña Trabajo (o un trabajo personalizado con Llenar y vaciar máquinas) para mantener abastecidas y vacías: {1}."
-
-msgid "Farming at {1}"
-msgstr "Cultivando en {1}"
-
-msgid "Hauling water or crops"
-msgstr "Llevando agua o cultivos"
-
-msgid "Tending town farms"
-msgstr "Cuidando las granjas del pueblo"
-
-msgid "{1} is now a town farmer ({2})"
-msgstr "{1} ahora es granjero del pueblo ({2})"
-
-msgid "{1} is no longer a town farmer"
-msgstr "{1} ya no es granjero del pueblo"
-
-msgid "{1} is no longer a farmer: the new hours have no place for them"
-msgstr "{1} ya no es granjero: el nuevo horario no tiene plaza"
-
-msgid "Farmers now keep {1}"
-msgstr "Los granjeros ahora trabajan en horario: {1}"
-
-msgid "{1} is no longer a farmer: the work takes fewer people"
-msgstr "{1} ya no es granjero: el trabajo requiere menos gente"
-
-msgid "{1} was paid and works as a farmer again"
-msgstr "{1} recibió su paga y vuelve a trabajar como granjero"
-
-msgid "{1} went unpaid and stopped farming"
-msgstr "{1} se quedó sin paga y dejó de cultivar"
-
-msgid "town farmer"
-msgstr "granjero del pueblo"
-
-msgid "farmer"
-msgstr "granjero"
-
-msgid "{1} automatic machine has no Porter assigned"
-msgid_plural "{1} automatic machines have no Porter assigned"
-msgstr[0] "{1} máquina automática sin porteador asignado"
-msgstr[1] "{1} máquinas automáticas sin porteador asignado"
-
-msgid "Follow captain muster calls"
-msgstr "Acudir a las llamadas de reunión"
-
-msgid "When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead."
-msgstr "Activado, los guardias de esta puerta dejan su puesto para acudir a la reunión del capitán en un asalto. Desactivado, mantienen esta puerta."
-
-msgid "{1} guards now follow raid muster calls"
-msgstr "Los guardias de {1} ahora acuden a las reuniones de asalto"
-
-msgid "{1} guards now hold their gate during raid musters"
-msgstr "Los guardias de {1} ahora mantienen su puerta durante las reuniones"
-
-msgid "Sparring partner"
-msgstr "Companero de combate"
-
-msgid "Combat Instructor"
-msgstr "Instructor de combate"
-
-msgid "Guard Trainee"
-msgstr "Aprendiz de guardia"
-
-msgid "Sparring"
-msgstr "Combate de practica"
-
-msgid "Small (4m)"
-msgstr "Pequeno (4 m)"
-
-msgid "Medium (7m)"
-msgstr "Mediano (7 m)"
-
-msgid "Large (11m)"
-msgstr "Grande (11 m)"
-
-msgid "Any open guard"
-msgstr "Cualquier guardia libre"
-
-msgid "Patrol Guards"
-msgstr "Guardias de patrulla"
-
-msgid "Gate Guards"
-msgstr "Guardias de puerta"
-
-msgid "Combat Instructor (Train + Patrol + Aid)"
-msgstr "Instructor de combate (Entrenar + Patrulla + Auxilio)"
-
-msgid "Guard Trainee (Train + Rest)"
-msgstr "Aprendiz de guardia (Entrenar + Descanso)"
-
-msgid "Sparring: damage (%)"
-msgstr "Combate de practica: dano (%)"
-
-msgid "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely."
-msgstr "Porcentaje del golpe normal que impacta durante el combate de practica. El ejercicio ligero tambien limita cada golpe a un moreton leve para que los veteranos entrenen a los reclutas sin peligro."
-
-msgid "Sparring: combat experience (%)"
-msgstr "Combate de practica: experiencia de combate (%)"
-
-msgid "How much of the usual combat and toughness experience townspeople earn during town sparring."
-msgstr "Porcentaje de la experiencia habitual de combate y resistencia que ganan los habitantes durante el combate de practica."
-
-msgid "{1}: sparring spot was dismantled; switched to free brawling in town"
-msgstr "{1}: el lugar de combate fue desmontado; cambio a combate libre en la ciudad"
-
-msgid "{1} finished combat training (skill {2}) and joined Town guards"
-msgstr "{1} termino su entrenamiento de combate (habilidad {2}) y se unio a la guardia urbana"
-
-msgid "{1} finished combat training (skill {2}) and joined Gate guards ({3})"
-msgstr "{1} termino su entrenamiento de combate (habilidad {2}) y se unio a la guardia de puerta ({3})"
-
-msgid "Choose Sparring Spot"
-msgstr "Elegir lugar de combate"
-
-msgid "Free brawling in town"
-msgstr "Combate libre en la ciudad"
-
-msgid "No fixed ring"
-msgstr "Sin ring fijo"
-
-msgid "Fighters pair up and spar wherever they meet inside town."
-msgstr "Los luchadores se emparejan y practican donde se encuentren dentro de la ciudad."
-
-msgid "Town buildings, training & posts"
-msgstr "Edificios, entrenamiento y puestos"
-
-msgid "Fighters walk to this spot (exact floor or yard) and spar inside a ring around it."
-msgstr "Los luchadores caminan hasta este punto (piso exacto o patio) y practican dentro de un circulo alrededor."
-
-msgid "Spar: Light drill"
-msgstr "Practica: ejercicio ligero"
-
-msgid "Spar: Full spar"
-msgstr "Practica: combate completo"
-
-msgid "Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar."
-msgstr "Ejercicio ligero: limite bajo de dano por golpe, se detiene cerca del 55 % de salud o a los 50 s para seguir listos ante incursiones con poco descanso. Pulsa para cambiar a combate completo."
-
-msgid "Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill."
-msgstr "Combate completo: hasta el noqueo o el limite seguro de lesion (sin perdida de extremidades ni muerte) para entrenar mas resistencia a costa de descanso en cama. Pulsa para cambiar a ejercicio ligero."
-
-msgid "Spot: Free brawl"
-msgstr "Lugar: combate libre"
-
-msgid "Spot: {1}"
-msgstr "Lugar: {1}"
-
-msgid "Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town."
-msgstr "Elige cualquier edificio, muneco de entrenamiento, antorcha o puesto de la ciudad para luchar en un circulo alrededor, o dejalo en Combate libre."
-
-msgid "Ring size: {1}"
-msgstr "Tamano del ring: {1}"
-
-msgid "Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."
-msgstr "Cambia el radio del circulo de combate alrededor del punto elegido (Pequeno 4 m, Mediano 7 m, Grande 11 m)."
-
-msgid "Graduate: Off"
-msgstr "Graduacion: No"
-
-msgid "Graduate: Skill {1}"
-msgstr "Graduacion: Hab. {1}"
-
-msgid "Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full)."
-msgstr "Asciende automaticamente a los aprendices de guardia a un puesto libre cuando su promedio de ataque y defensa cuerpo a cuerpo alcanza este nivel (espera si estan llenos)."
-
-msgid "Into: {1}"
-msgstr "Hacia: {1}"
-
-msgid "Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."
-msgstr "Elige a que puesto libre ascienden los aprendices preparados (Cualquier guardia libre, Guardias de patrulla o Guardias de puerta)."
-
-msgid "Bandages injured townspeople, guards, and allies using first aid kits."
-msgstr "Venda a habitantes, guardias y aliados heridos usando botiquines de primeros auxilios."
-
-msgid "Repairs damaged skeletons and robotic limbs using skeleton repair kits."
-msgstr "Repara esqueletos y extremidades roboticas danadas con kits de reparacion."
-
-msgid "Carries downed allies to open beds or repair beds in town."
-msgstr "Lleva a los aliados caidos a camas o camas de reparacion libres en la ciudad."
-
-msgid "Constructs planned buildings and repairs damaged walls, gates, and structures."
-msgstr "Construye edificios planificados y repara muros, puertas y estructuras danadas."
-
-msgid "Carries spare meals from Town Stock to hungry residents, guards, and caged prisoners."
-msgstr "Lleva comida de reserva del almacen urbano a habitantes, guardias y prisioneros hambrientos."
-
-msgid "Picks up loose items on the ground in town and stores them in Town Stock boxes."
-msgstr "Recoge los objetos sueltos del suelo en la ciudad y los guarda en cajas del almacen urbano."
-
-msgid "Carries downed hostiles to cages, feeds captives, and handles enslaving or recruiting per Policies."
-msgstr "Lleva enemigos caidos a jaulas, alimenta cautivos y gestiona la esclavitud o el reclutamiento segun las politicas."
-
-msgid "Carries dead bodies out of town or burns them in an item furnace."
-msgstr "Saca los cadaveres de la ciudad o los incinera en un horno de objetos."
-
-msgid "Patrols between town buildings and gates and answers guard captain muster calls."
-msgstr "Patrulla entre edificios y puertas de la ciudad y acude a los llamados de reunion del capitan."
-
-msgid "Calls town guards to rally behind threatened gates when hostiles approach."
-msgstr "Reune a la guardia detras de las puertas amenazadas cuando se acercan enemigos."
-
-msgid "Feeds, tends, heals, and coaches town animals up to the Beast handler training cap."
-msgstr "Alimenta, cura y entrena a los animales de la ciudad hasta el limite del domador."
-
-msgid "Interviews arriving settlers, fills open posts, and sentences caged prisoners."
-msgstr "Entrevista a los colonos que llegan, cubre puestos libres y dicta sentencia a los prisioneros en jaulas."
-
-msgid "Hauls finished items and loose goods into matching Town Stock storage boxes."
-msgstr "Traslada productos terminados y bienes sueltos a las cajas correspondientes del almacen urbano."
-
-msgid "Empties automatic machine outputs and keeps town workstations stocked with raw materials."
-msgstr "Vacia las salidas de maquinas automaticas y mantiene abastecidos de materias primas los talleres."
-
-msgid "Works at any open research bench in town to advance queued technologies."
-msgstr "Trabaja en cualquier mesa de investigacion libre de la ciudad para avanzar tecnologias en cola."
-
-msgid "Mines the highest-yield iron, copper, or stone deposit available to the town."
-msgstr "Extrae del yacimiento de hierro, cobre o piedra con mayor rendimiento disponible para la ciudad."
-
-msgid "Tends, waters, and harvests all farm plots and hydroponics belonging to the town."
-msgstr "Cuida, riega y cosecha todas las parcelas de cultivo e hidroponia de la ciudad."
-
-msgid "Sits on a free chair or bench when higher-priority duties have no active work."
-msgstr "Se sienta en una silla o banco libre cuando las tareas de mayor prioridad no tienen trabajo."
-
-msgid "Loots meat, skins, and pelts from downed or dead wild and hostile animals."
-msgstr "Recoge carne y pieles de animales salvajes u hostiles caidos o muertos."
-
-msgid "Burns loose raid clutter and items placed in Disposal boxes inside a town item furnace."
-msgstr "Quema chatarra de incursiones y objetos colocados en cajas de descarte en un horno urbano."
-
-msgid "Follows and protects one specific person, packing road meals and staying exempt from town musters."
-msgstr "Sigue y protege a una persona concreta, lleva comida de viaje y queda exento de los llamados de la ciudad."
-
-msgid "Holds a flanking post just inside the chosen wall gate (honors that gate's muster call setting)."
-msgstr "Mantiene un puesto de flanco justo dentro de la puerta elegida (respeta el ajuste de reunion de esa puerta)."
-
-msgid "Stands or sits on duty at the chosen decorative seat, table, or lamp post."
-msgstr "Hace guardia de pie o sentado en el asiento, mesa o farola decorativa elegida."
-
-msgid "Mans the chosen mounted turret and defends town approaches."
-msgstr "Opera la torreta montada elegida y defiende los accesos a la ciudad."
-
-msgid "Fills, empties, or hauls items for the chosen specific machine or storage container."
-msgstr "Llena, vacia o transporta objetos para la maquina o contenedor especifico elegido."
-
-msgid "Runs the chosen modded furniture or building job offer."
-msgstr "Realiza el trabajo elegido de un mueble o edificio agregado por otro mod."
-
-msgid "Pairs with: any other ready Sparring partner in town for safe combat training. Optional spot: choose a Sparring spot on this job for a ring, or leave unset for free brawling in town."
-msgstr "Se empareja con: cualquier otro companero de combate listo en la ciudad para entrenar sin peligro. Lugar opcional: elige un lugar de combate en este trabajo para usar un ring o dejalo vacio para combate libre."
-
-msgid "Pairs with: Guard Trainee. Drills ready trainees first (teaching fast via stronger-opponent combat), then falls through to lower duties like Town guard patrol when no trainee is ready. Optional spot: choose a Sparring spot on this job."
-msgstr "Se empareja con: Aprendiz de guardia. Entrena primero a los aprendices listos (progreso rapido contra un rival mas fuerte) y luego pasa a tareas inferiores como patrulla urbana cuando no hay aprendices listos. Lugar opcional: elige un lugar de combate."
-
-msgid "Pairs with: Combat Instructor (or another ready Guard Trainee when no instructor is free). Trains combat skills, falls through to lower duties while resting, and can auto-graduate into open Patrol or Gate Guard posts. Optional spot: choose a Sparring spot on this job."
-msgstr "Se empareja con: Instructor de combate (u otro aprendiz listo si no hay instructor libre). Entrena combate, pasa a tareas inferiores al descansar y puede ascender automaticamente a puestos libres de patrulla o puerta. Lugar opcional: elige un lugar de combate."
-
-msgid "Gladiator"
-msgstr "Gladiador"
-
-msgid "Pairs with: opted-in slave gladiators or other free townsperson gladiators inside the town's Arena ring. Uses the town's Arena lethality rule (Safe knockout, Brutal knockout, or To the death) from the Law & Defense tab."
-msgstr "Se empareja con: esclavos gladiadores elegidos u otros ciudadanos gladiadores dentro del ruedo de la ciudad. Usa la regla de letalidad de la arena (Noqueo seguro, Noqueo brutal o A muerte) de la pestana Ley y defensa."
-
-msgid "Gladiator (Arena + Rest)"
-msgstr "Gladiador (arena + descanso)"
-
-msgid "Safe knockout"
-msgstr "Noqueo seguro"
-
-msgid "Brutal knockout"
-msgstr "Noqueo brutal"
-
-msgid "To the death"
-msgstr "A muerte"
-
-msgid "Set free"
-msgstr "Liberar"
-
-msgid "Recruit into town"
-msgstr "Reclutar en la ciudad"
-
-msgid "fighting in arena"
-msgstr "combatiendo en la arena"
-
-msgid "gladiator (in cage)"
-msgstr "gladiador (en jaula)"
-
-msgid "gladiator (returning to cage)"
-msgstr "gladiador (volviendo a la jaula)"
-
-msgid " [Gladiator]"
-msgstr " [Gladiador]"
-
-msgid "Gladiator: On"
-msgstr "Gladiador: Si"
-
-msgid "Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor."
-msgstr "Asignado a combates de gladiadores (sin grilletes para liberar todos los espacios de armadura y botas; equipalo con Gestionar inventario). Pulsa para volver al trabajo esclavo normal."
-
-msgid "Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."
-msgstr "Asignar a este esclavo a combates de arena (quita los grilletes para abrir todos los espacios de equipo; equipalo con Gestionar inventario)."
-
-msgid "None (Off)"
-msgstr "Ninguno (apagado)"
-
-msgid "Arena ring spot"
-msgstr "Punto de la arena"
-
-msgid "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators)."
-msgstr "Elige cualquier edificio, muneco de entrenamiento, antorcha o puesto de la ciudad para celebrar combates de arena (necesario para esclavos gladiadores y gladiadores libres)."
-
-msgid "Arena ring size"
-msgstr "Tamano del ruedo"
-
-msgid "Radius around the arena spot that holds gladiator fighters inside the pit."
-msgstr "Radio alrededor del punto de la arena que mantiene a los gladiadores dentro del ruedo."
-
-msgid "Arena lethality"
-msgstr "Letalidad de la arena"
-
-msgid "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers."
-msgstr "Noqueo seguro evita perdida de miembros y muerte; Noqueo brutal aplica dano completo hasta el noqueo; A muerte remata al derrotado."
-
-msgid "Gladiator freedom"
-msgstr "Libertad de gladiador"
-
-msgid "Optional win count at which an opted-in slave gladiator earns their freedom."
-msgstr "Numero opcional de victorias con el que un esclavo gladiador gana su libertad."
-
-msgid "After {1} wins"
-msgstr "Tras {1} victorias"
-
-msgid "Freedom outcome"
-msgstr "Resultado de libertad"
-
-msgid "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard."
-msgstr "Liberar deja salir al campeon por la puerta con paso seguro; Reclutar en la ciudad lo une como residente libre o guardia."
-
-msgid "Choose Arena Ring Spot"
-msgstr "Elegir punto de la arena"
-
-msgid "None (arena off)"
-msgstr "Ninguno (arena apagada)"
-
-msgid "Disables gladiator bouts in this town"
-msgstr "Desactiva los combates de gladiadores en esta ciudad"
-
-msgid "Gladiator bouts take place inside a contained ring around this spot."
-msgstr "Los combates de gladiadores se celebran dentro de un ruedo delimitado alrededor de este punto."
-
-msgid "Arena Ring Size"
-msgstr "Tamano del ruedo"
-
-msgid "Tight pit"
-msgstr "Foso estrecho"
-
-msgid "Standard arena ring"
-msgstr "Ruedo estandar"
-
-msgid "Wide courtyard ring"
-msgstr "Ruedo amplio de patio"
-
-msgid "Arena Lethality"
-msgstr "Letalidad de la arena"
-
-msgid "Blows held back before limb loss or death; ends at knockout"
-msgstr "Golpes contenidos antes de perder miembros o morir; termina al noquear"
-
-msgid "Full unheld damage with limb-loss and bleed risk; ends at knockout"
-msgstr "Dano completo con riesgo de mutilacion y sangrado; termina al noquear"
-
-msgid "Full unheld damage; winner finishes downed loser"
-msgstr "Dano completo; el vencedor remata al derrotado en el suelo"
-
-msgid "Gladiator Freedom After Wins"
-msgstr "Libertad de gladiador tras victorias"
-
-msgid "Gladiator slaves stay enslaved regardless of wins"
-msgstr "Los esclavos gladiadores siguen siendo esclavos sin importar sus victorias"
-
-msgid "After 3 wins"
-msgstr "Tras 3 victorias"
-
-msgid "After 5 wins"
-msgstr "Tras 5 victorias"
-
-msgid "After 10 wins"
-msgstr "Tras 10 victorias"
-
-msgid "Earn freedom after 3 arena victories"
-msgstr "Ganar la libertad tras 3 victorias en la arena"
-
-msgid "Earn freedom after 5 arena victories"
-msgstr "Ganar la libertad tras 5 victorias en la arena"
-
-msgid "Earn freedom after 10 arena victories"
-msgstr "Ganar la libertad tras 10 victorias en la arena"
-
-msgid "Gladiator Freedom Outcome"
-msgstr "Resultado de libertad del gladiador"
-
-msgid "Clear slavery and grant safe exit passage out the gate"
-msgstr "Quitar la esclavitud y dar paso seguro fuera de la puerta"
-
-msgid "Join as a free town resident or straight into an open guard post"
-msgstr "Unirse como residente libre o directamente a un puesto de guardia vacante"
-
-msgid "Arena active at {1} ({2}, {3}). Pairs with slave gladiators and other free gladiators."
-msgstr "Arena activa en {1} ({2}, {3}). Se empareja con esclavos gladiadores y otros gladiadores libres."
-
-msgid "No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts."
-msgstr "Aun no hay punto de arena: elige un punto de arena en la pestana Ley y defensa para iniciar los combates."
-
-msgid "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers)."
-msgstr "ninguno aun (abre una tienda publica surtida, una posada o una arena de gladiadores para atraer viajeros)."
-
-msgid "active arena"
-msgstr "arena activa"
-
-msgid "about every {1} hours, {2} ({3}, {4}, {5}). Specialty shops add more draw."
-msgstr "cada unas {1} horas, {2} ({3}, {4}, {5}). Las tiendas especializadas atraen mas visitas."
-
-msgid "{1} was designated as a gladiator slave (unshackled)"
-msgstr "{1} fue designado como esclavo gladiador (sin grilletes)"
-
-msgid "{1} is no longer a gladiator slave"
-msgstr "{1} ya no es esclavo gladiador"
-
-msgid "{1} defeated {2} in the arena ({3} {4})"
-msgstr "{1} derroto a {2} en la arena ({3} {4})"
-
-msgid "{1} defeated {2} in the arena"
-msgstr "{1} derroto a {2} en la arena"
-
-msgid "{1} earned freedom after {2} arena wins"
-msgstr "{1} gano su libertad tras {2} victorias en la arena"
-
-msgid "{1} earned freedom after {2} arena wins (set free: no free town bed or resident space)"
-msgstr "{1} gano su libertad tras {2} victorias en la arena (liberado: sin cama ni cupo de residente libre)"
-
-msgid "{1} won {2} arena bouts and joined the town guard"
-msgstr "{1} gano {2} combates de arena y se unio a la guardia de la ciudad"
-
-msgid "{1} won {2} arena bouts and joined the town as a free resident"
-msgstr "{1} gano {2} combates de arena y se unio a la ciudad como residente libre"
-
-msgid " · {1} win"
-msgid_plural " · {1} wins"
-msgstr[0] " · {1} victoria"
-msgstr[1] " · {1} victorias"
-
-msgid "Assign a Steward on the Work tab (or add Steward duties to a Custom Job), or sentence prisoners manually under Residents -> Prisoners."
-msgstr "Asigna un intendente en la pestaña Trabajo (o añade funciones de intendente a un puesto personalizado), o sentencia a los prisioneros manualmente en Residentes -> Prisioneros."
-
-msgid "Leading town guard"
-msgstr "Dirige la guardia"
-
-msgid "{1} is now a town steward ({2})"
-msgstr "{1} ahora es intendente de la ciudad ({2})"
-
-msgid "{1} is now a guard captain ({2})"
-msgstr "{1} ahora es capitán de la guardia ({2})"
-
-msgid "{1} is no longer a steward: the new hours have no place for them"
-msgstr "{1} ya no es intendente: el nuevo horario no tiene hueco para esta persona"
-
-msgid "Stewards now keep {1}"
-msgstr "Los intendentes ahora cumplen horario: {1}"
-
-msgid "{1} is no longer a guard captain: the new hours have no place for them"
-msgstr "{1} ya no es capitán de la guardia: el nuevo horario no tiene hueco para esta persona"
-
-msgid "Guard captains now keep {1}"
-msgstr "Los capitanes de la guardia ahora cumplen horario: {1}"
-
-msgid "{1} is no longer a steward: the work takes fewer people"
-msgstr "{1} ya no es intendente: el puesto requiere menos personal"
-
-msgid "{1} is no longer a guard captain: the work takes fewer people"
-msgstr "{1} ya no es capitán de la guardia: el puesto requiere menos personal"
-
-msgid "{1} is no longer a guard captain"
-msgstr "{1} ya no es capitán de la guardia"
-
-msgid "guard captain {1} was paid and is back on duty"
-msgstr "el capitán de la guardia {1} recibió su paga y volvió al servicio"
-
-msgid "guard captain {1} left the town: unpaid 1 day running"
-msgstr "el capitán de la guardia {1} abandonó la ciudad: 1 día sin paga"
-
-msgid "guard captain {1} left the town: unpaid {2} days running"
-msgstr "el capitán de la guardia {1} abandonó la ciudad: {2} días seguidos sin paga"
-
-msgid "guard captain {1} went unpaid and stopped working"
-msgstr "el capitán de la guardia {1} se quedó sin paga y dejó de trabajar"
-
-msgid "steward{1}"
-msgstr "intendente{1}"
-
-msgid "Assign Stewards on the Work tab (Town Roles) or add Steward duties to a Custom Job."
-msgstr "Asigna intendentes en la pestaña Trabajo (Roles de la ciudad) o añade funciones de intendente a un puesto personalizado."
-
-msgid "Off shift, away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until a steward is on duty."
-msgstr "Fuera de turno, lejos de la ciudad, inconsciente o sin paga: los grupos esperan tu respuesta y los prisioneros sentencia hasta que haya un intendente de servicio."
-
-msgid "{1} (+{2} custom)"
-msgstr "{1} (+{2} pers.)"
-
-msgid "1 via Custom Job"
-msgstr "1 mediante puesto personalizado"
-
-msgid "{1} via Custom Jobs"
-msgstr "{1} mediante puestos personalizados"
-
-msgid "Active on duty. Manage Steward shifts, limits, uniforms, and titles on the Work tab (or mix with Custom Jobs)."
-msgstr "De servicio. Gestiona los turnos, límites, uniformes y títulos de los intendentes en la pestaña Trabajo (o combínalos con puestos personalizados)."
-
-msgid "No steward is currently on shift and available in town: groups wait for your answer until one is on duty."
-msgstr "Actualmente no hay ningún intendente de turno disponible en la ciudad: los grupos esperan tu respuesta hasta que alguno entre de servicio."
-
-msgid "Stewards"
-msgstr "Intendentes"
-
-msgid "town administration"
-msgstr "administración de la ciudad"
-
-msgid "Guard captains"
-msgstr "Capitanes de la guardia"
-
-msgid "mustering town defense"
-msgstr "movilización de la defensa"
-
-msgid "guard captain, {1}"
-msgstr "capitán de la guardia, {1}"
-
-msgid "guard captain"
-msgstr "capitán de la guardia"
-
-msgid "In town: "
-msgstr "En la ciudad: "
-
-msgid "Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs."
-msgstr "Moviliza a la guardia y las torretas durante los asaltos. Asigna capitanes de la guardia, sus turnos, uniformes y títulos en la pestaña Trabajo (Defensa) o mediante puestos personalizados."
-
-msgid "Manage in Work"
-msgstr "Gestionar en Trabajo"
-
-msgid "Assign Guard Captains on the Work tab (Defense) or via Custom Jobs."
-msgstr "Asigna capitanes de la guardia en la pestaña Trabajo (Defensa) o mediante puestos personalizados."
-
-msgid "Assign Stewards, shifts, uniforms, and titles on the Work tab (Town Roles) or via Custom Jobs."
-msgstr "Asigna intendentes, sus turnos, uniformes y títulos en la pestaña Trabajo (Roles de la ciudad) o mediante puestos personalizados."
-
-msgid "Civilians join fights: On"
-msgstr "Civiles se unen al combate: Sí"
-
-msgid "Civilians join fights: Off"
-msgstr "Civiles se unen al combate: No"
-
-msgid "When off, merchants and workers stay Passive so they remain at their posts during host-city guard fights and brawls instead of running off to join in."
-msgstr "Si está desactivado, los comerciantes y trabajadores permanecen en modo Pasivo para no abandonar sus puestos durante peleas o combates de la guardia local."
-
-msgid "Combat Instructor (Train + Aid + Rest)"
-msgstr "Instructor de combate (entrenamiento + auxilio + descanso)"
-
-msgid "{1} assigned here plus {2} covering this role via Custom Jobs"
-msgstr "{1} aquí más {2} cubriendo este rol mediante puestos personalizados"
-
-msgid "{1} assigned here plus {2} via Custom Jobs"
-msgstr "{1} aquí más {2} mediante puestos personalizados"
-
-msgid "Judges arriving settlers, sentences caged prisoners, and assigns idle residents to open jobs ({1}c/shift). Helps with first aid and robotics during quiet moments. You can also cover Steward duties with a Custom Job."
-msgstr "Evalúa a los colonos que llegan, sentencia a los prisioneros en jaulas y asigna residentes ociosos a puestos libres ({1} c/turno). Ayuda con primeros auxilios y robótica en ratos tranquilos. También puedes cubrir esta labor mediante un puesto personalizado."
-
-msgid "Patrols the town on shift and musters guards and turrets to threatened gates during raids ({1}c/day). Wears the Guard Captain uniform if set, else the town guard uniform. You can also cover Guard Captain duties with a Custom Job."
-msgstr "Patrulla la ciudad en su turno y moviliza a la guardia y las torretas hacia las puertas amenazadas durante los asaltos ({1} c/día). Lleva el uniforme de capitán si está configurado, o el de la guardia urbana. También puedes cubrir esta labor mediante un puesto personalizado."
-
-msgid "Also covered by {1} resident(s) via Custom Jobs."
-msgstr "También cubierto por {1} residente(s) mediante puestos personalizados."
 
 msgid "Guard weapons"
 msgstr "Armas de la guardia"
@@ -6641,3 +5866,267 @@ msgstr "equipar y mejorar la armadura desde el almacén"
 
 msgid "uniforms and current armor only"
 msgstr "solo uniformes y armadura actual"
+
+msgid "{1}deposited {2} cats into the buying budget"
+msgstr "{1}depositó {2} cats en el presupuesto de compra"
+
+msgid "{1}withdrew {2} cats from the buying budget"
+msgstr "{1}retiró {2} cats del presupuesto de compra"
+
+msgid "(including shop counters)"
+msgstr "(incluyendo mostradores de tienda)"
+
+msgid "{1}buying budget set to {2}% of town income up to {3} cats{4}"
+msgstr "{1}presupuesto de compra fijado al {2}% de los ingresos hasta {3} cats{4}"
+
+msgid "{1}automatic budget share turned off (cap {2} cats)"
+msgstr "{1}cuota automática del presupuesto desactivada (tope {2} cats)"
+
+msgid "{1}removed {2} from desired goods"
+msgstr "{1}quitó {2} de los bienes deseados"
+
+msgid "{1}marked {2} as desired (target {3})"
+msgstr "{1}marcó {2} como deseado (objetivo {3})"
+
+msgid "{1}allowed Fiefdom mining at {2}"
+msgstr "{1}permitió la minería de Fiefdom en {2}"
+
+msgid "{1}ignored natural resource vein {2}"
+msgstr "{1}ignoró la veta natural {2}"
+
+msgid "{1}mining restricted to resource veins inside the town walls"
+msgstr "{1}minería restringida a las vetas dentro de las murallas"
+
+msgid "{1}mining allowed at all resource veins in town reach"
+msgstr "{1}minería permitida en todas las vetas al alcance de la ciudad"
+
+msgid "{1} stopped mining an ignored resource vein"
+msgstr "{1} dejó de minar una veta ignorada"
+
+msgid "{1} bought {2} desired goods locally at {3} for {4} cats"
+msgstr "{1} compró {2} bienes deseados localmente en {3} por {4} cats"
+
+msgid "marked as Drop storage"
+msgstr "marcado como almacén de descarga"
+
+msgid "removed from Drop storage"
+msgstr "quitado de almacén de descarga"
+
+msgid "{1} departed for {2} to purchase desired goods"
+msgstr "{1} partió hacia {2} para comprar bienes deseados"
+
+msgid "{1} bought {2} desired goods in {3} for {4} cats"
+msgstr "{1} compró {2} bienes deseados en {3} por {4} cats"
+
+msgid "{1} found no affordable desired goods in stock in {2}"
+msgstr "{1} no encontró bienes deseados asequibles en {2}"
+
+msgid "(outside walls)"
+msgstr "(fuera de murallas)"
+
+msgid "Fiefdom miners may work this {1} ({2}% yield{3}). Press to ignore this vein so townspeople do not mine here."
+msgstr "Los mineros de Fiefdom pueden trabajar este {1} (rendimiento {2}%{3}). Pulsa para ignorar esta veta."
+
+msgid "Ignored by Fiefdom miners ({1}% yield{2}). Press to allow townspeople to mine this vein again."
+msgstr "Ignorada por los mineros de Fiefdom (rendimiento {1}%{2}). Pulsa para permitir la minería de nuevo."
+
+msgid "Fiefdom mining: Allowed"
+msgstr "Minería Fiefdom: Permitida"
+
+msgid "Fiefdom mining: Ignored"
+msgstr "Minería Fiefdom: Ignorada"
+
+msgid "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to revert to this building's Town stock rule."
+msgstr "Almacén de descarga: jugadores y caravanas descargan aquí y los porteadores lo ordenan en el stock de la ciudad (nadie devuelve objetos aquí). Pulsa para volver a la regla del edificio."
+
+msgid "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to switch back to Keep for me."
+msgstr "Almacén de descarga: jugadores y caravanas descargan aquí y los porteadores lo ordenan en el stock de la ciudad (nadie devuelve objetos aquí). Pulsa para volver a Guardar para mí."
+
+msgid "Storage: Drop storage"
+msgstr "Almacén: Descarga"
+
+msgid "Every box in this building is town stock. Press to mark this single box as Drop storage (for player dumps and caravan deliveries sorted out by porters)."
+msgstr "Todas las cajas de este edificio son stock de la ciudad. Pulsa para marcar esta caja como almacén de descarga (ordenado por porteadores)."
+
+msgid "Storage: Town stock"
+msgstr "Almacén: Stock de la ciudad"
+
+msgid "Town stock: townspeople eat from it, fetch machine inputs from it and store outputs in it; merchants stock counters from it. Press to switch to Drop storage."
+msgstr "Stock de la ciudad: los residentes comen de aquí, toman materiales y guardan producción; los mercaderes surten mostradores. Pulsa para cambiar a almacén de descarga."
+
+msgid "Storage: Keep for me"
+msgstr "Almacén: Guardar para mí"
+
+msgid "Kept for you: townspeople and guards never take from it or put anything in it. Press to make it Town stock."
+msgstr "Guardado para ti: residentes y guardias nunca toman ni guardan nada aquí. Pulsa para hacerlo stock de la ciudad."
+
+msgid "Add Desired Item (Buy Orders)"
+msgstr "Añadir bien deseado (compras)"
+
+msgid "Desired: {1}"
+msgstr "Deseado: {1}"
+
+msgid "{1} cats"
+msgstr "{1} cats"
+
+msgid "BUYING BUDGET & INCOME SHARE"
+msgstr "PRESUPUESTO DE COMPRA Y CUOTA"
+
+msgid "Transfer cats"
+msgstr "Transferir cats"
+
+msgid "Move cats manually between your faction wallet and this town's buying budget."
+msgstr "Mueve cats manualmente entre los fondos de tu facción y el presupuesto de compra de esta ciudad."
+
+msgid "Amount of cats to deposit or withdraw."
+msgstr "Cantidad de cats para depositar o retirar."
+
+msgid "Deposit"
+msgstr "Depositar"
+
+msgid "Withdraw"
+msgstr "Retirar"
+
+msgid "Auto budget cap (cats)"
+msgstr "Tope auto del presupuesto (cats)"
+
+msgid "Automatic income share stops filling the buying budget once it reaches this cap."
+msgstr "La cuota automática deja de llenar el presupuesto al alcanzar este tope."
+
+msgid "Type maximum cats for automatic budget saving (0 to 10,000,000)."
+msgstr "Escribe el máximo de cats para ahorro automático (0 a 10.000.000)."
+
+msgid "Budget share (%)"
+msgstr "Cuota del presupuesto (%)"
+
+msgid "Whole percentage (0 to 100) of Fiefdom income (caravans, merchant cuts, inn rent) set aside into the buying budget until the cap is reached."
+msgstr "Porcentaje entero (0 a 100) de ingresos de Fiefdom (caravanas, mercaderes, posada) apartado para compras hasta el tope."
+
+msgid "Type whole percentage 0 to 100 (rounded to whole cats)."
+msgstr "Escribe un porcentaje entero de 0 a 100 (redondeado a cats enteros)."
+
+msgid "Include player shop counters"
+msgstr "Incluir mostradores del jugador"
+
+msgid "When On, normal player-stocked shop counter sales also set aside the same Budget share into this budget."
+msgstr "Si está activo, las ventas de mostradores surtidos por el jugador también apartan la misma cuota."
+
+msgid "Caravan traders and local porters spend only from this budget to buy Desired items and unload them into Drop storage."
+msgstr "Los comerciantes de caravana y porteadores solo gastan este presupuesto para comprar bienes deseados y los dejan en el almacén de descarga."
+
+msgid "Townspeople use Town stock boxes only. Drop storage boxes accept player dumps and caravan deliveries for porters to sort out automatically."
+msgstr "Los residentes solo usan el stock de la ciudad. Los almacenes de descarga aceptan tus objetos y entregas de caravanas para que los porteadores los ordenen."
+
+msgid "{1} stock"
+msgstr "{1} stock"
+
+msgid "{1} drop"
+msgstr "{1} desc."
+
+msgid ", {1} private"
+msgstr ", {1} priv."
+
+msgid "Mark every private non-armory storage box in this town as Town stock (Drop storage and Disposal boxes stay untouched)."
+msgstr "Marcar cada caja privada (salvo armerías) como stock de la ciudad (descarga y descarte no cambian)."
+
+msgid "{1} tracked ·"
+msgstr "{1} en lista ·"
+
+msgid "{1} desired"
+msgstr "{1} deseados"
+
+msgid "STOCK, RESERVES & DESIRED GOODS"
+msgstr "STOCK, RESERVAS Y BIENES DESEADOS"
+
+msgid "+ Add desired v"
+msgstr "+ Añadir deseado v"
+
+msgid "Pick any item from the game to mark as Desired for caravan and local-porter buy orders (even if current stock is 0)."
+msgstr "Elige cualquier objeto del juego como deseado para compras de caravanas y porteadores (incluso con stock 0)."
+
+msgid "DESIRED"
+msgstr "DESEADO"
+
+msgid "Auto reserve: {1} | Custom floor: {2} | Never-sell boxes: {3} | Desired target: {4}"
+msgstr "Reserva auto: {1} | Mínimo propio: {2} | Cajas sin venta: {3} | Objetivo deseado: {4}"
+
+msgid "Type minimum reserve floor for {1} (0 = automatic)."
+msgstr "Escribe la reserva mínima para {1} (0 = automático)."
+
+msgid "Type Desired stock target for {1} (0 = off). Caravans and local porters buy up to this count using the Buying budget."
+msgstr "Escribe el objetivo deseado para {1} (0 = desactivado). Caravanas y porteadores compran hasta esta cantidad usando el presupuesto."
+
+msgid "No town-stock reserves tracked yet. Use + Add desired to add a buy order."
+msgstr "Aún no hay reservas registradas. Usa + Añadir deseado para crear una orden de compra."
+
+msgid "PRISONER & SLAVERY POLICIES"
+msgstr "POLÍTICAS DE PRISIONEROS Y ESCLAVOS"
+
+msgid "PRISONER POLICIES (RACES & FACTIONS)"
+msgstr "POLÍTICAS DE PRISIONEROS (RAZAS Y FACCIONES)"
+
+msgid "Choose what jailors and stewards automatically do with prisoners of each race or faction placed in your cages (hold, recruit, enslave, or execute; your manual sentence always wins). Attack-on-sight stays off in NPC towns."
+msgstr "Elige qué hacen automáticamente carceleros e intendentes con los prisioneros de cada raza o facción en tus jaulas (retener, reclutar, esclavizar o ejecutar; tu sentencia manual siempre manda). Atacar a la vista permanece desactivado en ciudades PNJ."
+
+msgid "CAGED POLICY"
+msgstr "EN JAULA"
+
+msgid "Resident cap ({1} now)"
+msgstr "Límite de residentes ({1} hoy)"
+
+msgid "Type a resident cap (1 to 200) or use the step buttons."
+msgstr "Escribe un límite de residentes (1 a 200) o usa los botones."
+
+msgid "Animal cap ({1} now)"
+msgstr "Límite de animales ({1} hoy)"
+
+msgid "Type an animal cap (0 to 100) or use the step buttons."
+msgstr "Escribe un límite de animales (0 a 100) o usa los botones."
+
+msgid "When On, Fiefdom skips natural resource veins outside your town walls. Veins inside your walls are always preferred first."
+msgstr "Si está activo, Fiefdom omite vetas naturales fuera de tus murallas. Las vetas dentro de las murallas siempre tienen prioridad."
+
+msgid "Inside walls only"
+msgstr "Solo dentro de murallas"
+
+msgid "RESOURCE VEINS ({1})"
+msgstr "VETAS NATURALES ({1})"
+
+msgid "Outside"
+msgstr "Fuera"
+
+msgid "Inside"
+msgstr "Dentro"
+
+msgid "Near"
+msgstr "Cerca"
+
+msgid "Allowed"
+msgstr "Permitida"
+
+msgid "Ignored"
+msgstr "Ignorada"
+
+msgid "Press to ignore this specific vein so miners skip it."
+msgstr "Pulsa para ignorar esta veta y que los mineros la omitan."
+
+msgid "Ignored by miners. Press to allow mining this vein again."
+msgstr "Ignorada por los mineros. Pulsa para permitir minar aquí de nuevo."
+
+msgid "Feeds prisoners in your cages, carries out Policies sentences, recruits eligible prisoners, and manages slaves inside your owned buildings ({1}c/day)."
+msgstr "Alimenta a los prisioneros en tus jaulas, cumple sentencias de políticas, recluta prisioneros elegibles y gestiona esclavos en tus edificios ({1}c/día)."
+
+msgid "Delivers food to residents and caged prisoners, sorts Drop storage, collects unowned loose items around town, buys Desired items locally using Buying budget, and services machines ({1}c/day)."
+msgstr "Entrega comida a residentes y prisioneros, ordena el almacén de descarga, recoge objetos sin dueño en la ciudad, compra bienes deseados localmente con el presupuesto y atiende máquinas ({1}c/día)."
+
+msgid "Delivers food, sorts Drop storage, tidies loose items, buys Desired items from visiting traders using Buying budget, fills and empties automatic machines, and hauls to storage ({1}c/day)."
+msgstr "Entrega comida, ordena el almacén de descarga, recoge objetos sueltos, compra bienes deseados a mercaderes visitantes con el presupuesto, abastece máquinas y acarrea al almacén ({1}c/día)."
+
+msgid "How many are sent to this work on each shift. Type a number, or use -, +, or All; 0 closes it."
+msgstr "Cuántos se asignan a este trabajo por turno. Escribe un número o usa -, + o Todos; 0 lo cierra."
+
+msgid "Type exact places (0 to {1})."
+msgstr "Escribe el número exacto de puestos (0 a {1})."
+
+msgid "[BOUGHT] {1}x {2}{3} · -{4}c"
+msgstr "[COMPRADO] {1}x {2}{3} · -{4}c"

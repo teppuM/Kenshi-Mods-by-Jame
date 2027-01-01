@@ -273,7 +273,7 @@ public sealed partial class FiefdomSystem
                 long cut = price * cutPercent / 100;
                 if (merchantLid != 0 && FiefdomApi.DecisionHooks.Length > 0) cut = DecideSaleSplit(world, state.Key, merchantLid, price, cut).Cut;
                 caravan.Money -= price;
-                AddTownMoney(world, town, cut);
+                CreditTownIncome(world, town, state, cut);
                 merchant.Money += price - cut;
                 RecordPlayerCut(state.Key, cut);
                 counts[item.Record] -= moved;

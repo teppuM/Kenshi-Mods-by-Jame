@@ -30,6 +30,12 @@ public sealed record ApplyCustomJobPreset(
 public sealed record SetBoxNeverSell(string Site, bool NeverSell) : SimCommand, IPausedCommand;
 
 /// <summary>
+/// Marks or unmarks a storage container as Drop storage (players and returning caravans unload into it; porters and haulers automatically sort
+/// its contents out into matching Town Stock containers and never deposit back into it).
+/// </summary>
+public sealed record SetDropStorage(string Site, bool On) : SimCommand, IPausedCommand;
+
+/// <summary>
 /// Sets a custom minimum reserve floor (0..99999; 0 reverts to automatic town needs) for a stock pool/category or item record.
 /// </summary>
 public sealed record SetReserveFloor(int Town, bool IsCategory, string Key, int Floor) : SimCommand, IPausedCommand;
@@ -48,7 +54,8 @@ public sealed record StockReserveLine(
     bool IsCategory = false,
     int AutoReserve = 0,
     int CustomFloor = 0,
-    int NeverSellHeld = 0);
+    int NeverSellHeld = 0,
+    int DesiredTarget = 0);
 
 /// <summary>
 /// Per-building storage summary for batch storage controls on the Economy &amp; Stock tab.
@@ -57,6 +64,35 @@ public sealed record BuildingBoxSummary(string SiteId, string Name, int TownStoc
 
 public sealed partial class FiefdomSystem
 {
+    /// <summary>
+    /// Storage container building ids marked as Drop Storage (saved from format 55).
+    /// </summary>
+    readonly SortedSet<string> _dropBoxes = new(StringComparer.Ordinal);
+
+    internal bool IsDropBox(string siteId) => _dropBoxes.Count > 0 && _dropBoxes.Contains(siteId);
+
+    void WriteDropBoxes(BinaryWriter w)
+    {
+        w.Write(_dropBoxes.Count);
+        foreach (string id in _dropBoxes) w.Write(id);
+    }
+
+    void ReadDropBoxes(BinaryReader r)
+    {
+        _dropBoxes.Clear();
+        for (int n = r.ReadInt32(); n > 0; n--)
+        {
+            string id = r.ReadString();
+            if (!string.IsNullOrEmpty(id)) _dropBoxes.Add(id);
+        }
+    }
+
+    void HashDropBoxes(ref StateHasher h)
+    {
+        h.Add(_dropBoxes.Count + 5520);
+        foreach (string id in _dropBoxes) h.Add(Rng.StableHash(id) + 5521);
+    }
+
     bool ApplyStorageBatchCommand(World world, SimCommand command)
     {
         switch (command)
@@ -69,6 +105,9 @@ public sealed partial class FiefdomSystem
                 return true;
             case SetBoxNeverSell neverSell:
                 ApplySetBoxNeverSell(world, neverSell);
+                return true;
+            case SetDropStorage drop:
+                ApplySetDropStorage(world, drop);
                 return true;
             case SetReserveFloor floor:
                 ApplySetReserveFloor(world, floor);
@@ -87,7 +126,7 @@ public sealed partial class FiefdomSystem
     void ApplySetBoxNeverSell(World world, SetBoxNeverSell cmd)
     {
         if (string.IsNullOrEmpty(cmd.Site) || OwnedInTown(world, cmd.Site) is not { } site
-            || !StorageRecords.Contains(site.Record) || IsArmory(site) || IsDisposalBox(site.Id))
+            || !StorageRecords.Contains(site.Record) || IsArmory(site) || IsDisposalBox(site.Id) || IsDropBox(site.Id))
             return;
         bool changed = cmd.NeverSell ? _neverSellBoxes.Add(site.Id) : _neverSellBoxes.Remove(site.Id);
         if (!changed) return;
@@ -97,6 +136,69 @@ public sealed partial class FiefdomSystem
         Log($"storage {site.Id}: never sell {(cmd.NeverSell ? "on" : "off")}");
         _dirty = true;
     }
+
+    void ApplySetDropStorage(World world, SetDropStorage cmd)
+    {
+        if (string.IsNullOrEmpty(cmd.Site) || OwnedInTown(world, cmd.Site) is not { } site
+            || !StorageRecords.Contains(site.Record) || IsArmory(site))
+            return;
+        bool changed;
+        if (cmd.On)
+        {
+            changed = _dropBoxes.Add(site.Id);
+            _disposalBoxes.Remove(site.Id);
+            _neverSellBoxes.Remove(site.Id);
+            _marks.Remove(site.Id);
+        }
+        else
+        {
+            changed = _dropBoxes.Remove(site.Id);
+        }
+        if (!changed) return;
+        int townNum = TownOf(world, site);
+        if (FindTownByNumber(world, townNum) is { } town && KeyOf(town) is { } key)
+            TownOf(key).Tell(world.GameHours, $"{ActorPrefix(world, cmd)}{EngineHooks.SiteDisplayName(site)}: {(cmd.On ? "marked as Drop storage" : "removed from Drop storage")}");
+        Log($"storage {site.Id}: drop storage {(cmd.On ? "on" : "off")}");
+        ResetStoreCache();
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// Finds a complete, non-closed Drop Storage container in <paramref name="town"/> that accepts <paramref name="item"/> and has room for it.
+    /// </summary>
+    internal string? FindDropStorageBox(World world, int town, ItemInstance item, System.Numerics.Vector3? near = null, string? excludeBox = null,
+        HashSet<string>? skipped = null)
+    {
+        if (_dropBoxes.Count == 0) return null;
+        string? best = null;
+        float bestD2 = float.MaxValue;
+        var from2 = near is { } np ? new System.Numerics.Vector2(np.X, np.Z) : default;
+        bool useDist = near.HasValue;
+        foreach (var (m, site) in GetWorldIndex(world).ForTown(town).CompleteMachines)
+        {
+            if (excludeBox is not null && site.Id == excludeBox) continue;
+            if (skipped is not null && skipped.Contains(site.Id)) continue;
+            if (!m.Data.IsStorage || m.Closed || m.Storage is not { } stock) continue;
+            if (!IsDropBox(site.Id) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
+            bool specialized = m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != Meitou.Data.Fcs.FcsRecordType.Item;
+            if (specialized ? !m.Data.Accepts(item.Record, item.Type) : !m.Data.TakesByHand(item.Record, item.Type)) continue;
+            if (!stock.HasRoomIn(Carried, item)) continue;
+            float d2 = useDist ? System.Numerics.Vector2.DistanceSquared(from2, new(site.Position.X, site.Position.Z)) : 0f;
+            if (best is not null && (useDist ? (d2 > bestD2 || (d2 == bestD2 && StringComparer.Ordinal.Compare(site.Id, best) >= 0)) : StringComparer.Ordinal.Compare(site.Id, best) >= 0))
+                continue;
+            best = site.Id;
+            bestD2 = d2;
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// Preferred unload box for returning caravans and local-buying porters: Drop Storage first, falling back to Town Stock when no Drop Storage
+    /// has room.
+    /// </summary>
+    internal string? FindPurchaseUnloadBox(World world, int town, ItemInstance item, System.Numerics.Vector3? near = null, string? excludeBox = null,
+        HashSet<string>? skipped = null) =>
+        FindDropStorageBox(world, town, item, near, excludeBox, skipped) ?? FindTidyBox(world, town, item, near, excludeBox);
 
     void ApplySetReserveFloor(World world, SetReserveFloor cmd)
     {
@@ -156,7 +258,7 @@ public sealed partial class FiefdomSystem
         int changed = 0;
         foreach (var site in GetWorldIndex(world).ForTown(town.Number).CompleteSites)
         {
-            if (!StorageRecords.Contains(site.Record) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
+            if (!StorageRecords.Contains(site.Record) || IsArmory(site) || IsDisposalBox(site.Id) || IsDropBox(site.Id)) continue;
             if (command.TownStock)
             {
                 if (!IsTownStock(world, site))
@@ -247,7 +349,8 @@ public sealed partial class FiefdomSystem
         bool IsAnimalFood,
         bool IsFirstAid,
         bool IsRobotKit,
-        Goods Kind);
+        Goods Kind,
+        int DesiredTarget = 0);
 
     /// <summary>
     /// Pure helper producing sorted <see cref="StockReserveLine"/> rows from measured town-stock totals and reserves.
@@ -320,10 +423,12 @@ public sealed partial class FiefdomSystem
                 int gTot = goodsTotals?.GetValueOrDefault(entry.Kind) ?? 0;
                 cap = Math.Min(cap, Math.Max(0, gTot - gFloor));
             }
-            int surplus = CalcSurplus(entry.Total, entry.NeverSell, entry.AutoReserve, entry.CustomFloor, cap);
-            string category = entry.AutoReserve > 0 || entry.CustomFloor > 0 ? "Reserved" : GoodsLabel(entry.Kind);
+            int effectiveFloor = Math.Max(entry.CustomFloor, entry.DesiredTarget);
+            int surplus = CalcSurplus(entry.Total, entry.NeverSell, entry.AutoReserve, effectiveFloor, cap);
+            string category = entry.DesiredTarget > 0 ? "Desired" : (entry.AutoReserve > 0 || entry.CustomFloor > 0 ? "Reserved" : GoodsLabel(entry.Kind));
             list.Add(new StockReserveLine(entry.Name, category, entry.Total, entry.Total - surplus, surplus,
-                Key: entry.Record, IsCategory: false, AutoReserve: entry.AutoReserve, CustomFloor: entry.CustomFloor, NeverSellHeld: entry.NeverSell));
+                Key: entry.Record, IsCategory: false, AutoReserve: entry.AutoReserve, CustomFloor: entry.CustomFloor, NeverSellHeld: entry.NeverSell,
+                DesiredTarget: entry.DesiredTarget));
         }
         return list;
     }
@@ -415,22 +520,24 @@ public sealed partial class FiefdomSystem
         var allKeys = new SortedSet<string>(itemMeta.Keys, StringComparer.Ordinal);
         allKeys.UnionWith(needs.Keys);
         allKeys.UnionWith(state.ItemReserveFloors.Keys);
+        allKeys.UnionWith(state.DesiredGoods.Keys);
 
         var measured = new List<MeasuredStockItem>(allKeys.Count);
         foreach (string rec in allKeys)
         {
             int autoReq = needs.GetValueOrDefault(rec);
             int customFloor = state.ItemReserveFloors.GetValueOrDefault(rec);
+            int desiredTarget = state.DesiredGoods.GetValueOrDefault(rec);
             if (itemMeta.TryGetValue(rec, out var m))
             {
                 measured.Add(new MeasuredStockItem(rec, m.Name, m.Total, m.NeverSell, autoReq, customFloor,
-                    m.IsFood, m.IsAnimalFood, m.IsFirstAid, m.IsRobotKit, m.Kind));
+                    m.IsFood, m.IsAnimalFood, m.IsFirstAid, m.IsRobotKit, m.Kind, desiredTarget));
             }
-            else if (autoReq > 0 || customFloor > 0)
+            else if (autoReq > 0 || customFloor > 0 || desiredTarget > 0)
             {
                 var dkind = _data.Db.Find(rec) is { } drec ? KindOfRecord(drec) : Goods.Other;
                 measured.Add(new MeasuredStockItem(rec, DisplayItemName(rec), 0, 0, autoReq, customFloor,
-                    false, false, false, false, dkind));
+                    false, false, false, false, dkind, desiredTarget));
             }
         }
 

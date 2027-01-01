@@ -191,9 +191,17 @@ public sealed partial class FiefdomSystem
         foreach (var id in kept)
             if (!id.IsNone) survivors.Add(id.Value);
 
-        // 4. Prune _towns to surviving towns and reset transient arrival/sighting timers.
+        // 4. Prune _towns to surviving towns (refunding any unspent BuyingBudget) and reset transient arrival/sighting timers.
         foreach (string k in _towns.Keys.Where(k => !survivingTowns.Contains(k)).ToList())
+        {
+            if (_towns.TryGetValue(k, out var removedState) && removedState.BuyingBudget > 0)
+            {
+                int ownerFac = removedState.OwnerFaction >= 0 ? removedState.OwnerFaction : world.Player.Faction;
+                MpBridge.AddMoney(world, ownerFac, removedState.BuyingBudget);
+                Log($"save import refunded {removedState.BuyingBudget}c buying budget from removed town {k}");
+            }
             _towns.Remove(k);
+        }
         foreach (var state in _towns.Values)
         {
             state.NextArrival = double.NaN;
@@ -287,6 +295,8 @@ public sealed partial class FiefdomSystem
             _cosmeticPosts.Clear();
             _disposalBoxes.Clear();
             _neverSellBoxes.Clear();
+            _dropBoxes.Clear();
+            ClearNaturalResourceState();
             _forbiddenBeds.Clear();
             _bedOwners.Clear();
             _gateFollowsMuster.Clear();
@@ -307,6 +317,7 @@ public sealed partial class FiefdomSystem
                 foreach (string s in _cosmeticPosts.Where(s => !SiteExists(s)).ToList()) _cosmeticPosts.Remove(s);
                 foreach (string s in _disposalBoxes.Where(s => !SiteExists(s)).ToList()) _disposalBoxes.Remove(s);
                 foreach (string s in _neverSellBoxes.Where(s => !SiteExists(s)).ToList()) _neverSellBoxes.Remove(s);
+                foreach (string s in _dropBoxes.Where(s => !SiteExists(s)).ToList()) _dropBoxes.Remove(s);
                 foreach (string s in _forbiddenBeds.Where(s => !SiteExists(s)).ToList()) _forbiddenBeds.Remove(s);
                 foreach (string s in _bedOwners.Keys.Where(s => !SiteExists(s)).ToList()) _bedOwners.Remove(s);
                 foreach (string s in _gateFollowsMuster.Where(s => !SiteExists(s)).ToList()) _gateFollowsMuster.Remove(s);

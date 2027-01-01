@@ -165,8 +165,8 @@ public sealed partial class FiefdomSystem
     void ApplySetJobUniform(World world, PlayerTown town, TownState state, string jobKey, CharacterId from, bool clear, double now, SimCommand? command = null)
     {
         if (string.IsNullOrEmpty(jobKey)) return;
-        if (IsCityProperty(town) && jobKey is GuardUniformKey or GateGuardUniformKey or SlaveUniformKey
-            or CaptainTitleKey or JailorTitleKey or HandlerTitleKey or PatrolLeaderTitleKey or RoadGuardTitleKey)
+        if (IsCityProperty(town) && jobKey is GuardUniformKey or GateGuardUniformKey
+            or CaptainTitleKey or HandlerTitleKey)
             return;
         if (jobKey == GuardUniformKey)
         {
@@ -615,7 +615,7 @@ public sealed partial class FiefdomSystem
             payer.Money -= bought.Price;
             int cutPercent = Math.Clamp(FiefdomSettings.Current.PlayerSalesCutPercent, 0, 100);
             long cut = bought.Price * cutPercent / 100;
-            AddTownMoney(world, town, cut);
+            CreditTownIncome(world, town, state, cut);
             bought.Merchant.Money += bought.Price - cut;
             ReportSale(world, state.Key, town.Name, bought.Counter, cold, pieceName, bought.Price);
             RecordPlayerCut(state.Key, cut);
@@ -887,7 +887,7 @@ public sealed partial class FiefdomSystem
             payer.Money -= bought.Price;
             int cutPercent = Math.Clamp(FiefdomSettings.Current.PlayerSalesCutPercent, 0, 100);
             long cut = bought.Price * cutPercent / 100;
-            AddTownMoney(world, town, cut);
+            CreditTownIncome(world, town, state, cut);
             bought.Merchant.Money += bought.Price - cut;
             ReportSale(world, state.Key, town.Name, bought.Counter, cold, pieceName, bought.Price);
             RecordPlayerCut(state.Key, cut);

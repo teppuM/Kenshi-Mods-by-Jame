@@ -1,3 +1,4 @@
+using System.Globalization;
 using Meitou.Data.Ui;
 using Meitou.Game.Ui;
 
@@ -11,19 +12,117 @@ sealed partial class FiefdomUi
     {
         counts ??= new TownCounts(0, 0, 0, 0, 0);
         const float colGap = 10f;
-        float leftW = MathF.Floor((w - colGap) * 0.48f);
+        float leftW = MathF.Floor((w - colGap) * 0.46f);
         float rightW = w - colGap - leftW;
         float rightX = leftW + colGap;
 
-        // Left column: Daily Budget + Town Economy (scrollable when needed)
+        bool canManage = FiefdomSystem.LocalViewer.CanManage(town);
+
+        // Left column (scrollable): Buying Budget & Income Share + Daily Budget + Wages & Inn Pricing
+        float lCardW = leftW - 14f;
+        float lKvW = lCardW - 12f;
+
+        // Card 1: Buying Budget & Income Share
+        var bbNotes = WrapText("Caravan traders and local porters spend only from this budget to buy Desired items and unload them into Drop storage.", CharsFor(lKvW - 8f, 0.82f)).ToList();
+        float buyCardH = 28f + 4 * 28f + Math.Max(1, bbNotes.Count) * 16f + 8f;
+        string buyHeaderRight = town.BuyingBudgetCap > 0
+            ? FiefdomText.T($"{HexGold}{FiefdomView.FormatNum(town.BuyingBudget)} / {FiefdomView.FormatNum(town.BuyingBudgetCap)}c")
+            : FiefdomText.T($"{HexGold}{FiefdomView.FormatNum(town.BuyingBudget)} cats");
+        var buyCard = MakeCard(keys, "ec-buy-budget", "BUYING BUDGET & INCOME SHARE", buyHeaderRight, 0f, 0f, lCardW, buyCardH);
+        float bby = 28f;
+
+        // Row 1: Manual transfer amount + Deposit + Withdraw
+        var xferRow = new UiNode(keys.Node("ec-bb-xfer")) { Placement = P(lKvW, 26f, 6f, bby), Style = keys.RowEven };
+        xferRow.Children.Add(new UiNode(keys.Node("ec-bb-xfer-lbl"), UiNodeKind.Label)
+        {
+            Placement = P(new UiLength(-228f, 1f), 22f, 6f, 2f), Style = keys.Text, Text = "Transfer cats",
+            Tooltip = "Move cats manually between your faction wallet and this town's buying budget.",
+        });
+        xferRow.Children.Add(new UiNode(keys.Node("ec-bb-xfer-box"), UiNodeKind.TextBox)
+        {
+            Placement = P(72f, 22f, Right: 148f, Top: 2f), Style = keys.Input,
+            Text = NumDraft("budget-xfer", "1000"), MaxLength = 8, Enabled = canManage,
+            Tooltip = "Amount of cats to deposit or withdraw.",
+            Action = keys.TextAction, Argument = "num:budget-xfer",
+        });
+        xferRow.Children.Add(new UiNode(keys.Node("ec-bb-dep"), UiNodeKind.Button)
+        {
+            Placement = P(66f, 22f, Right: 78f, Top: 2f), Style = keys.SmallChosen,
+            Text = "Deposit", Enabled = canManage, Action = keys.Do, Argument = "budget-deposit",
+        });
+        xferRow.Children.Add(new UiNode(keys.Node("ec-bb-wdr"), UiNodeKind.Button)
+        {
+            Placement = P(72f, 22f, Right: 2f, Top: 2f), Style = keys.Small,
+            Text = "Withdraw", Enabled = canManage && town.BuyingBudget > 0, Action = keys.Do, Argument = "budget-withdraw",
+        });
+        buyCard.Children.Add(xferRow);
+        bby += 28f;
+
+        // Row 2: Automatic Budget Cap (free-write numeric)
+        var capRow = new UiNode(keys.Node("ec-bb-cap")) { Placement = P(lKvW, 26f, 6f, bby), Style = keys.RowOdd };
+        capRow.Children.Add(new UiNode(keys.Node("ec-bb-cap-lbl"), UiNodeKind.Label)
+        {
+            Placement = P(new UiLength(-126f, 1f), 22f, 6f, 2f), Style = keys.Text, Text = "Auto budget cap (cats)",
+            Tooltip = "Automatic income share stops filling the buying budget once it reaches this cap.",
+        });
+        capRow.Children.Add(new UiNode(keys.Node("ec-bb-cap-box"), UiNodeKind.TextBox)
+        {
+            Placement = P(114f, 22f, Right: 4f, Top: 2f), Style = keys.Input,
+            Text = NumDraft("budget-cap", town.BuyingBudgetCap.ToString(CultureInfo.InvariantCulture)),
+            Tooltip = "Type maximum cats for automatic budget saving (0 to 10,000,000).",
+            Enabled = canManage, Action = keys.TextAction, Argument = "num:budget-cap", MaxLength = 8,
+        });
+        buyCard.Children.Add(capRow);
+        bby += 28f;
+
+        // Row 3: Budget share % (free-write whole number 0..100)
+        var shareRow = new UiNode(keys.Node("ec-bb-share")) { Placement = P(lKvW, 26f, 6f, bby), Style = keys.RowEven };
+        shareRow.Children.Add(new UiNode(keys.Node("ec-bb-share-lbl"), UiNodeKind.Label)
+        {
+            Placement = P(new UiLength(-126f, 1f), 22f, 6f, 2f), Style = keys.Text, Text = "Budget share (%)",
+            Tooltip = "Whole percentage (0 to 100) of Fiefdom income (caravans, merchant cuts, inn rent) set aside into the buying budget until the cap is reached.",
+        });
+        shareRow.Children.Add(new UiNode(keys.Node("ec-bb-share-box"), UiNodeKind.TextBox)
+        {
+            Placement = P(64f, 22f, Right: 4f, Top: 2f), Style = keys.Input,
+            Text = NumDraft("budget-share", town.BudgetSharePercent.ToString(CultureInfo.InvariantCulture)),
+            Tooltip = "Type whole percentage 0 to 100 (rounded to whole cats).",
+            Enabled = canManage, Action = keys.TextAction, Argument = "num:budget-share", MaxLength = 3,
+        });
+        buyCard.Children.Add(shareRow);
+        bby += 28f;
+
+        // Row 4: Include normal player-stocked shop counters toggle
+        var cntRow = new UiNode(keys.Node("ec-bb-cnt")) { Placement = P(lKvW, 26f, 6f, bby), Style = keys.RowOdd };
+        cntRow.Children.Add(new UiNode(keys.Node("ec-bb-cnt-lbl"), UiNodeKind.Label)
+        {
+            Placement = P(new UiLength(-80f, 1f), 22f, 6f, 2f), Style = keys.Text,
+            Text = FitText("Include player shop counters", lKvW - 86f, 0.88f),
+            Tooltip = "When On, normal player-stocked shop counter sales also set aside the same Budget share into this budget.",
+        });
+        cntRow.Children.Add(new UiNode(keys.Node("ec-bb-cnt-btn"), UiNodeKind.Button)
+        {
+            Placement = P(66f, 22f, Right: 4f, Top: 2f),
+            Style = town.BudgetShareIncludesShopCounters ? keys.SmallChosen : keys.Small,
+            Text = town.BudgetShareIncludesShopCounters ? "On" : "Off",
+            Enabled = canManage, Action = keys.Do, Argument = "budget-shop-counters",
+        });
+        buyCard.Children.Add(cntRow);
+        bby += 28f;
+
+        for (int bi = 0; bi < bbNotes.Count; bi++)
+        {
+            buyCard.Children.Add(new UiNode(keys.Node($"ec-bb-note-{bi}"), UiNodeKind.Label)
+            {
+                Placement = P(lKvW - 4f, 16f, 8f, bby + bi * 16f), Style = keys.Note,
+                Text = Esc(bbNotes[bi]),
+            });
+        }
+
+        // Card 2: Daily Budget Estimate
         var b = town.Budget;
         bool hasLastDay = town.LastPaid > 0 || town.LastUnpaid > 0;
         float budgetCardH = 28f + (hasLastDay ? 10 : 9) * 25f + 12f + 6f;
-        float econCardH = town.IsCityProperty ? 28f + 2 * 40f + 8f : 28f + 3 * 40f + 8f;
-        bool leftNeedsScroll = h < budgetCardH + 8f + econCardH;
-        float lCardW = leftNeedsScroll ? leftW - 14f : leftW;
-        float lKvW = lCardW - 12f;
-
         string netSign = b.NetPerDay >= 0 ? "+" : "";
         string netStr = FiefdomText.T($"{(b.NetPerDay >= 0 ? HexGood : HexBad)}{netSign}{FiefdomView.FormatNum(b.NetPerDay)} cats/day");
         var budget = MakeCard(keys, "ec-budget", "DAILY BUDGET (ESTIMATE)", netStr, 0f, 0f, lCardW, budgetCardH);
@@ -45,7 +144,8 @@ sealed partial class FiefdomUi
             AddKvRow(budget, keys, "ec-b-last", by, 9, "Last day change", FiefdomText.T($"{HexInk}{FiefdomView.FormatNum(town.LastPaid)} cats paid{unpaidPart}"), lKvW);
         }
 
-        bool canManage = FiefdomSystem.LocalViewer.CanManage(town);
+        // Card 3: Wages & Inn Pricing
+        float econCardH = town.IsCityProperty ? 28f + 2 * 40f + 8f : 28f + 3 * 40f + 8f;
         var econ = town.Economy;
         bool anyOverride = town.IsCityProperty
             ? econ.WorkerWageOverride.HasValue || econ.InnPriceOverride.HasValue
@@ -53,7 +153,7 @@ sealed partial class FiefdomUi
         var econCard = MakeCard(keys, "ec-econ",
             "WAGES & INN PRICING",
             anyOverride ? "Custom rates" : "Global defaults",
-            0f, leftNeedsScroll ? 0f : budgetCardH + 8f, lCardW, econCardH);
+            0f, 0f, lCardW, econCardH);
         float ey = 28f;
         int econRowIdx = 0;
         ey = AddEconomyRow(econCard, keys, "ec-e-worker", ey, econRowIdx++, lKvW, canManage,
@@ -80,29 +180,24 @@ sealed partial class FiefdomUi
                 ? "Nightly bed price for local guests staying in your public guest inn buildings. Fair ceiling rises as you open stocked shops."
                 : "Nightly bed price for visiting guests. Fair ceiling rises as your town opens stocked shops; overpriced rooms turn frugal visitors away and hurt draw.");
 
-        if (leftNeedsScroll)
+        var leftScroll = new UiNode(keys.Node("ec-left-scroll"), UiNodeKind.ScrollView)
         {
-            var leftScroll = new UiNode(keys.Node("ec-left-scroll"), UiNodeKind.ScrollView)
-            {
-                Placement = P(leftW, h, 0f, 0f), Flow = UiFlow.Column, Gap = Px(8f), ScrollBar = true, ScrollStep = Px(28f),
-            };
-            leftScroll.Children.Add(budget);
-            leftScroll.Children.Add(econCard);
-            parent.Children.Add(leftScroll);
-        }
-        else
-        {
-            parent.Children.Add(budget);
-            parent.Children.Add(econCard);
-        }
+            Placement = P(leftW, h, 0f, 0f), Flow = UiFlow.Column, Gap = Px(8f), ScrollBar = true, ScrollStep = Px(28f),
+        };
+        leftScroll.Children.Add(buyCard);
+        leftScroll.Children.Add(budget);
+        leftScroll.Children.Add(econCard);
+        parent.Children.Add(leftScroll);
 
         // Right column top: Batch Storage Controls card
-        int privateBoxes = Math.Max(0, counts.Boxes - counts.TownStock);
+        int privateBoxes = Math.Max(0, counts.Boxes - counts.TownStock - town.DropBoxCount);
         float batchInnerW = rightW - 16f;
-        var noteLines = WrapText("Townspeople eat, haul, and craft using Town stock boxes only. Private boxes stay untouched for your squad.", CharsFor(batchInnerW - 24f, 0.85f)).ToList();
+        var noteLines = WrapText("Townspeople use Town stock boxes only. Drop storage boxes accept player dumps and caravan deliveries for porters to sort out automatically.", CharsFor(batchInnerW - 24f, 0.85f)).ToList();
         float extraNoteH = Math.Max(0, noteLines.Count - 2) * 16f;
-        float batchCardH = 126f + extraNoteH;
-        string boxSummary = FiefdomText.T($"{HexGood}{counts.TownStock} town stock{HexDim}, {HexGold}{privateBoxes} private");
+        float batchCardH = 122f + extraNoteH;
+        string boxSummary = town.DropBoxCount > 0
+            ? FiefdomText.T($"{HexGood}{counts.TownStock} stock{HexDim}, {HexGold}{town.DropBoxCount} drop{HexDim}, {privateBoxes} private")
+            : FiefdomText.T($"{HexGood}{counts.TownStock} town stock{HexDim}, {HexGold}{privateBoxes} private");
         var batchCard = MakeCard(keys, "ec-batch", "STORAGE & BATCH CONTROLS", boxSummary, rightX, 0f, rightW, batchCardH);
         for (int ni = 0; ni < noteLines.Count; ni++)
         {
@@ -116,17 +211,17 @@ sealed partial class FiefdomUi
         float halfBtnW = MathF.Floor((batchInnerW - 6f) * 0.5f);
         batchCard.Children.Add(new UiNode(keys.Node("ec-batch-all-stock"), UiNodeKind.Button)
         {
-            Placement = P(halfBtnW, 24f, 8f, 64f + extraNoteH),
+            Placement = P(halfBtnW, 24f, 8f, 62f + extraNoteH),
             Style = privateBoxes > 0 ? keys.SmallChosen : keys.Small,
             Text = FitText("Mark all town boxes...", halfBtnW - 10f, SmallButtonScale),
-            Tooltip = "Mark every non-armory storage box in this town as Town stock (asks confirmation first).",
+            Tooltip = "Mark every private non-armory storage box in this town as Town stock (Drop storage and Disposal boxes stay untouched).",
             Enabled = canManage && privateBoxes > 0,
             Action = keys.Do,
             Argument = "ask-batch-stock",
         });
         batchCard.Children.Add(new UiNode(keys.Node("ec-batch-bld-dd"), UiNodeKind.Button)
         {
-            Placement = P(halfBtnW, 24f, 8f + halfBtnW + 6f, 64f + extraNoteH),
+            Placement = P(halfBtnW, 24f, 8f + halfBtnW + 6f, 62f + extraNoteH),
             Style = keys.Small,
             Text = FitText(FiefdomText.T($"By building ({town.BuildingBoxes.Count}) v"), halfBtnW - 10f, SmallButtonScale),
             Tooltip = "Choose a building to toggle all boxes inside between Town stock and As marked.",
@@ -141,52 +236,64 @@ sealed partial class FiefdomUi
                 "{1} buildings hold storage boxes (pick By building to toggle one).", town.BuildingBoxes.Count, town.BuildingBoxes.Count);
         batchCard.Children.Add(new UiNode(keys.Node("ec-batch-hint"), UiNodeKind.Label)
         {
-            Placement = P(batchInnerW, 20f, 8f, 94f + extraNoteH), Style = keys.Note,
+            Placement = P(batchInnerW, 20f, 8f, 92f + extraNoteH), Style = keys.Note,
             Text = FitText(bldHint, batchInnerW, 0.85f),
         });
         parent.Children.Add(batchCard);
 
-        // Right column bottom: Stock & Reserves Breakdown card (searchable)
+        // Right column bottom: Stock, Reserves & Desired Goods card (searchable, direct numeric editing)
         float stockY = batchCardH + 8f;
         float stockH = Math.Max(140f, h - stockY);
-        var stockCard = MakeCard(keys, "ec-stock", "STOCK & RESERVES BREAKDOWN", FiefdomText.T($"{town.StockReserves.Count} tracked"), rightX, stockY, rightW, stockH);
+        int desiredCount = town.DesiredGoods.Count;
+        string stockHdrRight = desiredCount > 0
+            ? FiefdomText.T($"{town.StockReserves.Count} tracked · {HexGold}{desiredCount} desired")
+            : FiefdomText.T($"{town.StockReserves.Count} tracked");
+        var stockCard = MakeCard(keys, "ec-stock", "STOCK, RESERVES & DESIRED GOODS", stockHdrRight, rightX, stockY, rightW, stockH);
 
-        // Search bar + Category floors button inside Stock card
-        const float catBtnW = 122f;
-        float clearW = s_stockSearch.Length > 0 ? 24f : 0f;
+        // Search bar + "+ Add desired" + "Category floors" buttons inside Stock card
+        const float catBtnW = 104f;
+        const float addDesBtnW = 110f;
+        float clearW = s_stockSearch.Length > 0 ? 22f : 0f;
         stockCard.Children.Add(new UiNode(keys.Node("ec-stock-search-lbl"), UiNodeKind.Label)
         {
-            Placement = P(54f, 22f, 8f, 28f), Style = keys.Note, Text = "Search:",
+            Placement = P(48f, 22f, 8f, 28f), Style = keys.Note, Text = "Search:",
         });
         stockCard.Children.Add(new UiNode(keys.Node("ec-stock-search"), UiNodeKind.TextBox)
         {
-            Placement = P(Math.Max(80f, rightW - 84f - clearW - catBtnW), 22f, 64f, 28f), Style = keys.Input, Text = s_stockSearch,
+            Placement = P(Math.Max(70f, rightW - 74f - clearW - catBtnW - addDesBtnW - 8f), 22f, 58f, 28f), Style = keys.Input, Text = s_stockSearch,
             Action = keys.TextAction, Argument = "search:stock", MaxLength = 40,
         });
         if (s_stockSearch.Length > 0)
         {
             stockCard.Children.Add(new UiNode(keys.Node("ec-stock-search-clr"), UiNodeKind.Button)
             {
-                Placement = P(20f, 22f, Right: catBtnW + 12f, Top: 28f), Style = keys.Small, Text = "X",
+                Placement = P(20f, 22f, Right: catBtnW + addDesBtnW + 16f, Top: 28f), Style = keys.Small, Text = "X",
                 Action = keys.Do, Argument = "clear-search:stock",
             });
         }
+        stockCard.Children.Add(new UiNode(keys.Node("ec-stock-add-desired"), UiNodeKind.Button)
+        {
+            Placement = P(addDesBtnW, 22f, Right: catBtnW + 12f, Top: 28f), Style = desiredCount > 0 ? keys.SmallChosen : keys.Small,
+            Text = FitText("+ Add desired v", addDesBtnW - 8f, SmallButtonScale),
+            Tooltip = "Pick any item from the game to mark as Desired for caravan and local-porter buy orders (even if current stock is 0).",
+            Enabled = canManage, Action = keys.Do, Argument = "dd:add-desired",
+        });
         int activeCatFloors = town.CategoryReserveFloors.Count;
         stockCard.Children.Add(new UiNode(keys.Node("ec-stock-cat-floors"), UiNodeKind.Button)
         {
             Placement = P(catBtnW, 22f, Right: 8f, Top: 28f), Style = activeCatFloors > 0 ? keys.SmallChosen : keys.Small,
-            Text = FitText(activeCatFloors > 0 ? FiefdomText.T($"Categories ({activeCatFloors}) v") : "Category floors v", catBtnW - 8f, SmallButtonScale),
+            Text = FitText(activeCatFloors > 0 ? FiefdomText.T($"Floors ({activeCatFloors}) v") : "Cat. floors v", catBtnW - 8f, SmallButtonScale),
             Tooltip = "Edit minimum Town Stock reserve floors by pool or goods category",
             Enabled = canManage, Action = keys.Do, Argument = "dd:reserve-cat",
         });
 
-        // Column header
+        // Column header: ITEM | STOCK | SURPLUS | FLOOR (editable) | DESIRED (editable)
         var shead = new UiNode(keys.Node("ec-stock-head")) { Placement = P(rightW - 12f, 20f, 6f, 54f), Style = keys.HeaderBar, Pickable = false };
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-1"), UiNodeKind.Label) { Placement = P(new UiLength(-270f, 1f), 18f, 6f, 1f), Style = keys.CardTitle, Text = "ITEM / POOL" });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-2"), UiNodeKind.Label) { Placement = P(54f, 18f, Right: 204f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}STOCK") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-3"), UiNodeKind.Label) { Placement = P(54f, 18f, Right: 146f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}HELD") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-4"), UiNodeKind.Label) { Placement = P(58f, 18f, Right: 84f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}SURPLUS") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-5"), UiNodeKind.Label) { Placement = P(76f, 18f, Right: 4f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}FLOOR") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-1"), UiNodeKind.Label) { Placement = P(new UiLength(-262f, 1f), 18f, 6f, 1f), Style = keys.CardTitle, Text = "ITEM / POOL" });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-2"), UiNodeKind.Label) { Placement = P(46f, 18f, Right: 204f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}STOCK") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-4"), UiNodeKind.Label) { Placement = P(52f, 18f, Right: 146f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}SURPLUS") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-5"), UiNodeKind.Label) { Placement = P(64f, 18f, Right: 76f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexDim}FLOOR") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-6"), UiNodeKind.Label) { Placement = P(68f, 18f, Right: 4f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexGold}DESIRED") });
         stockCard.Children.Add(shead);
 
         var stockScroll = new UiNode(keys.Node("ec-stock-scroll"), UiNodeKind.ScrollView)
@@ -195,7 +302,7 @@ sealed partial class FiefdomUi
         };
         string sq = s_stockSearch.Trim();
         int shown = 0;
-        float itemColW = Math.Max(64f, rightW - 294f);
+        float itemColW = Math.Max(64f, rightW - 284f);
         for (int i = 0; i < town.StockReserves.Count; i++)
         {
             var sr = town.StockReserves[i];
@@ -212,39 +319,53 @@ sealed partial class FiefdomUi
             string styledLbl = dot >= 0
                 ? $"{HexBright}{Esc(fitLbl[..dot])} {HexDim}{Esc(fitLbl[(dot + 1)..])}"
                 : $"{HexBright}{Esc(fitLbl)}";
-            string heldTip = FiefdomText.T($"Auto reserve: {sr.AutoReserve} | Custom floor: {(sr.CustomFloor > 0 ? sr.CustomFloor.ToString() : "Auto")} | Never-sell boxes: {sr.NeverSellHeld}");
+            string heldTip = FiefdomText.T($"Auto reserve: {sr.AutoReserve} | Custom floor: {(sr.CustomFloor > 0 ? sr.CustomFloor.ToString() : "Auto")} | Never-sell boxes: {sr.NeverSellHeld} | Desired target: {(sr.DesiredTarget > 0 ? sr.DesiredTarget.ToString() : "Off")}");
             row.Children.Add(new UiNode(keys.Node($"ec-sr-l-{i}"), UiNodeKind.Label)
             {
-                Placement = P(new UiLength(-270f, 1f), 22f, 6f, 1f), Style = keys.Text,
+                Placement = P(new UiLength(-262f, 1f), 22f, 6f, 1f), Style = keys.Text,
                 Text = styledLbl, Tooltip = lblFull + "\n" + heldTip,
             });
-            int targetReserve = Math.Max(sr.AutoReserve, sr.CustomFloor);
+            int targetReserve = Math.Max(Math.Max(sr.AutoReserve, sr.CustomFloor), sr.DesiredTarget);
             string stockHex = sr.TotalInStock == 0 && targetReserve > 0 ? HexBad : sr.TotalInStock < targetReserve ? HexGold : HexInk;
             row.Children.Add(new UiNode(keys.Node($"ec-sr-t-{i}"), UiNodeKind.Label)
             {
-                Placement = P(54f, 22f, Right: 204f, Top: 1f), Style = keys.RightText,
-                Text = $"{stockHex}{FiefdomView.FormatNum(sr.TotalInStock)}",
-            });
-            row.Children.Add(new UiNode(keys.Node($"ec-sr-r-{i}"), UiNodeKind.Label)
-            {
-                Placement = P(54f, 22f, Right: 146f, Top: 1f), Style = keys.RightText,
-                Text = $"{HexDim}{FiefdomView.FormatNum(sr.Reserved)}", Tooltip = heldTip,
+                Placement = P(46f, 22f, Right: 204f, Top: 1f), Style = keys.RightText,
+                Text = $"{stockHex}{FiefdomView.FormatNum(sr.TotalInStock)}", Tooltip = heldTip,
             });
             row.Children.Add(new UiNode(keys.Node($"ec-sr-s-{i}"), UiNodeKind.Label)
             {
-                Placement = P(58f, 22f, Right: 84f, Top: 1f), Style = keys.RightText,
+                Placement = P(52f, 22f, Right: 146f, Top: 1f), Style = keys.RightText,
                 Text = $"{(sr.Surplus > 0 ? HexGood : HexDim)}{FiefdomView.FormatNum(sr.Surplus)}",
             });
-            string floorLbl = sr.CustomFloor > 0 ? $">={sr.CustomFloor} v" : "Auto";
-            row.Children.Add(new UiNode(keys.Node($"ec-sr-f-{i}"), UiNodeKind.Button)
+            string floorKey = $"floor:{(sr.IsCategory ? "c" : "i")}:{sr.Key}";
+            row.Children.Add(new UiNode(keys.Node($"ec-sr-f-{i}"), UiNodeKind.TextBox)
             {
-                Placement = P(74f, 20f, Right: 4f, Top: 2f),
-                Style = sr.CustomFloor > 0 ? keys.SmallChosen : keys.Small,
-                Text = FitText(floorLbl, 66f, SmallButtonScale),
-                Tooltip = FiefdomText.T($"Set custom minimum reserve floor for {sr.Label}"),
+                Placement = P(64f, 20f, Right: 76f, Top: 2f), Style = keys.Input,
+                Text = NumDraft(floorKey, sr.CustomFloor.ToString(CultureInfo.InvariantCulture)),
+                Tooltip = FiefdomText.T($"Type minimum reserve floor for {sr.Label} (0 = automatic)."),
                 Enabled = canManage && sr.Key.Length > 0,
-                Action = keys.Do, Argument = $"dd:reserve-floor:{(sr.IsCategory ? "c" : "i")}:{sr.Key}",
+                Action = keys.TextAction, Argument = $"num:{floorKey}", MaxLength = 5,
             });
+            if (!sr.IsCategory && sr.Key.Length > 0)
+            {
+                string desKey = $"desired:{sr.Key}";
+                row.Children.Add(new UiNode(keys.Node($"ec-sr-d-{i}"), UiNodeKind.TextBox)
+                {
+                    Placement = P(66f, 20f, Right: 4f, Top: 2f), Style = keys.Input,
+                    Text = NumDraft(desKey, sr.DesiredTarget.ToString(CultureInfo.InvariantCulture)),
+                    Tooltip = FiefdomText.T($"Type Desired stock target for {sr.Label} (0 = off). Caravans and local porters buy up to this count using the Buying budget."),
+                    Enabled = canManage,
+                    Action = keys.TextAction, Argument = $"num:{desKey}", MaxLength = 5,
+                });
+            }
+            else
+            {
+                row.Children.Add(new UiNode(keys.Node($"ec-sr-d-{i}"), UiNodeKind.Label)
+                {
+                    Placement = P(66f, 20f, Right: 4f, Top: 2f), Style = keys.CenterText,
+                    Text = $"{HexDim}--",
+                });
+            }
             stockScroll.Children.Add(row);
             shown++;
         }
@@ -253,7 +374,7 @@ sealed partial class FiefdomUi
             stockScroll.Children.Add(new UiNode(keys.Node("ec-sr-empty"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 24f), Style = keys.Note,
-                Text = town.StockReserves.Count == 0 ? "  No town-stock reserves tracked yet." : "  No stock pools match your search.",
+                Text = town.StockReserves.Count == 0 ? "  No town-stock reserves tracked yet. Use + Add desired to add a buy order." : "  No stock pools match your search.",
             });
         }
         stockCard.Children.Add(stockScroll);

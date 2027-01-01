@@ -415,8 +415,20 @@ public sealed partial class FiefdomSystem
                     : TownManageableBySeat(world, bsts.Town, seat);
             case SetBoxNeverSell sbns:
                 return SiteManageableBySeat(world, sbns.Site, seat);
+            case SetDropStorage sds:
+                return SiteManageableBySeat(world, sds.Site, seat);
             case SetReserveFloor srf:
                 return TownManageableBySeat(world, srf.Town, seat);
+            case TransferTownBudget ttb:
+                return TownManageableBySeat(world, ttb.Town, seat);
+            case SetTownBudgetPolicy stbp:
+                return TownManageableBySeat(world, stbp.Town, seat);
+            case SetDesiredGood sdg:
+                return TownManageableBySeat(world, sdg.Town, seat);
+            case SetNaturalResourceAllowed snra:
+                return snra.Town > 0 && TownManageableBySeat(world, snra.Town, seat) && IsTownNaturalVein(world, snra.Town, snra.Site);
+            case SetInsideWallsMiningOnly siwmo:
+                return siwmo.Town > 0 && TownManageableBySeat(world, siwmo.Town, seat);
             case RenameCustomJob rcj:
                 return CustomJobManageableBySeat(world, rcj.JobId, seat);
             case SetCustomJobCapacity scjc:

@@ -12,7 +12,8 @@ sealed partial class FiefdomUi
 
     static void BuildPoliciesTab(UiNode parent, float w, float h, Keys keys, TownView town)
     {
-        bool lawShown = town.LawShown;
+        bool isCity = town.IsCityProperty;
+        bool lawShown = town.LawShown && !isCity;
         bool sideBySide = w >= 760f;
         const float colGap = 10f;
         float leftW = sideBySide ? MathF.Floor((w - colGap) * 0.46f) : w;
@@ -22,8 +23,8 @@ sealed partial class FiefdomUi
         float rightY = sideBySide ? 0f : leftH + 8f;
         float rightH = sideBySide ? h : Math.Max(140f, h - rightY);
 
-        // Left card: scrollable Law & Defense Policies (client display & MP settings moved to Settings tab)
-        var leftCard = MakeCard(keys, "pol-top", "LAW, DEFENSE & LEADERSHIP", "", 0f, 0f, leftW, leftH);
+        // Left card: scrollable Law & Defense Policies (or Prisoner & Slavery Policies on City Properties)
+        var leftCard = MakeCard(keys, "pol-top", isCity ? "PRISONER & SLAVERY POLICIES" : "LAW, DEFENSE & LEADERSHIP", "", 0f, 0f, leftW, leftH);
         var pscroll = new UiNode(keys.Node("pol-left-scroll"), UiNodeKind.ScrollView)
         {
             Placement = P(leftW - 10f, leftH - 34f, 5f, 28f), Flow = UiFlow.Column, Gap = Px(4f), Padding = Px(2f), ScrollBar = true, ScrollStep = Px(28f),
@@ -61,7 +62,8 @@ sealed partial class FiefdomUi
             pscroll.Children.Add(row);
         }
 
-        // Guard Captain status summary (managed on Work tab / Custom Jobs)
+        // Guard Captain status summary & outpost defense policies (outposts only)
+        if (!isCity)
         {
             const float capBtnsW = 122f;
             var capNoteLines = WrapText("Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs.", CharsFor(rowInnerW - 20f, 0.85f)).ToList();
@@ -91,37 +93,37 @@ sealed partial class FiefdomUi
                 });
             }
             pscroll.Children.Add(capRow);
+
+            AddTogglePolicyRow("pol-r0", "pol-cage-lbl", "policy-auto-cage",
+                "Auto-cage hostiles",
+                "Guards and jailors haul downed hostiles into free town cages (off leaves cages free for you or other mods).",
+                town.AutoCageHostiles ? "On" : "Off", town.AutoCageHostiles, "auto-cage", 68f);
+
+            AddTogglePolicyRow("pol-rciv", "pol-civ-lbl", "policy-civ-fights",
+                "Civilians join fights",
+                "When off, non-guard townspeople stay at work while guards and turret gunners handle fights.",
+                town.CiviliansJoinFights ? "On" : "Off", town.CiviliansJoinFights, "civ-fights", 68f);
+
+            AddTogglePolicyRow("pol-guard-weapons", "policy-guard-weapons-lbl", "policy-guard-weapons",
+                "Guard weapons",
+                "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock.",
+                (town.GuardWeapons switch
+                {
+                    GuardGearPolicy.EmptyOnly => "When disarmed",
+                    GuardGearPolicy.Upgrade => "Arm & upgrade",
+                    _ => "Off",
+                }) + " v", town.GuardWeapons != GuardGearPolicy.Off, "dd:guard-weapons", 136f);
+
+            AddTogglePolicyRow("pol-guard-armour", "policy-guard-armour-lbl", "policy-guard-armour",
+                "Guard armor",
+                "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor).",
+                (town.GuardArmour switch
+                {
+                    GuardGearPolicy.EmptyOnly => "Empty slots",
+                    GuardGearPolicy.Upgrade => "Equip & upgrade",
+                    _ => "Off",
+                }) + " v", town.GuardArmour != GuardGearPolicy.Off, "dd:guard-armour", 136f);
         }
-
-        AddTogglePolicyRow("pol-r0", "pol-cage-lbl", "policy-auto-cage",
-            "Auto-cage hostiles",
-            "Guards and jailors haul downed hostiles into free town cages (off leaves cages free for you or other mods).",
-            town.AutoCageHostiles ? "On" : "Off", town.AutoCageHostiles, "auto-cage", 68f);
-
-        AddTogglePolicyRow("pol-rciv", "pol-civ-lbl", "policy-civ-fights",
-            "Civilians join fights",
-            "When off, non-guard townspeople stay at work while guards and turret gunners handle fights.",
-            town.CiviliansJoinFights ? "On" : "Off", town.CiviliansJoinFights, "civ-fights", 68f);
-
-        AddTogglePolicyRow("pol-guard-weapons", "policy-guard-weapons-lbl", "policy-guard-weapons",
-            "Guard weapons",
-            "Guards arm themselves or upgrade weapons from armories and Town Stock by their best usable skill (organic martial artists skip weapons and look for fist protection). Uniforms always take priority when in stock.",
-            (town.GuardWeapons switch
-            {
-                GuardGearPolicy.EmptyOnly => "When disarmed",
-                GuardGearPolicy.Upgrade => "Arm & upgrade",
-                _ => "Off",
-            }) + " v", town.GuardWeapons != GuardGearPolicy.Off, "dd:guard-weapons", 136f);
-
-        AddTogglePolicyRow("pol-guard-armour", "policy-guard-armour-lbl", "policy-guard-armour",
-            "Guard armor",
-            "Guards fill bare armor slots or upgrade armor from armories and Town Stock while respecting race limits and active uniforms (never taking faction disguise armor).",
-            (town.GuardArmour switch
-            {
-                GuardGearPolicy.EmptyOnly => "Empty slots",
-                GuardGearPolicy.Upgrade => "Equip & upgrade",
-                _ => "Off",
-            }) + " v", town.GuardArmour != GuardGearPolicy.Off, "dd:guard-armour", 136f);
 
         AddTogglePolicyRow("pol-r1", "pol-ens-lbl", "policy-enslave",
             "Allow slavery",
@@ -208,19 +210,20 @@ sealed partial class FiefdomUi
                 _ => "Never",
             }) + " v", town.FreeAfterDays > 0, "dd:free-after", 104f);
 
-        AddTogglePolicyRow("pol-loot", "policy-loot-lbl", "policy-loot",
-            "Loot the fallen",
-            "Porters strip downed hostiles in town into town stock.",
-            (town.Loot switch
-            {
-                LootRule.Gear => "Weapons, armor",
-                LootRule.ItemsOnly => "Items only",
-                LootRule.Everything => "Everything",
-                _ => "Off",
-            }) + " v", town.Loot != LootRule.Off, "dd:loot", 128f);
-
-        // Gladiator Arena section (outpost policies)
+        if (!isCity)
         {
+            AddTogglePolicyRow("pol-loot", "policy-loot-lbl", "policy-loot",
+                "Loot the fallen",
+                "Porters strip downed hostiles in town into town stock.",
+                (town.Loot switch
+                {
+                    LootRule.Gear => "Weapons, armor",
+                    LootRule.ItemsOnly => "Items only",
+                    LootRule.Everything => "Everything",
+                    _ => "Off",
+                }) + " v", town.Loot != LootRule.Off, "dd:loot", 128f);
+
+            // Gladiator Arena section (outpost policies)
             string ringLbl = town.ArenaRingSite.Length > 0
                 ? (town.ArenaRingLabel.Length > 0 ? town.ArenaRingLabel : town.ArenaRingSite)
                 : "None (Off)";
@@ -291,8 +294,8 @@ sealed partial class FiefdomUi
         leftCard.Children.Add(pscroll);
         parent.Children.Add(leftCard);
 
-        // Right card: Guard Response by Race or Faction (full height!)
-        var rightCard = MakeCard(keys, "pol-card", "GUARD RESPONSE (RACES & FACTIONS)", "", rightX, rightY, rightW, rightH);
+        // Right card: Guard Response (outposts) or Prisoner Policies (City Properties)
+        var rightCard = MakeCard(keys, "pol-card", isCity ? "PRISONER POLICIES (RACES & FACTIONS)" : "GUARD RESPONSE (RACES & FACTIONS)", "", rightX, rightY, rightW, rightH);
         float rx = 6f;
         float rInnerW = Math.Max(200f, rightW - 12f);
         const float barY = 28f, barH = 26f;
@@ -338,9 +341,11 @@ sealed partial class FiefdomUi
             });
         }
 
-        string polHowText = s_policyFactions
-            ? "Guards attack marked factions on sight inside town (costs relations). Once down they are caged, enslaved, or executed; your own sentence always wins."
-            : "Guards attack marked races or sexes on sight inside town (costs relations). Once down they are caged, enslaved, or executed; your own sentence always wins.";
+        string polHowText = isCity
+            ? "Choose what jailors and stewards automatically do with prisoners of each race or faction placed in your cages (hold, recruit, enslave, or execute; your manual sentence always wins). Attack-on-sight stays off in NPC towns."
+            : s_policyFactions
+                ? "Guards attack marked factions on sight inside town (costs relations). Once down they are caged, enslaved, or executed; your own sentence always wins."
+                : "Guards attack marked races or sexes on sight inside town (costs relations). Once down they are caged, enslaved, or executed; your own sentence always wins.";
         var polHowLines = WrapText(polHowText, CharsFor(rInnerW - 32f, 0.85f)).ToList();
         float howY = barY + barH + 5f;
         for (int hi = 0; hi < polHowLines.Count; hi++)
@@ -355,16 +360,19 @@ sealed partial class FiefdomUi
         var phead = new UiNode(keys.Node("pol-col-head")) { Placement = P(rInnerW, 22f, 6f, headY), Style = keys.HeaderBar, Pickable = false };
         phead.Children.Add(new UiNode(keys.Node("pol-ch-1"), UiNodeKind.Label)
         {
-            Placement = P(new UiLength(-246f, 1f), 20f, 8f, 1f), Style = keys.CardTitle, Text = s_policyFactions ? "FACTION & LAST SEEN" : "RACE & LAST SEEN",
+            Placement = P(new UiLength(isCity ? -130f : -246f, 1f), 20f, 8f, 1f), Style = keys.CardTitle, Text = s_policyFactions ? "FACTION & LAST SEEN" : "RACE & LAST SEEN",
         });
         phead.Children.Add(new UiNode(keys.Node("pol-ch-3"), UiNodeKind.Label)
         {
-            Placement = P(100f, 20f, Right: 136f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}ONCE DOWN"),
+            Placement = P(110f, 20f, Right: isCity ? 8f : 136f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T(isCity ? $"{HexDim}CAGED POLICY" : $"{HexDim}ONCE DOWN"),
         });
-        phead.Children.Add(new UiNode(keys.Node("pol-ch-2"), UiNodeKind.Label)
+        if (!isCity)
         {
-            Placement = P(126f, 20f, Right: 8f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}GUARD RESPONSE"),
-        });
+            phead.Children.Add(new UiNode(keys.Node("pol-ch-2"), UiNodeKind.Label)
+            {
+                Placement = P(126f, 20f, Right: 8f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}GUARD RESPONSE"),
+            });
+        }
         rightCard.Children.Add(phead);
 
         float scrollY = headY + 24f;
@@ -387,40 +395,43 @@ sealed partial class FiefdomUi
                 Placement = P(UiLength.Fill, 28f), Style = shown % 2 == 0 ? keys.RowEven : keys.RowOdd,
             };
             string polFull = $"{FiefdomText.T(p.Name)} · {FiefdomText.T(p.Seen)}";
-            string polFit = FitText(polFull, polRowW - 254f, 0.90f);
+            string polFit = FitText(polFull, polRowW - (isCity ? 136f : 254f), 0.90f);
             int polDot = polFit.IndexOf(" · ", StringComparison.Ordinal);
             string polStyled = polDot >= 0
                 ? $"{HexBright}{Esc(polFit[..polDot])} {HexDim}{Esc(polFit[(polDot + 1)..])}"
                 : $"{HexBright}{Esc(polFit)}";
             row.Children.Add(new UiNode(keys.Node($"policy-name-{i}"), UiNodeKind.Label)
             {
-                Placement = P(new UiLength(-246f, 1f), 24f, 8f, 2f), Style = keys.Text,
+                Placement = P(new UiLength(isCity ? -130f : -246f, 1f), 24f, 8f, 2f), Style = keys.Text,
                 Text = polStyled, Tooltip = polFit != polFull ? polFull : "",
             });
-            if (p.Attack)
+            if (isCity || p.Attack)
             {
                 row.Children.Add(new UiNode(keys.Node($"policy-fate-{i}"), UiNodeKind.Button)
                 {
-                    Placement = P(104f, 22f, Right: 130f, Top: 3f), Style = p.Fate == DownedFate.Cage ? keys.Small : keys.SmallChosen,
-                    Text = p.Fate switch { DownedFate.Recruit => "Recruit", DownedFate.Enslave => "Enslave", DownedFate.Execute => "Execute", _ => "Cage" },
-                    Tooltip = p.Fate == DownedFate.Enslave && !town.EnslavePrisoners ? "Slavery is off: they are only caged until you allow it" : "",
+                    Placement = P(104f, 22f, Right: isCity ? 6f : 130f, Top: 3f), Style = p.Fate == DownedFate.Cage ? keys.Small : keys.SmallChosen,
+                    Text = p.Fate switch { DownedFate.Recruit => "Recruit", DownedFate.Enslave => "Enslave", DownedFate.Execute => "Execute", _ => isCity ? "Hold" : "Cage" },
+                    Tooltip = p.Fate == DownedFate.Enslave && !town.EnslavePrisoners ? "Slavery is off: they are only held until you allow it" : "",
                     Action = keys.Do, Argument = p.Faction ? $"fate-faction:{p.Id}" : $"fate:{p.Id}",
                 });
             }
-            string attackText = p.Faction || !p.TwoSexes
-                ? (p.Attack ? "Attack on sight" : "Leave be")
-                : p.AttackMask switch
-                {
-                    SexMask.Male => "Attack men",
-                    SexMask.Female => "Attack women",
-                    SexMask.Both => "Attack all",
-                    _ => "Leave be",
-                };
-            row.Children.Add(new UiNode(keys.Node($"policy-attack-{i}"), UiNodeKind.Button)
+            if (!isCity)
             {
-                Placement = P(122f, 22f, Right: 4f, Top: 3f), Style = p.Attack ? keys.SmallChosen : keys.Small,
-                Text = attackText, Action = keys.Do, Argument = p.Faction ? $"attack-faction:{p.Id}" : $"attack:{p.Id}",
-            });
+                string attackText = p.Faction || !p.TwoSexes
+                    ? (p.Attack ? "Attack on sight" : "Leave be")
+                    : p.AttackMask switch
+                    {
+                        SexMask.Male => "Attack men",
+                        SexMask.Female => "Attack women",
+                        SexMask.Both => "Attack all",
+                        _ => "Leave be",
+                    };
+                row.Children.Add(new UiNode(keys.Node($"policy-attack-{i}"), UiNodeKind.Button)
+                {
+                    Placement = P(122f, 22f, Right: 4f, Top: 3f), Style = p.Attack ? keys.SmallChosen : keys.Small,
+                    Text = attackText, Action = keys.Do, Argument = p.Faction ? $"attack-faction:{p.Id}" : $"attack:{p.Id}",
+                });
+            }
             scroll.Children.Add(row);
             shown++;
         }

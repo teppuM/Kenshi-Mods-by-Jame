@@ -37,38 +37,45 @@ sealed partial class FiefdomUi
 
         AddWrappedLines(lscroll, keys, "set-next", town.NextGroup, leftInnerW - 8f, keys.Note, 0.85f, 17f, "  ");
 
-        // Resident cap
+        // Resident cap (direct numeric input + step buttons)
+        bool canManage = FiefdomSystem.LocalViewer.CanManage(town);
         int capStep = town.IsCityProperty ? 2 : 5;
-        var rCap = MakeSettingRow(keys, "set-r-cap", 1, "Resident cap", leftInnerW - 144f);
+        var rCap = MakeSettingRow(keys, "set-r-cap", 1, FiefdomText.T($"Resident cap ({town.Residents} now)"), leftInnerW - 154f);
         rCap.Children.Add(new UiNode(keys.Node("set-cap-down"), UiNodeKind.Button)
         {
-            Placement = P(32f, 22f, Right: 96f, Top: 3f), Style = keys.Small, Text = $"-{capStep}", Action = keys.Do, Argument = $"cap:-{capStep}",
+            Placement = P(32f, 22f, Right: 104f, Top: 3f), Style = keys.Small, Text = $"-{capStep}", Enabled = canManage, Action = keys.Do, Argument = $"cap:-{capStep}",
         });
-        rCap.Children.Add(new UiNode(keys.Node("set-cap"), UiNodeKind.Label)
+        rCap.Children.Add(new UiNode(keys.Node("set-cap"), UiNodeKind.TextBox)
         {
-            Placement = P(56f, 22f, Right: 38f, Top: 3f), Style = keys.CenterText, Text = $"{town.Residents} / {town.Cap}",
+            Placement = P(60f, 22f, Right: 40f, Top: 3f), Style = keys.Input,
+            Text = NumDraft("cap", town.Cap.ToString(CultureInfo.InvariantCulture)),
+            Tooltip = "Type a resident cap (1 to 200) or use the step buttons.",
+            Enabled = canManage, Action = keys.TextAction, Argument = "num:cap", MaxLength = 4,
         });
         rCap.Children.Add(new UiNode(keys.Node("set-cap-up"), UiNodeKind.Button)
         {
-            Placement = P(32f, 22f, Right: 4f, Top: 3f), Style = keys.Small, Text = $"+{capStep}", Action = keys.Do, Argument = $"cap:{capStep}",
+            Placement = P(32f, 22f, Right: 4f, Top: 3f), Style = keys.Small, Text = $"+{capStep}", Enabled = canManage, Action = keys.Do, Argument = $"cap:{capStep}",
         });
         lscroll.Children.Add(rCap);
 
-        // Animal cap (player outposts only)
+        // Animal cap (player outposts only, direct numeric input + step buttons)
         if (!town.IsCityProperty)
         {
-            var rACap = MakeSettingRow(keys, "set-r-acap", 2, "Animal cap", leftInnerW - 144f);
+            var rACap = MakeSettingRow(keys, "set-r-acap", 2, FiefdomText.T($"Animal cap ({town.Animals.Count} now)"), leftInnerW - 154f);
             rACap.Children.Add(new UiNode(keys.Node("set-acap-down"), UiNodeKind.Button)
             {
-                Placement = P(32f, 22f, Right: 96f, Top: 3f), Style = keys.Small, Text = "-2", Action = keys.Do, Argument = "animal-cap:-2",
+                Placement = P(32f, 22f, Right: 104f, Top: 3f), Style = keys.Small, Text = "-2", Enabled = canManage, Action = keys.Do, Argument = "animal-cap:-2",
             });
-            rACap.Children.Add(new UiNode(keys.Node("set-acap"), UiNodeKind.Label)
+            rACap.Children.Add(new UiNode(keys.Node("set-acap"), UiNodeKind.TextBox)
             {
-                Placement = P(56f, 22f, Right: 38f, Top: 3f), Style = keys.CenterText, Text = $"{town.Animals.Count} / {town.AnimalCap}",
+                Placement = P(60f, 22f, Right: 40f, Top: 3f), Style = keys.Input,
+                Text = NumDraft("animal-cap", town.AnimalCap.ToString(CultureInfo.InvariantCulture)),
+                Tooltip = "Type an animal cap (0 to 100) or use the step buttons.",
+                Enabled = canManage, Action = keys.TextAction, Argument = "num:animal-cap", MaxLength = 4,
             });
             rACap.Children.Add(new UiNode(keys.Node("set-acap-up"), UiNodeKind.Button)
             {
-                Placement = P(32f, 22f, Right: 4f, Top: 3f), Style = keys.Small, Text = "+2", Action = keys.Do, Argument = "animal-cap:2",
+                Placement = P(32f, 22f, Right: 4f, Top: 3f), Style = keys.Small, Text = "+2", Enabled = canManage, Action = keys.Do, Argument = "animal-cap:2",
             });
             lscroll.Children.Add(rACap);
         }

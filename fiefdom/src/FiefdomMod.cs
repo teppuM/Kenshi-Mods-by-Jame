@@ -398,6 +398,74 @@ public sealed class FiefdomMod : IMod
             }
             return string.Join(" | ", parts);
         });
+        AddRow(context, "Fiefdom: drop storage (testing)", context =>
+        {
+            string raw = (context.Field ?? "").Trim();
+            if (raw.Length == 0)
+                return $"Drop boxes ({FiefdomSystem.View.DropBoxes.Count}): {string.Join(", ", FiefdomSystem.View.DropBoxes.OrderBy(s => s, StringComparer.Ordinal))}";
+            var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string siteId = parts[0];
+            bool on = parts.Length < 2 || !parts[1].Equals("off", StringComparison.OrdinalIgnoreCase);
+            context.Enqueue(new SetDropStorage(siteId, on) { Tick = context.Tick });
+            return $"Drop storage {siteId}: {(on ? "ON" : "OFF")}.";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: buying budget (testing)", context =>
+        {
+            var town = FiefdomSystem.View.Details.Values.OrderBy(t => t.Number).FirstOrDefault();
+            if (town is null) return "No Fiefdom town.";
+            string raw = (context.Field ?? "").Trim();
+            if (raw.Length == 0)
+                return $"{town.Name}: budget={town.BuyingBudget}c, cap={town.BuyingBudgetCap}c, share={town.BudgetSharePercent}%, shops={town.BudgetShareIncludesShopCounters}, dropBoxes={town.DropBoxCount}, desired={town.DesiredGoods.Count}";
+            var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string verb = parts[0].ToLowerInvariant();
+            if ((verb == "deposit" || verb == "withdraw") && parts.Length >= 2 && long.TryParse(parts[1], out long amt) && amt > 0)
+            {
+                context.Enqueue(new TransferTownBudget(town.Number, verb == "deposit" ? amt : -amt) { Tick = context.Tick });
+                return $"{town.Name}: {verb} {amt}c.";
+            }
+            if (verb == "policy" && parts.Length >= 3 && long.TryParse(parts[1], out long cap) && int.TryParse(parts[2], out int share))
+            {
+                bool shops = parts.Length >= 4 && parts[3].Equals("shops", StringComparison.OrdinalIgnoreCase);
+                context.Enqueue(new SetTownBudgetPolicy(town.Number, cap, share, shops) { Tick = context.Tick });
+                return $"{town.Name}: policy cap={cap}c share={share}% shops={shops}.";
+            }
+            return "Use: deposit <n> | withdraw <n> | policy <cap> <share%> [shops].";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: desired good (testing)", context =>
+        {
+            var town = FiefdomSystem.View.Details.Values.OrderBy(t => t.Number).FirstOrDefault();
+            if (town is null) return "No Fiefdom town.";
+            string raw = (context.Field ?? "").Trim();
+            if (raw.Length == 0)
+                return $"{town.Name}: desired ({town.DesiredGoods.Count}) = {string.Join(", ", town.DesiredGoods.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => $"{kv.Key}:{kv.Value}"))}";
+            var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 2 || !int.TryParse(parts[1], out int target)) return "Use: <itemRecord> <target>.";
+            context.Enqueue(new SetDesiredGood(town.Number, parts[0], target) { Tick = context.Tick });
+            return $"{town.Name}: desired {parts[0]} = {target}.";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: natural veins (testing)", context =>
+        {
+            var town = FiefdomSystem.View.Details.Values.OrderBy(t => t.Number).FirstOrDefault();
+            if (town is null) return "No Fiefdom town.";
+            string raw = (context.Field ?? "").Trim();
+            if (raw.Length == 0)
+                return $"{town.Name}: insideOnly={town.InsideWallsMiningOnly}, walled={town.HasWallEnclosure}, veins({town.NaturalVeins.Count})={string.Join("; ", town.NaturalVeins.Select(v => $"{v.SiteId}:{v.Name}({v.YieldPercent}%,out={v.OutsideWalls},ok={v.Allowed},w={v.Workers})"))}";
+            var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            string verb = parts[0].ToLowerInvariant();
+            if (verb == "inside" && parts.Length >= 2)
+            {
+                bool on = parts[1].Equals("on", StringComparison.OrdinalIgnoreCase);
+                context.Enqueue(new SetInsideWallsMiningOnly(town.Number, on) { Tick = context.Tick });
+                return $"{town.Name}: inside-walls mining only = {on}.";
+            }
+            if ((verb == "allow" || verb == "ignore") && parts.Length >= 2)
+            {
+                bool allow = verb == "allow";
+                context.Enqueue(new SetNaturalResourceAllowed(town.Number, parts[1], allow) { Tick = context.Tick });
+                return $"{town.Name}: vein {parts[1]} allowed = {allow}.";
+            }
+            return "Use: inside on|off | allow <siteId> | ignore <siteId>.";
+        }, hasField: true);
         context.Log($"{FiefdomSystem.RuleRecords.Count} buildings can take rules, {FiefdomSystem.StorageRecords.Count} are storage; {settlers}");
     }
 

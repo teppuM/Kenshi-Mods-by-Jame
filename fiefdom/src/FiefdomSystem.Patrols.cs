@@ -456,7 +456,7 @@ public sealed partial class FiefdomSystem
         {
             case AddWorker add when add.Line.StartsWith(PatrolLeaderLine, StringComparison.Ordinal):
             {
-                if (world.Buildings.FindTown(add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 ulong id = add.Character.IsNone ? FirstEligibleIdle(world, key, add.Line) : ResidentLasting(world, add.Character);
                 if (id == 0 || _residents[id].Town != key || _patrolLeaders.ContainsKey(id) || (add.Character.IsNone && IsGuard(id))
                     || !EligibleForLine(world, key, add.Line, id)
@@ -478,7 +478,7 @@ public sealed partial class FiefdomSystem
             }
             case RemoveWorker remove when remove.Line.StartsWith(PatrolLeaderLine, StringComparison.Ordinal):
             {
-                if (world.Buildings.FindTown(remove.Town) is not { } town || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, remove.Town) is not { } town || KeyOf(town) is not { } key) return true;
                 ulong last = _patrolLeaders.Where(t => t.Value == key).Select(t => t.Key).DefaultIfEmpty(0UL).Last();
                 if (last != 0) StopPatrolLeader(world, last);
                 return true;
@@ -489,7 +489,7 @@ public sealed partial class FiefdomSystem
 
             case AddWorker add when add.Line.StartsWith(RoadGuardLine, StringComparison.Ordinal):
             {
-                if (world.Buildings.FindTown(add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, add.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 if (_roadGuards.Count(g => g.Value == key) >= EffectiveRoadGuardPlaces(key)) return true;
                 ulong id = add.Character.IsNone ? FirstEligibleIdle(world, key, add.Line) : ResidentLasting(world, add.Character);
                 if (id == 0 || _residents[id].Town != key || _roadGuards.ContainsKey(id) || (add.Character.IsNone && IsGuard(id))
@@ -509,7 +509,7 @@ public sealed partial class FiefdomSystem
             }
             case RemoveWorker remove when remove.Line.StartsWith(RoadGuardLine, StringComparison.Ordinal):
             {
-                if (world.Buildings.FindTown(remove.Town) is not { } town || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, remove.Town) is not { } town || KeyOf(town) is not { } key) return true;
                 ulong last = _roadGuards.Where(g => g.Value == key).Select(g => g.Key).DefaultIfEmpty(0UL).Last();
                 if (last != 0) StopRoadGuard(world, last);
                 return true;
@@ -520,7 +520,7 @@ public sealed partial class FiefdomSystem
 
             case SetPatrolRoad set:
             {
-                if (world.Buildings.FindTown(set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 if (FindPatrol(key, set.Number) is not { } p) return true;
                 string road = (set.Road ?? "").Trim();
                 if (road.Length > 0)
@@ -548,7 +548,7 @@ public sealed partial class FiefdomSystem
             }
             case SetRoadGuardPatrol set:
             {
-                if (world.Buildings.FindTown(set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, set.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 ulong id = ResidentLasting(world, set.Guard);
                 if (id == 0 || !_roadGuards.TryGetValue(id, out var guardTown) || guardTown != key) return true;
                 var from = PatrolOfGuard(id);
@@ -583,14 +583,14 @@ public sealed partial class FiefdomSystem
             }
             case ArrangePatrols arrange:
             {
-                if (world.Buildings.FindTown(arrange.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, arrange.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 ArrangeRoadGuards(world, town, key, unpin: true);
                 TownOf(key).Tell(world.GameHours, "road patrol guards rearranged evenly over the road patrols at home");
                 return true;
             }
             case SetPatrolsDefend defend:
             {
-                if (world.Buildings.FindTown(defend.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
+                if (FindTownByNumber(world, defend.Town) is not { } town || IsCityProperty(town) || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return true;
                 if (defend.On == PatrolsDefend(key)) return true;
                 if (defend.On) _patrolsStayOut.Remove(key);
                 else _patrolsStayOut.Add(key);
@@ -807,7 +807,7 @@ public sealed partial class FiefdomSystem
         var shift = PatrolShiftAt(PatrolHours(p.Town), world.GameHours);
         var end = RoadEnd(world, p);
         bool hostile = p.Road.Length > 0 && IsTradeDestinationHostile(world, p.Road, town.Owner);
-        bool threat = PatrolsDefend(p.Town) && Threatened(world, p.Town);
+        bool threat = !IsCityProperty(town) && PatrolsDefend(p.Town) && Threatened(world, p.Town);
 
         if (p.Stage == PatrolStage.Home)
         {

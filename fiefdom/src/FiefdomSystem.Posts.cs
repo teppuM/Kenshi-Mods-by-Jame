@@ -828,11 +828,21 @@ public sealed partial class FiefdomSystem
         }
         if (anyMine && linePosts.Count > 1)
         {
+            var (anchor, walls) = TownWallGeometry(world, town);
+            var centre = Centre(town);
             linePosts.Sort((a, b) =>
             {
+                bool aOut = IsNaturalResourceSite(a.Site) && IsOutsideTownWallsCore(anchor, walls, new Vector2(a.Site.Position.X, a.Site.Position.Z));
+                bool bOut = IsNaturalResourceSite(b.Site) && IsOutsideTownWallsCore(anchor, walls, new Vector2(b.Site.Position.X, b.Site.Position.Z));
+                int cmp = aOut.CompareTo(bOut);
+                if (cmp != 0) return cmp;
                 float ya = world.Machines.Find(a.Site.Id)?.Yield ?? 0f;
                 float yb = world.Machines.Find(b.Site.Id)?.Yield ?? 0f;
-                int cmp = yb.CompareTo(ya);
+                cmp = yb.CompareTo(ya);
+                if (cmp != 0) return cmp;
+                float da = Vector2.DistanceSquared(centre, new Vector2(a.Site.Position.X, a.Site.Position.Z));
+                float db = Vector2.DistanceSquared(centre, new Vector2(b.Site.Position.X, b.Site.Position.Z));
+                cmp = da.CompareTo(db);
                 return cmp != 0 ? cmp : StringComparer.Ordinal.Compare(a.Site.Id, b.Site.Id);
             });
         }
@@ -1331,9 +1341,8 @@ public sealed partial class FiefdomSystem
         var result = new List<string>(3);
         string key = state.Key;
 
-        // 1. Baseline Jailor (1 slot when unclosed, cages exist, and town currently has a caged prisoner or tracked town slave; player outposts only).
-        if (!IsCityProperty(town)
-            && EffectiveJailorPlaces(world, town.Number, key) >= 1
+        // 1. Baseline Jailor (1 slot when unclosed, cages exist, and town currently has a caged prisoner or tracked town slave).
+        if (EffectiveJailorPlaces(world, town.Number, key) >= 1
             && !_jailors.Values.Contains(key)
             && !_customJobHolders.Any(p => _residents.TryGetValue(p.Key, out var jr) && jr.Town == key && HasCustomDuty(p.Key, CustomDutyKind.Jailor))
             && TownCageCount(world, town.Number) > 0)
@@ -1704,7 +1713,8 @@ public sealed partial class FiefdomSystem
         if (townObj is not null && !isCity)
         {
             foreach (var m in widx.UnboundOperableMachines)
-                if (IsAssignableWorkMachine(m.Data) && TryMakeNaturalSite(world, m.Site, townObj, out var natural))
+                if (IsAssignableWorkMachine(m.Data) && TryMakeNaturalSite(world, m.Site, townObj, out var natural)
+                    && !IsNaturalResourceBlocked(world, townObj, natural))
                     yield return new WorkPost(natural, PostKind.Machine, Math.Max(1, m.Data.MaxOperators), Cover: CoverOf(m.Data));
         }
         foreach (var (m, site) in bucket.CompleteMachines)
@@ -1712,7 +1722,8 @@ public sealed partial class FiefdomSystem
             if (m.Data.Function == ObjectRanges.TurretFunction) { if (!isCity) yield return new WorkPost(site, PostKind.Turret, 1); }
             else if (m.Data.Function == ShopCounterFunction && m.Storage is not null) yield return new WorkPost(site, PostKind.Counter, 1);
             else if (m.Data.IsFurnace) yield return new WorkPost(site, PostKind.Furnace, 1);
-            else if (IsAssignableWorkMachine(m.Data)) yield return new WorkPost(site, PostKind.Machine, Math.Max(1, m.Data.MaxOperators), Cover: CoverOf(m.Data));
+            else if (IsAssignableWorkMachine(m.Data) && !IsNaturalResourceBlocked(world, townObj, site))
+                yield return new WorkPost(site, PostKind.Machine, Math.Max(1, m.Data.MaxOperators), Cover: CoverOf(m.Data));
         }
 
         if (isCity && EnsureCityPropertyRuntime(world).PublicMachinesByTown.TryGetValue(town, out var pubSites))

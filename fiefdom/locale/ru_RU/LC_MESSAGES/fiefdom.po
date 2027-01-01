@@ -5818,785 +5818,8 @@ msgstr "Забирать предметы вроде бинтов и еды, о�
 msgid "take non-gear items from fallen attackers"
 msgstr "забирать обычные предметы у павших нападавших"
 
-msgid "CASH"
-msgstr "КАПИТАЛ"
-
-msgid "ACTIONS"
-msgstr "ДЕЙСТВИЯ"
-
-msgid "Stats"
-msgstr "Статы"
-
-msgid "Open full stats and cash sheet for this resident"
-msgstr "Открыть полную карточку характеристик и денег этого жителя"
-
-msgid "Move v"
-msgstr "Перев. v"
-
-msgid "Rejoin"
-msgstr "В отряд"
-
-msgid "Back to People"
-msgstr "Назад к жителям"
-
-msgid "Next >"
-msgstr "Далее >"
-
-msgid "< Prev"
-msgstr "< Назад"
-
-msgid "Cash available:"
-msgstr "Доступно денег:"
-
-msgid "Stats are unavailable while this resident's area is unloaded. Move closer or wait for their zone to load."
-msgstr "Характеристики недоступны, пока зона этого жителя не загружена. Подойдите ближе или дождитесь загрузки."
-
-msgid "ATTRIBUTES & ATHLETIC"
-msgstr "АТРИБУТЫ И АТЛЕТИКА"
-
-msgid "MELEE & WEAPONS"
-msgstr "БЛИЖНИЙ БОЙ И ОРУЖИЕ"
-
-msgid "RANGED & STEALTH"
-msgstr "ДАЛЬНИЙ БОЙ И СКРЫТНОСТЬ"
-
-msgid "MEDICAL, SCIENCE & TRADES"
-msgstr "МЕДИЦИНА, НАУКА И РЕМЁСЛА"
-
-msgid "Strength"
-msgstr "Сила"
-
-msgid "Toughness"
-msgstr "Крепость"
-
-msgid "Dexterity"
-msgstr "Ловкость"
-
-msgid "Perception"
-msgstr "Восприятие"
-
-msgid "Athletics"
-msgstr "Атлетика"
-
-msgid "Swimming"
-msgstr "Плавание"
-
-msgid "Dodge"
-msgstr "Уклонение"
-
-msgid "Melee Attack"
-msgstr "Атака в ближнем бою"
-
-msgid "Melee Defense"
-msgstr "Защита в ближнем бою"
-
-msgid "Martial Arts"
-msgstr "Боевые искусства"
-
-msgid "Katanas"
-msgstr "Катаны"
-
-msgid "Sabres"
-msgstr "Сабли"
-
-msgid "Hackers"
-msgstr "Тяжёлые клинки"
-
-msgid "Heavy Weapons"
-msgstr "Тяжёлое оружие"
-
-msgid "Blunt"
-msgstr "Дробящее оружие"
-
-msgid "Polearms"
-msgstr "Древковое оружие"
-
-msgid "Turrets"
-msgstr "Турели"
-
-msgid "Crossbows"
-msgstr "Арбалеты"
-
-msgid "Precision Shooting"
-msgstr "Точная стрельба"
-
-msgid "Stealth"
-msgstr "Скрытность"
-
-msgid "Lockpicking"
-msgstr "Взлом замков"
-
-msgid "Thieving"
-msgstr "Воровство"
-
-msgid "Assassination"
-msgstr "Убийство"
-
-msgid "Field Medic"
-msgstr "Полевая медицина"
-
-msgid "Science"
-msgstr "Наука"
-
-msgid "Engineering"
-msgstr "Инженерия"
-
-msgid "Farming"
-msgstr "Фермерство"
-
-msgid "Cooking"
-msgstr "Готовка"
-
-msgid "Labouring"
-msgstr "Труд"
-
-msgid "Weapon Smith"
-msgstr "Ковка оружия"
-
-msgid "Armor Smith"
-msgstr "Ковка брони"
-
-msgid "Crossbow Smith"
-msgstr "Изготовление арбалетов"
-
-msgid "Purse unavailable while unloaded"
-msgstr "Кошелёк недоступен, пока зона не загружена"
-
-msgid "No personal or squad purse"
-msgstr "Нет личного или отрядного кошелька"
-
-msgid "Shop counter purse: c.{1} | Household purse (shared): c.{2}"
-msgstr "Касса прилавка: c.{1} | Общая касса дома: c.{2}"
-
-msgid "Shop counter purse: c.{1}"
-msgstr "Касса прилавка: c.{1}"
-
-msgid "Guard squad purse (shared): c.{1}"
-msgstr "Касса отряда стражи (общая): c.{1}"
-
-msgid "Robot residents purse (shared): c.{1}"
-msgstr "Касса жителей-роботов (общая): c.{1}"
-
-msgid "Road squad purse (shared): c.{1}"
-msgstr "Касса дорожного отряда (общая): c.{1}"
-
-msgid "Household purse ({1}, shared): c.{2}"
-msgstr "Касса дома ({1}, общая): c.{2}"
-
-msgid "Squad purse (shared): c.{1}"
-msgstr "Касса отряда (общая): c.{1}"
-
-msgid "home"
-msgstr "дом"
-
 msgid "kept by another mod"
 msgstr "удерживается другим модом"
-
-msgid "Fill & empty machines (all)"
-msgstr "Загружать и разгружать машины (все)"
-
-msgid "Farmers"
-msgstr "Фермеры"
-
-msgid "{1} farms (owned & public)"
-msgstr "{1} ферм (свои и общие)"
-
-msgid "{1} farms in town"
-msgstr "{1} ферм в городе"
-
-msgid "farmer, {1}"
-msgstr "фермер, {1}"
-
-msgid "Waters, tends, and harvests all farms in town and hauls crops to Town stock ({1}c/shift). To dedicate someone to one specific field, create a Custom job."
-msgstr "Поливает, ухаживает за всеми фермами в городе, собирает урожай и относит его на городской склад ({1} к/смена). Чтобы закрепить работника за одним полем, создайте особую работу."
-
-msgid "Delivers food, tidies loose items, fills and empties automatic machines (Auto-Looms, ovens, refineries, drills, wells, generators), fills workstations, and hauls to storage ({1}c/day)."
-msgstr "Разносит еду, убирает разбросанные вещи, загружает и разгружает автоматы (автоткацкие станки, печи, переработчики, буры, колодцы, генераторы), снабжает рабочие места и носит на склад ({1} к/день)."
-
-msgid "Assign a Porter on the Work tab (or a custom job with Fill & empty machines) to keep inputs filled and outputs emptied for: {1}."
-msgstr "Назначьте носильщика на вкладке «Работа» (или особую работу с задачей «Загружать и разгружать машины»), чтобы снабжать сырьём и забирать продукцию: {1}."
-
-msgid "Farming at {1}"
-msgstr "Работает на ферме: {1}"
-
-msgid "Hauling water or crops"
-msgstr "Носит воду или урожай"
-
-msgid "Tending town farms"
-msgstr "Ухаживает за фермами города"
-
-msgid "{1} is now a town farmer ({2})"
-msgstr "{1} теперь городской фермер ({2})"
-
-msgid "{1} is no longer a town farmer"
-msgstr "{1} больше не городской фермер"
-
-msgid "{1} is no longer a farmer: the new hours have no place for them"
-msgstr "{1} больше не фермер: в новом расписании нет места"
-
-msgid "Farmers now keep {1}"
-msgstr "Фермеры теперь работают по графику: {1}"
-
-msgid "{1} is no longer a farmer: the work takes fewer people"
-msgstr "{1} больше не фермер: теперь требуется меньше работников"
-
-msgid "{1} was paid and works as a farmer again"
-msgstr "{1} получил жалованье и снова работает фермером"
-
-msgid "{1} went unpaid and stopped farming"
-msgstr "{1} остался без жалованья и прекратил работу на ферме"
-
-msgid "town farmer"
-msgstr "городской фермер"
-
-msgid "farmer"
-msgstr "фермер"
-
-msgid "{1} automatic machine has no Porter assigned"
-msgid_plural "{1} automatic machines have no Porter assigned"
-msgstr[0] "{1} автоматическая машина без носильщика"
-msgstr[1] "{1} автоматические машины без носильщика"
-msgstr[2] "{1} автоматических машин без носильщика"
-
-msgid "Follow captain muster calls"
-msgstr "Откликаться на сбор капитана"
-
-msgid "When On, guards at this gate leave their post to answer a guard captain's raid muster call. When Off, they hold this gate instead."
-msgstr "Если включено, стражники этих ворот покидают пост по призыву капитана на сбор при набеге. Если выключено, они удерживают свои ворота."
-
-msgid "{1} guards now follow raid muster calls"
-msgstr "Стража {1} теперь откликается на сбор при набегах"
-
-msgid "{1} guards now hold their gate during raid musters"
-msgstr "Стража {1} теперь удерживает свои ворота во время сбора"
-
-msgid "Sparring partner"
-msgstr "Спарринг-партнер"
-
-msgid "Combat Instructor"
-msgstr "Боевой инструктор"
-
-msgid "Guard Trainee"
-msgstr "Стажер стражи"
-
-msgid "Sparring"
-msgstr "Спарринг"
-
-msgid "Small (4m)"
-msgstr "Малый (4 м)"
-
-msgid "Medium (7m)"
-msgstr "Средний (7 м)"
-
-msgid "Large (11m)"
-msgstr "Большой (11 м)"
-
-msgid "Any open guard"
-msgstr "Любой пост стражи"
-
-msgid "Patrol Guards"
-msgstr "Патрульная стража"
-
-msgid "Gate Guards"
-msgstr "Стража ворот"
-
-msgid "Combat Instructor (Train + Patrol + Aid)"
-msgstr "Боевой инструктор (тренировка + патруль + помощь)"
-
-msgid "Guard Trainee (Train + Rest)"
-msgstr "Стажер стражи (тренировка + отдых)"
-
-msgid "Sparring: damage (%)"
-msgstr "Спарринг: урон (%)"
-
-msgid "How much of a normal blow lands during town sparring. Light drill also caps each blow to a light bruise so veterans can drill recruits safely."
-msgstr "Какая доля обычного удара проходит во время городского спарринга. В легкой тренировке каждый удар дополнительно ограничен легким ушибом, чтобы ветераны безопасно тренировали новичков."
-
-msgid "Sparring: combat experience (%)"
-msgstr "Спарринг: боевой опыт (%)"
-
-msgid "How much of the usual combat and toughness experience townspeople earn during town sparring."
-msgstr "Какую долю обычного боевого опыта и стойкости получают горожане во время городского спарринга."
-
-msgid "{1}: sparring spot was dismantled; switched to free brawling in town"
-msgstr "{1}: место для спарринга разобрано; переключено на свободный спарринг в городе"
-
-msgid "{1} finished combat training (skill {2}) and joined Town guards"
-msgstr "{1} завершил боевую подготовку (навык {2}) и вступил в городскую стражу"
-
-msgid "{1} finished combat training (skill {2}) and joined Gate guards ({3})"
-msgstr "{1} завершил боевую подготовку (навык {2}) и вступил в стражу ворот ({3})"
-
-msgid "Choose Sparring Spot"
-msgstr "Выбрать место для спарринга"
-
-msgid "Free brawling in town"
-msgstr "Свободный спарринг в городе"
-
-msgid "No fixed ring"
-msgstr "Без закрепленного ринга"
-
-msgid "Fighters pair up and spar wherever they meet inside town."
-msgstr "Бойцы находят пару и тренируются там, где встретятся в пределах города."
-
-msgid "Town buildings, training & posts"
-msgstr "Здания, тренировки и посты города"
-
-msgid "Fighters walk to this spot (exact floor or yard) and spar inside a ring around it."
-msgstr "Бойцы приходят к этой точке (точный этаж или двор) и тренируются в круге вокруг нее."
-
-msgid "Spar: Light drill"
-msgstr "Спарринг: легкая тренировка"
-
-msgid "Spar: Full spar"
-msgstr "Спарринг: полный бой"
-
-msgid "Light drill: low blow damage cap, stops around 55% health or 50s so fighters stay raid-ready with minimal bed time. Press to switch to Full spar."
-msgstr "Легкая тренировка: низкий предел урона удара, остановка около 55% здоровья или через 50 с, чтобы бойцы оставались готовы к бою и не занимали койки. Нажмите, чтобы переключить на полный бой."
-
-msgid "Full spar: fights to knockout or near-injury safety floor (no limb loss or death) for heavier toughness training at the cost of bed recovery time. Press to switch to Light drill."
-msgstr "Полный бой: до нокаута или безопасного порога травмы (без потери конечностей и смерти) для усиленной тренировки стойкости ценой отдыха в койках. Нажмите, чтобы переключить на легкую тренировку."
-
-msgid "Spot: Free brawl"
-msgstr "Место: свободный бой"
-
-msgid "Spot: {1}"
-msgstr "Место: {1}"
-
-msgid "Pick any building, training dummy, torch, or post in town to fight inside a ring around it, or leave on Free brawl to spar anywhere in town."
-msgstr "Выберите любое здание, тренировочный манекен, факел или пост в городе, чтобы тренироваться в круге вокруг него, либо оставьте свободный бой по всему городу."
-
-msgid "Ring size: {1}"
-msgstr "Размер ринга: {1}"
-
-msgid "Cycle the sparring ring radius around the chosen spot (Small 4m, Medium 7m, Large 11m)."
-msgstr "Переключить радиус круга для спарринга вокруг выбранной точки (малый 4 м, средний 7 м, большой 11 м)."
-
-msgid "Graduate: Off"
-msgstr "Выпуск: выкл."
-
-msgid "Graduate: Skill {1}"
-msgstr "Выпуск: навык {1}"
-
-msgid "Automatically promote Guard Trainees into an open guard post once their average Melee Attack and Melee Defense reaches this level (waits if slots are full)."
-msgstr "Автоматически переводит стажеров стражи на свободный пост стражи, когда их средний уровень атаки и защиты в ближнем бою достигает этого значения (ждет, если места заняты)."
-
-msgid "Into: {1}"
-msgstr "Куда: {1}"
-
-msgid "Choose which open guard line qualifying trainees graduate into (Any open guard, Patrol Guards, or Gate Guards)."
-msgstr "Выберите, на какой свободный пост стражи переходят готовые стажеры (любой свободный, патруль или стража ворот)."
-
-msgid "Bandages injured townspeople, guards, and allies using first aid kits."
-msgstr "Перевязывает раненых горожан, стражу и союзников с помощью аптечек."
-
-msgid "Repairs damaged skeletons and robotic limbs using skeleton repair kits."
-msgstr "Чинит поврежденных скелетов и протезы с помощью ремкомплектов скелетов."
-
-msgid "Carries downed allies to open beds or repair beds in town."
-msgstr "Относит потерявших сознание союзников на свободные койки или ремонтные кровати в городе."
-
-msgid "Constructs planned buildings and repairs damaged walls, gates, and structures."
-msgstr "Строит запланированные здания и чинит поврежденные стены, ворота и постройки."
-
-msgid "Carries spare meals from Town Stock to hungry residents, guards, and caged prisoners."
-msgstr "Разносит запасную еду со склада города голодным жителям, страже и пленникам в клетках."
-
-msgid "Picks up loose items on the ground in town and stores them in Town Stock boxes."
-msgstr "Подбирает лежащие на земле в городе предметы и складывает их в ящики городского склада."
-
-msgid "Carries downed hostiles to cages, feeds captives, and handles enslaving or recruiting per Policies."
-msgstr "Относит поверженных врагов в клетки, кормит пленников и выполняет порабощение или вербовку согласно политикам."
-
-msgid "Carries dead bodies out of town or burns them in an item furnace."
-msgstr "Уносит тела погибших за пределы города или сжигает их в печи для утилизации."
-
-msgid "Patrols between town buildings and gates and answers guard captain muster calls."
-msgstr "Патрулирует между зданиями и воротами города и откликается на сбор капитана стражи."
-
-msgid "Calls town guards to rally behind threatened gates when hostiles approach."
-msgstr "Созывает городскую стражу к угрожаемым воротам при приближении врагов."
-
-msgid "Feeds, tends, heals, and coaches town animals up to the Beast handler training cap."
-msgstr "Кормит, лечит и тренирует городских животных до предела обучения зверовода."
-
-msgid "Interviews arriving settlers, fills open posts, and sentences caged prisoners."
-msgstr "Собеседует прибывающих поселенцев, заполняет свободные посты и выносит приговоры пленникам в клетках."
-
-msgid "Hauls finished items and loose goods into matching Town Stock storage boxes."
-msgstr "Переносит готовую продукцию и свободные товары в подходящие ящики городского склада."
-
-msgid "Empties automatic machine outputs and keeps town workstations stocked with raw materials."
-msgstr "Забирает продукцию из автоматических станков и пополняет сырье в городских мастерских."
-
-msgid "Works at any open research bench in town to advance queued technologies."
-msgstr "Работает за любым свободным исследовательским столом в городе, изучая технологии в очереди."
-
-msgid "Mines the highest-yield iron, copper, or stone deposit available to the town."
-msgstr "Добывает самое богатое доступное городу месторождение железа, меди или камня."
-
-msgid "Tends, waters, and harvests all farm plots and hydroponics belonging to the town."
-msgstr "Ухаживает за всеми полями и гидропоникой города, поливает и собирает урожай."
-
-msgid "Sits on a free chair or bench when higher-priority duties have no active work."
-msgstr "Садится на свободный стул или скамью, когда по более важным обязанностям нет работы."
-
-msgid "Loots meat, skins, and pelts from downed or dead wild and hostile animals."
-msgstr "Собирает мясо, шкуры и меха с поверженных или мертвых диких и враждебных животных."
-
-msgid "Burns loose raid clutter and items placed in Disposal boxes inside a town item furnace."
-msgstr "Сжигает хлам после налетов и предметы из ящиков утилизации в городской печи."
-
-msgid "Follows and protects one specific person, packing road meals and staying exempt from town musters."
-msgstr "Сопровождает и защищает выбранного персонажа, берет еду в дорогу и не отвлекается на сборы стражи."
-
-msgid "Holds a flanking post just inside the chosen wall gate (honors that gate's muster call setting)."
-msgstr "Стоит на фланговой позиции сразу за выбранными воротами (учитывает настройку сбора этих ворот)."
-
-msgid "Stands or sits on duty at the chosen decorative seat, table, or lamp post."
-msgstr "Дежурит стоя или сидя у выбранного декоративного стула, стола или фонаря."
-
-msgid "Mans the chosen mounted turret and defends town approaches."
-msgstr "Занимает выбранную стационарную турель и прикрывает подступы к городу."
-
-msgid "Fills, empties, or hauls items for the chosen specific machine or storage container."
-msgstr "Загружает, разгружает или переносит предметы для выбранного станка или контейнера."
-
-msgid "Runs the chosen modded furniture or building job offer."
-msgstr "Выполняет выбранную задачу из сторонней модификации на мебели или здании."
-
-msgid "Pairs with: any other ready Sparring partner in town for safe combat training. Optional spot: choose a Sparring spot on this job for a ring, or leave unset for free brawling in town."
-msgstr "Пара: любой другой готовый спарринг-партнер в городе для безопасной боевой тренировки. Место (по желанию): выберите точку спарринга в настройках этой работы для ринга или оставьте пустым для свободного спарринга в городе."
-
-msgid "Pairs with: Guard Trainee. Drills ready trainees first (teaching fast via stronger-opponent combat), then falls through to lower duties like Town guard patrol when no trainee is ready. Optional spot: choose a Sparring spot on this job."
-msgstr "Пара: стажер стражи. Сначала тренирует готовых стажеров (быстрый рост навыков против сильного соперника), а когда стажеров нет, переходит к нижним обязанностям, например к патрулю города. Место (по желанию): выберите точку спарринга."
-
-msgid "Pairs with: Combat Instructor (or another ready Guard Trainee when no instructor is free). Trains combat skills, falls through to lower duties while resting, and can auto-graduate into open Patrol or Gate Guard posts. Optional spot: choose a Sparring spot on this job."
-msgstr "Пара: боевой инструктор (или другой готовый стажер, если инструктор занят). Тренирует боевые навыки, переходит к нижним обязанностям во время отдыха и может автоматически выпускаться на свободные посты патрульной или воротной стражи. Место (по желанию): выберите точку спарринга."
-
-msgid "Gladiator"
-msgstr "Гладиатор"
-
-msgid "Pairs with: opted-in slave gladiators or other free townsperson gladiators inside the town's Arena ring. Uses the town's Arena lethality rule (Safe knockout, Brutal knockout, or To the death) from the Law & Defense tab."
-msgstr "Пара: выбранные рабы-гладиаторы или другие свободные гладиаторы города на арене. Действует правило жесткости арены (безопасный нокаут, жестокий нокаут или до смерти) со вкладки «Закон и оборона»."
-
-msgid "Gladiator (Arena + Rest)"
-msgstr "Гладиатор (арена + отдых)"
-
-msgid "Safe knockout"
-msgstr "Безопасный нокаут"
-
-msgid "Brutal knockout"
-msgstr "Жестокий нокаут"
-
-msgid "To the death"
-msgstr "До смерти"
-
-msgid "Set free"
-msgstr "Отпустить на волю"
-
-msgid "Recruit into town"
-msgstr "Принять в город"
-
-msgid "fighting in arena"
-msgstr "бьется на арене"
-
-msgid "gladiator (in cage)"
-msgstr "гладиатор (в клетке)"
-
-msgid "gladiator (returning to cage)"
-msgstr "гладиатор (идет в клетку)"
-
-msgid " [Gladiator]"
-msgstr " [Гладиатор]"
-
-msgid "Gladiator: On"
-msgstr "Гладиатор: вкл."
-
-msgid "Opted into gladiator arena bouts (unshackled so all armor and boots slots are free; equip via Manage inventory). Click to return to regular slave labor."
-msgstr "Назначен на бои гладиаторов на арене (без кандалов, все слоты брони и обуви свободны; экипируйте через управление инвентарем). Нажмите, чтобы вернуть к обычной рабской работе."
-
-msgid "Opt this slave into gladiator arena bouts (removes shackles so all equipment slots are open; equip via Manage inventory)."
-msgstr "Назначить этого раба на бои гладиаторов на арене (снимает кандалы, открывая все слоты снаряжения; экипируйте через управление инвентарем)."
-
-msgid "None (Off)"
-msgstr "Нет (выкл.)"
-
-msgid "Arena ring spot"
-msgstr "Точка арены"
-
-msgid "Pick any building, training dummy, torch, or post in town to host gladiator arena bouts (required for opted-in slave gladiators and free gladiators)."
-msgstr "Выберите любое здание, тренировочный манекен, факел или пост в городе для проведения гладиаторских боев (требуется для рабов-гладиаторов и свободных гладиаторов)."
-
-msgid "Arena ring size"
-msgstr "Размер круга арены"
-
-msgid "Radius around the arena spot that holds gladiator fighters inside the pit."
-msgstr "Радиус вокруг точки арены, удерживающий гладиаторов внутри ринга."
-
-msgid "Arena lethality"
-msgstr "Жесткость арены"
-
-msgid "Safe knockout prevents limb loss and death; Brutal knockout uses full unheld damage until knockout; To the death finishes downed losers."
-msgstr "Безопасный нокаут исключает потерю конечностей и смерть; жестокий нокаут наносит полный урон до нокаута; до смерти добивает поверженного."
-
-msgid "Gladiator freedom"
-msgstr "Свобода гладиатора"
-
-msgid "Optional win count at which an opted-in slave gladiator earns their freedom."
-msgstr "Необязательное число побед на арене, после которого раб-гладиатор получает свободу."
-
-msgid "After {1} wins"
-msgstr "После {1} побед"
-
-msgid "Freedom outcome"
-msgstr "Исход освобождения"
-
-msgid "Set free releases the champion out the gate with safe passage; Recruit into town adds them as a free resident or open guard."
-msgstr "«Отпустить на волю» безопасно выводит чемпиона за ворота; «Принять в город» делает его свободным жителем или стражником."
-
-msgid "Choose Arena Ring Spot"
-msgstr "Выбрать точку арены"
-
-msgid "None (arena off)"
-msgstr "Нет (арена выкл.)"
-
-msgid "Disables gladiator bouts in this town"
-msgstr "Отключает гладиаторские бои в этом городе"
-
-msgid "Gladiator bouts take place inside a contained ring around this spot."
-msgstr "Гладиаторские бои проходят внутри замкнутого круга вокруг этой точки."
-
-msgid "Arena Ring Size"
-msgstr "Размер круга арены"
-
-msgid "Tight pit"
-msgstr "Тесная яма"
-
-msgid "Standard arena ring"
-msgstr "Стандартный круг арены"
-
-msgid "Wide courtyard ring"
-msgstr "Широкий дворовый круг"
-
-msgid "Arena Lethality"
-msgstr "Жесткость арены"
-
-msgid "Blows held back before limb loss or death; ends at knockout"
-msgstr "Удары сдерживаются до потери конечностей и смерти; бой идет до нокаута"
-
-msgid "Full unheld damage with limb-loss and bleed risk; ends at knockout"
-msgstr "Полный урон с риском потери конечностей и кровотечения; бой идет до нокаута"
-
-msgid "Full unheld damage; winner finishes downed loser"
-msgstr "Полный урон; победитель добивает поверженного соперника"
-
-msgid "Gladiator Freedom After Wins"
-msgstr "Свобода гладиатора за победы"
-
-msgid "Gladiator slaves stay enslaved regardless of wins"
-msgstr "Рабы-гладиаторы остаются в рабстве независимо от числа побед"
-
-msgid "After 3 wins"
-msgstr "После 3 побед"
-
-msgid "After 5 wins"
-msgstr "После 5 побед"
-
-msgid "After 10 wins"
-msgstr "После 10 побед"
-
-msgid "Earn freedom after 3 arena victories"
-msgstr "Получить свободу после 3 побед на арене"
-
-msgid "Earn freedom after 5 arena victories"
-msgstr "Получить свободу после 5 побед на арене"
-
-msgid "Earn freedom after 10 arena victories"
-msgstr "Получить свободу после 10 побед на арене"
-
-msgid "Gladiator Freedom Outcome"
-msgstr "Исход освобождения гладиатора"
-
-msgid "Clear slavery and grant safe exit passage out the gate"
-msgstr "Снять рабство и дать безопасный выход за ворота"
-
-msgid "Join as a free town resident or straight into an open guard post"
-msgstr "Принять как свободного жителя или сразу на свободный пост стражи"
-
-msgid "Arena active at {1} ({2}, {3}). Pairs with slave gladiators and other free gladiators."
-msgstr "Арена активна у «{1}» ({2}, {3}). Бои идут с рабами-гладиаторами и другими свободными гладиаторами."
-
-msgid "No Arena ring spot set yet: choose an Arena ring spot on the Law & Defense tab to start gladiator bouts."
-msgstr "Точка арены еще не выбрана: укажите точку арены на вкладке «Закон и оборона», чтобы начать гладиаторские бои."
-
-msgid "none yet (open a stocked public shop, inn, or gladiator arena to draw travelers)."
-msgstr "пока нет (откройте общественный магазин с товарами, таверну или гладиаторскую арену, чтобы привлекать путников)."
-
-msgid "active arena"
-msgstr "действующая арена"
-
-msgid "about every {1} hours, {2} ({3}, {4}, {5}). Specialty shops add more draw."
-msgstr "примерно каждые {1} ч, {2} ({3}, {4}, {5}). Специализированные магазины привлекают больше гостей."
-
-msgid "{1} was designated as a gladiator slave (unshackled)"
-msgstr "{1} назначен рабом-гладиатором (без кандалов)"
-
-msgid "{1} is no longer a gladiator slave"
-msgstr "{1} больше не раб-гладиатор"
-
-msgid "{1} defeated {2} in the arena ({3} {4})"
-msgstr "{1} победил {2} на арене ({3} {4})"
-
-msgid "{1} defeated {2} in the arena"
-msgstr "{1} победил {2} на арене"
-
-msgid "{1} earned freedom after {2} arena wins"
-msgstr "{1} заслужил свободу после {2} побед на арене"
-
-msgid "{1} earned freedom after {2} arena wins (set free: no free town bed or resident space)"
-msgstr "{1} заслужил свободу после {2} побед на арене (отпущен: нет свободной койки или места для жителя)"
-
-msgid "{1} won {2} arena bouts and joined the town guard"
-msgstr "{1} выиграл {2} боев на арене и вступил в городскую стражу"
-
-msgid "{1} won {2} arena bouts and joined the town as a free resident"
-msgstr "{1} выиграл {2} боев на арене и стал свободным жителем города"
-
-msgid " · {1} win"
-msgid_plural " · {1} wins"
-msgstr[0] " · {1} победа"
-msgstr[1] " · {1} победы"
-msgstr[2] " · {1} побед"
-
-msgid "Assign a Steward on the Work tab (or add Steward duties to a Custom Job), or sentence prisoners manually under Residents -> Prisoners."
-msgstr "Назначьте управляющего на вкладке «Работа» (или добавьте обязанности управляющего в особую должность), либо вынесите приговор пленникам вручную в разделе «Жители -> Пленники»."
-
-msgid "Leading town guard"
-msgstr "Командует стражей города"
-
-msgid "{1} is now a town steward ({2})"
-msgstr "{1} теперь управляющий города ({2})"
-
-msgid "{1} is now a guard captain ({2})"
-msgstr "{1} теперь капитан стражи ({2})"
-
-msgid "{1} is no longer a steward: the new hours have no place for them"
-msgstr "{1} больше не управляющий: по новому расписанию для них нет места"
-
-msgid "Stewards now keep {1}"
-msgstr "Управляющие теперь работают: {1}"
-
-msgid "{1} is no longer a guard captain: the new hours have no place for them"
-msgstr "{1} больше не капитан стражи: по новому расписанию для них нет места"
-
-msgid "Guard captains now keep {1}"
-msgstr "Капитаны стражи теперь работают: {1}"
-
-msgid "{1} is no longer a steward: the work takes fewer people"
-msgstr "{1} больше не управляющий: требуется меньше людей"
-
-msgid "{1} is no longer a guard captain: the work takes fewer people"
-msgstr "{1} больше не капитан стражи: требуется меньше людей"
-
-msgid "{1} is no longer a guard captain"
-msgstr "{1} больше не капитан стражи"
-
-msgid "guard captain {1} was paid and is back on duty"
-msgstr "капитан стражи {1} получил жалованье и вернулся на службу"
-
-msgid "guard captain {1} left the town: unpaid 1 day running"
-msgstr "капитан стражи {1} покинул город: 1 день без жалованья"
-
-msgid "guard captain {1} left the town: unpaid {2} days running"
-msgstr "капитан стражи {1} покинул город: {2} дн. без жалованья подряд"
-
-msgid "guard captain {1} went unpaid and stopped working"
-msgstr "капитан стражи {1} остался без жалованья и прекратил службу"
-
-msgid "steward{1}"
-msgstr "управляющий{1}"
-
-msgid "Assign Stewards on the Work tab (Town Roles) or add Steward duties to a Custom Job."
-msgstr "Назначьте управляющих на вкладке «Работа» («Городские роли») или добавьте обязанности управляющего в особую должность."
-
-msgid "Off shift, away from town, down or unpaid: groups wait for your answer and prisoners for a sentence until a steward is on duty."
-msgstr "Вне смены, вне города, без сознания или без оплаты: группы ждут вашего ответа, а пленники - приговора, пока управляющий не выйдет на смену."
-
-msgid "{1} (+{2} custom)"
-msgstr "{1} (+{2} особ.)"
-
-msgid "1 via Custom Job"
-msgstr "1 через особую должность"
-
-msgid "{1} via Custom Jobs"
-msgstr "{1} через особые должности"
-
-msgid "Active on duty. Manage Steward shifts, limits, uniforms, and titles on the Work tab (or mix with Custom Jobs)."
-msgstr "На дежурстве. Управляйте сменами, лимитами, формой и титулами управляющих на вкладке «Работа» (или сочетайте с особыми должностями)."
-
-msgid "No steward is currently on shift and available in town: groups wait for your answer until one is on duty."
-msgstr "Сейчас в городе нет управляющего на смене: группы ждут вашего ответа, пока кто-нибудь не заступит на дежурство."
-
-msgid "Stewards"
-msgstr "Управляющие"
-
-msgid "town administration"
-msgstr "управление городом"
-
-msgid "Guard captains"
-msgstr "Капитаны стражи"
-
-msgid "mustering town defense"
-msgstr "сбор обороны города"
-
-msgid "guard captain, {1}"
-msgstr "капитан стражи, {1}"
-
-msgid "guard captain"
-msgstr "капитан стражи"
-
-msgid "In town: "
-msgstr "В городе: "
-
-msgid "Musters guards and turrets during raids. Assign Guard Captains, shifts, uniforms, and titles on the Work tab (Defense) or via Custom Jobs."
-msgstr "Собирает стражу и турели во время налётов. Назначайте капитанов стражи, их смены, форму и титулы на вкладке «Работа» («Оборона») или через особые должности."
-
-msgid "Manage in Work"
-msgstr "Открыть «Работа»"
-
-msgid "Assign Guard Captains on the Work tab (Defense) or via Custom Jobs."
-msgstr "Назначьте капитанов стражи на вкладке «Работа» («Оборона») или через особые должности."
-
-msgid "Assign Stewards, shifts, uniforms, and titles on the Work tab (Town Roles) or via Custom Jobs."
-msgstr "Назначьте управляющих, их смены, форму и титулы на вкладке «Работа» («Городские роли») или через особые должности."
-
-msgid "Civilians join fights: On"
-msgstr "Мирные вступают в бой: Вкл"
-
-msgid "Civilians join fights: Off"
-msgstr "Мирные вступают в бой: Выкл"
-
-msgid "When off, merchants and workers stay Passive so they remain at their posts during host-city guard fights and brawls instead of running off to join in."
-msgstr "Если выкл., торговцы и рабочие остаются в пассивном режиме и не бросают свои посты ради драк и стычек стражи города."
-
-msgid "Combat Instructor (Train + Aid + Rest)"
-msgstr "Инструктор боя (обучение + помощь + отдых)"
-
-msgid "{1} assigned here plus {2} covering this role via Custom Jobs"
-msgstr "{1} здесь и ещё {2} выполняют эту роль через особые должности"
-
-msgid "{1} assigned here plus {2} via Custom Jobs"
-msgstr "{1} здесь и ещё {2} через особые должности"
-
-msgid "Judges arriving settlers, sentences caged prisoners, and assigns idle residents to open jobs ({1}c/shift). Helps with first aid and robotics during quiet moments. You can also cover Steward duties with a Custom Job."
-msgstr "Встречает поселенцев, выносит приговоры пленникам в клетках и распределяет свободных жителей по свободным рабочим местам ({1} к/смена). В спокойное время помогает с первой помощью и ремонтом роботов. Обязанности управляющего также можно выдать через особую должность."
-
-msgid "Patrols the town on shift and musters guards and turrets to threatened gates during raids ({1}c/day). Wears the Guard Captain uniform if set, else the town guard uniform. You can also cover Guard Captain duties with a Custom Job."
-msgstr "Патрулирует город на смене и собирает стражу и стрелков турелей к угрожаемым воротам при налётах ({1} к/день). Носит форму капитана стражи, если она задана, иначе форму городской стражи. Обязанности капитана также можно выдать через особую должность."
-
-msgid "Also covered by {1} resident(s) via Custom Jobs."
-msgstr "Также выполняется {1} жителем(-ями) через особые должности."
 
 msgid "Guard weapons"
 msgstr "Оружие стражи"
@@ -6669,3 +5892,267 @@ msgstr "надевать и улучшать броню со склада"
 
 msgid "uniforms and current armor only"
 msgstr "только униформа и текущая броня"
+
+msgid "{1}deposited {2} cats into the buying budget"
+msgstr "{1}внёс {2} катов в бюджет закупок"
+
+msgid "{1}withdrew {2} cats from the buying budget"
+msgstr "{1}снял {2} катов из бюджета закупок"
+
+msgid "(including shop counters)"
+msgstr "(включая торговые прилавки)"
+
+msgid "{1}buying budget set to {2}% of town income up to {3} cats{4}"
+msgstr "{1}бюджет закупок: {2}% от дохода города до {3} катов{4}"
+
+msgid "{1}automatic budget share turned off (cap {2} cats)"
+msgstr "{1}автоматическая доля бюджета отключена (предел {2} катов)"
+
+msgid "{1}removed {2} from desired goods"
+msgstr "{1}убрал {2} из списка нужных товаров"
+
+msgid "{1}marked {2} as desired (target {3})"
+msgstr "{1}отметил {2} как нужный товар (цель: {3})"
+
+msgid "{1}allowed Fiefdom mining at {2}"
+msgstr "{1}разрешил добычу Феода на {2}"
+
+msgid "{1}ignored natural resource vein {2}"
+msgstr "{1}исключил жилу {2} из добычи"
+
+msgid "{1}mining restricted to resource veins inside the town walls"
+msgstr "{1}добыча ограничена жилами внутри городских стен"
+
+msgid "{1}mining allowed at all resource veins in town reach"
+msgstr "{1}добыча разрешена на всех жилах в пределах города"
+
+msgid "{1} stopped mining an ignored resource vein"
+msgstr "{1} прекратил добычу на исключённой жиле"
+
+msgid "{1} bought {2} desired goods locally at {3} for {4} cats"
+msgstr "{1} купил {2} нужных товаров на месте в {3} за {4} катов"
+
+msgid "marked as Drop storage"
+msgstr "помечено как приёмный склад"
+
+msgid "removed from Drop storage"
+msgstr "снята отметка приёмного склада"
+
+msgid "{1} departed for {2} to purchase desired goods"
+msgstr "{1} отправился в {2} за нужными товарами"
+
+msgid "{1} bought {2} desired goods in {3} for {4} cats"
+msgstr "{1} купил {2} нужных товаров в {3} за {4} катов"
+
+msgid "{1} found no affordable desired goods in stock in {2}"
+msgstr "{1} не нашёл доступных по цене нужных товаров в {2}"
+
+msgid "(outside walls)"
+msgstr "(за стенами)"
+
+msgid "Fiefdom miners may work this {1} ({2}% yield{3}). Press to ignore this vein so townspeople do not mine here."
+msgstr "Шахтёры Феода могут работать на {1} (выход {2}%{3}). Нажмите, чтобы исключить эту жилу из добычи."
+
+msgid "Ignored by Fiefdom miners ({1}% yield{2}). Press to allow townspeople to mine this vein again."
+msgstr "Исключено для шахтёров Феода (выход {1}%{2}). Нажмите, чтобы снова разрешить добычу здесь."
+
+msgid "Fiefdom mining: Allowed"
+msgstr "Добыча Феода: Разрешена"
+
+msgid "Fiefdom mining: Ignored"
+msgstr "Добыча Феода: Исключена"
+
+msgid "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to revert to this building's Town stock rule."
+msgstr "Приёмный склад: игроки и возвращающиеся караваны выгружают вещи сюда, а носильщики раскладывают их по городским складам (носильщики не кладут вещи обратно). Нажмите, чтобы вернуть правило склада здания."
+
+msgid "Drop storage: players and returning caravans unload here, and porters sort items out into Town stock (haulers never put items back in). Press to switch back to Keep for me."
+msgstr "Приёмный склад: игроки и возвращающиеся караваны выгружают вещи сюда, а носильщики раскладывают их по городским складам (носильщики не кладут вещи обратно). Нажмите, чтобы переключить на «Оставить себе»."
+
+msgid "Storage: Drop storage"
+msgstr "Склад: Приёмный склад"
+
+msgid "Every box in this building is town stock. Press to mark this single box as Drop storage (for player dumps and caravan deliveries sorted out by porters)."
+msgstr "Все ящики в здании относятся к городскому запасу. Нажмите, чтобы пометить этот ящик как приёмный склад (для выгрузки игрока и караванов с сортировкой носильщиками)."
+
+msgid "Storage: Town stock"
+msgstr "Склад: Городской запас"
+
+msgid "Town stock: townspeople eat from it, fetch machine inputs from it and store outputs in it; merchants stock counters from it. Press to switch to Drop storage."
+msgstr "Городской запас: жители берут отсюда еду и сырьё, складывают продукцию, а торговцы пополняют прилавки. Нажмите, чтобы переключить на приёмный склад."
+
+msgid "Storage: Keep for me"
+msgstr "Склад: Оставить себе"
+
+msgid "Kept for you: townspeople and guards never take from it or put anything in it. Press to make it Town stock."
+msgstr "Оставлено вам: жители и стражники ничего отсюда не берут и не кладут. Нажмите, чтобы сделать городским запасом."
+
+msgid "Add Desired Item (Buy Orders)"
+msgstr "Добавить нужный товар (закупки)"
+
+msgid "Desired: {1}"
+msgstr "Нужно: {1}"
+
+msgid "{1} cats"
+msgstr "{1} катов"
+
+msgid "BUYING BUDGET & INCOME SHARE"
+msgstr "БЮДЖЕТ ЗАКУПОК И ДОЛЯ ДОХОДА"
+
+msgid "Transfer cats"
+msgstr "Перевести каты"
+
+msgid "Move cats manually between your faction wallet and this town's buying budget."
+msgstr "Вручную переводите каты между казной фракции и бюджетом закупок этого города."
+
+msgid "Amount of cats to deposit or withdraw."
+msgstr "Сумма катов для внесения или снятия."
+
+msgid "Deposit"
+msgstr "Внести"
+
+msgid "Withdraw"
+msgstr "Снять"
+
+msgid "Auto budget cap (cats)"
+msgstr "Предел автобюджета (каты)"
+
+msgid "Automatic income share stops filling the buying budget once it reaches this cap."
+msgstr "Автоматическая доля дохода перестаёт пополнять бюджет закупок по достижении этого предела."
+
+msgid "Type maximum cats for automatic budget saving (0 to 10,000,000)."
+msgstr "Введите максимум катов для автоматического накопления (от 0 до 10 000 000)."
+
+msgid "Budget share (%)"
+msgstr "Доля бюджета (%)"
+
+msgid "Whole percentage (0 to 100) of Fiefdom income (caravans, merchant cuts, inn rent) set aside into the buying budget until the cap is reached."
+msgstr "Целый процент (0-100) дохода Феода (караваны, доля торговцев, постоялый двор), откладываемый в бюджет закупок до достижения предела."
+
+msgid "Type whole percentage 0 to 100 (rounded to whole cats)."
+msgstr "Введите целое число от 0 до 100 (округляется до целых катов)."
+
+msgid "Include player shop counters"
+msgstr "Включать прилавки игрока"
+
+msgid "When On, normal player-stocked shop counter sales also set aside the same Budget share into this budget."
+msgstr "Если включено, продажи с обычных прилавков игрока также отчисляют ту же долю в этот бюджет."
+
+msgid "Caravan traders and local porters spend only from this budget to buy Desired items and unload them into Drop storage."
+msgstr "Караванщики и местные носильщики тратят только этот бюджет на покупку нужных товаров и выгружают их в приёмный склад."
+
+msgid "Townspeople use Town stock boxes only. Drop storage boxes accept player dumps and caravan deliveries for porters to sort out automatically."
+msgstr "Жители пользуются только ящиками городского запаса. Приёмные склады принимают выгрузку игрока и караванов для автоматической сортировки носильщиками."
+
+msgid "{1} stock"
+msgstr "{1} запас"
+
+msgid "{1} drop"
+msgstr "{1} приёмн."
+
+msgid ", {1} private"
+msgstr ", {1} личн."
+
+msgid "Mark every private non-armory storage box in this town as Town stock (Drop storage and Disposal boxes stay untouched)."
+msgstr "Пометить каждый личный ящик (кроме оружейных) в этом городе как городской запас (приёмные склады и ящики утилизации не изменятся)."
+
+msgid "{1} tracked ·"
+msgstr "{1} учтено ·"
+
+msgid "{1} desired"
+msgstr "{1} нужно"
+
+msgid "STOCK, RESERVES & DESIRED GOODS"
+msgstr "ЗАПАСЫ, РЕЗЕРВЫ И НУЖНЫЕ ТОВАРЫ"
+
+msgid "+ Add desired v"
+msgstr "+ Нужный товар v"
+
+msgid "Pick any item from the game to mark as Desired for caravan and local-porter buy orders (even if current stock is 0)."
+msgstr "Выберите любой предмет в игре как нужный для закупок караванами и носильщиками (даже при нулевом остатке)."
+
+msgid "DESIRED"
+msgstr "НУЖНО"
+
+msgid "Auto reserve: {1} | Custom floor: {2} | Never-sell boxes: {3} | Desired target: {4}"
+msgstr "Авторезерв: {1} | Свой минимум: {2} | Не продавать: {3} | Цель закупки: {4}"
+
+msgid "Type minimum reserve floor for {1} (0 = automatic)."
+msgstr "Введите минимальный резерв для {1} (0 = авто)."
+
+msgid "Type Desired stock target for {1} (0 = off). Caravans and local porters buy up to this count using the Buying budget."
+msgstr "Введите целевой запас для {1} (0 = выкл.). Караваны и местные носильщики закупят до этого числа за счёт бюджета закупок."
+
+msgid "No town-stock reserves tracked yet. Use + Add desired to add a buy order."
+msgstr "Пока не отслеживается ни одного резерва. Нажмите + Нужный товар, чтобы добавить заказ на закупку."
+
+msgid "PRISONER & SLAVERY POLICIES"
+msgstr "ПРАВИЛА ДЛЯ ПЛЕННЫХ И РАБОВ"
+
+msgid "PRISONER POLICIES (RACES & FACTIONS)"
+msgstr "ПРАВИЛА ДЛЯ ПЛЕННЫХ (РАСЫ И ФРАКЦИИ)"
+
+msgid "Choose what jailors and stewards automatically do with prisoners of each race or faction placed in your cages (hold, recruit, enslave, or execute; your manual sentence always wins). Attack-on-sight stays off in NPC towns."
+msgstr "Выберите, что тюремщики и управляющие автоматически делают с пленными каждой расы или фракции в ваших клетках (держать, вербовать, порабощать или казнить; ваш ручной приговор всегда главнее). Атака при виде отключена в городах НПС."
+
+msgid "CAGED POLICY"
+msgstr "В КЛЕТКЕ"
+
+msgid "Resident cap ({1} now)"
+msgstr "Лимит жителей (сейчас {1})"
+
+msgid "Type a resident cap (1 to 200) or use the step buttons."
+msgstr "Введите лимит жителей (от 1 до 200) или нажмите кнопки шага."
+
+msgid "Animal cap ({1} now)"
+msgstr "Лимит животных (сейчас {1})"
+
+msgid "Type an animal cap (0 to 100) or use the step buttons."
+msgstr "Введите лимит животных (от 0 до 100) или нажмите кнопки шага."
+
+msgid "When On, Fiefdom skips natural resource veins outside your town walls. Veins inside your walls are always preferred first."
+msgstr "Если включено, Феод пропускает природные жилы за стенами города. Жилы внутри стен всегда выбираются в первую очередь."
+
+msgid "Inside walls only"
+msgstr "Только внутри стен"
+
+msgid "RESOURCE VEINS ({1})"
+msgstr "ПРИРОДНЫЕ ЖИЛЫ ({1})"
+
+msgid "Outside"
+msgstr "Снаружи"
+
+msgid "Inside"
+msgstr "Внутри"
+
+msgid "Near"
+msgstr "Рядом"
+
+msgid "Allowed"
+msgstr "Разрешено"
+
+msgid "Ignored"
+msgstr "Исключено"
+
+msgid "Press to ignore this specific vein so miners skip it."
+msgstr "Нажмите, чтобы исключить эту жилу из работы шахтёров."
+
+msgid "Ignored by miners. Press to allow mining this vein again."
+msgstr "Исключена из добычи. Нажмите, чтобы снова разрешить работу здесь."
+
+msgid "Feeds prisoners in your cages, carries out Policies sentences, recruits eligible prisoners, and manages slaves inside your owned buildings ({1}c/day)."
+msgstr "Кормит пленных в ваших клетках, исполняет приговоры по правилам, вербует подходящих пленных и управляет рабами в ваших зданиях ({1} кат./день)."
+
+msgid "Delivers food to residents and caged prisoners, sorts Drop storage, collects unowned loose items around town, buys Desired items locally using Buying budget, and services machines ({1}c/day)."
+msgstr "Носит еду жителям и пленным в клетках, сортирует приёмные склады, собирает бесхозные вещи по городу, покупает нужные товары на месте за счёт бюджета закупок и обслуживает станки ({1} кат./день)."
+
+msgid "Delivers food, sorts Drop storage, tidies loose items, buys Desired items from visiting traders using Buying budget, fills and empties automatic machines, and hauls to storage ({1}c/day)."
+msgstr "Носит еду, сортирует приёмные склады, убирает разбросанные вещи, покупает нужные товары у заезжих торговцев за счёт бюджета закупок, обслуживает станки и носит грузы ({1} кат./день)."
+
+msgid "How many are sent to this work on each shift. Type a number, or use -, +, or All; 0 closes it."
+msgstr "Сколько человек выходит на эту работу в каждую смену. Введите число или нажмите -, +, «Все»; 0 закрывает линию."
+
+msgid "Type exact places (0 to {1})."
+msgstr "Введите точное число мест (от 0 до {1})."
+
+msgid "[BOUGHT] {1}x {2}{3} · -{4}c"
+msgstr "[КУПЛЕНО] {1}x {2}{3} · -{4}к"

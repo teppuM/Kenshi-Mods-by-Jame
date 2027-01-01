@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 18;
+    const byte WireVersion = 19;
 
     readonly object _encodeLock = new();
     FiefdomView? _lastEncodedView;
@@ -101,7 +101,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or 15 or 16 or 17 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or 16 or 17 or 18 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -232,6 +232,24 @@ public sealed class FiefdomViewCodec
         var neverSellBoxes = new HashSet<string>(n, StringComparer.Ordinal);
         for (int i = 0; i < n; i++) neverSellBoxes.Add(r.ReadString());
 
+        var dropBoxes = new HashSet<string>(StringComparer.Ordinal);
+        var naturalResources = new Dictionary<string, NaturalResourceVeinView>(StringComparer.Ordinal);
+        var buyableItems = new List<BuyableItemOption>();
+        if (ver >= 19)
+        {
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++) dropBoxes.Add(r.ReadString());
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++)
+            {
+                var nr = ReadNaturalVein(r);
+                naturalResources[nr.SiteId] = nr;
+            }
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++)
+                buyableItems.Add(new BuyableItemOption(r.ReadString(), r.ReadString(), r.ReadString()));
+        }
+
         return new FiefdomView(towns, siteTown, rules, marks, inStorehouse, counts, details, residents, reclaimable, areas, shops, titles,
             cosmeticPosts, cosmeticEligible, hireTalks.GetValueOrDefault(0), slaves, animals, beds, settleable)
         {
@@ -243,6 +261,9 @@ public sealed class FiefdomViewCodec
             CharJobUniforms = charJobUniforms,
             DisposalBoxes = disposalBoxes,
             NeverSellBoxes = neverSellBoxes,
+            DropBoxes = dropBoxes,
+            NaturalResources = naturalResources,
+            BuyableItems = buyableItems,
         };
     }
 
@@ -335,6 +356,19 @@ public sealed class FiefdomViewCodec
 
         w.Write(v.NeverSellBoxes.Count);
         foreach (string ns in v.NeverSellBoxes) w.Write(ns);
+
+        w.Write(v.DropBoxes.Count);
+        foreach (string db in v.DropBoxes) w.Write(db);
+
+        w.Write(v.NaturalResources.Count);
+        foreach (var (_, nr) in v.NaturalResources)
+            WriteNaturalVein(w, nr);
+
+        w.Write(v.BuyableItems.Count);
+        foreach (var bi in v.BuyableItems)
+        {
+            w.Write(bi.Record); w.Write(bi.Name); w.Write(bi.Category);
+        }
     }
 
     static void WriteJobTitle(BinaryWriter w, JobTitle jt)
@@ -426,6 +460,7 @@ public sealed class FiefdomViewCodec
         {
             w.Write(sr.Label); w.Write(sr.Category); w.Write(sr.TotalInStock); w.Write(sr.Reserved); w.Write(sr.Surplus);
             w.Write(sr.Key); w.Write(sr.IsCategory); w.Write(sr.AutoReserve); w.Write(sr.CustomFloor); w.Write(sr.NeverSellHeld);
+            w.Write(sr.DesiredTarget);
         }
         w.Write(t.BuildingBoxes.Count);
         foreach (var bb in t.BuildingBoxes)
@@ -450,6 +485,7 @@ public sealed class FiefdomViewCodec
         {
             w.Write(s.ItemRecord); w.Write(s.ItemName); w.Write(s.Quantity); w.Write(s.GradeBucket); w.Write(s.CatsEarned);
             w.Write(s.TraderName); w.Write(s.CaravanNumber); w.Write(s.ShopName); w.Write(s.DestinationName); w.Write(s.Day); w.Write(s.Hour);
+            w.Write(s.IsPurchase);
         }
         w.Write((byte)t.IncinerateCategories); w.Write(t.IncinerateMaxGrade);
         w.Write(t.DisposalBoxes.Count);
@@ -463,6 +499,14 @@ public sealed class FiefdomViewCodec
         w.Write(t.ArenaRingSite); w.Write(t.ArenaRingLabel); w.Write((byte)t.ArenaRingSize);
         w.Write((byte)t.ArenaLethality); w.Write(t.ArenaFreedomWins); w.Write((byte)t.ArenaFreedomReward);
         w.Write((byte)t.GuardWeapons); w.Write((byte)t.GuardArmour);
+        w.Write(t.InsideWallsMiningOnly); w.Write(t.HasWallEnclosure);
+        w.Write(t.NaturalVeins.Count);
+        foreach (var nr in t.NaturalVeins)
+            WriteNaturalVein(w, nr);
+        w.Write(t.BuyingBudget); w.Write(t.BuyingBudgetCap); w.Write(t.BudgetSharePercent); w.Write(t.BudgetShareIncludesShopCounters);
+        w.Write(t.DesiredGoods.Count);
+        foreach (var (dk, dv) in t.DesiredGoods) { w.Write(dk); w.Write(dv); }
+        w.Write(t.DropBoxCount);
     }
 
     static TownView ReadTownView(BinaryReader r, byte ver)
@@ -534,7 +578,8 @@ public sealed class FiefdomViewCodec
         for (int i = 0; i < n; i++)
             stockReserves.Add(new StockReserveLine(
                 r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(),
-                r.ReadString(), r.ReadBoolean(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32()));
+                r.ReadString(), r.ReadBoolean(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(),
+                ver >= 19 ? r.ReadInt32() : 0));
         n = r.ReadInt32(); var buildingBoxes = new List<BuildingBoxSummary>(n);
         for (int i = 0; i < n; i++)
             buildingBoxes.Add(new BuildingBoxSummary(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadInt32(), r.ReadBoolean()));
@@ -553,7 +598,8 @@ public sealed class FiefdomViewCodec
         for (int i = 0; i < n; i++)
             traderSales.Add(new TownState.TraderSaleEntry(
                 r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadByte(), r.ReadInt64(),
-                r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadSingle()));
+                r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadSingle(),
+                ver >= 19 && r.ReadBoolean()));
         var incinerateCats = (IncinerateCategory)r.ReadByte() & IncinerateCategory.All;
         byte incinerateMaxGrade = (byte)Math.Clamp((int)r.ReadByte(), 0, 5);
         n = r.ReadInt32(); var disposalBoxes = new List<DisposalBoxOption>(n);
@@ -593,6 +639,27 @@ public sealed class FiefdomViewCodec
             guardWeapons = Enum.IsDefined(rawGw) ? rawGw : GuardGearPolicy.Off;
             var rawGa = (GuardGearPolicy)r.ReadByte();
             guardArmour = Enum.IsDefined(rawGa) ? rawGa : GuardGearPolicy.Off;
+        }
+        bool insideWallsMiningOnly = false, hasWallEnclosure = false;
+        var naturalVeins = new List<NaturalResourceVeinView>();
+        long buyingBudget = 0, buyingBudgetCap = 0;
+        int budgetSharePercent = 0, dropBoxCount = 0;
+        bool budgetShareIncludesShopCounters = false;
+        var desiredGoods = new Dictionary<string, int>(StringComparer.Ordinal);
+        if (ver >= 19)
+        {
+            insideWallsMiningOnly = r.ReadBoolean();
+            hasWallEnclosure = r.ReadBoolean();
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++)
+                naturalVeins.Add(ReadNaturalVein(r));
+            buyingBudget = Math.Max(0, r.ReadInt64());
+            buyingBudgetCap = Math.Clamp(r.ReadInt64(), 0, FiefdomSystem.MaxBuyingBudgetCap);
+            budgetSharePercent = Math.Clamp(r.ReadInt32(), 0, 100);
+            budgetShareIncludesShopCounters = r.ReadBoolean();
+            n = r.ReadInt32();
+            for (int i = 0; i < n; i++) desiredGoods[r.ReadString()] = Math.Max(0, r.ReadInt32());
+            dropBoxCount = Math.Max(0, r.ReadInt32());
         }
 
         return new TownView(number, name, region, open, cap, pace, allowHarmed, harms, races, steward, stewardNote, pull, pullReasons, nextGroup,
@@ -645,6 +712,15 @@ public sealed class FiefdomViewCodec
             ArenaFreedomReward = arenaFreedomReward,
             GuardWeapons = guardWeapons,
             GuardArmour = guardArmour,
+            InsideWallsMiningOnly = insideWallsMiningOnly,
+            HasWallEnclosure = hasWallEnclosure,
+            NaturalVeins = naturalVeins,
+            BuyingBudget = buyingBudget,
+            BuyingBudgetCap = buyingBudgetCap,
+            BudgetSharePercent = budgetSharePercent,
+            BudgetShareIncludesShopCounters = budgetShareIncludesShopCounters,
+            DesiredGoods = desiredGoods,
+            DropBoxCount = dropBoxCount,
         };
     }
 
@@ -851,6 +927,18 @@ public sealed class FiefdomViewCodec
         var gradTarget = ver >= 16 ? (GraduationTarget)r.ReadByte() : GraduationTarget.Either;
         return new CustomJobView(id, name, cap, gc, egc, sf, wage, duties, sparMode, sparSite, sparLabel, sparSize, gradSkill, gradTarget);
     }
+
+    static void WriteNaturalVein(BinaryWriter w, NaturalResourceVeinView nr)
+    {
+        w.Write(nr.SiteId); w.Write(nr.Town); w.Write(nr.LineKey); w.Write(nr.Name);
+        w.Write(nr.YieldPercent); w.Write(nr.Distance); w.Write(nr.OutsideWalls);
+        w.Write(nr.Allowed); w.Write(nr.Workers); w.Write(nr.MaxOperators);
+    }
+
+    static NaturalResourceVeinView ReadNaturalVein(BinaryReader r) => new(
+        r.ReadString(), r.ReadInt32(), r.ReadString(), r.ReadString(),
+        r.ReadInt32(), r.ReadInt32(), r.ReadBoolean(), r.ReadBoolean(),
+        r.ReadInt32(), r.ReadInt32());
 
     static void WriteStrings(BinaryWriter w, IReadOnlyList<string> items)
     {

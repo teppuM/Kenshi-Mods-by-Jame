@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 54;
+    internal const int SaveVersion = 55;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).
@@ -368,6 +368,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         || ApplyBedCommand(world, command)
         || ApplyActionCommand(world, command)
         || ApplyStorageBatchCommand(world, command)
+        || ApplyNaturalResourceCommand(world, command)
+        || ApplyBudgetCommand(world, command)
         || ApplyCaravanRouteCommand(world, command)
         || ApplyPrisonerConvoyCommand(world, command)
         || ApplyIncineratorCommand(world, command)
@@ -476,12 +478,14 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     {
         if (OwnedInTown(world, command.Site) is not { } site || !StorageRecords.Contains(site.Record) || IsDisposalBox(site.Id)) return;
 
+        _dropBoxes.Remove(site.Id);
         if (command.Mark == StorageMark.KeepForMe)
         {
             _marks.Remove(site.Id);
             _neverSellBoxes.Remove(site.Id);
         }
         else _marks[site.Id] = command.Mark;
+        ResetStoreCache();
         _dirty = true;
     }
 
@@ -767,8 +771,11 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             foreach (string id in _disposalBoxes.Where(id => world.Buildings.Find(id) is not { } dbs || IsArmory(dbs)).ToList())
                 _disposalBoxes.Remove(id);
         if (_neverSellBoxes.Count > 0)
-            foreach (string id in _neverSellBoxes.Where(id => world.Buildings.Find(id) is not { } nsb || IsArmory(nsb) || IsDisposalBox(nsb.Id) || !IsTownStock(world, nsb)).ToList())
+            foreach (string id in _neverSellBoxes.Where(id => world.Buildings.Find(id) is not { } nsb || IsArmory(nsb) || IsDisposalBox(nsb.Id) || IsDropBox(nsb.Id) || !IsTownStock(world, nsb)).ToList())
                 _neverSellBoxes.Remove(id);
+        if (_dropBoxes.Count > 0)
+            foreach (string id in _dropBoxes.Where(id => world.Buildings.Find(id) is not { } dpb || IsArmory(dpb)).ToList())
+                _dropBoxes.Remove(id);
     }
 
     bool IsInactiveCityBuildingKey(World world, string buildingId)
@@ -1198,6 +1205,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         WriteSparring(w);
         WriteLeadership(w);
         WriteInstructorRotation(w);
+        WriteNaturalResources(w);
+        WriteDropBoxes(w);
     }
 
     /// <summary>
@@ -1215,6 +1224,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         _visitorShopPlans.Clear();
         _disposalBoxes.Clear();
         _neverSellBoxes.Clear();
+        _dropBoxes.Clear();
+        ClearNaturalResourceState();
         _rules.Clear();
         _marks.Clear();
         _towns.Clear();
@@ -1479,6 +1490,11 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             ReadLeadership(r);
         if (version >= 54)
             ReadInstructorRotation(r);
+        if (version >= 55)
+        {
+            ReadNaturalResources(r);
+            ReadDropBoxes(r);
+        }
         _dirty = true;
     }
 
@@ -1714,6 +1730,8 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         HashReleaseAmnesty(ref hasher);
         HashFarmers(ref hasher);
         HashLeadership(ref hasher);
+        HashNaturalResources(ref hasher);
+        HashDropBoxes(ref hasher);
     }
 
     #endregion

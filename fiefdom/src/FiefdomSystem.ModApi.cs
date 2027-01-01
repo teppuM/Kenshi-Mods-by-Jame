@@ -585,13 +585,14 @@ public sealed partial class FiefdomSystem
 
     /// <summary>
     /// Backing query for <see cref="FiefdomApi.GetStorageRole"/>:
-    /// <c>0</c> = None/Personal, <c>1</c> = TownStock, <c>2</c> = Armory, <c>3</c> = Disposal, <c>4</c> = NeverSell.
+    /// <c>0</c> = None/Personal, <c>1</c> = TownStock, <c>2</c> = Armory, <c>3</c> = Disposal, <c>4</c> = NeverSell, <c>5</c> = DropStorage.
     /// </summary>
     internal int GetStorageRoleForApi(World world, string siteId)
     {
         if (FindSiteOrShell(world, siteId) is not { } site) return 0;
         if (IsArmory(site) || (ResolveCanonicalParentKey(world, site) is { } canonParent && (_rules.GetValueOrDefault(canonParent) & BuildingRule.Guards) != 0)) return 2;
         if (IsDisposalBox(site.Id)) return 3;
+        if (IsDropBox(site.Id)) return 5;
         if (IsNeverSellBox(site.Id) && IsTownStock(world, site)) return 4;
         if (IsTownStock(world, site)) return 1;
         return 0;
