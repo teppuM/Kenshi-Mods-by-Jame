@@ -1,6 +1,6 @@
 # Vae Victis - World State Overhaul
 
-<img src="art/vae-victis-preview.png" alt="Vae Victis - World State Overhaul" width="320">
+<img src="art/vae-victis.png" alt="Vae Victis - World State Overhaul" width="320">
 
 A [MeitouClient](https://meitou.kenshi.wiki) code mod that overhauls how world-state town takeovers happen so towns change hands without erasing their residents, breaking player-owned houses, or stalling in mod override loops. Original Kenshi ignores it.
 
