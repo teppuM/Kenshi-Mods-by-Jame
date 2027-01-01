@@ -1,0 +1,27 @@
+{
+  "crimes": {
+    "Theft": "窃盗",
+    "Burglary": "押し込み",
+    "CropTheft": "作物泥棒",
+    "UniformTheft": "制服泥棒",
+    "Fencing": "盗品売買",
+    "Smuggling": "密輸",
+    "Looting": "略奪",
+    "Trespassing": "不法侵入",
+    "Assault": "暴行",
+    "Murder": "殺し",
+    "AttackingNoble": "貴族への襲撃",
+    "Enslaving": "奴隷狩り",
+    "Kidnapping": "誘拐",
+    "Jailbreak": "脱獄",
+    "FreeingPrisoners": "囚人の解放"
+  },
+  "fallbacks": {
+    "speaker": "俺",
+    "listener": "お前",
+    "subject": "仲間の誰か",
+    "hunter": "追っ手",
+    "hunt_kind": "賞金稼ぎ",
+    "rival": "あの宿敵"
+  }
+}
