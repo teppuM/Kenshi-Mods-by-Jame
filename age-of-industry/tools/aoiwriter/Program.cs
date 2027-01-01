@@ -14,10 +14,14 @@ string path = args.Length > 0 ? args[0] : Path.Combine(root, "out/AgeOfIndustry/
 string descriptionFile = Path.Combine(root, "workshop/workshop-description.txt");
 
 const string Book = "16855-nodes_otto1.mod", IronPlates = "42159-gamedata.base", BuildingMaterial = "580-gamedata.base";
+const string Fabrics = "584-gamedata.base";
 const string RumStill = "1936-gamedata.base", RumWork = "1937-gamedata.base";
 const string ClothingBench = "2929-gamedata.base", ClothingPart = "2930-gamedata.base", ClothingWork = "2931-gamedata.base";
 const string CactusRum = "1015-gamedata.base", Hashish = "1230-gamedata.base", Bloodrum = "43316-rebirth.mod";
 const string GenericUse = "43871-rebirth.mod", NodeUse = "1183-gamedata.base", FurnitureSheet = "3403-otto.mod";
+const string PearlMaterial = "5263-lanterns_otto.mod", LeviathanPearl = "42338-changes_otto.mod";
+const string Thinfish = "50517-Newwworld.mod", GrandFish = "50514-Newwworld.mod", DriedFish = "50518-Newwworld.mod";
+const string BaseFishingNet = "50527-Newwworld.mod", BaseFishingRodSet = "50566-Newwworld.mod", BaseFishDryingRack = "50520-Newwworld.mod";
 
 var db = GameDatabase.Load(LoadOrder.BaseGame(GameInstall.Locate() ?? throw new InvalidOperationException("no Kenshi install (set KENSHI_PATH)")));
 var mod = new FcsFile
@@ -89,7 +93,147 @@ hackStopper.Strings["category"] = "Smithing";
 hackStopper.Strings["description"] = "How the Reavers make their cage armor, the jacket and the pants both.";
 hackStopper.References["blueprint item"] = [new("BLUEPRINT_ITEM_ARMOUR", 0, 0, 0)];
 
-mod.NextId = 12;
+// 12: Small Pearl: raw shoreline shellfish pearl (base price 100 cats = 167 * 0.6) used to craft the four base-game pearl pieces at exact vanilla prices.
+var smallPearl = Copy(12, FcsRecordType.Item, LeviathanPearl, "Small Pearl");
+smallPearl.Ints["value"] = 167;
+smallPearl.Ints["inventory footprint width"] = 1;
+smallPearl.Ints["inventory footprint height"] = 1;
+smallPearl.Ints["production time"] = 1;
+smallPearl.Ints["stackable"] = 1;
+smallPearl.Floats["weight kg"] = 0.2f;
+smallPearl.Bools["trade item"] = true;
+smallPearl.Strings["description"] = "Small, cloudy pearls pried from shoreline shellfish. Worth little on their own, though a careful hand can work several into fine vessels.";
+smallPearl.Filenames["mesh"] = ".\\mods\\AgeOfIndustry\\items\\aoi_small_pearl.mesh"; // model\build_small_pearl.py
+smallPearl.Filenames["icon"] = ".\\mods\\AgeOfIndustry\\items\\aoi_small_pearl.png";
+smallPearl.Filenames["physics file"] = ".\\data\\items\\meshes\\Item_Generic.xml";
+smallPearl.References["material"] = [new(PearlMaterial, 0, 0, 0)];
+
+// 13 and 14: Fishing Net (shoreline station catching Thinfish). Reuses base FishingNet001 mesh; water edge enforced by WaterPlacement.
+var netWork = Copy(13, FcsRecordType.BuildingFunctionality, RumWork, "Fishing Net");
+netWork.Ints["stat used"] = 3; // labouring
+netWork.Ints["max operators"] = 1;
+netWork.Ints["world resource mining"] = 0;
+netWork.Floats["production mult"] = 10; // ~10 Thinfish/day per worker
+netWork.References["produces"] = [new(Thinfish, 5, 0, 0)];
+netWork.References["animation"] = [new(GenericUse, 0, 0, 0)];
+
+var net = Copy(14, FcsRecordType.Building, BaseFishingNet, "Fishing Net");
+net.Strings["Description"] = "A staked shoreline net for catching thinfish. Must be placed at the edge of clean water.";
+net.Strings["building category"] = "FARMING";
+net.Strings["building group"] = "";
+net.Bools["is exterior furniture"] = true;
+net.Bools["is interior furniture"] = false;
+net.Bools["creates player town"] = false;
+net.Bools["match slope"] = true;
+net.Ints["power output"] = 0;
+net.Ints["max operators"] = 1;
+net.Floats["max slope"] = 60;
+net.Floats["vertical position tolerance"] = 25;
+net.Floats["building height"] = 12;
+net.Instances.Add(Stand("usenode001", 0.0f, 32.0f));
+net.Instances.Add(Stand("usenode002", -12.0f, 31.0f));
+net.Instances.Add(Stand("usenode003", 12.0f, 31.0f));
+net.References["parts"] = Refs(BaseFishingNet, "parts");
+net.References["functionality"] = [new(netWork.StringId, 0, 0, 0)];
+net.References["construction"] = [new(BuildingMaterial, 1, 0, 0), new(Fabrics, 2, 0, 0)];
+
+// 15 and 16: Fishing Rod Stand (shoreline station catching Grand Fish). Reuses base Fishing Rod Set01 mesh and its 3 shore-side use nodes.
+var rodWork = Copy(15, FcsRecordType.BuildingFunctionality, RumWork, "Fishing Rod Stand");
+rodWork.Ints["stat used"] = 3;
+rodWork.Ints["max operators"] = 1;
+rodWork.Ints["world resource mining"] = 0;
+rodWork.Floats["production mult"] = 8; // ~8 Grand Fish/day per worker
+rodWork.References["produces"] = [new(GrandFish, 5, 0, 0)];
+rodWork.References["animation"] = [new(GenericUse, 0, 0, 0)];
+
+var rod = Copy(16, FcsRecordType.Building, BaseFishingRodSet, "Fishing Rod Stand");
+rod.Strings["Description"] = "A braced line and rod set for landing grand fish. Must be placed at the edge of clean water.";
+rod.Strings["building category"] = "FARMING";
+rod.Strings["building group"] = "";
+rod.Bools["is exterior furniture"] = true;
+rod.Bools["is interior furniture"] = false;
+rod.Bools["creates player town"] = false;
+rod.Bools["match slope"] = true;
+rod.Ints["power output"] = 0;
+rod.Ints["max operators"] = 1;
+rod.Floats["max slope"] = 60;
+rod.Floats["vertical position tolerance"] = 25;
+rod.Floats["building height"] = 30;
+rod.Instances.AddRange(db.Find(BaseFishingRodSet)!.Instances.Values.Select(i => new FcsInstance { Id = i.Id, Target = i.Target, Position = i.Position, Rotation = i.Rotation }));
+rod.References["parts"] = Refs(BaseFishingRodSet, "parts");
+rod.References["functionality"] = [new(rodWork.StringId, 0, 0, 0)];
+rod.References["construction"] = [new(BuildingMaterial, 2, 0, 0), new(Fabrics, 1, 0, 0)];
+
+// 17 and 18: Fish Drying Rack (passive outdoor rack turning Thinfish into Dried Fish without altering Dried Fish's vanilla 360-cat price).
+var rackWork = Copy(17, FcsRecordType.BuildingFunctionality, RumWork, "Fish Drying");
+rackWork.Ints["stat used"] = 13;
+rackWork.Ints["max operators"] = 0; // automatic open-air drying
+rackWork.Ints["world resource mining"] = 0;
+rackWork.Floats["production mult"] = 6; // 6 Dried Fish/day = 4 game hours each
+rackWork.References["consumes"] = [new(Thinfish, 10, 100, 0)];
+rackWork.References["produces"] = [new(DriedFish, 10, 0, 0)];
+rackWork.References["animation"] = [new(GenericUse, 0, 0, 0)];
+
+var rack = Copy(18, FcsRecordType.Building, BaseFishDryingRack, "Fish Drying Rack");
+rack.Strings["Description"] = "A wooden rack for drying and salting thinfish in the open air. Works on its own without power.";
+rack.Strings["building category"] = "FARMING";
+rack.Strings["building group"] = "";
+rack.Bools["is exterior furniture"] = true;
+rack.Bools["is interior furniture"] = false;
+rack.Bools["creates player town"] = false;
+rack.Bools["match slope"] = true;
+rack.Ints["power output"] = 0;
+rack.Ints["max operators"] = 0;
+rack.Floats["max slope"] = 45;
+rack.Floats["vertical position tolerance"] = 15;
+rack.Floats["building height"] = 27;
+rack.Instances.Add(Stand("usenode001", -21.0f, 0.0f));
+rack.Instances.Add(Stand("usenode002", 17.0f, 0.0f));
+rack.References["parts"] = Refs(BaseFishDryingRack, "parts");
+rack.References["functionality"] = [new(rackWork.StringId, 0, 0, 0)];
+rack.References["construction"] = [new(BuildingMaterial, 2, 0, 0)];
+
+// 19 to 21: Shellfish Trap (original shoreline trap gathering Small Pearls independently of fish so pearl crafting works beside any fishing mod).
+var trapWork = Copy(19, FcsRecordType.BuildingFunctionality, RumWork, "Shellfish Trap");
+trapWork.Ints["stat used"] = 3;
+trapWork.Ints["max operators"] = 1;
+trapWork.Ints["world resource mining"] = 0;
+trapWork.Floats["production mult"] = 28; // ~28 Small Pearls/day (~117 cats/hr raw, ~140 cats/hr carved)
+trapWork.References["produces"] = [new(smallPearl.StringId, 10, 0, 0)];
+trapWork.References["animation"] = [new(GenericUse, 0, 0, 0)];
+
+var trapPart = Copy(20, FcsRecordType.BuildingPart, ClothingPart, "Shellfish Trap");
+trapPart.Filenames["phs or mesh"] = ".\\mods\\AgeOfIndustry\\buildings\\aoi_shellfish_trap.mesh"; // model\build_shellfish_trap.py
+trapPart.Filenames["xml collision"] = ".\\mods\\AgeOfIndustry\\buildings\\aoi_shellfish_trap_COL.xml";
+trapPart.Ints["ground type"] = 0;
+trapPart.References["material"] = [new(FurnitureSheet, 0, 100, 0)];
+
+var trap = Copy(21, FcsRecordType.Building, ClothingBench, "Shellfish Trap");
+trap.Strings["Description"] = "A slatted shoreline trap for gathering shellfish and small pearls. Must be placed at the edge of clean water.";
+trap.Strings["building category"] = "FARMING";
+trap.Strings["building group"] = "";
+trap.Bools["is exterior furniture"] = true;
+trap.Bools["is interior furniture"] = false;
+trap.Bools["creates player town"] = false;
+trap.Bools["match slope"] = false; // deep buried posts keep it level on sloped shorelines
+trap.Ints["power output"] = 0;
+trap.Ints["max operators"] = 1;
+trap.Floats["max slope"] = 60;
+trap.Floats["vertical position tolerance"] = 25;
+trap.Floats["building height"] = 16;
+// Worker stands at the open sorting table (+Z side, unturned faces -Z into the tray).
+trap.Instances.Add(Stand("usenode001", 0.0f, 13.8f));
+trap.Instances.Add(Stand("usenode002", -4.2f, 13.8f));
+trap.Instances.Add(Stand("usenode003", 4.2f, 13.8f));
+trap.References["parts"] = [new(trapPart.StringId, 0, 100, 0)];
+trap.References["functionality"] = [new(trapWork.StringId, 0, 0, 0)];
+trap.References["construction"] = [new(BuildingMaterial, 2, 0, 0), new(Fabrics, 1, 0, 0)];
+
+// 22 and 23: the 0.2.0 research.
+Research(22, "Shoreline Fishing", "Farming", 1, 4, 2, [], "Nets, lines and drying racks for working lakes and coasts without living off caravan dried fish.");
+Research(23, "Pearl Craft", "Crafting", 3, 6, 3, ["6-" + FileName], "Shoreline shellfish traps and the slow work of shaping small pearls into cups, vases and urns.");
+
+mod.NextId = 24;
 FcsWriter.WriteFile(mod, path);
 Console.WriteLine($"wrote {mod.Records.Count} records to {path}");
 

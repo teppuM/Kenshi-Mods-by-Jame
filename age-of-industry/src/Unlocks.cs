@@ -17,16 +17,21 @@ static class Unlocks
     const string BenchWork = "1" + ModFile, Bench = "3" + ModFile, Still = "5" + ModFile;
     const string ArtisanCrafts = "6" + ModFile, LuxuryCrafts = "7" + ModFile, FieldRations = "8" + ModFile;
     const string BloodrumDistillation = "9" + ModFile, Toolmaking = "10" + ModFile, HackStopperBlueprint = "11" + ModFile;
+    const string SmallPearl = "12" + ModFile;
+    const string FishingNet = "14" + ModFile, FishingRodStand = "16" + ModFile, FishDryingRack = "18" + ModFile, ShellfishTrap = "21" + ModFile;
+    const string ShorelineFishing = "22" + ModFile, PearlCraft = "23" + ModFile;
 
-    // The game's benches and research.
+    // The game's benches, buildings and research.
     const string CookingStove = "43954-rebirth.mod", RoboticsBench = "42165-gamedata.base", LeatherBench = "2219-gamedata.base";
-    const string BasicWeaponSmithing = "52323-rebirth.mod";
+    const string BasicWeaponSmithing = "52323-rebirth.mod", DefaultStart = "5359-gamedata.base";
+    const string FishBed = "97588-Newwworld.mod", CampBed = "16845-nodes_otto1.mod";
 
     // Materials.
     const string IronPlates = "42159-gamedata.base", Copper = "42158-gamedata.base", Fabrics = "584-gamedata.base";
     const string RawStone = "1515-gamedata.base", Water = "1914-gamedata.base";
 
     const string Bloodrum = "43316-rebirth.mod", IronStick = "2064-gamedata.base", SleevelessDustcoat = "62178-rebirth.mod";
+    const string Thinfish = "50517-Newwworld.mod", GrandFish = "50514-Newwworld.mod", DriedFish = "50518-Newwworld.mod";
     static readonly string[] HackStopper = ["64906-Newwworld.mod", "64907-Newwworld.mod"];
 
     // Where the armour blueprints come from: the two shop lists that sell the sleeved Dustcoat's, and the Reavers' leader.
@@ -35,6 +40,9 @@ static class Unlocks
 
     /// <summary>The weight of the Hack Stopper blueprint in the rare blueprints list, whose other entries weigh 100: a small chance.</summary>
     const int HackStopperShopWeight = 20;
+
+    /// <summary>Reasonable Thinfish construction cost when Age of Industry unlocks the base-game Fish Bed (down from vanilla's 20).</summary>
+    const int FishBedThinfishCost = 5;
 
     /// <summary>
     /// An item made at a crafting bench: the bench's work record, the research of ours that unlocks it, and the ingredients (hundredths of an
@@ -51,6 +59,10 @@ static class Unlocks
         new("42319-changes_otto.mod", BenchWork, ArtisanCrafts, [(RawStone, 14)], Hours: 1), // Cup: 6, now 6
         new("585-gamedata.base", BenchWork, LuxuryCrafts, [(Fabrics, 100), (Copper, 75)]), // Luxury Goods: 240, now 237
         new("42337-changes_otto.mod", CookingStove, FieldRations, []), // Ration Pack: the game's own recipe, 1 Foodcube and 1 Dried Meat
+        new("42330-changes_otto.mod", BenchWork, PearlCraft, [(SmallPearl, 200)]), // Pearl Cup: 240, now 240
+        new("43391-changes_otto.mod", BenchWork, PearlCraft, [(SmallPearl, 250)]), // Pearl Sword Holder: 300, now 300
+        new("42332-changes_otto.mod", BenchWork, PearlCraft, [(SmallPearl, 375)]), // Pearl Vase: 450, now 450
+        new("42331-changes_otto.mod", BenchWork, PearlCraft, [(SmallPearl, 500)]), // Pearl Urn: 600, now 600
     ];
 
     /// <summary>
@@ -59,13 +71,19 @@ static class Unlocks
     /// </summary>
     static readonly (string Ours, string Field, string Theirs)[] Headings =
     [
-        (Bench, "building category", "2929-gamedata.base"), // Clothing Bench
-        (Still, "building category", "1936-gamedata.base"), // Rum Still
+        (Bench, "building category", "2929-gamedata.base"), // Clothing Bench (CRAFTING)
+        (Still, "building category", "1936-gamedata.base"), // Rum Still (FOOD)
+        (FishingNet, "building category", "1921-gamedata.base"), // Well (FARMING)
+        (FishingRodStand, "building category", "1921-gamedata.base"),
+        (FishDryingRack, "building category", "1921-gamedata.base"),
+        (ShellfishTrap, "building category", "1921-gamedata.base"),
         (ArtisanCrafts, "category", "2025-gamedata.base"), // Fabric Manufacture
         (LuxuryCrafts, "category", "2025-gamedata.base"),
         (Toolmaking, "category", "2025-gamedata.base"),
+        (PearlCraft, "category", "2025-gamedata.base"),
         (FieldRations, "category", "1938-gamedata.base"), // Rum Brewing
         (BloodrumDistillation, "category", "1938-gamedata.base"),
+        (ShorelineFishing, "category", "1938-gamedata.base"),
         (HackStopperBlueprint, "category", "2933-gamedata.base"), // Simple Clothing Types
     ];
 
@@ -106,6 +124,9 @@ static class Unlocks
         if (kept.Contains(ArtisanCrafts))
             context.Edit(ArtisanCrafts).References["enable buildings"] = [new FcsReference(Bench, 0, 0, 0)];
 
+        if (kept.Contains(PearlCraft) && data.Find(ShellfishTrap) is not null)
+            context.Edit(PearlCraft).References["enable buildings"] = [new FcsReference(ShellfishTrap, 0, 0, 0)];
+
         if (made.Item(Bloodrum) is { } distiller) left.Add($"Bloodrum ({distiller})");
         else if (data.Find(Bloodrum) is not null)
         {
@@ -113,6 +134,8 @@ static class Unlocks
             kept.Add(BloodrumDistillation);
             added.Add("Bloodrum");
         }
+
+        UnlockFishing(context, made, left, added, kept);
 
         if (made.Weapon(IronStick) is { } smith) left.Add($"Iron Stick ({smith})");
         else if (data.Find(IronStick) is not null && data.Find(BasicWeaponSmithing) is not null)
@@ -133,7 +156,7 @@ static class Unlocks
 
         if (UnlockHackStopper(context, made, left, added)) kept.Add(HackStopperBlueprint);
 
-        foreach (var research in (string[])[ArtisanCrafts, LuxuryCrafts, FieldRations, BloodrumDistillation, Toolmaking, HackStopperBlueprint])
+        foreach (var research in (string[])[ArtisanCrafts, LuxuryCrafts, FieldRations, BloodrumDistillation, Toolmaking, HackStopperBlueprint, ShorelineFishing, PearlCraft])
         {
             if (!kept.Contains(research) && data.Find(research) is not null) context.Remove(research);
         }
@@ -149,6 +172,56 @@ static class Unlocks
 
         context.Log($"craftable now: {(added.Count > 0 ? string.Join(", ", added) : "nothing")}");
         if (left.Count > 0) context.Log($"left to other mods: {string.Join(", ", left)}");
+    }
+
+    /// <summary>
+    /// Unlocks shoreline fishing buildings item-by-item (Thinfish, Grand Fish, Dried Fish) plus the base-game Fish Bed,
+    /// stepping aside cleanly for any piece already provided by another mod.
+    /// </summary>
+    static void UnlockFishing(ModDataContext context, Makeable made, List<string> left, List<string> added, HashSet<string> kept)
+    {
+        var data = context.Data;
+        var fishingBuildings = new List<FcsReference>();
+
+        if (made.Item(Thinfish) is { } thinBy) left.Add($"Thinfish ({thinBy})");
+        else if (data.Find(Thinfish) is not null && data.Find(FishingNet) is not null)
+        {
+            fishingBuildings.Add(new FcsReference(FishingNet, 0, 0, 0));
+            added.Add("Thinfish");
+        }
+
+        if (made.Item(GrandFish) is { } grandBy) left.Add($"Grand Fish ({grandBy})");
+        else if (data.Find(GrandFish) is not null && data.Find(FishingRodStand) is not null)
+        {
+            fishingBuildings.Add(new FcsReference(FishingRodStand, 0, 0, 0));
+            added.Add("Grand Fish");
+        }
+
+        if (made.Item(DriedFish) is { } driedBy) left.Add($"Dried Fish ({driedBy})");
+        else if (data.Find(DriedFish) is not null && data.Find(FishDryingRack) is not null)
+        {
+            fishingBuildings.Add(new FcsReference(FishDryingRack, 0, 0, 0));
+            added.Add("Dried Fish");
+        }
+
+        if (made.Building(FishBed) is { } bedBy) left.Add($"Fish Bed ({bedBy})");
+        else if (data.Find(FishBed) is { } fishBed)
+        {
+            fishingBuildings.Add(new FcsReference(FishBed, 0, 0, 0));
+            var edit = context.Edit(FishBed);
+            edit.References["construction"] = [new FcsReference(Thinfish, FishBedThinfishCost, 0, 0)];
+            if (data.Find(CampBed) is { } campBed)
+            {
+                string cat = campBed.GetString("building category", "");
+                if (cat.Length > 0 && cat != fishBed.GetString("building category", ""))
+                    edit.Strings["building category"] = cat;
+            }
+            added.Add("Fish Bed");
+        }
+
+        if (fishingBuildings.Count == 0) return;
+        context.Edit(ShorelineFishing).References["enable buildings"] = fishingBuildings;
+        kept.Add(ShorelineFishing);
     }
 
     /// <summary>
@@ -217,34 +290,48 @@ static class Unlocks
         readonly List<GameRecord> _research;
         readonly List<GameRecord> _work;
         readonly List<GameRecord> _vendorLists;
-        readonly HashSet<string> _produced = new(StringComparer.Ordinal);
+        readonly Dictionary<string, string> _produced = new(StringComparer.Ordinal);
+        readonly Dictionary<string, string> _buildings = new(StringComparer.Ordinal);
 
         public Makeable(GameDatabase data)
         {
-            _research = [.. data.OfType(FcsRecordType.Research).Where(Foreign)];
+            _research = [.. data.OfType(FcsRecordType.Research).Where(r => Foreign(r) && ObtainableResearch(r))];
             _work = [.. data.OfType(FcsRecordType.BuildingFunctionality).Where(Foreign)];
             _vendorLists = [.. data.OfType(FcsRecordType.VendorList)];
 
-            // Everything the production buildings a research gives, or their upgrades, turn out.
-            var open = new Stack<string>(_research.SelectMany(r => r.GetReferences("enable buildings")).Select(r => r.TargetStringId));
-            var seen = new HashSet<string>(StringComparer.Ordinal);
-            while (open.TryPop(out var id))
+            // Everything the production buildings an obtainable research gives, or their upgrades, turn out.
+            var open = new Stack<(string BuildingId, string ResearchName)>();
+            foreach (var r in _research)
             {
-                if (!seen.Add(id) || data.Find(id) is not { } building) continue;
-                foreach (var next in building.GetReferences("upgrades to")) open.Push(next.TargetStringId);
+                string rName = r.BaseName.Trim();
+                foreach (var b in r.GetReferences("enable buildings"))
+                    open.Push((b.TargetStringId, rName));
+            }
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            while (open.TryPop(out var entry))
+            {
+                if (!seen.Add(entry.BuildingId) || data.Find(entry.BuildingId) is not { } building) continue;
+                _buildings.TryAdd(entry.BuildingId, entry.ResearchName);
+                string bName = building.BaseName.Trim();
+                foreach (var next in building.GetReferences("upgrades to"))
+                    open.Push((next.TargetStringId, entry.ResearchName));
                 foreach (var work in building.GetReferences("functionality"))
                 {
                     if (data.Find(work.TargetStringId) is not { } does) continue;
-                    foreach (var output in does.GetReferences("produces")) _produced.Add(output.TargetStringId);
+                    foreach (var output in does.GetReferences("produces"))
+                        _produced.TryAdd(output.TargetStringId, bName.Length > 0 ? bName : entry.ResearchName);
                 }
             }
         }
 
         public string? Item(string id)
         {
-            if (_produced.Contains(id)) return "a production building";
+            if (_produced.TryGetValue(id, out var by)) return by;
             return _work.Any(w => Lists(w, "item crafts", id)) ? Enabled("enable item", id) : null;
         }
+
+        public string? Building(string id) => _buildings.TryGetValue(id, out var by) ? by : null;
 
         public string? Weapon(string id) => Enabled("enable weapon type", id);
 
@@ -253,6 +340,13 @@ static class Unlocks
                 .Any(r => r.TargetStringId == id && r.Values.Value0 >= 0))?.BaseName.Trim();
 
         string? Enabled(string list, string id) => _research.FirstOrDefault(r => Lists(r, list, id))?.BaseName.Trim();
+
+        /// <summary>
+        /// Excludes hidden start-only research records (prefixed with '_', matching MeitouClient's tech-tree filter)
+        /// such as faction-start-only unlocks that ordinary players cannot research, while keeping _Default Start.
+        /// </summary>
+        static bool ObtainableResearch(GameRecord r) =>
+            r.StringId == DefaultStart || !r.BaseName.StartsWith('_');
 
         static bool Foreign(GameRecord record) => !record.StringId.EndsWith(ModFile, StringComparison.Ordinal);
     }

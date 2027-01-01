@@ -25,6 +25,7 @@ public sealed class AgeOfIndustryMod : IMod, IModDataPhase
     {
         context.AddTranslations("age_of_industry");
         context.AddUi(new RecordTexts(context));
+        context.AddPlacementRule(WaterPlacement.Rule(context));
     }
 }
 

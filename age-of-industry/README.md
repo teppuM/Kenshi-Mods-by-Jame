@@ -1,19 +1,25 @@
 # Age of Industry
 
-A mod for [MeitouClient](https://meitou.kenshi.wiki) (0.36.0 or newer) that makes eleven base-game items craftable. Kenshi sells them, but no player can make them. The original Kenshi is not supported yet.
+A mod for [MeitouClient](https://meitou.kenshi.wiki) (0.36.0 or newer) that makes eighteen base-game items craftable and unlocks the Fish Bed. Kenshi sells them, but no player can make them. The original Kenshi is not supported yet.
 
 | Item | Made at | Learned from |
 |---|---|---|
 | Lantern, Ceramic Bowl, Cup | Artisan's Bench (new) | Research: Artisan Crafts |
 | Luxury Goods | Artisan's Bench (new) | Research: Luxury Crafts |
+| Pearl Cup, Pearl Sword Holder, Pearl Vase, Pearl Urn | Artisan's Bench (new), from Small Pearls | Research: Pearl Craft |
+| Small Pearl (new raw ingredient) | Shellfish Trap (new, water's edge) | Research: Pearl Craft |
+| Thinfish | Fishing Net (new, water's edge) | Research: Shoreline Fishing |
+| Grand Fish | Fishing Rod Stand (new, water's edge) | Research: Shoreline Fishing |
+| Dried Fish | Fish Drying Rack (new, passive) | Research: Shoreline Fishing |
+| Fish Bed (base game, lowered to 5 Thinfish) | Build menu (Camping) | Research: Shoreline Fishing |
 | Tools | Robotics Bench | Research: Toolmaking |
 | Ration Pack | Cooking Stove | Research: Field Rations |
 | Bloodrum | Bloodrum Still (new) | Research: Bloodrum Distillation |
-| Iron Stick | Weapon smithing benches | The game's Basic Weapon Smithing |
+| Iron Stick | Weapon smithing benches | Stock Kenshi Basic Weapon Smithing |
 | Sleeveless Dustcoat | Leather Armour Crafting Bench | A blueprint, sold in Scraphouses, adventure shops and the armor shop in Mongrel |
 | Hack Stopper Jacket and Pants | Leather Armour Crafting Bench | One blueprint, carried by the Reavers' leader and now and then sold in Scraphouses |
 
-The recipes are sized so that every item keeps its usual price, give or take 3 cats.
+The shoreline fishing stations and Shellfish Trap require clean water's edge and refuse dry land, deep water, high cliffs, and acidic water. The recipes are sized so that every item keeps its usual price, give or take 3 cats.
 
 ## Beside other mods
 
@@ -35,4 +41,4 @@ Open an [issue](https://github.com/teppuM/Kenshi-Mods-by-Jame/issues), or ask on
 
 ## Building it
 
-`src` is the code (which item goes where, and when to step aside), `tools/aoiwriter` writes the mod's own records, `model/build_bench.py` makes the Artisan's Bench in Blender. Public domain (the Unlicense).
+`src` is the code (which item goes where, real water placement, and when to step aside), `tools/aoiwriter` writes the mod's records, and `model/` holds the Blender scripts for the Artisan's Bench, Shellfish Trap, and Small Pearl. Public domain (the Unlicense).
