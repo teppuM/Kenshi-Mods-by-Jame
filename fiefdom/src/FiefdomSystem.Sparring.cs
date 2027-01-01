@@ -283,6 +283,7 @@ public sealed partial class FiefdomSystem
         public required SparFighter A;
         public required SparFighter B;
         public string RingSite = "";
+        public string? RingInterior;
         public Vector3 RingCentre;
         public float RingRadius;
         public bool FightingStarted;
@@ -322,6 +323,10 @@ public sealed partial class FiefdomSystem
     HashSet<CharacterId>? _spectatorSnapshot;
     volatile SparRing[] _sparRings = [];
     volatile SparPeace[] _sparPeaceSnapshot = [];
+
+    long _sameFactionSparCacheTick = -1;
+    readonly HashSet<int> _sameFactionIncomingSlots = [];
+    readonly HashSet<int> _outsideIncomingSlots = [];
 
     /// <summary>Cached sparring ring options per town key, rebuilt with view.</summary>
     static bool IsSparDuty(CustomDutyKind kind) =>
@@ -426,6 +431,9 @@ public sealed partial class FiefdomSystem
         Volatile.Write(ref _spectatorSnapshot, null);
         _sparRings = [];
         _sparPeaceSnapshot = [];
+        _sameFactionSparCacheTick = -1;
+        _sameFactionIncomingSlots.Clear();
+        _outsideIncomingSlots.Clear();
     }
 
     #endregion
@@ -860,17 +868,21 @@ public sealed partial class FiefdomSystem
         var atB = table.Next[sb].Position;
         if (bout.RingRadius > 0f)
         {
-            bout.A.Inside = SparOnFeet(ca) && SparFlatDist(atA.X, atA.Z, bout.RingCentre.X, bout.RingCentre.Z)
-                <= (bout.A.Inside ? bout.RingRadius + SparRingThrownOut : bout.RingRadius);
-            bout.B.Inside = SparOnFeet(cb) && SparFlatDist(atB.X, atB.Z, bout.RingCentre.X, bout.RingCentre.Z)
-                <= (bout.B.Inside ? bout.RingRadius + SparRingThrownOut : bout.RingRadius);
+            bool aSameSpace = SameRingSpace(world.Walkability, atA, bout.RingCentre, bout.RingInterior);
+            bool bSameSpace = SameRingSpace(world.Walkability, atB, bout.RingCentre, bout.RingInterior);
+            bout.A.Inside = bout.FightingStarted && SparOnFeet(ca) && aSameSpace
+                && SparFlatDist(atA.X, atA.Z, bout.RingCentre.X, bout.RingCentre.Z)
+                    <= (bout.A.Inside ? bout.RingRadius + SparRingThrownOut : bout.RingRadius);
+            bout.B.Inside = bout.FightingStarted && SparOnFeet(cb) && bSameSpace
+                && SparFlatDist(atB.X, atB.Z, bout.RingCentre.X, bout.RingCentre.Z)
+                    <= (bout.B.Inside ? bout.RingRadius + SparRingThrownOut : bout.RingRadius);
 
             if (!bout.FightingStarted)
             {
-                bool aNear = SparFlatDist(atA.X, atA.Z, bout.RingCentre.X, bout.RingCentre.Z) <= MathF.Max(bout.RingRadius, SparMeetRadius)
-                    && MathF.Abs(atA.Y - bout.RingCentre.Y) <= SparRingSameFloor;
-                bool bNear = SparFlatDist(atB.X, atB.Z, bout.RingCentre.X, bout.RingCentre.Z) <= MathF.Max(bout.RingRadius, SparMeetRadius)
-                    && MathF.Abs(atB.Y - bout.RingCentre.Y) <= SparRingSameFloor;
+                bool aNear = aSameSpace
+                    && SparFlatDist(atA.X, atA.Z, bout.RingCentre.X, bout.RingCentre.Z) <= MathF.Max(bout.RingRadius, SparMeetRadius);
+                bool bNear = bSameSpace
+                    && SparFlatDist(atB.X, atB.Z, bout.RingCentre.X, bout.RingCentre.Z) <= MathF.Max(bout.RingRadius, SparMeetRadius);
                 if (aNear && bNear)
                 {
                     bout.FightingStarted = true;
@@ -898,9 +910,9 @@ public sealed partial class FiefdomSystem
                 {
                     bout.NextOrderTick = now + SparReorderTicks;
                     if (!aNear && ca.OrderQueue.Front is not { IsMove: true })
-                        world.GiveOrder(bout.A.Id, TaskType.MoveCusOrdered, point: RingCorner(world, bout.RingCentre, bout.RingRadius, new Vector2(1f, 0f), ca));
+                        world.GiveOrder(bout.A.Id, TaskType.MoveCusOrdered, point: RingCorner(world, bout.RingCentre, bout.RingRadius, new Vector2(1f, 0f), ca, bout.RingInterior));
                     if (!bNear && cb.OrderQueue.Front is not { IsMove: true })
-                        world.GiveOrder(bout.B.Id, TaskType.MoveCusOrdered, point: RingCorner(world, bout.RingCentre, bout.RingRadius, new Vector2(-1f, 0f), cb));
+                        world.GiveOrder(bout.B.Id, TaskType.MoveCusOrdered, point: RingCorner(world, bout.RingCentre, bout.RingRadius, new Vector2(-1f, 0f), cb, bout.RingInterior));
                 }
                 return;
             }
@@ -1519,6 +1531,7 @@ public sealed partial class FiefdomSystem
         PrepareForSpar(world, b.LastingId, b.CharId, b.Slot, cb, out var clearedB, out var holdB);
 
         long now = world.Tick;
+        string? ringInterior = ringRadius > 0f ? world.Walkability.InteriorNear(ringCentre, 4f) : null;
         var bout = new SparBout
         {
             TownKey = townKey,
@@ -1527,6 +1540,7 @@ public sealed partial class FiefdomSystem
             A = new SparFighter { LastingId = a.LastingId, Id = a.CharId, Role = a.Role, Cleared = clearedA, Hold = holdA },
             B = new SparFighter { LastingId = b.LastingId, Id = b.CharId, Role = b.Role, Cleared = clearedB, Hold = holdB },
             RingSite = ringSite,
+            RingInterior = ringInterior,
             RingCentre = ringCentre,
             RingRadius = ringRadius,
             FightingStarted = false,
@@ -1544,8 +1558,8 @@ public sealed partial class FiefdomSystem
 
         if (ringRadius > 0f)
         {
-            world.GiveOrder(a.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(1f, 0f), ca));
-            world.GiveOrder(b.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(-1f, 0f), cb));
+            world.GiveOrder(a.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(1f, 0f), ca, ringInterior));
+            world.GiveOrder(b.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(-1f, 0f), cb, ringInterior));
         }
         else
         {
@@ -1724,6 +1738,7 @@ public sealed partial class FiefdomSystem
             A = new SparFighter { LastingId = a.LastingId, Id = a.CharId, Role = CustomDutyKind.Gladiator, IsSlave = a.IsSlave, Cleared = clearedA, Hold = holdA },
             B = new SparFighter { LastingId = b.LastingId, Id = b.CharId, Role = CustomDutyKind.Gladiator, IsSlave = b.IsSlave, Cleared = clearedB, Hold = holdB },
             RingSite = state.ArenaRingSite,
+            RingInterior = world.Walkability.InteriorNear(ringCentre, 4f),
             RingCentre = ringCentre,
             RingRadius = ringRadius,
             FightingStarted = false,
@@ -1740,8 +1755,8 @@ public sealed partial class FiefdomSystem
         state.LastArenaBoutHours = world.GameHours;
         PublishSparSnapshots(world);
 
-        world.GiveOrder(a.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(1f, 0f), ca));
-        world.GiveOrder(b.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(-1f, 0f), cb));
+        world.GiveOrder(a.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(1f, 0f), ca, bout.RingInterior));
+        world.GiveOrder(b.CharId, TaskType.MoveCusOrdered, point: RingCorner(world, ringCentre, ringRadius, new Vector2(-1f, 0f), cb, bout.RingInterior));
 
         string matchKind = (a.IsSlave, b.IsSlave) switch
         {
@@ -1878,12 +1893,40 @@ public sealed partial class FiefdomSystem
                 var at = table.Next[slot].Position;
                 if (Vector3.DistanceSquared(at, bout.RingCentre) > WatchPullRangeSq) return;
 
-                float ang = (current * (2f * MathF.PI / ArenaMaxSpectators)) + 0.3f;
-                float sx = bout.RingCentre.X + MathF.Cos(ang) * ringDist;
-                float sz = bout.RingCentre.Z + MathF.Sin(ang) * ringDist;
-                if (!world.Walkability.TryStand(sx, sz, bout.RingCentre.Y, out float sy) || MathF.Abs(sy - bout.RingCentre.Y) > SparRingSameFloor)
-                    return;
-                var spot = new Vector3(sx, sy, sz);
+                Vector3? chosenSpot = null;
+                if (bout.RingInterior is not null)
+                {
+                    ReadOnlySpan<float> indoorRadii = [MathF.Min(bout.RingRadius + 10f, 55f), MathF.Max(bout.RingRadius * 0.7f, 28f), 20f];
+                    float baseAng = (current * (2f * MathF.PI / ArenaMaxSpectators)) + 0.3f;
+                    for (int ri = 0; ri < indoorRadii.Length && chosenSpot is null; ri++)
+                    {
+                        float r = indoorRadii[ri];
+                        for (int a = 0; a < 8; a++)
+                        {
+                            float ang = baseAng + a * (MathF.PI / 4f);
+                            float sx = bout.RingCentre.X + MathF.Cos(ang) * r;
+                            float sz = bout.RingCentre.Z + MathF.Sin(ang) * r;
+                            if (!world.Walkability.TryStand(sx, sz, bout.RingCentre.Y, out float sy)
+                                || MathF.Abs(sy - bout.RingCentre.Y) > SparRingSameFloor)
+                                continue;
+                            var cand = new Vector3(sx, sy, sz);
+                            if (!InteriorMatchesBuilding(world.Walkability.InteriorNear(cand, 4f), bout.RingInterior))
+                                continue;
+                            chosenSpot = cand;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    float ang = (current * (2f * MathF.PI / ArenaMaxSpectators)) + 0.3f;
+                    float sx = bout.RingCentre.X + MathF.Cos(ang) * ringDist;
+                    float sz = bout.RingCentre.Z + MathF.Sin(ang) * ringDist;
+                    if (world.Walkability.TryStand(sx, sz, bout.RingCentre.Y, out float sy)
+                        && MathF.Abs(sy - bout.RingCentre.Y) <= SparRingSameFloor)
+                        chosenSpot = new Vector3(sx, sy, sz);
+                }
+                if (chosenSpot is not { } spot) return;
                 if (world.GiveOrder(cid, TaskType.MoveCusOrdered, point: spot).Verdict == OrderVerdict.Run)
                 {
                     _arenaSpectators[lid] = new ArenaSpectator(cid, bout.TownKey, spot, bout.RingCentre, world.Tick + 3600);
@@ -2007,52 +2050,250 @@ public sealed partial class FiefdomSystem
         SyncDutyRow(world, slot, cold, SparRow, active: true);
     }
 
+    /// <summary>
+    /// Whether player-faction character <paramref name="cold"/> is currently fighting a fellow member of the same faction (either in a Fiefdom town
+    /// spar or in a practice spar run by another mod such as SparringMeitou) with no outside-faction attacker targeting them, rather than fighting an
+    /// actual town threat.
+    /// </summary>
+    bool IsInSameFactionSpar(World world, CharacterId id, int slot, CharacterCold cold)
+    {
+        if (IsInActiveSpar(id)) return true;
+        if (!cold.InCombat || cold.SlaveState != 0) return false;
+        if (_sameFactionSparCacheTick != world.Tick)
+        {
+            _sameFactionSparCacheTick = world.Tick;
+            BuildSameFactionIncomingSets(world.Characters, _combat, _sameFactionIncomingSlots, _outsideIncomingSlots);
+        }
+        return IsSameFactionSparFromCache(world.Characters, slot, id, cold, _combat, _sameFactionIncomingSlots, _outsideIncomingSlots);
+    }
+
+    internal static void BuildSameFactionIncomingSets(
+        CharacterTable table, CombatSystem? combat, HashSet<int> sameFactionIncoming, HashSet<int> outsideIncoming)
+    {
+        sameFactionIncoming.Clear();
+        outsideIncoming.Clear();
+        for (int s = 0; s < table.HighWater; s++)
+        {
+            if (!table.Next[s].Alive || table.Cold(s) is not { InCombat: true } other) continue;
+            int targetSlot = ResolveCombatTargetSlot(table, table.IdOf(s), other, combat);
+            if (targetSlot < 0 || targetSlot == s || targetSlot >= table.HighWater) continue;
+            if (!table.Next[targetSlot].Alive || table.Cold(targetSlot) is not { } targetCold) continue;
+            if (other.Faction == targetCold.Faction && other.SlaveState == 0)
+                sameFactionIncoming.Add(targetSlot);
+            else
+                outsideIncoming.Add(targetSlot);
+        }
+    }
+
+    internal static bool IsSameFactionSparFromCache(
+        CharacterTable table, int slot, CharacterId id, CharacterCold cold, CombatSystem? combat,
+        HashSet<int> sameFactionIncoming, HashSet<int> outsideIncoming)
+    {
+        if (!cold.InCombat || cold.SlaveState != 0) return false;
+        if (outsideIncoming.Contains(slot)) return false;
+
+        int targetSlot = ResolveCombatTargetSlot(table, id, cold, combat);
+        if (targetSlot >= 0)
+        {
+            return targetSlot != slot && targetSlot < table.HighWater
+                && table.Next[targetSlot].Alive
+                && table.Cold(targetSlot) is { SlaveState: 0 } target
+                && target.Faction == cold.Faction;
+        }
+        return sameFactionIncoming.Contains(slot);
+    }
+
+    internal static bool IsSameFactionSparCore(CharacterTable table, int slot, CharacterId id, CharacterCold cold, CombatSystem? combat)
+    {
+        var sameIn = new HashSet<int>();
+        var outIn = new HashSet<int>();
+        BuildSameFactionIncomingSets(table, combat, sameIn, outIn);
+        return IsSameFactionSparFromCache(table, slot, id, cold, combat, sameIn, outIn);
+    }
+
+    static bool IsSparCombatTaskRow(TaskType row) => row is
+        TaskType.FocusedMeleeAttack or TaskType.UnprovokedFocusedMeleeAttack
+        or TaskType.MeleeAttack or TaskType.RangedAttack or TaskType.AttackEnemies;
+
+    internal static int ResolveCombatTargetSlot(CharacterTable table, CharacterId id, CharacterCold cold, CombatSystem? combat)
+    {
+        if (combat?.StateOf(id) is { } cs)
+        {
+            if (cs.TargetSlot >= 0 && table.TryResolveNext(new CharacterId(cs.TargetSlot, cs.TargetGeneration), out int ts))
+                return ts;
+            if (cs.TaskSlot >= 0 && table.TryResolveNext(new CharacterId(cs.TaskSlot, cs.TaskGeneration), out int taskSlot))
+                return taskSlot;
+        }
+        if (cold.OrderQueue.Front is { } front && IsSparCombatTaskRow(front.Row)
+            && !front.Target.IsNone && table.TryResolveNext(front.Target, out int os))
+            return os;
+        if (cold.Running is { } run && IsSparCombatTaskRow(run.Row)
+            && !run.Target.IsNone && table.TryResolveNext(run.Target, out int rs))
+            return rs;
+        return -1;
+    }
+
+    internal static bool InteriorMatchesBuilding(string? a, string? b)
+    {
+        if (string.IsNullOrEmpty(a) || string.IsNullOrEmpty(b)) return false;
+        if (string.Equals(a, b, StringComparison.Ordinal)) return true;
+        return (b.Length > a.Length + 1 && b[b.Length - a.Length - 1] == ':' && b.EndsWith(a, StringComparison.Ordinal))
+            || (a.Length > b.Length + 1 && a[a.Length - b.Length - 1] == ':' && a.EndsWith(b, StringComparison.Ordinal));
+    }
+
+    static bool SameRingSpace(IWalkability walk, Vector3 at, Vector3 centre, string? ringInterior) =>
+        MathF.Abs(at.Y - centre.Y) <= SparRingSameFloor
+        && (ringInterior is null || InteriorMatchesBuilding(walk.InteriorNear(at, 4f), ringInterior));
+
     bool TryResolveSparRingCentre(World world, string siteId, out Vector3 centre)
     {
         centre = default;
         if (FindSiteOrShell(world, siteId) is not { Complete: true, Destroyed: false, Ruined: false } site)
             return false;
         var pos = site.Position;
-        const float MaxFloorLift = 25f;
-        if (world.Walkability.TryStand(pos.X, pos.Z, pos.Y, out float y) && MathF.Abs(y - pos.Y) <= MaxFloorLift)
+        var walk = world.Walkability;
+        bool isBuildingShell = RuleRecords.Contains(site.Record);
+
+        if (!isBuildingShell)
         {
-            centre = new Vector3(pos.X, y, pos.Z);
-            return true;
-        }
-        // Try offsets around furniture footprint or building core pillar (e.g. training dummy, torch base, watchtower).
-        ReadOnlySpan<float> radii = [14f, 28f, 45f];
-        foreach (float r in radii)
-        {
-            for (int k = 0; k < 8; k++)
+            const float MaxFloorLift = 25f;
+            if (walk.TryStand(pos.X, pos.Z, pos.Y, out float y) && MathF.Abs(y - pos.Y) <= MaxFloorLift)
             {
-                float ang = k * (MathF.PI / 4f);
-                float tx = pos.X + MathF.Cos(ang) * r;
-                float tz = pos.Z + MathF.Sin(ang) * r;
-                if (world.Walkability.TryStand(tx, tz, pos.Y, out float oy) && MathF.Abs(oy - pos.Y) <= MaxFloorLift)
+                centre = new Vector3(pos.X, y, pos.Z);
+                return true;
+            }
+            // Try offsets around furniture footprint (e.g. training dummy, torch base, campfire, rug).
+            ReadOnlySpan<float> propRadii = [14f, 28f, 45f];
+            foreach (float r in propRadii)
+            {
+                for (int k = 0; k < 8; k++)
                 {
-                    centre = new Vector3(tx, oy, tz);
-                    return true;
+                    float ang = k * (MathF.PI / 4f);
+                    float tx = pos.X + MathF.Cos(ang) * r;
+                    float tz = pos.Z + MathF.Sin(ang) * r;
+                    if (walk.TryStand(tx, tz, pos.Y, out float oy) && MathF.Abs(oy - pos.Y) <= MaxFloorLift)
+                    {
+                        centre = new Vector3(tx, oy, tz);
+                        return true;
+                    }
                 }
             }
+            return false;
         }
+
+        var childFloors = new List<float>();
+        foreach (var child in GetWorldIndex(world).ChildrenOf(site.Id))
+        {
+            if (child.Complete && !child.Destroyed && !child.Ruined)
+                childFloors.Add(child.Position.Y);
+        }
+        return TryResolveBuildingRingCentre(walk, site.Id, pos, childFloors, out centre);
+    }
+
+    internal static bool TryResolveBuildingRingCentre(
+        IWalkability walk, string siteId, Vector3 pos, IReadOnlyList<float> childFloorYs, out Vector3 centre)
+    {
+        // Building shell (outpost building or bought City Property): site.Position is the building's placement/foundation origin, which on raised
+        // or sloped buildings (such as Desert Stationhouses, Storm Houses, Watchtowers, and stilt buildings) can sit below or above the interior
+        // ground floor and may sit directly under a pillar or stairwell. Probe sorted ascending floor heights from lowest to highest across the
+        // footprint so the ground-floor interior is always preferred over upper floors or roof terraces, while rejecting neighboring buildings.
+        centre = default;
+        const float MinBuildingDrop = 15f;
+        const float MaxBuildingLift = 85f;
+        var rawY = new List<float>(childFloorYs.Count + 7);
+        for (int i = 0; i < childFloorYs.Count; i++)
+        {
+            float py = childFloorYs[i];
+            if (py >= pos.Y - MinBuildingDrop && py <= pos.Y + MaxBuildingLift)
+                rawY.Add(py);
+        }
+        ReadOnlySpan<float> lifts = [-12f, 0f, 12f, 24f, 36f, 48f, 64f];
+        for (int i = 0; i < lifts.Length; i++)
+            rawY.Add(pos.Y + lifts[i]);
+        rawY.Sort();
+
+        var yProbes = new List<float>(rawY.Count);
+        for (int i = 0; i < rawY.Count; i++)
+            if (yProbes.Count == 0 || rawY[i] - yProbes[^1] >= 3f)
+                yProbes.Add(rawY[i]);
+
+        ReadOnlySpan<float> buildingRadii = [0f, 14f, 28f, 45f, 68f, 95f, 125f];
+        Vector3? fallback = null;
+
+        for (int yi = 0; yi < yProbes.Count; yi++)
+        {
+            float probeY = yProbes[yi];
+            Vector3? bandBest = null;
+
+            void Check(float tx, float tz)
+            {
+                if (!walk.TryStand(tx, tz, probeY, out float oy)) return;
+                if (oy < pos.Y - MinBuildingDrop || oy > pos.Y + MaxBuildingLift) return;
+                var cand = new Vector3(tx, oy, tz);
+                string? interior = walk.InteriorNear(cand, 4f);
+                if (interior is not null)
+                {
+                    if (!InteriorMatchesBuilding(interior, siteId)) return;
+                    if (bandBest is null || oy < bandBest.Value.Y - 4f)
+                        bandBest = cand;
+                    return;
+                }
+                fallback ??= cand;
+            }
+
+            foreach (float r in buildingRadii)
+            {
+                if (r == 0f)
+                {
+                    Check(pos.X, pos.Z);
+                    if (bandBest is { } fast && fast.Y <= probeY + 4f) { centre = fast; return true; }
+                    continue;
+                }
+                for (int k = 0; k < 8; k++)
+                {
+                    float ang = k * (MathF.PI / 4f);
+                    Check(pos.X + MathF.Cos(ang) * r, pos.Z + MathF.Sin(ang) * r);
+                    if (bandBest is { } fast && fast.Y <= probeY + 4f) { centre = fast; return true; }
+                }
+            }
+
+            if (bandBest is { } found)
+            {
+                centre = found;
+                return true;
+            }
+        }
+
+        if (fallback is { } near) { centre = near; return true; }
         return false;
     }
 
-    static Vector3 RingCorner(World world, Vector3 centre, float radius, Vector2 towards, CharacterCold cold)
+    static Vector3 RingCorner(World world, Vector3 centre, float radius, Vector2 towards, CharacterCold cold, string? ringInterior = null) =>
+        RingCornerCore(world.Walkability, centre, radius, towards, CombatSteering.Radius(cold), ringInterior);
+
+    internal static Vector3 RingCornerCore(
+        IWalkability walk, Vector3 centre, float radius, Vector2 towards, float body, string? ringInterior = null)
     {
-        float body = CombatSteering.Radius(cold);
-        float reach = radius * 0.55f;
+        float fullReach = radius * 0.55f;
+        float tightReach = MathF.Min(fullReach * 0.45f, 22f);
         var first = towards.LengthSquared() > 1e-4f ? Vector2.Normalize(towards) : Vector2.UnitX;
-        for (int k = 0; k < 16; k++)
+        for (int pass = 0; pass < 2; pass++)
         {
-            float turn = (k % 8 + 1) / 2 * (k % 2 == 0 ? -1 : 1) * (MathF.PI / 4f);
-            var way = Vector2.Transform(first, Matrix3x2.CreateRotation(turn)) * reach;
-            var made = world.Walkability.Slide(centre, way, body);
-            if ((made - way).Length() > 1f) continue;
-            if (world.Walkability.TryStand(centre.X + way.X, centre.Z + way.Y, centre.Y, out float y)
-                && MathF.Abs(y - centre.Y) <= (k < 8 ? SparRingLevel : SparRingSameFloor))
+            float reach = pass == 0 ? fullReach : tightReach;
+            if (pass == 1 && reach >= fullReach - 1f) break;
+            for (int k = 0; k < 16; k++)
             {
-                return new Vector3(centre.X + way.X, y, centre.Z + way.Y);
+                float turn = (k % 8 + 1) / 2 * (k % 2 == 0 ? -1 : 1) * (MathF.PI / 4f);
+                var way = Vector2.Transform(first, Matrix3x2.CreateRotation(turn)) * reach;
+                var made = walk.Slide(centre, way, body);
+                if ((made - way).Length() > 1f) continue;
+                if (walk.TryStand(centre.X + way.X, centre.Z + way.Y, centre.Y, out float y)
+                    && MathF.Abs(y - centre.Y) <= (k < 8 ? SparRingLevel : SparRingSameFloor))
+                {
+                    var cand = new Vector3(centre.X + way.X, y, centre.Z + way.Y);
+                    if (ringInterior is null || InteriorMatchesBuilding(walk.InteriorNear(cand, 4f), ringInterior))
+                        return cand;
+                }
             }
         }
         return centre;

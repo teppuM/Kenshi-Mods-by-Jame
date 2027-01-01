@@ -561,7 +561,7 @@ public sealed partial class FiefdomSystem
             var tp = table.Next[s].Position;
             if (TownDist2(world, tp, town) > scanR2) continue;
             bool isThreat = tc.Faction == town.Owner
-                ? tc.InCombat && !IsInActiveSpar(table.IdOf(s))
+                ? tc.InCombat && !IsInSameFactionSpar(world, table.IdOf(s), s, tc)
                 : (tc.SlaveState != 1 || tc.SlaveOwner != town.Owner)
                     && !HasReleaseAmnesty(tc, town.Owner)
                     && (IsLiveEnemy(town.Owner, tc.Faction) || MarkedOnSight(state, tc) || _foughtTown.ContainsKey(table.IdOf(s)));

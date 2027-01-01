@@ -1685,7 +1685,7 @@ public sealed partial class FiefdomSystem
             float d2 = TownDist2(world, pos, town);
             if (c.Faction == town.Owner)
             {
-                if (c.InCombat && d2 <= r2 && !IsInActiveSpar(table.IdOf(s))) return true;
+                if (c.InCombat && d2 <= r2 && !IsInSameFactionSpar(world, table.IdOf(s), s, c)) return true;
                 continue;
             }
             if (d2 > threatR2) continue;
