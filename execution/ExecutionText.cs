@@ -14,6 +14,9 @@ internal static class ExecutionText
     const string GroupHint =
         "An Execute order sends all eligible selected squadmates. The Executing job helps with an execution only when it has no unclaimed target in range.";
 
+    const string OneStrikeHint =
+        "Executions kill in a single strike instead of taking multiple blows. Makes it much easier to execute someone by accident. In multiplayer, only the host or an admin can change this for the server.";
+
     static readonly Dictionary<string, string> Ru = new(StringComparer.Ordinal)
     {
         ["Violence..."] = "Расправа...",
@@ -33,6 +36,9 @@ internal static class ExecutionText
         ["Group executions"] = "Групповые казни",
         [GroupHint] =
             "Приказ «Казнить» отправляет всех подходящих выбранных бойцов отряда. Задача «Казнь» помогает союзнику только тогда, когда поблизости нет свободной цели.",
+        ["One-Strike Execution"] = "Казнь с одного удара",
+        [OneStrikeHint] =
+            "Казнь убивает с одного удара вместо нескольких. С этим параметром гораздо проще случайно убить персонажа. В сетевой игре изменять это правило для сервера может только хост или администратор.",
         ["Can't reach them."] = "Не подобраться.",
     };
 
@@ -55,6 +61,9 @@ internal static class ExecutionText
         ["Group executions"] = "Exécutions en groupe",
         [GroupHint] =
             "Un ordre Exécuter envoie tous les membres sélectionnés éligibles. La tâche Exécution n'aide à une exécution que lorsqu'aucune cible libre n'est à portée.",
+        ["One-Strike Execution"] = "Exécution en un coup",
+        [OneStrikeHint] =
+            "Les exécutions tuent en un seul coup au lieu de plusieurs. Il est alors beaucoup plus facile d'exécuter quelqu'un par accident. En multijoueur, seul l'hôte ou un administrateur peut modifier ce réglage pour le serveur.",
         ["Can't reach them."] = "Impossible de l'atteindre.",
     };
 
@@ -77,6 +86,9 @@ internal static class ExecutionText
         ["Group executions"] = "Ejecuciones en grupo",
         [GroupHint] =
             "Una orden de Ejecutar envía a todos los miembros seleccionados aptos. La tarea Ejecutando solo ayuda en una ejecución cuando no hay otro objetivo libre al alcance.",
+        ["One-Strike Execution"] = "Ejecución de un golpe",
+        [OneStrikeHint] =
+            "Las ejecuciones matan de un solo golpe en lugar de varios. Hace mucho más fácil ejecutar a alguien por accidente. En multijugador, solo el anfitrión o un administrador puede cambiar esto para el servidor.",
         ["Can't reach them."] = "No puedo alcanzarlo.",
     };
 
@@ -99,6 +111,9 @@ internal static class ExecutionText
         ["Group executions"] = "集体处决",
         [GroupHint] =
             "“处决”命令会派出所有符合条件的选中队员。只有当范围内没有其他未被认领的目标时，“处决中”工作才会协助他人的处决。",
+        ["One-Strike Execution"] = "一击处决",
+        [OneStrikeHint] =
+            "处决只需一击就能致死，不再需要多次攻击。开启后更容易误杀目标。在多人游戏中，只有房主或管理员可以为服务器更改此设置。",
         ["Can't reach them."] = "我够不着他们。",
     };
 

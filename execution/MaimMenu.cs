@@ -84,6 +84,7 @@ sealed class MaimMenu : IUiExtension
 
         registration.Contribute(UiSlots.Overlay, frame =>
         {
+            ExecutionMod.SyncIfNewLocalWorld();
             if (s_open is not { } open) return new UiNode(backdropId) { Visible = false };
 
             // Kenshi_ContextMenu, as the game lays its right-click menu out (ContextMenuWindow.AddContextMenu): an eighth of the screen wide, the

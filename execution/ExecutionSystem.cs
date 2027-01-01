@@ -1,6 +1,7 @@
 using System.Numerics;
 using Meitou.Data.Gameplay;
 using Meitou.Data.Gameplay.Ai;
+using Meitou.Data.Gameplay.Bodies;
 using Meitou.Data.Gameplay.Combat;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -53,6 +54,11 @@ public sealed record SetExecuteStrangers(bool On) : OrderCommand;
 public sealed record SetGroupExecutions(bool On) : OrderCommand;
 
 /// <summary>
+/// Copies the One-Strike Execution setting into the simulation, which reads only this copy (the setting itself is kept per machine).
+/// </summary>
+public sealed record SetOneStrikeExecution(bool On) : OrderCommand;
+
+/// <summary>
 /// Executions: a player character walks to an unconscious (or playing dead) character and chops at it until it dies. Each blow is the game's
 /// captive execution blow (<see cref="CombatSystem.Execute"/>: no block or dodge, through armour, with the usual blood, sound, death and lost
 /// limbs), one per <c>chop down static</c> clip as the prison executioners swing. Every blow sets a pending Murder against the victim's faction, so
@@ -63,7 +69,7 @@ public sealed record SetGroupExecutions(bool On) : OrderCommand;
 /// it. An execution under way is not saved; the job is (the game saves a mod job in its place in the list), and the AI tab's Execute Neutrals option
 /// is, in the mod's own save data.
 /// </summary>
-public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, ITaskHandler, IJobSource, IModSaveData
+public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwner, ITaskOwner, ITaskHandler, IJobSource, IModSaveData
 {
     #region Setup
 
@@ -148,9 +154,17 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
     readonly List<(CharacterId Victim, CharacterId Maimer, int Faction)> _maimed = [];
 
     /// <summary>
-    /// The limbs of the order being started (<see cref="IOrderOwner.Start"/> hands them to the task's start, which makes the job).
+    /// The limbs of the maim order being started (<see cref="IOrderOwner.Start"/> hands them to the task's start, which makes the job).
     /// </summary>
     int _startLimbs;
+
+    /// <summary>
+    /// Active one-strike blow context read by <see cref="ICombatHitFilter.HitLanding"/> during <see cref="OneStrikeExecute"/>.
+    /// </summary>
+    bool _inOneStrike;
+    CharacterId _oneStrikeAttacker;
+    CharacterId _oneStrikeVictim;
+    float _oneStrikeDamage;
 
     /// <summary>
     /// The executions under way, in the order they began.
@@ -173,14 +187,19 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
     volatile bool _strangers;
 
     /// <summary>
-    /// Per-faction Execute Neutrals overrides for multiplayer Free Clans mode.
+    /// Per-faction Execute Neutrals overrides for multiplayer Free Clans mode (thread-safe for UI reads).
     /// </summary>
-    readonly Dictionary<int, bool> _strangersByFaction = [];
+    readonly System.Collections.Concurrent.ConcurrentDictionary<int, bool> _strangersByFaction = new();
 
     /// <summary>
     /// Group executions as the simulation sees it: set only by <see cref="SetGroupExecutions"/> and saved with the game.
     /// </summary>
     volatile bool _group;
+
+    /// <summary>
+    /// World-wide One-Strike Execution rule (controlled by the host or server admin in multiplayer).
+    /// </summary>
+    volatile bool _oneStrike;
 
     /// <summary>
     /// Cached replicated view for multiplayer snapshots, rebuilt only when settings change or swings are active.
@@ -252,6 +271,11 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
     public bool Group => _group;
 
     /// <summary>
+    /// The simulation's world-wide One-Strike Execution rule.
+    /// </summary>
+    public bool OneStrike => _oneStrike;
+
+    /// <summary>
     /// Keeps <paramref name="made"/> as <see cref="Current"/> and returns it (each subclass's factory ends here).
     /// </summary>
     public static ITickSystem Remember(ExecutionSystem made)
@@ -275,50 +299,87 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
     internal ExecutionView PublishView()
     {
         if (!_viewDirty && _swings.IsEmpty && _cachedView is not null) return _cachedView;
-        var factions = new (int, bool)[_strangersByFaction.Count];
-        int fi = 0;
-        foreach (var kv in _strangersByFaction) factions[fi++] = (kv.Key, kv.Value);
+        var factions = _strangersByFaction.IsEmpty
+            ? Array.Empty<(int, bool)>()
+            : [.. _strangersByFaction.ToArray().OrderBy(kv => kv.Key).Select(kv => (kv.Key, kv.Value))];
         var swings = _swings.IsEmpty
             ? Array.Empty<(CharacterId, string, long, long)>()
-            : [.. _swings.Select(kv => (kv.Key, kv.Value.Technique.StringId, kv.Value.Start, kv.Value.Ticks))];
-        _cachedView = new ExecutionView(_strangers, _group, factions, swings);
+            : [.. _swings.ToArray().OrderBy(kv => kv.Key.Slot).ThenBy(kv => kv.Key.Generation)
+                .Select(kv => (kv.Key, kv.Value.Technique.StringId, kv.Value.Start, kv.Value.Ticks))];
+        _cachedView = new ExecutionView(_strangers, _group, factions, swings, _oneStrike);
         _viewDirty = false;
         return _cachedView;
     }
 
     /// <summary>
-    /// Saves the Execute Neutrals option with the game (one byte: 1 on, 0 off), Group executions, and optional per-faction overrides.
+    /// Saves the Execute Neutrals option with the game (one byte: 1 on, 0 off), Group executions, optional per-faction Execute Neutrals overrides,
+    /// and the world-wide One-Strike Execution rule.
     /// </summary>
     public void Write(Stream stream)
     {
         stream.WriteByte(_strangers ? (byte)1 : (byte)0);
         stream.WriteByte(_group ? (byte)1 : (byte)0);
-        if (_strangersByFaction.Count == 0) return;
-        stream.WriteByte(0xFE);
+        var strangersEntries = _strangersByFaction.ToArray();
+        if (strangersEntries.Length == 0 && !_oneStrike) return;
+
         using var bw = new BinaryWriter(stream, System.Text.Encoding.UTF8, leaveOpen: true);
-        bw.Write(_strangersByFaction.Count);
-        foreach (var kv in _strangersByFaction)
+        if (strangersEntries.Length > 0)
         {
-            bw.Write(kv.Key);
-            bw.Write(kv.Value);
+            bw.Write((byte)0xFE);
+            bw.Write(strangersEntries.Length);
+            foreach (var kv in strangersEntries.OrderBy(kv => kv.Key))
+            {
+                bw.Write(kv.Key);
+                bw.Write(kv.Value);
+            }
+        }
+        if (_oneStrike)
+        {
+            bw.Write((byte)0xFD);
+            bw.Write(true);
         }
     }
 
     /// <summary>
-    /// Reads the Execute Neutrals option back (a game saved without it keeps the default, off).
+    /// Reads the saved options back (a game saved without newer options keeps their defaults, off).
     /// </summary>
     public void Read(Stream stream)
     {
         _strangers = stream.ReadByte() == 1;
         _group = stream.ReadByte() == 1;
         _strangersByFaction.Clear();
-        if (stream.ReadByte() == 0xFE)
+        _oneStrike = false;
+
+        try
         {
             using var br = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);
-            int count = Math.Clamp(br.ReadInt32(), 0, 256);
-            for (int i = 0; i < count; i++) _strangersByFaction[br.ReadInt32()] = br.ReadBoolean();
+            while (true)
+            {
+                int tag = stream.ReadByte();
+                if (tag == 0xFE)
+                {
+                    int count = br.ReadInt32();
+                    if (count < 0 || count > 256) break;
+                    for (int i = 0; i < count; i++) _strangersByFaction[br.ReadInt32()] = br.ReadBoolean();
+                }
+                else if (tag == 0xFD)
+                {
+                    _oneStrike = br.ReadBoolean();
+                }
+                else
+                {
+                    break;
+                }
+            }
         }
-        _viewDirty = true;
+        catch (EndOfStreamException)
+        {
+            // Keep everything parsed up to the truncated tail.
+        }
+        finally
+        {
+            _viewDirty = true;
+        }
     }
 
     /// <summary>
@@ -410,6 +471,15 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
                 _viewDirty = true;
                 continue;
             }
+            if (command is SetOneStrikeExecution oneStrike)
+            {
+                if (MpBridge.TrySeatOf(world, oneStrike) is { IsHostOrAdmin: true })
+                {
+                    _oneStrike = oneStrike.On;
+                    _viewDirty = true;
+                }
+                continue;
+            }
             if (command is not ExecuteOrder order) continue;
             if (MpBridge.TrySeatOf(world, order) is not { } orderSeat) continue;
             if (order.AsJob) AddJobs(world, order, orderSeat);
@@ -446,20 +516,22 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
         if (!table.TryResolveNext(order.Target, out int v) || table.Cold(v) is not { } vc || !Executable(vc)) return;
         if (vc.Faction == seat.FactionIndex) return;
 
-        if (order.AllNearby && order.Limbs == 0)
+        int limbs = order.Limbs & 15;
+        if (order.AllNearby && limbs == 0)
         {
             BeginAllNearby(world, order, seat, v, vc);
             return;
         }
 
-        var entry = new OrderEntry(Row, this) { Target = order.Target, Detail = order.Limbs == 0 ? null : order.Limbs };
-        if (order.Together && order.Limbs == 0)
+        object? detail = limbs != 0 ? limbs : null;
+        var entry = new OrderEntry(Row, this) { Target = order.Target, Detail = detail };
+        if (order.Together && limbs == 0)
         {
             foreach (var id in order.Attackers.Distinct())
             {
                 if (!MpBridge.MayControlCharacter(world, seat, id)) continue;
                 if (!table.TryResolveNext(id, out int a) || !PlayerOrders.CanRun(world, a, entry).CanRun) continue;
-                PlayerOrders.Give(world, a, new OrderEntry(Row, this) { Target = order.Target }, order.Queued);
+                PlayerOrders.Give(world, a, new OrderEntry(Row, this) { Target = order.Target, Detail = detail }, order.Queued);
             }
             return;
         }
@@ -665,7 +737,7 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
     /// </summary>
     void IOrderOwner.Start(World world, int slot, OrderEntry order)
     {
-        _startLimbs = order.Detail is int limbs ? limbs : 0;
+        _startLimbs = order.Detail is int limbs ? limbs & 15 : 0;
         TaskStart.Start(world, slot, new TaskRequest(CharacterTask.GoTo, Row, TaskSource.Order) { Target = order.Target });
         _startLimbs = 0;
     }
@@ -1021,11 +1093,78 @@ public abstract class ExecutionSystem : ITickSystem, IOrderOwner, ITaskOwner, IT
         // A maim books Assault, an execution Murder; a maimed body that later bleeds to death is a murder too (WatchMaimed).
         _crimes?.SetPending(world, a, maim ? CrimeCode.Assault : CrimeCode.Murder, vc.Faction, job.Victim, CrimeSystem.WitnessTimer);
         if (maim) Maimed(job.Victim, job.Attacker, vc.Faction);
-        bool died = limb is null ? _combat.Execute(world, a, v, job.Blows) : Maim(world, a, v, job.Blows, limb);
+        bool died = limb is not null
+            ? Maim(world, a, v, job.Blows, limb)
+            : !maim && _oneStrike
+                ? OneStrikeExecute(world, a, v, job.Blows, vc)
+                : _combat.Execute(world, a, v, job.Blows);
         _combat.Deeds?.Blow(world, a, v, down: true, dead: died);
 
         // A maim stops the moment its last chosen limb is off.
         if (died || job.Blows >= MaxBlows || maim && NextLimb(vc.Medical!, ref job.Limbs) is null) Finish(world, a);
+    }
+
+    /// <summary>
+    /// Picks a hittable vital part for a one-strike execution, preferring a torso vital part over the head when available so a normal execution
+    /// does not force decapitation on every kill.
+    /// </summary>
+    static HealthPart? PickVitalPart(MedicalState medical)
+    {
+        HealthPart? head = null;
+        foreach (var p in medical.Parts)
+        {
+            if (!p.IsVital || p.HitWeight <= 0 || p.Flesh <= -p.MaxHp) continue;
+            if (p.Template.Type != BodyPartType.Head) return p;
+            head ??= p;
+        }
+        return head;
+    }
+
+    /// <summary>
+    /// A one-strike execution blow: aims at a vital part and raises the blow's cut damage with full armour penetration through
+    /// <see cref="ICombatHitFilter"/> so the single swing kills through the normal execution pipeline (sound, blood, floater, unique death,
+    /// death observers, and any other mod's hit cancellation).
+    /// </summary>
+    bool OneStrikeExecute(World world, int a, int v, int blow, CharacterCold vc)
+    {
+        var vital = PickVitalPart(vc.Medical!);
+        float need = vital is not null
+            ? MathF.Max(100f, vital.Flesh - vital.Stun + vital.Rig + vital.MaxHp + 50f)
+            : 1000f;
+        float globalMult = _options is not null ? MathF.Max(0.05f, _options.GlobalDamageMultiplier) : 1f;
+        float cut = Math.Clamp(need / (0.2f * globalMult), 500f, 1_000_000f);
+
+        var table = world.Characters;
+        var forced = _options?.ForcedHitPart;
+        if (_options is not null && vital is not null)
+            _options.ForcedHitPart = (vital.Template.StringId, vital.Template.Name);
+
+        _inOneStrike = true;
+        _oneStrikeAttacker = table.IdOf(a);
+        _oneStrikeVictim = table.IdOf(v);
+        _oneStrikeDamage = cut;
+        try
+        {
+            return _combat!.Execute(world, a, v, blow);
+        }
+        finally
+        {
+            _inOneStrike = false;
+            _oneStrikeAttacker = CharacterId.None;
+            _oneStrikeVictim = CharacterId.None;
+            _oneStrikeDamage = 0;
+            if (_options is not null) _options.ForcedHitPart = forced;
+        }
+    }
+
+    /// <summary>
+    /// Raises the damage packet of an active one-strike execution blow before armour and toughness are resolved.
+    /// </summary>
+    void ICombatHitFilter.HitLanding(World world, ref PendingHit hit)
+    {
+        if (!_inOneStrike) return;
+        if (hit.Source != CombatHitSource.Execution || hit.Attacker != _oneStrikeAttacker || hit.Victim != _oneStrikeVictim) return;
+        hit.Packet = hit.Packet with { Cut = MathF.Max(hit.Packet.Cut, _oneStrikeDamage), ArmourPenetration = 1f };
     }
 
     /// <summary>

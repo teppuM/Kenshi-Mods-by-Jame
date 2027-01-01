@@ -52,7 +52,10 @@ public sealed partial class ExecutionMod : IMod
     {
         Context = context;
         bool hasCatalog = ExecutionText.Register(context);
-        context.AddSettings(Settings).Changed += _ => SyncGroup();
+        var settings = context.AddSettings(Settings);
+        settings.GetType().GetMethod("MakeServerWide", [typeof(string[])])
+            ?.Invoke(settings, [new[] { nameof(ExecutionSettings.OneStrikeExecution) }]);
+        settings.Changed += SyncSetting;
         context.AddSystem("executions", SystemFactory(context), SystemAnchor.End);
         context.AddJobType(ExecutionSystem.Row, hasCatalog ? ExecutionSystem.JobName : ExecutionText.Tr(ExecutionSystem.JobName));
         LoadSwings(context);
@@ -128,27 +131,77 @@ public sealed partial class ExecutionMod : IMod
 
 partial class ExecutionMod
 {
+    static readonly System.Reflection.PropertyInfo? s_settingRuled =
+        typeof(ModSetting).GetProperty("Ruled", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
+
+    static ExecutionSystem? s_syncedSystem;
+
+    static bool IsRuled(ModSetting setting) => s_settingRuled is not null && (bool)s_settingRuled.GetValue(setting)!;
+
     /// <summary>
-    /// Queues the Group executions setting for the simulation when its copy differs (interface thread). Called when the setting changes and
-    /// whenever the player opens the Violence menu or the squad AI tab, so a loaded save takes this machine's setting before it matters.
+    /// Automatically copies this machine's settings into a newly loaded local or headless server simulation once on its first frame/publish.
+    /// Thread-safe: may be called from the UI overlay in single-player or from the snapshot publisher on a headless server.
     /// </summary>
-    internal static void SyncGroup()
+    internal static void SyncIfNewLocalWorld()
+    {
+        if (ExecutionSystem.Current is not { } sys) return;
+        var prev = Volatile.Read(ref s_syncedSystem);
+        if (ReferenceEquals(prev, sys)) return;
+        if (!ReferenceEquals(Interlocked.CompareExchange(ref s_syncedSystem, sys, prev), prev)) return;
+        if (Context is not { } context) return;
+        if (sys.Group != Settings.GroupExecutions)
+            context.Enqueue(new SetGroupExecutions(Settings.GroupExecutions) { Tick = context.Tick });
+        if (sys.OneStrike != Settings.OneStrikeExecution)
+            context.Enqueue(new SetOneStrikeExecution(Settings.OneStrikeExecution) { Tick = context.Tick });
+    }
+
+    /// <summary>
+    /// Queues the changed setting for the simulation (interface or server settings thread). Does nothing when no local world or replicated view is
+    /// active. For server-wide settings ruled by a modern server (<c>ModSetting.Ruled</c>), the engine forwards host/admin changes to the server and
+    /// raises <c>Changed</c> there, so clients do not send redundant commands; on older multiplayer builds without <c>MakeServerWide</c>, the server's
+    /// <c>AllowHostOrAdmin</c> gate enforces host/admin-only control.
+    /// </summary>
+    internal static void SyncSetting(ModSetting setting)
     {
         if (Context is not { } context) return;
-        bool on = Settings.GroupExecutions;
-        bool? current = ExecutionSystem.Current is { } system ? system.Group : ExecutionNetwork.LatestView?.Group;
-        if (current is null || current.Value != on) context.Enqueue(new SetGroupExecutions(on) { Tick = context.Tick });
+        if (ExecutionSystem.Current is null && ExecutionNetwork.LatestView is null) return;
+
+        if (setting.Key == nameof(ExecutionSettings.GroupExecutions))
+            context.Enqueue(new SetGroupExecutions(Settings.GroupExecutions) { Tick = context.Tick });
+        else if (setting.Key == nameof(ExecutionSettings.OneStrikeExecution) && !IsRuled(setting))
+            context.Enqueue(new SetOneStrikeExecution(Settings.OneStrikeExecution) { Tick = context.Tick });
+    }
+
+    /// <summary>
+    /// Queues the Group executions setting when the simulation's copy differs (called when opening the Violence menu).
+    /// </summary>
+    internal static void SyncGroupSetting()
+    {
+        if (Context is not { } context) return;
+        if (ExecutionSystem.Current is null && ExecutionNetwork.LatestView is null) return;
+        bool groupOn = Settings.GroupExecutions;
+        bool? currentGroup = ExecutionNetwork.LatestView is { } view ? view.Group : ExecutionSystem.Current?.Group;
+        if (currentGroup is null || currentGroup.Value != groupOn)
+            context.Enqueue(new SetGroupExecutions(groupOn) { Tick = context.Tick });
     }
 }
 
 sealed class ExecutionSettings
 {
     volatile bool _groupExecutions;
+    volatile bool _oneStrikeExecution;
 
     [Setting("Group executions", Hint = "An Execute order sends all eligible selected squadmates. The Executing job helps with an execution only when it has no unclaimed target in range.")]
     public bool GroupExecutions
     {
         get => _groupExecutions;
         set => _groupExecutions = value;
+    }
+
+    [Setting("One-Strike Execution", Hint = "Executions kill in a single strike instead of taking multiple blows. Makes it much easier to execute someone by accident. In multiplayer, only the host or an admin can change this for the server.")]
+    public bool OneStrikeExecution
+    {
+        get => _oneStrikeExecution;
+        set => _oneStrikeExecution = value;
     }
 }

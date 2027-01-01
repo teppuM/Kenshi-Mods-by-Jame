@@ -6,10 +6,10 @@ using Meitou.Simulation.Player;
 namespace OperatingTables;
 
 /// <summary>
-/// One living player character currently lying on an Operating Table or Skeleton Operating Bed, paired with that table's building id so both
-/// character and table right-click menus can offer "Amputate...".
+/// One living non-animal character currently lying on an Operating Table or Skeleton Operating Bed, paired with that table's building id and
+/// owner faction so both character and table right-click menus can offer "Amputate..." for own-faction patients and prisoners on own tables.
 /// </summary>
-public readonly record struct TableOccupant(CharacterId Patient, string BuildingId);
+public readonly record struct TableOccupant(CharacterId Patient, string BuildingId, int TableOwner = -1);
 
 /// <summary>
 /// Replicated list of characters currently lying on an Operating Table or Skeleton Operating Bed, so both single-player and multiplayer clients
@@ -24,7 +24,7 @@ public sealed class SurgeryView(TableOccupant[] occupants)
 /// <summary>
 /// Snapshot-side patient details read by <see cref="SurgeryMenu"/> when building a character or table right-click menu.
 /// </summary>
-internal sealed record PatientInfo(CharacterId Id, string Name, int LimbBits, int Faction, string BuildingId);
+internal sealed record PatientInfo(CharacterId Id, string Name, int LimbBits, int Faction, bool IsPlayer, string BuildingId, int TableOwner);
 
 /// <summary>
 /// Immutable per-frame menu lookup built from <see cref="WorldSnapshot"/> for <see cref="SurgeryMenu"/>.
@@ -82,9 +82,9 @@ static class SurgeryNetwork
         if (ReferenceEquals(extra, s_lastExtraRef) && snapshot.Tick == s_lastTick && viewerFaction == s_lastViewerFaction)
             return;
 
-        var wanted = new Dictionary<CharacterId, string>(extra.Occupants.Length);
+        var wanted = new Dictionary<CharacterId, (string BuildingId, int TableOwner)>(extra.Occupants.Length);
         foreach (var occ in extra.Occupants)
-            wanted[occ.Patient] = occ.BuildingId;
+            wanted[occ.Patient] = (occ.BuildingId, occ.TableOwner);
 
         var byPatient = new Dictionary<CharacterId, PatientInfo>(wanted.Count);
         var byBuilding = new Dictionary<string, PatientInfo>(wanted.Count, StringComparer.Ordinal);
@@ -92,13 +92,13 @@ static class SurgeryNetwork
 
         foreach (var ch in snapshot.Characters)
         {
-            if (!wanted.TryGetValue(ch.Id, out var buildingId)) continue;
-            if (!ch.InBed || ch.Body is { Dead: true }) continue;
-            var info = new PatientInfo(ch.Id, ch.Name, ch.LimbBits, ch.Faction, buildingId);
+            if (!wanted.TryGetValue(ch.Id, out var entry)) continue;
+            if (!ch.InBed || ch.Body is { Dead: true } || ch.Animal) continue;
+            var info = new PatientInfo(ch.Id, ch.Name, ch.LimbBits, ch.Faction, ch.IsPlayer, entry.BuildingId, entry.TableOwner);
             byPatient[ch.Id] = info;
             onTables.Add(ch.Id);
-            if (!string.IsNullOrEmpty(buildingId))
-                byBuilding[buildingId] = info;
+            if (!string.IsNullOrEmpty(entry.BuildingId))
+                byBuilding[entry.BuildingId] = info;
         }
 
         State = byPatient.Count == 0 ? MenuState.Empty : new MenuState(viewerFaction, byPatient, byBuilding);
@@ -116,6 +116,7 @@ static class SurgeryNetwork
 
     public static bool MayControlCharacter(World world, PlayerSeat seat, CharacterId id)
     {
+        if (seat.Faction.Index < 0) return false;
         if (!world.Characters.TryResolveNext(id, out int slot)) return false;
         if (world.Characters.Cold(slot) is not { } cold) return false;
         if (cold.Faction != seat.Faction.Index) return false;
@@ -124,10 +125,11 @@ static class SurgeryNetwork
 
     static bool AllowSurgeryOrder(World world, SurgeryOrder order)
     {
+        if (order.Surgeon == order.Patient) return false;
         if (TrySeatOf(world, order) is not { } seat) return false;
         if (!MayControlCharacter(world, seat, order.Surgeon)) return false;
         if (!world.Characters.TryResolveNext(order.Patient, out int p)) return false;
-        return world.Characters.Cold(p)?.Faction == seat.Faction.Index;
+        return SurgerySystem.MayOperateOn(world, seat.Faction.Index, world.Characters.Cold(p));
     }
 
     static bool AllowLieOnTable(World world, LieOnTable lie)
@@ -186,7 +188,7 @@ static class SurgeryNetwork
 
     sealed class SurgeryViewCodec : ISnapshotExtraCodec<SurgeryView>
     {
-        const byte FormatVersion = 2;
+        const byte FormatVersion = 3;
 
         public void Write(BinaryWriter w, SurgeryView view)
         {
@@ -197,6 +199,7 @@ static class SurgeryNetwork
             {
                 WriteId(w, view.Occupants[i].Patient);
                 w.Write(view.Occupants[i].BuildingId);
+                w.Write(view.Occupants[i].TableOwner);
             }
         }
 
@@ -209,14 +212,21 @@ static class SurgeryNetwork
             if (version == 1)
             {
                 var arr = new TableOccupant[n];
-                for (int i = 0; i < n; i++) arr[i] = new TableOccupant(ReadId(r), "");
+                for (int i = 0; i < n; i++) arr[i] = new TableOccupant(ReadId(r), "", -1);
+                return new SurgeryView(arr);
+            }
+
+            if (version == 2)
+            {
+                var arr = new TableOccupant[n];
+                for (int i = 0; i < n; i++) arr[i] = new TableOccupant(ReadId(r), r.ReadString(), -1);
                 return new SurgeryView(arr);
             }
 
             if (version == FormatVersion)
             {
                 var arr = new TableOccupant[n];
-                for (int i = 0; i < n; i++) arr[i] = new TableOccupant(ReadId(r), r.ReadString());
+                for (int i = 0; i < n; i++) arr[i] = new TableOccupant(ReadId(r), r.ReadString(), r.ReadInt32());
                 return new SurgeryView(arr);
             }
 

@@ -14,13 +14,16 @@ namespace Execution;
 /// </summary>
 static class MpBridge
 {
-    internal readonly record struct SeatInfo(int Id, int FactionIndex, Func<int, bool> MayControl);
+    internal readonly record struct SeatInfo(int Id, int FactionIndex, bool IsHostOrAdmin, Func<int, bool> MayControl);
 
     static readonly bool s_available;
     static readonly PropertyInfo? s_worldPlayers;
+    static readonly PropertyInfo? s_worldSettings;
+    static readonly PropertyInfo? s_settingsServer;
     static readonly MethodInfo? s_rosterSeatOf;
     static readonly PropertyInfo? s_seatId;
     static readonly PropertyInfo? s_seatFaction;
+    static readonly PropertyInfo? s_seatSeesClockVoters;
     static readonly PropertyInfo? s_pfIndex;
     static readonly PropertyInfo? s_pfRoles;
     static readonly PropertyInfo? s_seatMemberKey;
@@ -42,6 +45,8 @@ static class MpBridge
     {
         var sim = typeof(World).Assembly;
         s_worldPlayers = typeof(World).GetProperty("Players", BindingFlags.Public | BindingFlags.Instance);
+        s_worldSettings = typeof(World).GetProperty("Settings", BindingFlags.Public | BindingFlags.Instance);
+        s_settingsServer = s_worldSettings?.PropertyType.GetProperty("Server", BindingFlags.Public | BindingFlags.Instance);
         var pfType = sim.GetType("Meitou.Simulation.Player.PlayerFaction");
         var seatType = sim.GetType("Meitou.Simulation.Player.PlayerSeat");
         var rolesType = sim.GetType("Meitou.Simulation.Player.FactionRoles");
@@ -56,6 +61,7 @@ static class MpBridge
         s_rosterSeatOf = rosterType.GetMethod("SeatOf", [typeof(SimCommand)]);
         s_seatId = seatType.GetProperty("Id");
         s_seatFaction = seatType.GetProperty("Faction");
+        s_seatSeesClockVoters = seatType.GetProperty("SeesClockVoters");
         s_seatMemberKey = seatType.GetProperty("MemberKey");
         s_pfIndex = pfType.GetProperty("Index");
         s_pfRoles = pfType.GetProperty("Roles");
@@ -76,10 +82,15 @@ static class MpBridge
             && s_pfIndex is not null && s_pfRoles is not null && s_rolesMayControl is not null;
     }
 
+    public static bool IsServerWorld(World world) =>
+        s_worldSettings is not null && s_settingsServer is not null
+        && s_worldSettings.GetValue(world) is { } settings
+        && s_settingsServer.GetValue(settings) is not null;
+
     public static SeatInfo? TrySeatOf(World world, SimCommand command)
     {
         if (!s_available)
-            return new SeatInfo(0, world.Player.Faction, static _ => true);
+            return new SeatInfo(0, world.Player.Faction, true, static _ => true);
 
         var roster = s_worldPlayers!.GetValue(world);
         if (roster is null) return null;
@@ -89,11 +100,12 @@ static class MpBridge
         int id = (int)s_seatId!.GetValue(seat)!;
         var pf = s_seatFaction!.GetValue(seat)!;
         int fIdx = (int)s_pfIndex!.GetValue(pf)!;
-        if (id == 0) return new SeatInfo(0, fIdx, static _ => true);
+        bool isHostOrAdmin = id == 0 || (s_seatSeesClockVoters is not null && (bool)s_seatSeesClockVoters.GetValue(seat)!);
+        if (id == 0) return new SeatInfo(0, fIdx, true, static _ => true);
 
         var roles = s_pfRoles!.GetValue(pf)!;
         string key = (string)s_seatMemberKey!.GetValue(seat)!;
-        return new SeatInfo(id, fIdx, sqId => (bool)s_rolesMayControl!.Invoke(roles, [sqId, key])!);
+        return new SeatInfo(id, fIdx, isHostOrAdmin, sqId => (bool)s_rolesMayControl!.Invoke(roles, [sqId, key])!);
     }
 
     public static bool MayControlCharacter(World world, SeatInfo seat, CharacterId id)

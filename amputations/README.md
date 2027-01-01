@@ -1,6 +1,6 @@
 # Amputations
 
-A code and data mod for [MeitouClient](https://meitou.kenshi.wiki) 0.22.1 and newer. It adds surgery: two operating tables where your surgeon removes a squad member's limb on purpose, for instance to make room for a better prosthetic. The original Kenshi ignores it.
+A code and data mod for [MeitouClient](https://meitou.kenshi.wiki) 0.22.1 and newer. It adds surgery: two operating tables where your surgeon removes a limb on purpose from a squad member (for instance to make room for a better prosthetic) or from one of your prisoners lying on a table you own. The original Kenshi ignores it.
 
 ## What it adds
 
@@ -10,8 +10,8 @@ A code and data mod for [MeitouClient](https://meitou.kenshi.wiki) 0.22.1 and ne
 
 ## How to operate
 
-1. Put the patient on the table (right-click the table and use it, as with a bed).
-2. Select your surgeon, right-click the patient and choose **Amputate...**, then pick Left Arm, Right Arm, Left Leg or Right Leg. A limb that is already gone is greyed out.
+1. Put the patient on the table (for a squad member, right-click the table and use it as with a bed; for a prisoner, carry them and put them on a table you own).
+2. Select your surgeon, right-click the patient or the occupied table and choose **Amputate...**, then pick Left Arm, Right Arm, Left Leg or Right Leg. A limb that is already gone is greyed out.
 3. The surgeon walks over and works at the table for a few seconds under an "Amputating" progress bar. Then the limb comes off and drops to the ground, and the stump is left already tended.
 
 The surgeon's First Aid (Robotics on a skeleton) decides how much blood (or oil) the patient loses: about a fifth of it for a master surgeon, about three fifths for a beginner. A beginner usually botches the job, which costs two and a half times as much and can knock the patient out; a second botched operation can kill. The surgeon gains skill experience from each operation, and the patient toughness, as from any lost limb.

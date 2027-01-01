@@ -14,14 +14,17 @@ public sealed class ExecutionView
     public bool Group { get; }
     public (int Faction, bool On)[] Factions { get; }
     public (CharacterId Attacker, string TechniqueId, long Start, long Ticks)[] Swings { get; }
+    public bool OneStrike { get; }
 
     public ExecutionView(bool defaultStrangers, bool group, (int Faction, bool On)[] factions,
-        (CharacterId Attacker, string TechniqueId, long Start, long Ticks)[] swings)
+        (CharacterId Attacker, string TechniqueId, long Start, long Ticks)[] swings,
+        bool oneStrike = false)
     {
         DefaultStrangers = defaultStrangers;
         Group = group;
         Factions = factions;
         Swings = swings;
+        OneStrike = oneStrike;
     }
 
     public bool StrangersFor(int faction)
@@ -69,15 +72,17 @@ static class ExecutionNetwork
         ok &= MpBridge.TryRegisterCommand<ExecuteOrder>(context, "execute-order", WriteExecuteOrder, ReadExecuteOrder, AllowExecuteOrder);
         ok &= MpBridge.TryRegisterCommand<SetExecuteStrangers>(context, "set-execute-strangers", WriteStrangers, ReadStrangers, AllowSeat);
         ok &= MpBridge.TryRegisterCommand<SetGroupExecutions>(context, "set-group-executions", WriteGroup, ReadGroup, AllowSeat);
+        ok &= MpBridge.TryRegisterCommand<SetOneStrikeExecution>(context, "set-one-strike-execution", WriteOneStrike, ReadOneStrike, AllowHostOrAdmin);
         ok &= MpBridge.TryRegisterSnapshotExtra<ExecutionView>(context, "state", WriteView, ReadView);
         if (ok)
         {
-            MpBridge.TryRegisterSnapshotPublisher(context, "executions-view", _ => ExecutionSystem.Current?.PublishView());
-            MpBridge.TryRegisterFrameSync(context, snap =>
+            MpBridge.TryRegisterSnapshotPublisher(context, "executions-view", world =>
             {
-                if (ExecutionSystem.Current is null) SyncFromSnapshot(snap);
+                if (MpBridge.IsServerWorld(world)) ExecutionMod.SyncIfNewLocalWorld();
+                return ExecutionSystem.Current?.PublishView();
             });
-            context.Log("multiplayer bridge active (3 commands + state view registered)");
+            MpBridge.TryRegisterFrameSync(context, snap => SyncFromSnapshot(snap));
+            context.Log("multiplayer bridge active (4 commands + state view registered)");
         }
     }
 
@@ -107,6 +112,9 @@ static class ExecutionNetwork
     }
 
     static bool AllowSeat(World world, SimCommand command) => MpBridge.TrySeatOf(world, command) is not null;
+
+    static bool AllowHostOrAdmin(World world, SetOneStrikeExecution command) =>
+        MpBridge.TrySeatOf(world, command) is { IsHostOrAdmin: true };
 
     static bool AllowExecuteOrder(World world, ExecuteOrder order)
     {
@@ -147,7 +155,7 @@ static class ExecutionNetwork
         for (int i = 0; i < n; i++) attackers[i] = ReadId(r);
         var target = ReadId(r);
         byte flags = r.ReadByte();
-        int limbs = r.ReadInt32();
+        int limbs = r.ReadInt32() & 15;
         return new ExecuteOrder(attackers, target)
         {
             Tick = tick,
@@ -167,9 +175,13 @@ static class ExecutionNetwork
 
     static SetGroupExecutions ReadGroup(BinaryReader r, long tick) => new(r.ReadBoolean()) { Tick = tick };
 
+    static void WriteOneStrike(BinaryWriter w, SetOneStrikeExecution cmd) => w.Write(cmd.On);
+
+    static SetOneStrikeExecution ReadOneStrike(BinaryReader r, long tick) => new(r.ReadBoolean()) { Tick = tick };
+
     static void WriteView(BinaryWriter w, ExecutionView view)
     {
-        w.Write((byte)1);
+        w.Write((byte)2);
         w.Write(view.DefaultStrangers);
         w.Write(view.Group);
         w.Write(view.Factions.Length);
@@ -186,19 +198,23 @@ static class ExecutionNetwork
             w.Write(start);
             w.Write(ticks);
         }
+        w.Write(view.OneStrike);
     }
 
     static ExecutionView ReadView(BinaryReader r)
     {
-        _ = r.ReadByte();
+        byte version = r.ReadByte();
         bool def = r.ReadBoolean();
         bool group = r.ReadBoolean();
-        int fn = Math.Clamp(r.ReadInt32(), 0, 256);
+        int fn = r.ReadInt32();
+        if (fn < 0 || fn > 256) throw new InvalidDataException("Invalid faction count.");
         var factions = new (int, bool)[fn];
         for (int i = 0; i < fn; i++) factions[i] = (r.ReadInt32(), r.ReadBoolean());
-        int sn = Math.Clamp(r.ReadInt32(), 0, 256);
+        int sn = r.ReadInt32();
+        if (sn < 0 || sn > 256) throw new InvalidDataException("Invalid swing count.");
         var swings = new (CharacterId, string, long, long)[sn];
         for (int i = 0; i < sn; i++) swings[i] = (ReadId(r), r.ReadString(), r.ReadInt64(), r.ReadInt64());
-        return new ExecutionView(def, group, factions, swings);
+        bool oneStrike = version >= 2 && r.ReadBoolean();
+        return new ExecutionView(def, group, factions, swings, oneStrike);
     }
 }

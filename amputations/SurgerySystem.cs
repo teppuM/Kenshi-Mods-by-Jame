@@ -176,12 +176,42 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
     #region Who may operate on whom
 
     /// <summary>
+    /// The owner faction of <paramref name="bed"/> (falling back to its building site's owner when unset).
+    /// </summary>
+    static int TableOwnerOf(World world, Fixture bed) =>
+        bed.Owner >= 0 ? bed.Owner : world.Buildings.Find(bed.Building)?.Owner ?? -1;
+
+    /// <summary>
+    /// The owner faction of the Operating Table or Skeleton Operating Bed <paramref name="patient"/> is lying on, or -1 if not on either table.
+    /// </summary>
+    internal static int BedOwnerOf(World world, CharacterCold? patient)
+    {
+        if (patient is not { InSomething: HeldState.Bed, LeavingBed: false, InWhat: { } bedId, Medical.Dead: false }) return -1;
+        if (world.Fixtures.Find(bedId) is not { RecordId: TableRecord or SkeletonBedRecord } bed) return -1;
+        return TableOwnerOf(world, bed);
+    }
+
+    /// <summary>
+    /// Whether a surgeon of <paramref name="faction"/> may operate on <paramref name="patient"/>: any living non-animal member of their own
+    /// faction, or any living non-animal prisoner lying on one of their faction's operating tables.
+    /// </summary>
+    internal static bool MayOperateOn(World world, int faction, CharacterCold? patient)
+    {
+        if (faction < 0) return false;
+        if (patient is not { Medical.Dead: false, Race: not null, Stats: not null } || CharacterFacts.Animal(patient)) return false;
+        if (patient.Faction == faction) return true;
+        return BedOwnerOf(world, patient) == faction;
+    }
+
+    /// <summary>
     /// The table <paramref name="patient"/> lies on, when it is one of the mod's: the Operating Table for a flesh patient, the Skeleton Operating
-    /// Bed for a robot one; null otherwise (not in a bed, an ordinary bed, or the other kind's table).
+    /// Bed for a robot one; null otherwise (not in a bed, leaving the bed, an ordinary bed, an animal, or the other kind's table).
     /// </summary>
     static Fixture? TableOf(World world, CharacterCold? patient)
     {
-        if (patient is not { InSomething: HeldState.Bed, InWhat: { } bedId, Race: { } race, Medical.Dead: false }) return null;
+        if (patient is not { InSomething: HeldState.Bed, LeavingBed: false, InWhat: { } bedId, Race: { } race, Medical.Dead: false }
+            || CharacterFacts.Animal(patient))
+            return null;
         if (world.Fixtures.Find(bedId) is not { } bed) return null;
         return bed.RecordId == (race.IsRobot ? SkeletonBedRecord : TableRecord) ? bed : null;
     }
@@ -242,10 +272,11 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
         var table = world.Characters;
         if (!SurgeryNetwork.MayControlCharacter(world, seat, order.Surgeon)) return;
         if (!table.TryResolveNext(order.Surgeon, out int s) || !table.TryResolveNext(order.Patient, out int p) || s == p) return;
-        if (table.Cold(p)?.Faction != seat.Faction.Index) return;
-        if (TableOf(world, table.Cold(p)) is null)
+        var patientCold = table.Cold(p);
+        if (!MayOperateOn(world, seat.Faction.Index, patientCold)) return;
+        if (TableOf(world, patientCold) is null)
         {
-            world.Bark(order.Surgeon, OperatingTablesMod.Tr(table.Cold(p)!.Race?.IsRobot == true
+            world.Bark(order.Surgeon, OperatingTablesMod.Tr(patientCold!.Race?.IsRobot == true
                 ? "A skeleton needs the Skeleton Operating Bed."
                 : "They need to be on an Operating Table."));
             return;
@@ -257,13 +288,18 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
     }
 
     /// <summary>
-    /// The order runs while the patient lies on the right table (else it leaves the queue) and the surgeon is fit (else it waits).
+    /// The order runs while the patient lies on the right table and belongs to the surgeon's faction or table (else it leaves the queue) and the
+    /// surgeon is fit (else it waits).
     /// </summary>
     OrderCheck IOrderOwner.CanRun(World world, int slot, OrderEntry order)
     {
         var table = world.Characters;
-        if (!table.TryResolveNext(order.Target, out int p) || TableOf(world, table.Cold(p)) is null) return OrderCheck.Gone;
-        return CanOperate(world, table.Cold(slot)) ? OrderCheck.Run : OrderCheck.Blocked();
+        var surgeonCold = table.Cold(slot);
+        if (!table.TryResolveNext(order.Target, out int p)) return OrderCheck.Gone;
+        var patientCold = table.Cold(p);
+        if (surgeonCold is null || TableOf(world, patientCold) is null || !MayOperateOn(world, surgeonCold.Faction, patientCold))
+            return OrderCheck.Gone;
+        return CanOperate(world, surgeonCold) ? OrderCheck.Run : OrderCheck.Blocked();
     }
 
     /// <summary>
@@ -277,10 +313,14 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
     }
 
     /// <summary>
-    /// A running operation stops when the patient leaves the table.
+    /// A running operation stops when the patient leaves the table or is no longer operable by the surgeon's faction.
     /// </summary>
     bool IOrderOwner.StillHolds(World world, int slot, OrderEntry order) =>
-        world.Characters.TryResolveNext(order.Target, out int p) && TableOf(world, world.Characters.Cold(p)) is not null;
+        world.Characters.TryResolveNext(order.Target, out int p)
+        && world.Characters.Cold(slot) is { } surgeonCold
+        && world.Characters.Cold(p) is { } patientCold
+        && TableOf(world, patientCold) is not null
+        && MayOperateOn(world, surgeonCold.Faction, patientCold);
 
     /// <summary>
     /// Never saved: a loaded game has no operation under way.
@@ -384,8 +424,8 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
     }
 
     /// <summary>
-    /// Refreshes <see cref="_cachedView"/>: every living human-faction character in a bed whose record is one of the mod's tables, paired with
-    /// that table's building id. Reads only.
+    /// Refreshes <see cref="_cachedView"/>: every living non-animal character in an Operating Table or Skeleton Operating Bed who either belongs to
+    /// a human faction or lies on a human faction's table, paired with that table's building id and owner faction. Reads only.
     /// </summary>
     void Publish(World world)
     {
@@ -393,12 +433,17 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
         var occupants = new List<TableOccupant>();
         for (int slot = 0; slot < table.HighWater; slot++)
         {
-            if (table.Cold(slot) is not { InSomething: HeldState.Bed, InWhat: { } bedId, Medical.Dead: false } cold) continue;
-            if (!cold.IsPlayer && !SurgeryNetwork.IsHumanFaction(world, cold.Faction)) continue;
-            if (world.Fixtures.Find(bedId)?.RecordId is not (TableRecord or SkeletonBedRecord)) continue;
+            if (table.Cold(slot) is not { InSomething: HeldState.Bed, LeavingBed: false, InWhat: { } bedId, Medical.Dead: false, Race: not null, Stats: not null } cold)
+                continue;
+            if (CharacterFacts.Animal(cold)) continue;
+            if (world.Fixtures.Find(bedId) is not { RecordId: TableRecord or SkeletonBedRecord } bed) continue;
+            int tableOwner = TableOwnerOf(world, bed);
+            bool humanPatient = cold.IsPlayer || SurgeryNetwork.IsHumanFaction(world, cold.Faction);
+            bool humanTable = SurgeryNetwork.IsHumanFaction(world, tableOwner);
+            if (!humanPatient && !humanTable) continue;
             int at = bedId.IndexOf('@');
             string buildingId = at >= 0 ? bedId[..at] : bedId;
-            occupants.Add(new TableOccupant(table.IdOf(slot), buildingId));
+            occupants.Add(new TableOccupant(table.IdOf(slot), buildingId, tableOwner));
         }
 
         if (!occupants.SequenceEqual(_cachedView.Occupants))
@@ -420,7 +465,10 @@ public sealed class SurgerySystem : ITickSystem, ISnapshotSource, IOrderOwner, I
             _operations.Remove(op);
             return;
         }
-        if (!CanOperate(world, table.Cold(s)) || !table.TryResolveNext(op.Patient, out int p) || TableOf(world, table.Cold(p)) is null)
+        var surgeonCold = table.Cold(s);
+        if (!CanOperate(world, surgeonCold) || !table.TryResolveNext(op.Patient, out int p)
+            || table.Cold(p) is not { } patientCold || TableOf(world, patientCold) is null
+            || !MayOperateOn(world, surgeonCold!.Faction, patientCold))
         {
             Finish(world, s);
             return;

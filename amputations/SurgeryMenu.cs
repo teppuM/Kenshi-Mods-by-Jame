@@ -6,11 +6,12 @@ using Meitou.Simulation;
 namespace OperatingTables;
 
 /// <summary>
-/// The "Amputate..." row and its menu. The row goes on the right-click menu of a living character of the viewer's faction lying on an Operating
-/// Table or a Skeleton Operating Bed, and also on that table's own right-click menu while occupied (since clicking a lying body in the world often
-/// picks the bed collision first), whenever another character is selected. It opens the mod's limb menu in the HUD's overlay slot: the patient's
-/// name, then Left Arm, Right Arm, Left Leg, Right Leg (one limb per operation). A row whose limb is gone (stumps or prosthetics) has grey text and
-/// cannot be clicked; a click elsewhere closes the menu. A row gives the first selected character other than the patient the operation.
+/// The "Amputate..." row and its menu. The row goes on the right-click menu of a living non-animal character of the viewer's faction or a prisoner
+/// lying on an Operating Table or a Skeleton Operating Bed owned by the viewer's faction, and also on that table's own right-click menu while
+/// occupied (since clicking a lying body in the world often picks the bed collision first), whenever another character is selected. It opens the
+/// mod's limb menu in the HUD's overlay slot: the patient's name, then Left Arm, Right Arm, Left Leg, Right Leg (one limb per operation). A row
+/// whose limb is gone (stumps or prosthetics) has grey text and cannot be clicked; a click elsewhere closes the menu. A row gives the first
+/// selected character other than the patient the operation.
 /// </summary>
 sealed class SurgeryMenu : IUiExtension
 {
@@ -27,8 +28,9 @@ sealed class SurgeryMenu : IUiExtension
     static readonly UiMenuVerb[] None = [];
 
     /// <summary>
-    /// The row for either a living character of the viewer's faction lying on one of the mod's tables, or the occupied table itself, while another
-    /// character is selected. Runs whenever the game asks for the menu, so it only reads the snapshot and the published menu state.
+    /// The row for either a living non-animal character of the viewer's faction (or a prisoner on one of the viewer's tables) lying on one of the
+    /// mod's tables, or the occupied table itself, while another character is selected. Runs whenever the game asks for the menu, so it only reads
+    /// the snapshot and the published menu state.
     /// </summary>
     static IEnumerable<UiMenuVerb> TargetVerbs(UiMenuTargetContext context)
     {
@@ -37,9 +39,9 @@ sealed class SurgeryMenu : IUiExtension
         {
             case UiMenuTargetKind.Character:
             {
-                if (context.Target.Character is not { InBed: true } target || target.Body is { Dead: true }) return None;
-                if (!SameFaction(state.ViewerFaction, target.Faction, target.IsPlayer)) return None;
-                if (!state.ByPatient.ContainsKey(target.Id)) return None;
+                if (context.Target.Character is not { InBed: true } target || target.Body is { Dead: true } || target.Animal) return None;
+                if (!state.ByPatient.TryGetValue(target.Id, out var patient)) return None;
+                if (!CanOperateOn(state.ViewerFaction, patient)) return None;
                 if (!context.Selected.Any(id => id != target.Id)) return None;
 
                 return [new UiMenuVerb(Caption, () => Show([.. context.Selected.Where(id => id != target.Id)], target.Id, target.Name, target.LimbBits, context))];
@@ -50,7 +52,7 @@ sealed class SurgeryMenu : IUiExtension
                 if (context.Target.Record is not (SurgerySystem.TableRecord or SurgerySystem.SkeletonBedRecord)) return None;
                 if (context.Target.Id is not { Length: > 0 } siteId) return None;
                 if (!state.ByBuilding.TryGetValue(siteId, out var patient)) return None;
-                if (state.ViewerFaction >= 0 && patient.Faction != state.ViewerFaction) return None;
+                if (!CanOperateOn(state.ViewerFaction, patient)) return None;
                 if (!context.Selected.Any(id => id != patient.Id)) return None;
 
                 return [new UiMenuVerb(Caption, () => Show([.. context.Selected.Where(id => id != patient.Id)], patient.Id, patient.Name, patient.LimbBits, context))];
@@ -61,8 +63,10 @@ sealed class SurgeryMenu : IUiExtension
         }
     }
 
-    static bool SameFaction(int viewerFaction, int targetFaction, bool isPlayer) =>
-        viewerFaction >= 0 ? targetFaction == viewerFaction : isPlayer;
+    static bool CanOperateOn(int viewerFaction, PatientInfo patient) =>
+        viewerFaction >= 0
+            ? patient.Faction == viewerFaction || patient.TableOwner == viewerFaction
+            : patient.IsPlayer;
 
     #endregion
 
