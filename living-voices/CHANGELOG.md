@@ -2,6 +2,12 @@
 
 All notable changes to Living Voices are documented in this file.
 
+## [Unreleased]
+
+### Added
+- Italian, Brazilian Portuguese, Japanese, Korean, and Ukrainian translations across all 649 interface strings and all 20,178 spoken lines, matched to stock Kenshi's names in each language (Meitou's Ukrainian names; English names for Italian, which Kenshi does not translate).
+- Italian (`della`, `agli`, `dall'`...) and Portuguese (`da`, `nos`, `à`, `pelos`...) article contractions after prepositions for faction names, a Japanese vocative comma (`、`), and Korean particles written in both forms (`을(를)`, `이(가)`, `(으)로`...) fitted to the last syllable of the filled name (`KoreanParticles`).
+
 ## [0.10.9] - 2026-12-31
 
 ### Added

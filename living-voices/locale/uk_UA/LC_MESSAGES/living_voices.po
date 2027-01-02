@@ -1,0 +1,1967 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: uk_UA\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Thrifty"
+msgstr "Ощадливий"
+
+msgid "Greedy"
+msgstr "Жадібний"
+
+msgid "Loyal"
+msgstr "Вірний"
+
+msgid "Fickle"
+msgstr "Мінливий"
+
+msgid "Spendthrift"
+msgstr "Марнотрат"
+
+msgid "Jack of all trades"
+msgstr "Майстер на всі руки"
+
+msgid "Workhorse"
+msgstr "Трудяга"
+
+msgid "Idler"
+msgstr "Ледар"
+
+msgid "Hardy"
+msgstr "Витривалий"
+
+msgid "Heavy sleeper"
+msgstr "Соня"
+
+msgid "Well liked"
+msgstr "Загальний улюбленець"
+
+msgid "Troublemaker"
+msgstr "Баламут"
+
+msgid "Recruiter"
+msgstr "Вербувальник"
+
+msgid "Light-fingered"
+msgstr "Нечистий на руку"
+
+msgid "Corrupt"
+msgstr "Продажний"
+
+msgid "Upright"
+msgstr "Чесний"
+
+msgid "Gossip"
+msgstr "Пліткар"
+
+msgid "Snitch"
+msgstr "Донощик"
+
+msgid "Paranoid"
+msgstr "Параноїк"
+
+msgid "Shrewd"
+msgstr "Розважливий"
+
+msgid "Soft-hearted"
+msgstr "М'якосердий"
+
+msgid "Silver tongue"
+msgstr "Златоуст"
+
+msgid "Strict"
+msgstr "Суворий"
+
+msgid "Zealous"
+msgstr "Ревний"
+
+msgid "Organized"
+msgstr "Організований"
+
+msgid "Stalwart"
+msgstr "Стійкий"
+
+msgid "Cautious"
+msgstr "Обережний"
+
+msgid "Sharp-eyed"
+msgstr "Пильний"
+
+msgid "Gullible"
+msgstr "Довірливий"
+
+msgid "Loner"
+msgstr "Самітник"
+
+msgid "Fast friend"
+msgstr "Швидко сходиться"
+
+msgid "Cliquish"
+msgstr "Свій гурт"
+
+msgid "Grudge-holder"
+msgstr "Злопам'ятний"
+
+msgid "Forgiving"
+msgstr "Відхідливий"
+
+msgid "Peacemaker"
+msgstr "Миротворець"
+
+msgid "Deferential"
+msgstr "Шанобливий"
+
+msgid "Cynical"
+msgstr "Цинік"
+
+msgid "Protective"
+msgstr "Захисник"
+
+msgid "Watches coin and supplies closely, speaks sparingly about spending, and respects practical deeds."
+msgstr "Пильно стежить за грошима й припасами, скупо говорить про витрати і цінує практичні справи."
+
+msgid "Pushes for bigger shares, complains about lean spoils, and loses trust quickly when stiffed."
+msgstr "Вимагає більшої частки, бурчить через мізерну здобич і швидко втрачає довіру, якщо його обділили."
+
+msgid "Earned warmth and trust hold steady over long quiet stretches, and stands by allies in speech."
+msgstr "Заслужені тепло й довіра довго тримаються навіть у тиху пору, і на словах завжди стоїть за своїх."
+
+msgid "Bonds drift back toward neutral faster and spirits sour quickly after rough stretches."
+msgstr "Прив'язаність швидше охолоне, а після важких часів настрій швидко псується."
+
+msgid "Lively around taverns and trade, quick to talk about buying rounds and enjoying hard-earned coin."
+msgstr "Пожвавлюється в шинках і на торгу, охоче говорить про випивку за свій рахунок і про те, як витратити кровні."
+
+msgid "Practical and adaptable, quick with hands-on remarks on the road and at camp."
+msgstr "Практичний і гнучкий, у дорозі й на привалі сипле слушними зауваженнями."
+
+msgid "Shrugs off weariness longer than most, respects hard workers, and grumbles about slackers."
+msgstr "Довше за інших не помічає втоми, поважає трудяг і бурчить на ледарів."
+
+msgid "Grows weary sooner and jokes or grumbles about long marches and heavy chores."
+msgstr "Швидше втомлюється і жартує або бурчить про довгі переходи й важку роботу."
+
+msgid "Slow to show weariness or complain about wounds, brushing off injuries when patched up."
+msgstr "Рідко показує втому чи скаржиться на рани і відмахується від них під час перев'язки."
+
+msgid "Groggy in early chatter and slow to warm up to dawn starts."
+msgstr "У ранніх розмовах сонний і насилу розкачується на світанку."
+
+msgid "Easy to get along with; others gain extra warmth toward them during everyday chatter."
+msgstr "З ним легко ладнати, у звичайних розмовах до нього швидше теплішають."
+
+msgid "Stirs sharper teasing and higher tension in tavern talk, nudging rivals further apart."
+msgstr "Підбурює в розмовах у шинку, розпалює напругу і ще дужче розводить суперників."
+
+msgid "Gives newcomers a warm welcome and builds quick initial rapport when new companions join."
+msgstr "Тепло зустрічає новачків і швидко знаходить спільну мову з новими супутниками."
+
+msgid "Sticky fingers and an eye for unguarded pockets; stays hidden unless caught or exposed."
+msgstr "Липкі пальці й набите око на кишені без нагляду, лишається прихованим, поки не спіймають або не викажуть."
+
+msgid "Sees every rule as negotiable and shrugs off witnessing minor crimes without losing respect."
+msgstr "Вважає будь-яке правило предметом торгу і спокійно дивиться на дрібні злочини, не втрачаючи поваги."
+
+msgid "Strict judge of character who loses trust and respect sharply toward anyone caught committing a crime."
+msgstr "Суворо судить людей і різко втрачає довіру й повагу до кожного, кого спіймали на злочині."
+
+msgid "Talks often, spreads ripples of distrust after witnessed trouble, and uncovers hidden traits around them sooner."
+msgstr "Багато базікає, після побачених неприємностей сіє недовіру і раніше розпізнає приховані риси довколишніх."
+
+msgid "Drops trust sharply on witnessed crimes and brings them up quickly out of self-preservation."
+msgstr "Різко втрачає довіру, коли бачить злочин, і поспішає про нього розповісти, щоб убезпечити себе."
+
+msgid "Discounts casual warmth heavily, builds trust very slowly, and keeps a suspicious tone around strangers."
+msgstr "Майже не цінує показну теплоту, довіряє дуже повільно і з чужими тримається насторожено."
+
+msgid "Measures deeds and margins over flattery, weighing every bargain and risk carefully."
+msgstr "Цінує справи й вигоду вище за лестощі, ретельно зважує кожну угоду й ризик."
+
+msgid "Gentle when patching up or grieving, and forms deep warmth and respect for anyone who helps an ally."
+msgstr "Лагідний під час перев'язки й у горі, глибоко теплішає й проймається повагою до кожного, хто допоміг товаришеві."
+
+msgid "Smooth talker whose casual chatter carries extra warmth and takes the sting out of tense moments."
+msgstr "Вправний співрозмовник: у його балачках більше тепла, і він згладжує гострі моменти."
+
+msgid "Stern and rule-minded in speech, expecting discipline after fights and holding little patience for slackers."
+msgstr "Суворий і відданий порядку, чекає дисципліни після бою і не терпить ледарів."
+
+msgid "Fierce and uncompromising in battle and crime reactions, respecting grit and scorning hesitation."
+msgstr "Лютий і непримиренний у бою та до злочинів, поважає завзятість і зневажає вагання."
+
+msgid "Steady, methodical speaker who keeps track of gear, routes, and reliable companions."
+msgstr "Говорить розмірено й ґрунтовно, стежить за спорядженням, маршрутами й надійними супутниками."
+
+msgid "Resists rattled nerves after heavy fights and knockouts, steadying allies when things turn rough."
+msgstr "Не втрачає самовладання після важких боїв і нокаутів і заспокоює товаришів, коли стає скрутно."
+
+msgid "Stays rattled longer after close calls and urges companions to check the flanks and patch up early."
+msgstr "Довше не може отямитися після небезпечних моментів і квапить супутників перевірити фланги та заздалегідь перев'язатися."
+
+msgid "Observant on the road and quick to spot trouble or suspicious movement nearby."
+msgstr "Спостережливий у дорозі й швидко помічає небезпеку чи підозрілий рух поруч."
+
+msgid "Takes friendly talk at face value, warms up easily from chatter, and rarely suspects foul play."
+msgstr "Сприймає дружні слова за чисту монету, легко теплішає від балачок і рідко підозрює підступ."
+
+msgid "Prefers solitude, initiates chatter rarely, warms up very slowly, and keeps replies brief."
+msgstr "Надає перевагу самоті, рідко починає розмову, теплішає дуже повільно й відповідає коротко."
+
+msgid "Warms up quickly to new faces, starts friendly chatter often, and bonds rapidly with companions."
+msgstr "Швидко теплішає до нових облич, часто заводить дружні розмови й легко зближується із супутниками."
+
+msgid "Builds deep bonds with their inner circle while staying cool and slow to warm up toward outsiders."
+msgstr "Глибоко прив'язується до свого гурту, але з чужими холодний і теплішає повільно."
+
+msgid "Hostility fades very slowly, avoidance lasts much longer, and old slights keep resurfacing in dialogue."
+msgstr "Ворожнеча згасає дуже повільно, уникання триває значно довше, а старі образи раз у раз спливають у розмовах."
+
+msgid "Bad blood softens faster over time, helpful deeds clear hostility quickly, and avoidance cools fast."
+msgstr "Неприязнь із часом минає швидше, добрі справи швидко знімають ворожнечу, а уникання скоро холоне."
+
+msgid "Softens tense exchanges when nearby and gradually cools down hostility between rivals in earshot."
+msgstr "Пом'якшує напружені розмови поруч і поступово гасить ворожнечу між суперниками неподалік."
+
+msgid "Gains respect faster toward capable fighters, medics, and leaders, and speaks with open deference."
+msgstr "Швидше проймається повагою до вправних бійців, лікарів і командирів і говорить із ними шанобливо."
+
+msgid "Shrugs off casual pleasantries and only shifts trust or respect through costly deeds, though once earned it holds."
+msgstr "Не зважає на чемності, довіра й повага змінюються лише від справ, що чогось варті, зате заслужене тримається."
+
+msgid "Takes harm or slights against close friends personally and pushes back sharply against whoever wronged them."
+msgstr "Сприймає кривди близьких друзів як свої і різко дає відсіч кривдникові."
+
+msgid "Honorable"
+msgstr "Шляхетний"
+
+msgid "Traitorous"
+msgstr "Віроломний"
+
+msgid "Smart"
+msgstr "Розумний"
+
+msgid "Dumb"
+msgstr "Тупуватий"
+
+msgid "Brave"
+msgstr "Хоробрий"
+
+msgid "Fearful"
+msgstr "Боязкий"
+
+msgid "Kind"
+msgstr "Добрий"
+
+msgid "Cruel"
+msgstr "Жорстокий"
+
+msgid "Normal"
+msgstr "Звичайний"
+
+msgid "Maniacal"
+msgstr "Божевільний"
+
+msgid "Plain"
+msgstr "Простий"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Roll Kenshi's base personality naturally from the character or faction."
+msgstr "Вибрати базову особистість Kenshi природним шляхом за персонажем або фракцією."
+
+msgid "Principled and duty-minded; favors Stoic and Warmhearted voices."
+msgstr "Принциповий і відданий обов'язку, частіше голоси \"Стоїк\" і \"Добросердий\"."
+
+msgid "Self-serving and opportunistic; favors Guarded, Smooth, and Dry Wit voices."
+msgstr "Себелюбний і пристосуванець, частіше голоси \"Стриманий\", \"Обхідливий\" і \"Сухий гумор\"."
+
+msgid "Analytical and observant; favors Dry Wit, Guarded, and Smooth voices."
+msgstr "Аналітичний і спостережливий, частіше голоси \"Сухий гумор\", \"Стриманий\" і \"Обхідливий\"."
+
+msgid "Simple and straightforward; favors Blunt, Warmhearted, and Brash voices."
+msgstr "Простий і прямий, частіше голоси \"Прямолінійний\", \"Добросердий\" і \"Зухвалий\"."
+
+msgid "Fearless in a fight; favors Brash and Stoic voices."
+msgstr "Безстрашний у бою, частіше голоси \"Зухвалий\" і \"Стоїк\"."
+
+msgid "Cautious and jumpy; favors Rattled, Guarded, and Fatalist voices."
+msgstr "Обережний і полохливий, частіше голоси \"Нервовий\", \"Стриманий\" і \"Фаталіст\"."
+
+msgid "Warm / Kind"
+msgstr "Теплий / Добрий"
+
+msgid "Compassionate and open; favors Warmhearted, Earnest, and Dry Wit voices."
+msgstr "Співчутливий і відкритий, частіше голоси \"Добросердий\", \"Щирий\" і \"Сухий гумор\"."
+
+msgid "Cold / Cruel"
+msgstr "Холодний / Жорстокий"
+
+msgid "Harsh and unsympathetic; favors Prickly, Blunt, and Brash voices."
+msgstr "Різкий і черствий, частіше голоси \"Колючий\", \"Прямолінійний\" і \"Зухвалий\"."
+
+msgid "Everyday wasteland temperament; favors Dry Wit, Warmhearted, and Stoic voices."
+msgstr "Звичайна вдача пустки, частіше голоси \"Сухий гумор\", \"Добросердий\" і \"Стоїк\"."
+
+msgid "Unhinged and unpredictable; favors Brash, Eccentric, and Prickly voices."
+msgstr "Неврівноважений і непередбачуваний, частіше голоси \"Зухвалий\", \"Дивак\" і \"Колючий\"."
+
+msgid "Detect speech culture automatically from race and faction."
+msgstr "Визначати культуру мовлення автоматично за расою та фракцією."
+
+msgid "Wasteland"
+msgstr "Пустка"
+
+msgid "General wasteland sayings with no regional accent."
+msgstr "Звичайні приказки пустки без місцевого говору."
+
+msgid "Shek"
+msgstr "Шек"
+
+msgid "Shek warrior idioms and honour-focused phrasing."
+msgstr "Звороти воїнів-шеків і мова про честь."
+
+msgid "Hive"
+msgstr "Вулик"
+
+msgid "Hiver speech patterns and hive-born idioms."
+msgstr "Манера мови вуликівців і звороти, народжені у вулику."
+
+msgid "Skeleton"
+msgstr "Скелет"
+
+msgid "Long-lived Skeleton perspective and old-world sayings."
+msgstr "Погляд довговічних скелетів і приказки старого світу."
+
+msgid "Holy Nation"
+msgstr "Священна Нація"
+
+msgid "Okranite phrasing and Holy Nation expressions."
+msgstr "Окранітські звороти й вислови Священної Нації."
+
+msgid "Swamp"
+msgstr "Болота"
+
+msgid "Swamper slang and gang-town expressions."
+msgstr "Болотяний жаргон і вислови бандитських міст."
+
+msgid "United Cities"
+msgstr "Об'єднані Міста"
+
+msgid "Empire and Traders Guild expressions."
+msgstr "Вислови Імперії та Гільдії торговців."
+
+msgid "Roll vocabulary register naturally from culture, voice, and traits."
+msgstr "Вибрати словник природним шляхом за культурою, голосом і рисами."
+
+msgid "Everyday wasteland vocabulary."
+msgstr "Звичайні слова пустки."
+
+msgid "Street"
+msgstr "Вуличний"
+
+msgid "Rough, clipped drifter and gutter slang."
+msgstr "Грубий, уривчастий жаргон волоцюг і нетрів."
+
+msgid "Formal"
+msgstr "Книжний"
+
+msgid "Measured, educated, noble or official phrasing."
+msgstr "Розмірена, освічена, шляхетна чи офіційна мова."
+
+msgid "Mercenary"
+msgstr "Найманецький"
+
+msgid "Hardened soldier and caravan-guard jargon."
+msgstr "Жаргон бувалих солдатів і охорони караванів."
+
+msgid "Old-World"
+msgstr "Старосвітський"
+
+msgid "Archaic, solemn, ancient phrasing."
+msgstr "Архаїчна, урочиста, давня мова."
+
+msgid "Roll stress-coping style naturally from personality and traits."
+msgstr "Вибрати реакцію на стрес природним шляхом за особистістю та рисами."
+
+msgid "Aggressive"
+msgstr "Агресивний"
+
+msgid "Snaps and escalates under wounds, hunger, or crisis."
+msgstr "Зривається й загострює ситуацію від ран, голоду чи в біді."
+
+msgid "Withdrawn"
+msgstr "Замкнений"
+
+msgid "Clams up and falls into pointed silence under pressure."
+msgstr "Під тиском замикається і демонстративно мовчить."
+
+msgid "Appeasing"
+msgstr "Примирливий"
+
+msgid "Hedges, smooths tensions, and tries to de-escalate."
+msgstr "Ухиляється, згладжує напругу й намагається всіх заспокоїти."
+
+msgid "Deflective"
+msgstr "Віджартовується"
+
+msgid "Uses dry gallows humor and understatement to dodge pressure."
+msgstr "Тікає від тиску за допомогою похмурого гумору й применшень."
+
+msgid "Infer rank from squad leadership, unique status, or Fiefdom roles."
+msgstr "Визначати звання за проводом у загоні, унікальністю чи посадами Fiefdom."
+
+msgid "Slave"
+msgstr "Раб"
+
+msgid "Subordinate slave rank."
+msgstr "Підлегле звання раба."
+
+msgid "Recruit"
+msgstr "Новобранець"
+
+msgid "Junior member."
+msgstr "Молодший член."
+
+msgid "Member"
+msgstr "Член загону"
+
+msgid "Full squad member."
+msgstr "Повноправний член загону."
+
+msgid "Officer"
+msgstr "Офіцер"
+
+msgid "Squad officer."
+msgstr "Офіцер загону."
+
+msgid "Commander"
+msgstr "Командир"
+
+msgid "Top leader."
+msgstr "Головний ватажок."
+
+msgid "Living Voices"
+msgstr "Living Voices"
+
+msgid "Base Personality"
+msgstr "Базова особистість"
+
+msgid "Speech Culture"
+msgstr "Культура мовлення"
+
+msgid "Vocabulary"
+msgstr "Словник"
+
+msgid "Stress Style"
+msgstr "Реакція на стрес"
+
+msgid "Rank"
+msgstr "Звання"
+
+msgid "Custom Personality Axes"
+msgstr "Власні осі особистості"
+
+msgid "Warmth"
+msgstr "Теплота"
+
+msgid "Boldness"
+msgstr "Сміливість"
+
+msgid "Pride"
+msgstr "Гордість"
+
+msgid "Cadence"
+msgstr "Ритм мови"
+
+msgid "Custom Traits"
+msgstr "Власні риси"
+
+msgid "Voice"
+msgstr "Голос"
+
+msgid "Roll a voice naturally from base personality and culture."
+msgstr "Вибрати голос природним шляхом за базовою особистістю та культурою."
+
+msgid "None"
+msgstr "Немає"
+
+msgid "Leave this trait slot empty."
+msgstr "Залишити цю комірку риси порожньою."
+
+msgid "Never speaks Living Voices dialogue lines."
+msgstr "Ніколи не промовляє реплік Living Voices."
+
+msgid "Axis centre: Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}."
+msgstr "Центр осей: теплота {1}, сміливість {2}, гордість {3}, ритм мови {4}."
+
+msgid "Not available for Skeletons"
+msgstr "Недоступно для скелетів"
+
+msgid "Already picked in another slot"
+msgstr "Уже вибрано в іншій комірці"
+
+msgid "Clashes with {1}"
+msgstr "Не поєднується з рисою \"{1}\""
+
+msgid "Trait {1}"
+msgstr "Риса {1}"
+
+msgid "Steady"
+msgstr "Рівний"
+
+msgid "Weary"
+msgstr "Втома"
+
+msgid "Rattled"
+msgstr "Нервовий"
+
+msgid "Wounded"
+msgstr "Поранений"
+
+msgid "Grim"
+msgstr "Похмурий"
+
+msgid "Buoyant"
+msgstr "Піднесений"
+
+msgid "Starvation-scarred"
+msgstr "Пам'ятає голод"
+
+msgid "Betrayal-hardened"
+msgstr "Загартований зрадою"
+
+msgid "Battle-tested"
+msgstr "Випробуваний боєм"
+
+msgid "Mercy-touched"
+msgstr "Зворушений милосердям"
+
+msgid "Limb-scarred"
+msgstr "Втратив кінцівку"
+
+msgid "Patched me up"
+msgstr "Перев'язав(ла) мене"
+
+msgid "Carried me out of danger"
+msgstr "Виніс(ла) мене з небезпеки"
+
+msgid "Got me into a bed"
+msgstr "Поклав(ла) мене в ліжко"
+
+msgid "Freed me from a cage"
+msgstr "Звільнив(ла) мене з клітки"
+
+msgid "Fought side by side"
+msgstr "Билися пліч-о-пліч"
+
+msgid "Hit me in a fight"
+msgstr "Вдарив(ла) мене в бою"
+
+msgid "Saw me go down"
+msgstr "Бачив(ла), як я впав(ла)"
+
+msgid "Caught committing a crime"
+msgstr "Спійманий(а) на злочині"
+
+msgid "Traded together"
+msgstr "Торгували разом"
+
+msgid "Joined up together"
+msgstr "Приєдналися разом"
+
+msgid "Walked the same roads"
+msgstr "Ходили тими самими дорогами"
+
+msgid "Shared a hard loss"
+msgstr "Пережили тяжку втрату"
+
+msgid "Unfinished argument"
+msgstr "Незавершена суперечка"
+
+msgid "Grew bolder"
+msgstr "Став(ла) сміливішим(ою)"
+
+msgid "Grew harder"
+msgstr "Став(ла) жорсткішим(ою)"
+
+msgid "Warmed up"
+msgstr "Відтанув(ла)"
+
+msgid "Was humbled"
+msgstr "Його (її) поставили на місце"
+
+msgid "Snapped at them in anger"
+msgstr "Зірвався(лася) на них у гніві"
+
+msgid "Locked me in a cage"
+msgstr "Замкнув(ла) мене в клітці"
+
+msgid "Turned me in for a bounty"
+msgstr "Здав(ла) мене за винагороду"
+
+msgid "Cold"
+msgstr "Холодно"
+
+msgid "Warm"
+msgstr "Тепло"
+
+msgid "Neutral"
+msgstr "Рівно"
+
+msgid "Suspicious"
+msgstr "Підозріло"
+
+msgid "Trusting"
+msgstr "Довіра"
+
+msgid "Contempt"
+msgstr "Зневага"
+
+msgid "Reverent"
+msgstr "Шана"
+
+msgid "Survival"
+msgstr "Виживання"
+
+msgid "Honor"
+msgstr "Честь"
+
+msgid "Gain"
+msgstr "Вигода"
+
+msgid "Loyalty"
+msgstr "Вірність"
+
+msgid "Truth"
+msgstr "Правда"
+
+msgid "Autonomy"
+msgstr "Свобода"
+
+msgid "PatchingUp"
+msgstr "Перев'язка"
+
+msgid "AfterBattle"
+msgstr "Після бою"
+
+msgid "RoadArrival"
+msgstr "Прибуття"
+
+msgid "TavernChatter"
+msgstr "Балачки"
+
+msgid "Grief"
+msgstr "Горе"
+
+msgid "CrimeReaction"
+msgstr "Злочин"
+
+msgid "CombatTaunt"
+msgstr "Глузування в бою"
+
+msgid "AllyDown"
+msgstr "Товариш упав"
+
+msgid "{1} (weathered)"
+msgstr "{1} (вивітрилося)"
+
+msgid "[grace]"
+msgstr "[поблажка]"
+
+msgid "Stoic"
+msgstr "Стоїк"
+
+msgid "Dry Wit"
+msgstr "Сухий гумор"
+
+msgid "Prickly"
+msgstr "Колючий"
+
+msgid "Warmhearted"
+msgstr "Добросердий"
+
+msgid "Guarded"
+msgstr "Стриманий"
+
+msgid "Blunt"
+msgstr "Прямолінійний"
+
+msgid "Brash"
+msgstr "Зухвалий"
+
+msgid "Literally Silent"
+msgstr "Зовсім мовчазний"
+
+msgid "Earnest"
+msgstr "Щирий"
+
+msgid "Fatalist"
+msgstr "Фаталіст"
+
+msgid "Smooth"
+msgstr "Обхідливий"
+
+msgid "Eccentric"
+msgstr "Дивак"
+
+msgid "Ambient chatter enabled"
+msgstr "Розмови самі собою"
+
+msgid "Allow squadmates to start idle tavern and wilderness conversations on their own."
+msgstr "Дозволити товаришам по загону самим заводити розмови в шинку та в дорозі."
+
+msgid "Ambient chatter interval (sec)"
+msgstr "Проміжок між розмовами (с)"
+
+msgid "Average game seconds between organic ambient conversations; each gap is random, from half to one and a half times this (higher = quieter travel; at 3x speed, 120s is about 40 real seconds)."
+msgstr "Середня кількість ігрових секунд між самостійними розмовами, кожен проміжок випадковий, від половини до півтора цього значення (більше = тихіше в дорозі, на швидкості 3x 120 с це близько 40 справжніх секунд)."
+
+msgid "Combat barks enabled"
+msgstr "Вигуки в бою"
+
+msgid "Allow mid-combat enemy taunts and ally-down callouts."
+msgstr "Дозволити глузування з ворога й вигуки про полеглих товаришів під час бою."
+
+msgid "Combat bark cooldown (sec)"
+msgstr "Перерва між вигуками в бою (с)"
+
+msgid "Minimum game seconds between mid-combat barks across the squad."
+msgstr "Найменша кількість ігрових секунд між вигуками всього загону в бою."
+
+msgid "Personality growth"
+msgstr "Розвиток особистості"
+
+msgid "Let lived events slowly move a squadmate's personality: fights survived make them bolder, beatings humble them, losing friends hardens them, kindness thaws them."
+msgstr "Хай пережите потроху змінює особистість товариша: виживши в бою, сміливішає, побої збивають пиху, втрата друзів озлоблює, доброта розтоплює."
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Unknown voice"
+msgstr "Голос невідомий"
+
+msgid "Unknown personality"
+msgstr "Особистість невідома"
+
+msgid "Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}. Right-click -> Personality & bonds to inspect."
+msgstr "Теплота {1}, сміливість {2}, гордість {3}, ритм мови {4}. Правий клік -> \"Особистість і зв'язки\", щоб переглянути."
+
+msgid "Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal."
+msgstr "Відкривається в розмовах. Правий клік -> \"Особистість і зв'язки\", щоб переглянути або розкрити."
+
+msgid "Personality"
+msgstr "Особистість"
+
+msgid "Kenshi's own personality for this character, uncovered through conversation."
+msgstr "Власна особистість Kenshi для цього персонажа, відкрита в розмовах."
+
+msgid "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds)."
+msgstr "Приховано, доки не відкриється в розмовах (або не буде розкрито в \"Особистість і зв'язки\")."
+
+msgid "Living Voices - Update Saved Characters?"
+msgstr "Living Voices: оновити збережених персонажів?"
+
+msgid "{1} non-speaking character (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgid_plural "{1} non-speaking characters (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgstr[0] "{1} нерозмовний персонаж (туманники, риболюди чи королеви вуликів) замовкне."
+msgstr[1] "{1} нерозмовні персонажі (туманники, риболюди чи королеви вуликів) замовкнуть."
+msgstr[2] "{1} нерозмовних персонажів (туманники, риболюди чи королеви вуликів) замовкнуть."
+
+msgid "{1}, and {2} more"
+msgstr "{1} і ще {2}"
+
+msgid "{1} unique character has updated in-character presets ({2})."
+msgid_plural "{1} unique characters have updated in-character presets ({2})."
+msgstr[0] "У {1} унікального персонажа оновлено заготовки ({2})."
+msgstr[1] "У {1} унікальних персонажів оновлено заготовки ({2})."
+msgstr[2] "У {1} унікальних персонажів оновлено заготовки ({2})."
+
+msgid "Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?"
+msgstr "Попередні ручні правки голосу чи рис у цих персонажів буде скинуто. Оновити їх зараз?"
+
+msgid "Patch characters ({1})"
+msgstr "Оновити персонажів ({1})"
+
+msgid "({1} profiles, {2} bonds)"
+msgstr "(профілів: {1}, зв'язків: {2})"
+
+msgid "Chatter ({1})"
+msgstr "Розмови ({1})"
+
+msgid "No profiled characters yet. Let a couple of seconds pass in game."
+msgstr "Профілів поки немає. Зачекайте кілька секунд у грі."
+
+msgid "Mood: {1}"
+msgstr "Настрій: {1}"
+
+msgid "Warmth {1}   Boldness {2}   Pride {3}   Cadence {4}"
+msgstr "Теплота {1}   Сміливість {2}   Гордість {3}   Ритм мови {4}"
+
+msgid "Temperament: Unknown (uncovered through dialogue exchanges)"
+msgstr "Темперамент: невідомий (відкривається в розмовах)"
+
+msgid "Rank: Auto ({1})"
+msgstr "Звання: авто ({1})"
+
+msgid "Rank: {1}"
+msgstr "Звання: {1}"
+
+msgid "Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base)."
+msgstr "Клацніть, щоб змінити особисте звання (авто бере звання загону, потім фракції)."
+
+msgid "Faction base: {1}"
+msgstr "Звання фракції: {1}"
+
+msgid "Default rank for everyone in this faction whose personal rank is Auto."
+msgstr "Звання за замовчуванням для всіх у фракції, у кого особисте звання \"авто\"."
+
+msgid "Squad ({1}): {2}"
+msgstr "Загін ({1}): {2}"
+
+msgid "Default rank for everyone in squad '{1}' whose personal rank is Auto (overrides Faction base)."
+msgstr "Звання за замовчуванням для всіх у загоні \"{1}\", у кого особисте звання \"авто\" (важливіше за звання фракції)."
+
+msgid "Values: {1}"
+msgstr "Цінності: {1}"
+
+msgid "Vocabulary: {1}   Stress style: {2}"
+msgstr "Словник: {1}   Стрес: {2}"
+
+msgid "Formative scars: {1}"
+msgstr "Шрами минулого: {1}"
+
+msgid "[Criminal]"
+msgstr "[Злочинна]"
+
+msgid "[Social]"
+msgstr "[Спілкування]"
+
+msgid "{1} trait and other personality details not yet uncovered."
+msgid_plural "{1} traits and other personality details not yet uncovered."
+msgstr[0] "{1} риса та інші сторони особистості ще не відкриті."
+msgstr[1] "{1} риси та інші сторони особистості ще не відкриті."
+msgstr[2] "{1} рис та інші сторони особистості ще не відкриті."
+
+msgid "Some personality details not yet uncovered through conversation."
+msgstr "Деякі сторони особистості ще не відкриті в розмовах."
+
+msgid "Directional Bonds ({1})"
+msgstr "Ставлення до інших ({1})"
+
+msgid "No personal bonds recorded yet."
+msgstr "Особистих зв'язків поки немає."
+
+msgid "Fighting side by side, bandaging, carrying, trading or traveling together builds them."
+msgstr "Їх створюють бої пліч-о-пліч, перев'язки, винесення поранених, торгівля й спільні мандри."
+
+msgid "(calls \"{1}\")"
+msgstr "(кличе \"{1}\")"
+
+msgid "Memories: {1}"
+msgstr "Спогади: {1}"
+
+msgid "No dynamic lines spoken yet. Press a topic button on the Profile tab."
+msgstr "Реплік ще не було. Натисніть кнопку теми на вкладці профілю."
+
+msgid "Keep existing profiles"
+msgstr "Залишити як є"
+
+msgid "Profile & Bonds"
+msgstr "Профіль і зв'язки"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Reveal all (debug)"
+msgstr "Розкрити все (налагодження)"
+
+msgid "Banter"
+msgstr "Балачки"
+
+msgid "Patching Up"
+msgstr "Перев'язка"
+
+msgid "After Battle"
+msgstr "Після бою"
+
+msgid "Road Arrival"
+msgstr "Прибуття"
+
+msgid "Crime"
+msgstr "Злочин"
+
+msgid "Personality & bonds"
+msgstr "Особистість і зв'язки"
+
+msgid "Romance enabled (opt-in)"
+msgstr "Романтичні стосунки (за бажанням)"
+
+msgid "Enable opt-in romance mechanics and controls on the Bonds & Romance tab (Off by default; family members are always excluded)."
+msgstr "Увімкнути добровільну механіку романів і кнопки керування на вкладці \"Зв'язки й романи\" (за замовчуванням вимкнено, родичі завжди виключені)."
+
+msgid "Organic romance (autonomous courtship)"
+msgstr "Самостійні романи (без підказки гравця)"
+
+msgid "When Romance is enabled, allow deeply bonded compatible characters to start courting on their own without requiring a player nudge (Off by default)."
+msgstr "Коли романи ввімкнено, дозволяти міцно прив'язаним сумісним персонажам самим починати залицяння без підштовхування гравця (за замовчуванням вимкнено)."
+
+msgid "Leader"
+msgstr "Ватажок"
+
+msgid "Choose Personal Rank"
+msgstr "Вибрати особисте звання"
+
+msgid "Auto ({1})"
+msgstr "Авто ({1})"
+
+msgid "Inherit from Squad default, Faction default, or role"
+msgstr "Успадкувати від звання загону, фракції або посади"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals"
+msgstr "Верховний ватажок: підлеглі не командують ним і не дорікають, співватажки говорять на рівних"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals."
+msgstr "Верховний ватажок: підлеглі не командують ним і не дорікають, співватажки говорять на рівних."
+
+msgid "Senior field commander below sovereign Leader"
+msgstr "Старший польовий командир нижче за ватажка"
+
+msgid "Senior field commander."
+msgstr "Старший польовий командир."
+
+msgid "Squad officer or veteran sergeant"
+msgstr "Офіцер загону або бувалий сержант"
+
+msgid "Full standing member"
+msgstr "Повноправний боєць загону"
+
+msgid "Junior member or new hand"
+msgstr "Молодший боєць або новачок"
+
+msgid "Subordinate slave rank"
+msgstr "Підлегле становище раба"
+
+msgid "Squad Default Rank"
+msgstr "Звання загону за замовчуванням"
+
+msgid "Faction Default Rank"
+msgstr "Звання фракції за замовчуванням"
+
+msgid "Infer naturally (Leader is personal-only, never a mass default)"
+msgstr "Визначати природно (\"Ватажок\" призначається лише особисто)"
+
+msgid "Senior commanders by default"
+msgstr "Командири за замовчуванням"
+
+msgid "Officers by default"
+msgstr "Офіцери за замовчуванням"
+
+msgid "Full members by default"
+msgstr "Рядові бійці за замовчуванням"
+
+msgid "Junior recruits by default"
+msgstr "Новобранці за замовчуванням"
+
+msgid "Slaves by default"
+msgstr "Раби за замовчуванням"
+
+msgid "Pick Character to Link"
+msgstr "Виберіть персонажа для зв'язку"
+
+msgid "Currently"
+msgstr "Зараз"
+
+msgid "Your Squads"
+msgstr "Ваші загони"
+
+msgid "Townspeople"
+msgstr "Жителі міста"
+
+msgid "Other Named Characters"
+msgstr "Інші іменні персонажі"
+
+msgid "Choose Family or Mentor Tie"
+msgstr "Виберіть родинний або наставницький зв'язок"
+
+msgid "Blood Family ({1})"
+msgstr "Кровна рідня ({1})"
+
+msgid "Siblings (brother / sister)"
+msgstr "Рідні брат / сестра"
+
+msgid "{1} and {2} share parents (creates unseen parents if needed)"
+msgstr "У {1} та {2} спільні батьки (за потреби створюються незримі предки)"
+
+msgid "{1} is parent of {2}"
+msgstr "{1} - батько чи мати для {2}"
+
+msgid "Biological parent and child"
+msgstr "Кровні батько чи мати й дитина"
+
+msgid "{1} is child of {2}"
+msgstr "{1} - дитина для {2}"
+
+msgid "Biological child and parent"
+msgstr "Кровні дитина й батько чи мати"
+
+msgid "First cousins"
+msgstr "Двоюрідні брат / сестра"
+
+msgid "Links their parent branches as siblings in the family tree"
+msgstr "Пов'язує гілки їхніх батьків як братів чи сестер у родоводі"
+
+msgid "{1} and {2} were born of the same hive clutch"
+msgstr "{1} і {2} вийшли з однієї кладки вулика"
+
+msgid "Clutch Kin"
+msgstr "Рідня по кладці"
+
+msgid "Adoption & Marriage"
+msgstr "Усиновлення і шлюб"
+
+msgid "{1} adopted {2} (parent)"
+msgstr "{1} усиновив(ла) {2} (батько чи мати)"
+
+msgid "Adoptive parent and child (works across all species, including robots)"
+msgstr "Прийомні батько чи мати й дитина (можливо між будь-якими расами, зокрема роботами)"
+
+msgid "{1} was adopted by {2} (child)"
+msgstr "{1} усиновлений(а) персонажем {2} (дитина)"
+
+msgid "Adoptive child and parent"
+msgstr "Прийомні дитина й батько чи мати"
+
+msgid "Adoptive siblings"
+msgstr "Прийомні брат / сестра"
+
+msgid "Raised together as siblings by adoption"
+msgstr "Виховані разом як прийомні брати й сестри"
+
+msgid "Married spouses"
+msgstr "Законні подружжя"
+
+msgid "Marries {1} and {2} and links their relatives as in-laws"
+msgstr "Поєднує шлюбом {1} і {2} та пов'язує їхню рідню свояцтвом"
+
+msgid "Found Family & Mentorship"
+msgstr "Побратимство й наставництво"
+
+msgid "Sworn siblings (oath-bound)"
+msgstr "Названі брати / сестри (клятва)"
+
+msgid "Lifelong found-family sibling oath across any species"
+msgstr "Довічна братерська клятва між представниками будь-яких рас"
+
+msgid "{1} mentors {2}"
+msgstr "{1} наставляє {2}"
+
+msgid "{1} is mentor; {2} is apprentice"
+msgstr "{1} - наставник, {2} - учень"
+
+msgid "{1} is apprentice of {2}"
+msgstr "{1} вчиться в {2}"
+
+msgid "{2} is mentor; {1} is apprentice"
+msgstr "{2} - наставник, {1} - учень"
+
+msgid "Romance Mechanics (Opt-In)"
+msgstr "Механіка романів (за бажанням)"
+
+msgid "Off (default)"
+msgstr "Вимк. (за замовчуванням)"
+
+msgid "No romance controls or courtship; bonds stay strictly platonic"
+msgstr "Жодних залицянь і кнопок роману, усі зв'язки суто дружні"
+
+msgid "Player-nudged only"
+msgstr "Лише з подачі гравця"
+
+msgid "Characters never start dating or break up unless you nudge or configure them"
+msgstr "Персонажі не сходяться й не розходяться самі, доки ви їх не підштовхнете чи не налаштуєте"
+
+msgid "Organic & player-nudged"
+msgstr "Самі й з подачі гравця"
+
+msgid "Organic & nudged"
+msgstr "Самі й з підказки"
+
+msgid "Off"
+msgstr "Вимк."
+
+msgid "Deeply bonded compatible pairs can spark courtship naturally, plus player nudges"
+msgstr "Міцно зближені сумісні пари можуть почати залицяння самі, а також із вашої підказки"
+
+msgid "Romance Availability"
+msgstr "Відкритість до романів"
+
+msgid "Open (any)"
+msgstr "Відкритий(а) для всіх"
+
+msgid "Eligible with men, women, or single-sex races"
+msgstr "Можливі романи з чоловіками, жінками та одностатевими расами"
+
+msgid "Men"
+msgstr "Чоловіки"
+
+msgid "Interested in men only"
+msgstr "Цікавлять лише чоловіки"
+
+msgid "Women"
+msgstr "Жінки"
+
+msgid "Interested in women only"
+msgstr "Цікавлять лише жінки"
+
+msgid "Not interested"
+msgstr "Не цікавить"
+
+msgid "Strictly platonic; never enters courtship"
+msgstr "Суто без романів, ніколи не вступає в залицяння"
+
+msgid "Configure Romantic Status"
+msgstr "Налаштувати романтичний статус"
+
+msgid "Nudge together (in-play)"
+msgstr "Підштовхнути одне до одного (у грі)"
+
+msgid "Encourage them to pair up and test the waters naturally"
+msgstr "Лагідно звести їх, щоб вони самі перевірили почуття в розмовах"
+
+msgid "Set as Courting"
+msgstr "Зробити парою, що залицяється"
+
+msgid "Configure active courtship with {1}"
+msgstr "Встановити взаємні залицяння з {1}"
+
+msgid "Set as Partners"
+msgstr "Зробити парою"
+
+msgid "Configure committed partnership with {1}"
+msgstr "Встановити міцні стосунки пари з {1}"
+
+msgid "Set as Married Spouses"
+msgstr "Зробити подружжям"
+
+msgid "Marry them and connect their family trees as in-laws"
+msgstr "Одружити їх і пов'язати їхні родини свояцтвом"
+
+msgid "Cool off (back to friends)"
+msgstr "Охолодити (знову друзі)"
+
+msgid "Step back cleanly to platonic comrades"
+msgstr "Спокійно повернутися до суто дружніх стосунків"
+
+msgid "Pick Character for Romance / Nudge"
+msgstr "Виберіть персонажа для роману чи зближення"
+
+msgid "Search..."
+msgstr "Пошук..."
+
+msgid "No matching choices."
+msgstr "Відповідних варіантів немає."
+
+msgid "Drag to move window"
+msgstr "Потягніть, щоб перемістити вікно"
+
+msgid "Follow: On"
+msgstr "Стеження: Увімк"
+
+msgid "Follow: Off"
+msgstr "Стеження: Вимк"
+
+msgid "Characters ({1})"
+msgstr "Персонажі ({1})"
+
+msgid "Close window (Esc)"
+msgstr "Закрити вікно (Esc)"
+
+msgid "When On, clicking a character in the game world automatically switches this window to them."
+msgstr "Коли ввімкнено, клацання по персонажу у світі автоматично відкриває його профіль у цьому вікні."
+
+msgid "Search characters..."
+msgstr "Пошук персонажів..."
+
+msgid "Squad"
+msgstr "Загін"
+
+msgid "Town"
+msgstr "Місто"
+
+msgid "Other"
+msgstr "Інші"
+
+msgid "All"
+msgstr "Усі"
+
+msgid "No characters in this filter."
+msgstr "У цьому фільтрі немає персонажів."
+
+msgid "Profile"
+msgstr "Профіль"
+
+msgid "Family & Kin ({1})"
+msgstr "Сім'я і рідня ({1})"
+
+msgid "Bonds ({1})"
+msgstr "Зв'язки ({1})"
+
+msgid "Bonds & Romance ({1})"
+msgstr "Зв'язки й романи ({1})"
+
+msgid "Romance: {1} v"
+msgstr "Романи: {1} v"
+
+msgid "Opt-in romance setting (Off by default; synced with Mod Settings)."
+msgstr "Добровільне налаштування романів (за замовчуванням вимк., синхронізовано з налаштуваннями мода)."
+
+msgid "Command & Hierarchy"
+msgstr "Командування та ієрархія"
+
+msgid "Rank: Auto ({1}) v"
+msgstr "Звання: авто ({1}) v"
+
+msgid "Rank: {1} v"
+msgstr "Звання: {1} v"
+
+msgid "Choose this character's personal hierarchy rank (including sovereign Leader)."
+msgstr "Виберіть особисте звання персонажа в ієрархії (включно з верховним Ватажком)."
+
+msgid "Faction: {1} v"
+msgstr "Фракція: {1} v"
+
+msgid "Default rank for Auto-ranked members of this faction."
+msgstr "Звання за замовчуванням для всіх членів фракції зі званням \"Авто\"."
+
+msgid "Squad: {1} v"
+msgstr "Загін: {1} v"
+
+msgid "Default rank for Auto-ranked members of squad '{1}'."
+msgstr "Звання за замовчуванням для бійців загону \"{1}\" зі званням \"Авто\"."
+
+msgid "Temperament & Individuality"
+msgstr "Темперамент та індивідуальність"
+
+msgid "Temperament axes are uncovered as you hear this character speak."
+msgstr "Осі темпераменту відкриваються в міру того, як персонаж говорить."
+
+msgid "Behavioral & Social Traits"
+msgstr "Поведінкові й суспільні риси"
+
+msgid "Some personality details are still uncovered."
+msgstr "Деякі сторони особистості ще не відкриті."
+
+msgid "No behavioral traits on this character."
+msgstr "У цього персонажа немає особливих рис поведінки."
+
+msgid "Blood Vendettas ({1})"
+msgstr "Кровна помста ({1})"
+
+msgid "maimed"
+msgstr "покалічили"
+
+msgid "enslaved"
+msgstr "поневолили"
+
+msgid "killed"
+msgstr "убили"
+
+msgid "Avenged"
+msgstr "Помщено"
+
+msgid "Sworn"
+msgstr "Клятва помсти"
+
+msgid "Hide testing & sandbox tools ^"
+msgstr "Сховати налагодження й перевірку реплік ^"
+
+msgid "Show testing & sandbox tools v"
+msgstr "Показати налагодження й перевірку реплік v"
+
+msgid "Reveal all hidden details"
+msgstr "Розкрити всі приховані риси"
+
+msgid "+ Add family or mentor tie..."
+msgstr "+ Додати спорідненість або наставника..."
+
+msgid "Clutch-born species (clutchmates, adoption & mentors)"
+msgstr "Вид, народжений у кладці (рідня по кладці, усиновлення й наставники)"
+
+msgid "Synthetic (adoptive, sworn & mentor ties)"
+msgstr "Синтетик (прийомна рідня, побратимство й наставники)"
+
+msgid "Lineage species (full blood, adoptive & in-law tree)"
+msgstr "Родовий вид (повне кровне, прийомне та шлюбне древо)"
+
+msgid "No family, clutchmate, sworn-sibling, or mentor ties recorded for {1}."
+msgstr "Для {1} поки не вказано сімейних, кладкових, братерських чи наставницьких уз."
+
+msgid "Use '+ Add family or mentor tie...' above to link parents, siblings, cousins, clutchmates, spouses, adoptive kin, sworn siblings, or mentors. Extended relationships (aunts, uncles, nieces, nephews, cousins, and in-laws) resolve automatically."
+msgstr "Натисніть \"+ Додати спорідненість або наставника...\" вище, щоб пов'язати батьків, братів і сестер, кузенів, рідню по кладці, подружжя, прийомну рідню, побратимів чи наставників. Далека рідня та свояцтво визначаються автоматично."
+
+msgid "Immediate Family"
+msgstr "Найближча сім'я"
+
+msgid "Extended Family & In-Laws"
+msgstr "Далека рідня та свояки"
+
+msgid "Fallen & Remembered Kin"
+msgstr "Полеглі й незабуті рідні"
+
+msgid "Remove tie"
+msgstr "Прибрати зв'язок"
+
+msgid "Synthetic character: platonic, adoptive, sworn, and mentor bonds only."
+msgstr "Синтетичний персонаж: доступні лише дружні, прийомні, клятвені й наставницькі узи."
+
+msgid "Canonical character: romance locked."
+msgstr "Канонічний персонаж: романи закриті."
+
+msgid "Interested in: {1} v"
+msgstr "Уподобання: {1} v"
+
+msgid "+ Nudge or configure couple..."
+msgstr "+ Зблизити чи налаштувати пару..."
+
+msgid "Fighting side by side, bandaging, carrying, trading, or traveling together builds directional Warmth, Trust, and Respect."
+msgstr "Бої пліч-о-пліч, перев'язки, порятунок поранених, торгівля й спільні дороги зміцнюють теплоту, довіру й повагу."
+
+msgid "Nudged"
+msgstr "Підштовхнули"
+
+msgid "calls \"{1}\""
+msgstr "кличе \"{1}\""
+
+msgid "Trust"
+msgstr "Довіра"
+
+msgid "Respect"
+msgstr "Повага"
+
+msgid "Break apart"
+msgstr "Розвести"
+
+msgid "Marry"
+msgstr "Одружити"
+
+msgid "Break up"
+msgstr "Розійтися"
+
+msgid "Cool off"
+msgstr "Охолодити"
+
+msgid "Nudge"
+msgstr "Зблизити"
+
+msgid "Set... v"
+msgstr "Статус... v"
+
+msgid "All conversations ({1})"
+msgstr "Усі розмови ({1})"
+
+msgid "Involving {1}"
+msgstr "За участі {1}"
+
+msgid "Traces: Shown"
+msgstr "Налагодження: видно"
+
+msgid "Traces: Hover only"
+msgstr "Налагодження: при наведенні"
+
+msgid "No dynamic lines spoken yet."
+msgstr "Динамічних реплік ще не звучало."
+
+msgid "{1} hidden trait (uncovered through behavior or conversation)."
+msgid_plural "{1} hidden traits (uncovered through behavior or conversation)."
+msgstr[0] "{1} прихована риса (відкривається у вчинках чи розмовах)."
+msgstr[1] "{1} приховані риси (відкриваються у вчинках чи розмовах)."
+msgstr[2] "{1} прихованих рис (відкриваються у вчинках чи розмовах)."
+
+msgid "Clutchmate"
+msgstr "Родич по кладці"
+
+msgid "Fallen Clutchmate"
+msgstr "Полеглий родич по кладці"
+
+msgid "Husband"
+msgstr "Чоловік"
+
+msgid "Wife"
+msgstr "Дружина"
+
+msgid "Spouse"
+msgstr "Подружжя"
+
+msgid "Late Husband"
+msgstr "Покійний чоловік"
+
+msgid "Late Wife"
+msgstr "Покійна дружина"
+
+msgid "Late Spouse"
+msgstr "Покійний супруг"
+
+msgid "Father"
+msgstr "Батько"
+
+msgid "Mother"
+msgstr "Мати"
+
+msgid "Parent"
+msgstr "Батько чи мати"
+
+msgid "Adoptive Father"
+msgstr "Прийомний батько"
+
+msgid "Adoptive Mother"
+msgstr "Прийомна мати"
+
+msgid "Adoptive Parent"
+msgstr "Прийомний батько чи мати"
+
+msgid "Son"
+msgstr "Син"
+
+msgid "Daughter"
+msgstr "Донька"
+
+msgid "Child"
+msgstr "Дитина"
+
+msgid "Adoptive Son"
+msgstr "Прийомний син"
+
+msgid "Adoptive Daughter"
+msgstr "Прийомна донька"
+
+msgid "Adoptive Child"
+msgstr "Прийомна дитина"
+
+msgid "Brother"
+msgstr "Брат"
+
+msgid "Sister"
+msgstr "Сестра"
+
+msgid "Sibling"
+msgstr "Брат / сестра"
+
+msgid "Adoptive Brother"
+msgstr "Прийомний брат"
+
+msgid "Adoptive Sister"
+msgstr "Прийомна сестра"
+
+msgid "Adoptive Sibling"
+msgstr "Прийомний брат / сестра"
+
+msgid "Half-Brother"
+msgstr "Зведений брат"
+
+msgid "Half-Sister"
+msgstr "Зведена сестра"
+
+msgid "Half-Sibling"
+msgstr "Зведений брат / сестра"
+
+msgid "Grandfather"
+msgstr "Дід"
+
+msgid "Grandmother"
+msgstr "Бабуся"
+
+msgid "Grandparent"
+msgstr "Дід / бабуся"
+
+msgid "Adoptive Grandfather"
+msgstr "Прийомний дід"
+
+msgid "Adoptive Grandmother"
+msgstr "Прийомна бабуся"
+
+msgid "Adoptive Grandparent"
+msgstr "Прийомний дід / бабуся"
+
+msgid "Grandson"
+msgstr "Онук"
+
+msgid "Granddaughter"
+msgstr "Онука"
+
+msgid "Grandchild"
+msgstr "Онук / онука"
+
+msgid "Uncle"
+msgstr "Дядько"
+
+msgid "Aunt"
+msgstr "Тітка"
+
+msgid "Parent's Sibling"
+msgstr "Дядько / тітка"
+
+msgid "Nephew"
+msgstr "Племінник"
+
+msgid "Niece"
+msgstr "Племінниця"
+
+msgid "Sibling's Child"
+msgstr "Племінник / племінниця"
+
+msgid "Cousin"
+msgstr "Двоюрідний брат / сестра"
+
+msgid "Stepfather"
+msgstr "Вітчим"
+
+msgid "Stepmother"
+msgstr "Мачуха"
+
+msgid "Stepparent"
+msgstr "Вітчим / мачуха"
+
+msgid "Stepson"
+msgstr "Пасинок"
+
+msgid "Stepdaughter"
+msgstr "Падчерка"
+
+msgid "Stepchild"
+msgstr "Пасинок / падчерка"
+
+msgid "Stepbrother"
+msgstr "Зведений брат"
+
+msgid "Stepsister"
+msgstr "Зведена сестра"
+
+msgid "Stepsibling"
+msgstr "Зведений брат / сестра"
+
+msgid "Father-in-law"
+msgstr "Тесть / свекор"
+
+msgid "Mother-in-law"
+msgstr "Теща / свекруха"
+
+msgid "Parent-in-law"
+msgstr "Батько чи мати подружжя"
+
+msgid "Son-in-law"
+msgstr "Зять"
+
+msgid "Daughter-in-law"
+msgstr "Невістка"
+
+msgid "Child-in-law"
+msgstr "Зять / невістка"
+
+msgid "Brother-in-law"
+msgstr "Дівер / шурин / зять"
+
+msgid "Sister-in-law"
+msgstr "Зовиця / своячка"
+
+msgid "Sibling-in-law"
+msgstr "Рідня подружжя"
+
+msgid "Sworn Brother"
+msgstr "Названий брат"
+
+msgid "Sworn Sister"
+msgstr "Названа сестра"
+
+msgid "Sworn Sibling"
+msgstr "Побратим"
+
+msgid "Mentor"
+msgstr "Наставник"
+
+msgid "Apprentice"
+msgstr "Учень"
+
+msgid "Extended Kin"
+msgstr "Далека рідня"
+
+msgid "Courting"
+msgstr "Залицяння"
+
+msgid "Partners"
+msgstr "Пара"
+
+msgid "Spouses"
+msgstr "Подружжя"
+
+msgid "Ex-partner (amicable)"
+msgstr "Колишні (по-доброму)"
+
+msgid "Ex-partner (bitter)"
+msgstr "Колишні (у сварці)"
+
+msgid "Friend"
+msgstr "Друг"
+
+msgid "Close Friend"
+msgstr "Близький друг"
+
+msgid "Trusted Comrade"
+msgstr "Надійний соратник"
+
+msgid "Friendly Rival"
+msgstr "Дружній суперник"
+
+msgid "Bitter Rival"
+msgstr "Запеклий суперник"
+
+msgid "Disliked"
+msgstr "Неприязнь"
+
+msgid "Bitter Enemy"
+msgstr "Запеклий ворог"
+
+msgid "Configure Relationship"
+msgstr "Налаштувати стосунки"
+
+msgid "Personal Standing"
+msgstr "Особисті стосунки"
+
+msgid "Close Friends"
+msgstr "Близькі друзі"
+
+msgid "Deep warmth, trust, and old-road loyalty"
+msgstr "Глибока теплота, довіра й перевірена дорогами вірність"
+
+msgid "Friends"
+msgstr "Друзі"
+
+msgid "Warm, trusting camaraderie"
+msgstr "Тепле й довірливе товаришування"
+
+msgid "Trusted Comrades"
+msgstr "Надійні соратники"
+
+msgid "High professional trust and respect without personal warmth"
+msgstr "Високі бойова довіра й повага без особистої близькості"
+
+msgid "Friendly Rivals"
+msgstr "Дружні суперники"
+
+msgid "Competitive score-keeping and strong mutual respect"
+msgstr "Азартне суперництво й міцна взаємна повага"
+
+msgid "Bitter Rivals"
+msgstr "Запеклі суперники"
+
+msgid "Cold personal dislike paired with grudging respect for their skill"
+msgstr "Особиста неприязнь за вимушеної поваги до майстерності"
+
+msgid "Bitter Enemies"
+msgstr "Запеклі вороги"
+
+msgid "Deep hostility, distrust, and sharp friction"
+msgstr "Глибока ворожнеча, недовіра й гострі сутички"
+
+msgid "Neutral Acquaintances (reset)"
+msgstr "Звичайні знайомі (скидання)"
+
+msgid "Reset scores and clear grudges back to a clean slate"
+msgstr "Скинути оцінки й образи до чистого аркуша"
+
+msgid "Romance & History"
+msgstr "Романтика й минуле"
+
+msgid "Encourage them to pair up naturally as warmth grows"
+msgstr "Підштовхнути до зближення в міру зростання симпатії"
+
+msgid "Active courtship with {1}"
+msgstr "Активні залицяння з {1}"
+
+msgid "Committed partnership with {1}"
+msgstr "Міцний союз із {1}"
+
+msgid "Set as Amicable Exes"
+msgstr "Зробити колишніми (по-доброму)"
+
+msgid "Former partners who parted on decent terms"
+msgstr "Колишні кохані, що розійшлися без образ"
+
+msgid "Set as Bitter Exes"
+msgstr "Зробити колишніми (у сварці)"
+
+msgid "Former partners with unresolved breakup friction"
+msgstr "Колишні кохані з незагоєним розладом"
+
+msgid "Clear romantic status"
+msgstr "Прибрати романтичний статус"
+
+msgid "Step back to a strictly non-romantic bond"
+msgstr "Повернутися до суто неромантичних стосунків"
+
+msgid "Pick Character for Relationship"
+msgstr "Вибрати персонажа для стосунків"
+
+msgid "+ Set relationship or couple..."
+msgstr "+ Налаштувати стосунки чи пару..."
+
+msgid "+ Set relationship with character..."
+msgstr "+ Налаштувати стосунки з персонажем..."
+
+msgid "Bonds also unfold naturally in play"
+msgstr "Стосунки також складаються самі в грі"
+
+msgid "Synthetic: platonic & rivalry bonds only"
+msgstr "Синтетик: лише дружба й суперництво"
+
+msgid "Canonical character: romance locked"
+msgstr "Канонічний персонаж: романтику закрито"
+
+msgid "Fighting side by side, bandaging, carrying, trading, arguing, or traveling together naturally forms friendships, rivalries, and grudges over time, or use '+ Set relationship...' above to seed a starting backstory."
+msgstr "Бої пліч-о-пліч, перев'язки, порятунок поранених, торгівля, суперечки й спільні дороги самі з часом народжують дружбу, суперництво та образи, а кнопка \"+ Налаштувати стосунки...\" вище дає змогу задати передісторію вручну."
+
+msgid "Configure friendship, rivalry, enmity, or romance standing."
+msgstr "Налаштувати дружбу, суперництво, ворожнечу чи романтичний статус."
+
+msgid "Mourned fallen kin"
+msgstr "Скорбота за полеглими рідними"
+
+msgid "Parted ways with an old comrade"
+msgstr "Розійшлися зі старим товаришем"
+
+msgid "Human"
+msgstr "Людина"
+
+msgid "Hiver"
+msgstr "Вуликівець"
+
+msgid "Partner"
+msgstr "Партнер"
+
+msgid "Courted partner"
+msgstr "Коханий(а)"
+
+msgid "Late {1}"
+msgstr "Покійний(а) {1}"
+
+msgid "Traits"
+msgstr "Риси"
+
+msgid "RESIDENT VOICES & TRAITS"
+msgstr "ГОЛОСИ Й РИСИ ЖИТЕЛІВ"
+
+msgid "{1} resident"
+msgid_plural "{1} residents"
+msgstr[0] "{1} житель"
+msgstr[1] "{1} жителі"
+msgstr[2] "{1} жителів"
+
+msgid "No residents in this town yet."
+msgstr "У цьому місті поки немає жителів."
+
+msgid "Unposted"
+msgstr "Без посту"
+
+msgid "Inspect"
+msgstr "Оглянути"
+
+msgid "Not profiled yet"
+msgstr "Ще не вивчений"
+
+msgid "{1} hidden"
+msgstr "приховано: {1}"
+
+msgid "Linked {1} as {2} of {3}."
+msgstr "{1} тепер значиться як {2} для {3}."
+
+msgid "Reset {1} and {2} to neutral acquaintances."
+msgstr "Стосунки {1} і {2} скинуто до звичайних знайомих."
+
+msgid "Set {1} and {3} as {2}."
+msgstr "{1} і {3}: установлено статус \"{2}\"."
+
+msgid "Cleared family or mentor tie between {1} and {2}."
+msgstr "Родинний чи наставницький зв'язок між {1} і {2} знято."
+
+msgid "Extended or in-law ties are derived automatically; remove the direct parent or marriage tie instead."
+msgstr "Далека рідня та свояцтво визначаються автоматично, зніміть натомість прямий зв'язок батьків чи шлюбу."
+
+msgid "Romance mode set to {2}."
+msgstr "Режим романтики: {2}."
+
+msgid "Updated romance preference for {1}."
+msgstr "Оновлено романтичні вподобання для {1}."
+
+msgid "{1} and {2} stepped back to platonic comrades."
+msgstr "{1} і {2} повернулися до товариських стосунків без романтики."
+
+msgid "{1} and {2} broke apart bitterly."
+msgstr "{1} і {2} розійшлися зі скандалом."
+
+msgid "{1} and {2} parted ways amicably."
+msgstr "{1} і {2} розійшлися по-доброму."
+
+msgid "Turn Romance on in Mod Settings (or the Romance header menu) first."
+msgstr "Спочатку ввімкніть романтику в налаштуваннях мода (або в меню \"Романтика\" вгорі)."
+
+msgid "Robotic characters cannot enter romance (use sworn kin, adoption, or mentorship)."
+msgstr "Скелети й роботи не вступають у романтику (використовуйте побратимство, усиновлення чи наставництво)."
+
+msgid "Romance is blocked between family members, clutchmates, sworn siblings, and mentors."
+msgstr "Романтика недоступна між родичами, ріднею по кладці, побратимами й наставниками."
+
+msgid "{1} and {2} do not match each other's romance preferences."
+msgstr "{1} і {2} не підходять одне одному за романтичними вподобаннями."
+
+msgid "{1} and {2} flatly rejected the nudge - build trust between them first."
+msgstr "{1} і {2} навідріз відкинули зближення, спершу зміцніть довіру між ними."
+
+msgid "A spark caught between {1} and {2} (now courting)."
+msgstr "Між {1} і {2} пробігла іскра (почалися залицяння)."
+
+msgid "{1} and {2} committed as partners."
+msgstr "{1} і {2} стали постійною парою."
+
+msgid "Nudged {1} and {2} closer - they will seek each other out as warmth grows."
+msgstr "Ви підштовхнули {1} і {2} одне до одного, вони зблизяться в міру зростання симпатії."
+
+msgid "Set {1} and {2} as bitter exes."
+msgstr "{1} і {2} позначено як колишніх у сварці."
+
+msgid "Set {1} and {2} as amicable exes."
+msgstr "{1} і {2} позначено як колишніх у добрих стосунках."
+
+msgid "Set {1} and {3} to {2}."
+msgstr "{1} і {3}: установлено статус \"{2}\"."
+
+msgid "Pick two distinct characters."
+msgstr "Виберіть двох різних персонажів."
+
+msgid "Non-speaking creatures cannot hold family ties."
+msgstr "Нерозмовні істоти не можуть мати родинних зв'язків."
+
+msgid "Break apart their romantic partnership before setting a family or mentor tie."
+msgstr "Спершу розірвіть їхній романтичний союз, перш ніж задавати спорідненість чи наставництво."
+
+msgid "Biological parent ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "Кровне батьківство можливе лише в межах одного виду (використовуйте усиновлення, кладку чи побратимство)."
+
+msgid "Biological child ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "Кровне споріднення дитини можливе лише в межах одного виду (використовуйте усиновлення, кладку чи побратимство)."
+
+msgid "Adoption is not available for these characters."
+msgstr "Усиновлення недоступне для цих персонажів."
+
+msgid "Biological siblings require the same lineage species (use clutchmates for Hive races, or adoptive/sworn siblings across species)."
+msgstr "Кровні брати й сестри мають бути одного виду (для Вулика використовуйте рідню по кладці, інакше прийомну рідню чи побратимство)."
+
+msgid "Biological cousins require the same lineage species."
+msgstr "Кровні двоюрідні брати й сестри мають бути одного виду."
+
+msgid "Clutchmates require two characters of the same clutch-born species."
+msgstr "Ріднею по кладці можуть бути лише два персонажі одного виду, народженого в кладці."
+
+msgid "Synthetic/robotic characters cannot marry (use sworn siblings, adoption, or mentorship instead)."
+msgstr "Синтетики й роботи не беруть шлюбу (використовуйте побратимство, усиновлення чи наставництво)."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot marry."
+msgstr "Родичі, рідня по кладці, побратими й наставники не можуть брати шлюб."
+
+msgid "This character already has an active partner or spouse."
+msgstr "У цього персонажа вже є партнер або подружжя."
+
+msgid "The chosen character already has an active partner or spouse."
+msgstr "У вибраного персонажа вже є партнер або подружжя."
+
+msgid "These characters already share a family or mentor tie."
+msgstr "Між цими персонажами вже є родинний чи наставницький зв'язок."
+
+msgid "That parent-child link already exists."
+msgstr "Цей зв'язок батька чи матері й дитини вже записано."
+
+msgid "Cannot create a family loop (a descendant cannot be their own ancestor)."
+msgstr "Не можна замкнути родовід у кільце (нащадок не може бути власним предком)."
+
+msgid "Already linked as parent."
+msgstr "Уже записаний(а) батьком чи матір'ю."
+
+msgid "This character already has two parents recorded."
+msgstr "У цього персонажа вже записано обох батьків."
+
+msgid "This character already has two parent slots filled."
+msgstr "Обидва батьківські місця в цього персонажа вже зайняті."
+
+msgid "An ancestor and descendant cannot be siblings."
+msgstr "Предок і нащадок не можуть бути братами чи сестрами."
+
+msgid "These characters are already siblings."
+msgstr "Ці персонажі вже брати чи сестри."
+
+msgid "Both characters already have distinct full sets of parents."
+msgstr "В обох персонажів уже записано різні повні пари батьків."
+
+msgid "Close direct relatives cannot be set as first cousins."
+msgstr "Близьких прямих родичів не можна записати двоюрідними."
+
+msgid "These characters are already cousins."
+msgstr "Ці персонажі вже двоюрідні родичі."
+
+msgid "Could not link parent branches for cousin relationship."
+msgstr "Не вдалося пов'язати батьківські гілки для двоюрідного споріднення."
+
+msgid "Already linked as mentor and apprentice."
+msgstr "Вони вже пов'язані як наставник і учень."
+
+msgid "An apprentice cannot also be their own mentor's mentor."
+msgstr "Учень не може водночас бути наставником свого наставника."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot enter romance."
+msgstr "Родичі, рідня по кладці, побратими й наставники не можуть вступати в романтику."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot be nudged into romance."
+msgstr "Родичів, рідню по кладці, побратимів і наставників не можна підштовхувати до романтики."
+
+msgid "Invalid pair."
+msgstr "Неприпустима пара."
+
+msgid "Squadmates only"
+msgstr "Лише свої"
+
+msgid "List only bonds with this character's own faction."
+msgstr "Показувати лише зв'язки з членами фракції цього персонажа."
+
+msgid "Hide the fallen"
+msgstr "Сховати полеглих"
+
+msgid "Leave out bonds with people who have died."
+msgstr "Не показувати зв'язки з загиблими."
+
+msgid "Showing {1} of {2}"
+msgstr "Показано {1} з {2}"
+
+msgid "No bonds match these filters."
+msgstr "Немає зв'язків, що відповідають фільтрам."
+
+msgid "Change tie..."
+msgstr "Змінити..."
+
+msgid "Change this extended tie into an immediate family tie without removing marriages."
+msgstr "Перевести цей далекий чи свояцький зв'язок у близьку спорідненість, не розриваючи наявних шлюбів."
+
+msgid "Change Extended Tie to Immediate Family"
+msgstr "Перевести в близьку спорідненість"
+
+msgid "Adoption"
+msgstr "Усиновлення"
+
+msgid "Spouses or romantic partners cannot be linked as parent and child."
+msgstr "Подружжя й партнери не можуть бути пов'язані як батько чи мати й дитина."
+
+msgid "Cannot link parent and child in a way that makes spouses or romantic partners ancestor and descendant."
+msgstr "Не можна створити батьківський зв'язок, через який подружжя чи партнери стануть предком і нащадком."
+
+msgid "Spouses or romantic partners cannot be made biological siblings."
+msgstr "Подружжя й партнери не можуть стати кровними братами чи сестрами."
+
+msgid "Spouses or romantic partners cannot share a clutch."
+msgstr "Подружжя й партнери не можуть належати до однієї кладки."
