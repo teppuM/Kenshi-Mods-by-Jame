@@ -1,0 +1,1957 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko_KR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Thrifty"
+msgstr "검소함"
+
+msgid "Greedy"
+msgstr "탐욕스러움"
+
+msgid "Loyal"
+msgstr "충직함"
+
+msgid "Fickle"
+msgstr "변덕스러움"
+
+msgid "Spendthrift"
+msgstr "낭비벽"
+
+msgid "Jack of all trades"
+msgstr "만능 재주꾼"
+
+msgid "Workhorse"
+msgstr "일벌레"
+
+msgid "Idler"
+msgstr "게으름뱅이"
+
+msgid "Hardy"
+msgstr "강인함"
+
+msgid "Heavy sleeper"
+msgstr "잠꾸러기"
+
+msgid "Well liked"
+msgstr "인기인"
+
+msgid "Troublemaker"
+msgstr "말썽꾼"
+
+msgid "Recruiter"
+msgstr "포섭가"
+
+msgid "Light-fingered"
+msgstr "손버릇 나쁨"
+
+msgid "Corrupt"
+msgstr "부패함"
+
+msgid "Upright"
+msgstr "올곧음"
+
+msgid "Gossip"
+msgstr "수다쟁이"
+
+msgid "Snitch"
+msgstr "밀고자"
+
+msgid "Paranoid"
+msgstr "편집증"
+
+msgid "Shrewd"
+msgstr "약삭빠름"
+
+msgid "Soft-hearted"
+msgstr "마음 약함"
+
+msgid "Silver tongue"
+msgstr "달변가"
+
+msgid "Strict"
+msgstr "엄격함"
+
+msgid "Zealous"
+msgstr "광신적"
+
+msgid "Organized"
+msgstr "꼼꼼함"
+
+msgid "Stalwart"
+msgstr "듬직함"
+
+msgid "Cautious"
+msgstr "신중함"
+
+msgid "Sharp-eyed"
+msgstr "눈썰미"
+
+msgid "Gullible"
+msgstr "잘 속음"
+
+msgid "Loner"
+msgstr "외톨이"
+
+msgid "Fast friend"
+msgstr "금방 친해짐"
+
+msgid "Cliquish"
+msgstr "끼리끼리"
+
+msgid "Grudge-holder"
+msgstr "뒤끝 있음"
+
+msgid "Forgiving"
+msgstr "너그러움"
+
+msgid "Peacemaker"
+msgstr "중재자"
+
+msgid "Deferential"
+msgstr "공손함"
+
+msgid "Cynical"
+msgstr "냉소적"
+
+msgid "Protective"
+msgstr "보호 본능"
+
+msgid "Watches coin and supplies closely, speaks sparingly about spending, and respects practical deeds."
+msgstr "돈과 보급품을 꼼꼼히 챙기고, 씀씀이에 대해선 말을 아끼며, 실속 있는 행동을 존중한다."
+
+msgid "Pushes for bigger shares, complains about lean spoils, and loses trust quickly when stiffed."
+msgstr "더 큰 몫을 요구하고, 전리품이 적으면 불평하며, 몫을 떼이면 금세 신뢰를 잃는다."
+
+msgid "Earned warmth and trust hold steady over long quiet stretches, and stands by allies in speech."
+msgstr "한 번 쌓은 정과 신뢰가 오랜 침묵에도 흔들리지 않으며, 말로도 동료 편을 든다."
+
+msgid "Bonds drift back toward neutral faster and spirits sour quickly after rough stretches."
+msgstr "유대가 금방 무덤덤해지고, 험한 시기를 겪고 나면 기분이 쉽게 상한다."
+
+msgid "Lively around taverns and trade, quick to talk about buying rounds and enjoying hard-earned coin."
+msgstr "술집과 장터에서 활기가 넘치고, 한 턱 내거나 힘들게 번 돈을 즐기는 이야기를 곧잘 한다."
+
+msgid "Practical and adaptable, quick with hands-on remarks on the road and at camp."
+msgstr "실용적이고 적응력이 좋아, 길 위와 야영지에서 손에 잡히는 말을 곧잘 던진다."
+
+msgid "Shrugs off weariness longer than most, respects hard workers, and grumbles about slackers."
+msgstr "남들보다 오래 피로를 견디고, 일 잘하는 사람을 존중하며, 게으름 피우는 사람에게 투덜댄다."
+
+msgid "Grows weary sooner and jokes or grumbles about long marches and heavy chores."
+msgstr "더 빨리 지치고, 긴 행군과 고된 잡일을 두고 농담하거나 투덜댄다."
+
+msgid "Slow to show weariness or complain about wounds, brushing off injuries when patched up."
+msgstr "피곤한 티나 상처 불평이 느리며, 치료받을 때 부상을 대수롭지 않게 넘긴다."
+
+msgid "Groggy in early chatter and slow to warm up to dawn starts."
+msgstr "이른 아침 잡담에선 멍하고, 새벽 출발에 좀처럼 정신을 못 차린다."
+
+msgid "Easy to get along with; others gain extra warmth toward them during everyday chatter."
+msgstr "어울리기 쉬운 사람이라, 평소 잡담 중에 다른 이들이 더 큰 정을 느낀다."
+
+msgid "Stirs sharper teasing and higher tension in tavern talk, nudging rivals further apart."
+msgstr "술집 대화에서 놀림을 더 날카롭게 하고 긴장을 높여, 앙숙 사이를 더 벌려 놓는다."
+
+msgid "Gives newcomers a warm welcome and builds quick initial rapport when new companions join."
+msgstr "새로 온 사람을 따뜻하게 맞아, 새 동료가 합류하면 금세 친해진다."
+
+msgid "Sticky fingers and an eye for unguarded pockets; stays hidden unless caught or exposed."
+msgstr "손버릇이 나쁘고 허술한 주머니를 노린다. 들키거나 드러나기 전까진 숨겨져 있다."
+
+msgid "Sees every rule as negotiable and shrugs off witnessing minor crimes without losing respect."
+msgstr "모든 규칙을 흥정거리로 보고, 사소한 범죄를 봐도 존중을 잃지 않고 넘긴다."
+
+msgid "Strict judge of character who loses trust and respect sharply toward anyone caught committing a crime."
+msgstr "사람 됨됨이를 엄하게 따져, 범죄를 저지르다 걸린 사람에 대한 신뢰와 존중을 크게 잃는다."
+
+msgid "Talks often, spreads ripples of distrust after witnessed trouble, and uncovers hidden traits around them sooner."
+msgstr "말이 많고, 문제를 목격하면 불신을 퍼뜨리며, 주변 사람의 숨은 특성을 더 빨리 알아낸다."
+
+msgid "Drops trust sharply on witnessed crimes and brings them up quickly out of self-preservation."
+msgstr "범죄를 목격하면 신뢰를 크게 잃고, 제 살길을 찾느라 금방 입을 연다."
+
+msgid "Discounts casual warmth heavily, builds trust very slowly, and keeps a suspicious tone around strangers."
+msgstr "가벼운 친절은 거의 믿지 않고, 신뢰를 아주 천천히 쌓으며, 낯선 이에게 의심 섞인 말투를 쓴다."
+
+msgid "Measures deeds and margins over flattery, weighing every bargain and risk carefully."
+msgstr "아첨보다 행동과 이문을 따지고, 모든 거래와 위험을 꼼꼼히 저울질한다."
+
+msgid "Gentle when patching up or grieving, and forms deep warmth and respect for anyone who helps an ally."
+msgstr "치료하거나 슬퍼할 때 다정하며, 동료를 도운 사람에게 깊은 정과 존중을 품는다."
+
+msgid "Smooth talker whose casual chatter carries extra warmth and takes the sting out of tense moments."
+msgstr "말솜씨가 좋아 가벼운 잡담에도 정이 더 묻어나고, 긴장된 순간을 누그러뜨린다."
+
+msgid "Stern and rule-minded in speech, expecting discipline after fights and holding little patience for slackers."
+msgstr "엄하고 규칙을 중시하는 말투로, 싸움 뒤엔 규율을 기대하고 게으른 자를 참지 못한다."
+
+msgid "Fierce and uncompromising in battle and crime reactions, respecting grit and scorning hesitation."
+msgstr "전투와 범죄에 사납고 단호하게 반응하며, 근성을 존중하고 머뭇거림을 경멸한다."
+
+msgid "Steady, methodical speaker who keeps track of gear, routes, and reliable companions."
+msgstr "차분하고 체계적으로 말하며, 장비와 경로, 믿을 만한 동료를 잘 챙긴다."
+
+msgid "Resists rattled nerves after heavy fights and knockouts, steadying allies when things turn rough."
+msgstr "치열한 전투나 기절 뒤에도 흔들리지 않고, 상황이 험해지면 동료를 다잡아 준다."
+
+msgid "Stays rattled longer after close calls and urges companions to check the flanks and patch up early."
+msgstr "위기를 넘긴 뒤 오래 불안해하며, 동료에게 측면을 살피고 일찍 치료하라고 재촉한다."
+
+msgid "Observant on the road and quick to spot trouble or suspicious movement nearby."
+msgstr "길 위에서 눈치가 빠르고, 근처의 문제나 수상한 움직임을 금방 알아챈다."
+
+msgid "Takes friendly talk at face value, warms up easily from chatter, and rarely suspects foul play."
+msgstr "친근한 말을 곧이곧대로 받아들이고, 잡담으로 쉽게 마음을 열며, 좀처럼 수상한 낌새를 의심하지 않는다."
+
+msgid "Prefers solitude, initiates chatter rarely, warms up very slowly, and keeps replies brief."
+msgstr "혼자 있기를 좋아해 먼저 말을 거는 일이 드물고, 아주 천천히 마음을 열며, 대답이 짧다."
+
+msgid "Warms up quickly to new faces, starts friendly chatter often, and bonds rapidly with companions."
+msgstr "새 얼굴에게 금방 마음을 열고, 친근한 잡담을 자주 걸며, 동료와 빠르게 가까워진다."
+
+msgid "Builds deep bonds with their inner circle while staying cool and slow to warm up toward outsiders."
+msgstr "가까운 사람들과는 깊은 유대를 쌓지만, 바깥 사람에게는 냉담하고 천천히 마음을 연다."
+
+msgid "Hostility fades very slowly, avoidance lasts much longer, and old slights keep resurfacing in dialogue."
+msgstr "적대감이 아주 천천히 사그라들고, 피하는 기간이 훨씬 길며, 옛 앙금이 대화에 자꾸 다시 떠오른다."
+
+msgid "Bad blood softens faster over time, helpful deeds clear hostility quickly, and avoidance cools fast."
+msgstr "나쁜 감정이 시간이 지나며 빨리 누그러지고, 도움을 주면 적대감이 금방 풀리며, 피하는 것도 빨리 식는다."
+
+msgid "Softens tense exchanges when nearby and gradually cools down hostility between rivals in earshot."
+msgstr "근처에 있으면 긴장된 대화를 누그러뜨리고, 들리는 곳의 앙숙 사이 적대감을 서서히 식힌다."
+
+msgid "Gains respect faster toward capable fighters, medics, and leaders, and speaks with open deference."
+msgstr "유능한 전사, 의사, 지도자에게 존중을 더 빨리 품고, 공손하게 말한다."
+
+msgid "Shrugs off casual pleasantries and only shifts trust or respect through costly deeds, though once earned it holds."
+msgstr "가벼운 인사치레는 흘려듣고 값비싼 행동으로만 신뢰나 존중이 움직이지만, 한 번 얻으면 오래 간다."
+
+msgid "Takes harm or slights against close friends personally and pushes back sharply against whoever wronged them."
+msgstr "가까운 친구가 입은 피해나 모욕을 제 일처럼 여기고, 잘못한 자에게 거세게 맞선다."
+
+msgid "Honorable"
+msgstr "명예로움"
+
+msgid "Traitorous"
+msgstr "배신자"
+
+msgid "Smart"
+msgstr "영리함"
+
+msgid "Dumb"
+msgstr "우둔함"
+
+msgid "Brave"
+msgstr "용감함"
+
+msgid "Fearful"
+msgstr "겁 많음"
+
+msgid "Kind"
+msgstr "친절함"
+
+msgid "Cruel"
+msgstr "잔인함"
+
+msgid "Normal"
+msgstr "평범함"
+
+msgid "Maniacal"
+msgstr "광기"
+
+msgid "Plain"
+msgstr "평범한"
+
+msgid "Auto"
+msgstr "자동"
+
+msgid "Roll Kenshi's base personality naturally from the character or faction."
+msgstr "캐릭터나 세력에서 켄시의 기본 성격을 자연스럽게 정한다."
+
+msgid "Principled and duty-minded; favors Stoic and Warmhearted voices."
+msgstr "원칙과 의무를 중시한다. 무뚝뚝함과 다정함 목소리를 선호한다."
+
+msgid "Self-serving and opportunistic; favors Guarded, Smooth, and Dry Wit voices."
+msgstr "이기적이고 기회주의적이다. 경계함, 능글맞음, 건조한 재치 목소리를 선호한다."
+
+msgid "Analytical and observant; favors Dry Wit, Guarded, and Smooth voices."
+msgstr "분석적이고 관찰력이 좋다. 건조한 재치, 경계함, 능글맞음 목소리를 선호한다."
+
+msgid "Simple and straightforward; favors Blunt, Warmhearted, and Brash voices."
+msgstr "단순하고 솔직하다. 직설적, 다정함, 건방짐 목소리를 선호한다."
+
+msgid "Fearless in a fight; favors Brash and Stoic voices."
+msgstr "싸움에서 두려움이 없다. 건방짐과 무뚝뚝함 목소리를 선호한다."
+
+msgid "Cautious and jumpy; favors Rattled, Guarded, and Fatalist voices."
+msgstr "조심스럽고 겁이 많다. 불안함, 경계함, 체념 목소리를 선호한다."
+
+msgid "Warm / Kind"
+msgstr "따뜻함 / 친절함"
+
+msgid "Compassionate and open; favors Warmhearted, Earnest, and Dry Wit voices."
+msgstr "동정심 많고 열린 성격이다. 다정함, 진지함, 건조한 재치 목소리를 선호한다."
+
+msgid "Cold / Cruel"
+msgstr "냉정함 / 잔인함"
+
+msgid "Harsh and unsympathetic; favors Prickly, Blunt, and Brash voices."
+msgstr "거칠고 인정이 없다. 까칠함, 직설적, 건방짐 목소리를 선호한다."
+
+msgid "Everyday wasteland temperament; favors Dry Wit, Warmhearted, and Stoic voices."
+msgstr "평범한 황무지 기질이다. 건조한 재치, 다정함, 무뚝뚝함 목소리를 선호한다."
+
+msgid "Unhinged and unpredictable; favors Brash, Eccentric, and Prickly voices."
+msgstr "정신이 나가 종잡을 수 없다. 건방짐, 괴짜, 까칠함 목소리를 선호한다."
+
+msgid "Detect speech culture automatically from race and faction."
+msgstr "종족과 세력으로 말투 문화를 자동으로 정한다."
+
+msgid "Wasteland"
+msgstr "황무지"
+
+msgid "General wasteland sayings with no regional accent."
+msgstr "지역 사투리 없는 일반적인 황무지 격언."
+
+msgid "Shek"
+msgstr "셰크"
+
+msgid "Shek warrior idioms and honour-focused phrasing."
+msgstr "셰크 전사의 관용구와 명예를 중시하는 표현."
+
+msgid "Hive"
+msgstr "하이브"
+
+msgid "Hiver speech patterns and hive-born idioms."
+msgstr "하이브인의 말버릇과 하이브 태생의 관용구."
+
+msgid "Skeleton"
+msgstr "스켈레톤"
+
+msgid "Long-lived Skeleton perspective and old-world sayings."
+msgstr "오래 산 스켈레톤의 관점과 옛 세계의 격언."
+
+msgid "Holy Nation"
+msgstr "신성 왕국"
+
+msgid "Okranite phrasing and Holy Nation expressions."
+msgstr "오크란 교인의 어법과 신성 왕국의 표현."
+
+msgid "Swamp"
+msgstr "습지"
+
+msgid "Swamper slang and gang-town expressions."
+msgstr "습지인의 은어와 갱단 마을의 표현."
+
+msgid "United Cities"
+msgstr "도시 연합"
+
+msgid "Empire and Traders Guild expressions."
+msgstr "제국과 상인 조합의 표현."
+
+msgid "Roll vocabulary register naturally from culture, voice, and traits."
+msgstr "문화, 목소리, 특성으로 어휘 수준을 자연스럽게 정한다."
+
+msgid "Everyday wasteland vocabulary."
+msgstr "평범한 황무지 어휘."
+
+msgid "Street"
+msgstr "거리"
+
+msgid "Rough, clipped drifter and gutter slang."
+msgstr "거칠고 짧게 끊는 떠돌이와 뒷골목 은어."
+
+msgid "Formal"
+msgstr "격식"
+
+msgid "Measured, educated, noble or official phrasing."
+msgstr "절제되고 교양 있는, 귀족이나 관리의 어법."
+
+msgid "Mercenary"
+msgstr "용병"
+
+msgid "Hardened soldier and caravan-guard jargon."
+msgstr "노련한 병사와 캐러밴 호위의 은어."
+
+msgid "Old-World"
+msgstr "옛 세계"
+
+msgid "Archaic, solemn, ancient phrasing."
+msgstr "예스럽고 엄숙한 옛 어법."
+
+msgid "Roll stress-coping style naturally from personality and traits."
+msgstr "성격과 특성으로 스트레스 대처 방식을 자연스럽게 정한다."
+
+msgid "Aggressive"
+msgstr "공격적"
+
+msgid "Snaps and escalates under wounds, hunger, or crisis."
+msgstr "부상, 굶주림, 위기 속에서 폭발하고 일을 키운다."
+
+msgid "Withdrawn"
+msgstr "위축"
+
+msgid "Clams up and falls into pointed silence under pressure."
+msgstr "압박을 받으면 입을 닫고 의미심장하게 침묵한다."
+
+msgid "Appeasing"
+msgstr "달래기"
+
+msgid "Hedges, smooths tensions, and tries to de-escalate."
+msgstr "얼버무리고 긴장을 누그러뜨리며 사태를 진정시키려 한다."
+
+msgid "Deflective"
+msgstr "회피"
+
+msgid "Uses dry gallows humor and understatement to dodge pressure."
+msgstr "메마른 블랙 유머와 절제된 말로 압박을 피한다."
+
+msgid "Infer rank from squad leadership, unique status, or Fiefdom roles."
+msgstr "분대 지휘, 고유 캐릭터 여부, 피프덤 역할로 계급을 추정한다."
+
+msgid "Slave"
+msgstr "노예"
+
+msgid "Subordinate slave rank."
+msgstr "하급 노예 계급."
+
+msgid "Recruit"
+msgstr "신참"
+
+msgid "Junior member."
+msgstr "하급 구성원."
+
+msgid "Member"
+msgstr "구성원"
+
+msgid "Full squad member."
+msgstr "정식 분대원."
+
+msgid "Officer"
+msgstr "장교"
+
+msgid "Squad officer."
+msgstr "분대 장교."
+
+msgid "Commander"
+msgstr "지휘관"
+
+msgid "Top leader."
+msgstr "최고 지도자."
+
+msgid "Living Voices"
+msgstr "Living Voices"
+
+msgid "Base Personality"
+msgstr "기본 성격"
+
+msgid "Speech Culture"
+msgstr "말투 문화"
+
+msgid "Vocabulary"
+msgstr "어휘"
+
+msgid "Stress Style"
+msgstr "스트레스 대처"
+
+msgid "Rank"
+msgstr "계급"
+
+msgid "Custom Personality Axes"
+msgstr "사용자 지정 성격 축"
+
+msgid "Warmth"
+msgstr "온기"
+
+msgid "Boldness"
+msgstr "대담함"
+
+msgid "Pride"
+msgstr "자존심"
+
+msgid "Cadence"
+msgstr "말투 리듬"
+
+msgid "Custom Traits"
+msgstr "사용자 지정 특성"
+
+msgid "Voice"
+msgstr "목소리"
+
+msgid "Roll a voice naturally from base personality and culture."
+msgstr "기본 성격과 문화로 목소리를 자연스럽게 정한다."
+
+msgid "None"
+msgstr "없음"
+
+msgid "Leave this trait slot empty."
+msgstr "이 특성 칸을 비워 둔다."
+
+msgid "Never speaks Living Voices dialogue lines."
+msgstr "Living Voices 대사를 절대 말하지 않는다."
+
+msgid "Axis centre: Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}."
+msgstr "축 중심: 온기 {1}, 대담함 {2}, 자존심 {3}, 말투 리듬 {4}."
+
+msgid "Not available for Skeletons"
+msgstr "스켈레톤은 사용할 수 없음"
+
+msgid "Already picked in another slot"
+msgstr "이미 다른 칸에서 선택함"
+
+msgid "Clashes with {1}"
+msgstr "{1}와(과) 충돌함"
+
+msgid "Trait {1}"
+msgstr "특성 {1}"
+
+msgid "Steady"
+msgstr "평온"
+
+msgid "Weary"
+msgstr "지침"
+
+msgid "Rattled"
+msgstr "불안"
+
+msgid "Wounded"
+msgstr "부상"
+
+msgid "Grim"
+msgstr "침울"
+
+msgid "Buoyant"
+msgstr "들뜸"
+
+msgid "Starvation-scarred"
+msgstr "굶주림의 상흔"
+
+msgid "Betrayal-hardened"
+msgstr "배신으로 굳어짐"
+
+msgid "Battle-tested"
+msgstr "전투 경험"
+
+msgid "Mercy-touched"
+msgstr "자비를 겪음"
+
+msgid "Limb-scarred"
+msgstr "사지의 상흔"
+
+msgid "Patched me up"
+msgstr "나를 치료해 줌"
+
+msgid "Carried me out of danger"
+msgstr "위험에서 나를 업고 나옴"
+
+msgid "Got me into a bed"
+msgstr "나를 침대에 눕혀 줌"
+
+msgid "Freed me from a cage"
+msgstr "우리에서 나를 풀어 줌"
+
+msgid "Fought side by side"
+msgstr "나란히 싸움"
+
+msgid "Hit me in a fight"
+msgstr "싸움에서 나를 때림"
+
+msgid "Saw me go down"
+msgstr "내가 쓰러지는 걸 봄"
+
+msgid "Caught committing a crime"
+msgstr "범죄를 저지르다 걸림"
+
+msgid "Traded together"
+msgstr "함께 거래함"
+
+msgid "Joined up together"
+msgstr "함께 합류함"
+
+msgid "Walked the same roads"
+msgstr "같은 길을 걸음"
+
+msgid "Shared a hard loss"
+msgstr "쓰라린 상실을 함께 겪음"
+
+msgid "Unfinished argument"
+msgstr "끝나지 않은 말다툼"
+
+msgid "Grew bolder"
+msgstr "더 대담해짐"
+
+msgid "Grew harder"
+msgstr "더 모질어짐"
+
+msgid "Warmed up"
+msgstr "마음을 엶"
+
+msgid "Was humbled"
+msgstr "겸손해짐"
+
+msgid "Snapped at them in anger"
+msgstr "화가 나서 쏘아붙임"
+
+msgid "Locked me in a cage"
+msgstr "나를 우리에 가둠"
+
+msgid "Turned me in for a bounty"
+msgstr "현상금 때문에 나를 넘김"
+
+msgid "Cold"
+msgstr "차가움"
+
+msgid "Warm"
+msgstr "따뜻함"
+
+msgid "Neutral"
+msgstr "중립"
+
+msgid "Suspicious"
+msgstr "의심"
+
+msgid "Trusting"
+msgstr "신뢰"
+
+msgid "Contempt"
+msgstr "경멸"
+
+msgid "Reverent"
+msgstr "경외"
+
+msgid "Survival"
+msgstr "생존"
+
+msgid "Honor"
+msgstr "명예"
+
+msgid "Gain"
+msgstr "이득"
+
+msgid "Loyalty"
+msgstr "충성"
+
+msgid "Truth"
+msgstr "진실"
+
+msgid "Autonomy"
+msgstr "자율"
+
+msgid "PatchingUp"
+msgstr "치료"
+
+msgid "AfterBattle"
+msgstr "전투 후"
+
+msgid "RoadArrival"
+msgstr "길 위 도착"
+
+msgid "TavernChatter"
+msgstr "술집 잡담"
+
+msgid "Grief"
+msgstr "애도"
+
+msgid "CrimeReaction"
+msgstr "범죄 반응"
+
+msgid "CombatTaunt"
+msgstr "전투 도발"
+
+msgid "AllyDown"
+msgstr "동료 쓰러짐"
+
+msgid "{1} (weathered)"
+msgstr "{1} (바램)"
+
+msgid "[grace]"
+msgstr "[유예]"
+
+msgid "Stoic"
+msgstr "무뚝뚝함"
+
+msgid "Dry Wit"
+msgstr "건조한 재치"
+
+msgid "Prickly"
+msgstr "까칠함"
+
+msgid "Warmhearted"
+msgstr "다정함"
+
+msgid "Guarded"
+msgstr "경계함"
+
+msgid "Blunt"
+msgstr "직설적"
+
+msgid "Brash"
+msgstr "건방짐"
+
+msgid "Literally Silent"
+msgstr "완전한 침묵"
+
+msgid "Earnest"
+msgstr "진지함"
+
+msgid "Fatalist"
+msgstr "체념"
+
+msgid "Smooth"
+msgstr "능글맞음"
+
+msgid "Eccentric"
+msgstr "괴짜"
+
+msgid "Ambient chatter enabled"
+msgstr "주변 잡담 사용"
+
+msgid "Allow squadmates to start idle tavern and wilderness conversations on their own."
+msgstr "분대원끼리 술집과 야외에서 스스로 한가한 대화를 시작하게 한다."
+
+msgid "Ambient chatter interval (sec)"
+msgstr "주변 잡담 간격 (초)"
+
+msgid "Average game seconds between organic ambient conversations; each gap is random, from half to one and a half times this (higher = quieter travel; at 3x speed, 120s is about 40 real seconds)."
+msgstr "자연스러운 주변 대화 사이의 평균 게임 시간(초). 간격은 매번 이 값의 절반에서 1.5배 사이로 무작위다 (높을수록 이동이 조용하다. 3배속에서 120초는 실제 약 40초)."
+
+msgid "Combat barks enabled"
+msgstr "전투 외침 사용"
+
+msgid "Allow mid-combat enemy taunts and ally-down callouts."
+msgstr "전투 중 적 도발과 동료가 쓰러졌을 때의 외침을 허용한다."
+
+msgid "Combat bark cooldown (sec)"
+msgstr "전투 외침 대기 시간 (초)"
+
+msgid "Minimum game seconds between mid-combat barks across the squad."
+msgstr "분대 전체에서 전투 중 외침 사이의 최소 게임 시간(초)."
+
+msgid "Personality growth"
+msgstr "성격 변화"
+
+msgid "Let lived events slowly move a squadmate's personality: fights survived make them bolder, beatings humble them, losing friends hardens them, kindness thaws them."
+msgstr "겪은 일로 분대원의 성격이 서서히 변한다. 살아남은 싸움은 대담하게, 얻어맞은 일은 겸손하게, 친구를 잃은 일은 모질게, 친절은 마음을 녹인다."
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
+msgid "Unknown voice"
+msgstr "알 수 없는 목소리"
+
+msgid "Unknown personality"
+msgstr "알 수 없는 성격"
+
+msgid "Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}. Right-click -> Personality & bonds to inspect."
+msgstr "온기 {1}, 대담함 {2}, 자존심 {3}, 말투 리듬 {4}. 우클릭 -> 성격과 유대에서 확인."
+
+msgid "Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal."
+msgstr "대화를 나누며 드러난다. 우클릭 -> 성격과 유대에서 확인하거나 공개."
+
+msgid "Personality"
+msgstr "성격"
+
+msgid "Kenshi's own personality for this character, uncovered through conversation."
+msgstr "이 캐릭터의 켄시 고유 성격. 대화를 통해 드러난다."
+
+msgid "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds)."
+msgstr "대화를 나누며 드러나기 전까지 숨겨져 있다 (또는 성격과 유대에서 공개)."
+
+msgid "Living Voices - Update Saved Characters?"
+msgstr "Living Voices: 저장된 캐릭터를 업데이트할까요?"
+
+msgid "{1} non-speaking character (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgid_plural "{1} non-speaking characters (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgstr[0] "말하지 않는 캐릭터 {1}명(안개인, 어인, 하이브 여왕)은 침묵하게 됩니다."
+
+msgid "{1}, and {2} more"
+msgstr "{1} 외 {2}명"
+
+msgid "{1} unique character has updated in-character presets ({2})."
+msgid_plural "{1} unique characters have updated in-character presets ({2})."
+msgstr[0] "고유 캐릭터 {1}명의 캐릭터 맞춤 프리셋이 업데이트되었습니다 ({2})."
+
+msgid "Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?"
+msgstr "이 캐릭터들의 목소리나 특성을 직접 수정한 내용은 초기화되어 맞춰집니다. 지금 이 캐릭터들을 패치할까요?"
+
+msgid "Patch characters ({1})"
+msgstr "캐릭터 패치 ({1})"
+
+msgid "({1} profiles, {2} bonds)"
+msgstr "(프로필 {1}개, 유대 {2}개)"
+
+msgid "Chatter ({1})"
+msgstr "잡담 ({1})"
+
+msgid "No profiled characters yet. Let a couple of seconds pass in game."
+msgstr "아직 프로필이 만들어진 캐릭터가 없습니다. 게임에서 몇 초 지나게 두세요."
+
+msgid "Mood: {1}"
+msgstr "기분: {1}"
+
+msgid "Warmth {1}   Boldness {2}   Pride {3}   Cadence {4}"
+msgstr "온기 {1}   대담함 {2}   자존심 {3}   말투 리듬 {4}"
+
+msgid "Temperament: Unknown (uncovered through dialogue exchanges)"
+msgstr "기질: 알 수 없음 (대화를 나누며 드러남)"
+
+msgid "Rank: Auto ({1})"
+msgstr "계급: 자동 ({1})"
+
+msgid "Rank: {1}"
+msgstr "계급: {1}"
+
+msgid "Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base)."
+msgstr "클릭하면 이 캐릭터의 개인 계급을 바꿉니다 (자동은 분대 기본값, 다음엔 세력 기본값을 따릅니다)."
+
+msgid "Faction base: {1}"
+msgstr "세력 기본값: {1}"
+
+msgid "Default rank for everyone in this faction whose personal rank is Auto."
+msgstr "개인 계급이 자동인 이 세력 전원의 기본 계급."
+
+msgid "Squad ({1}): {2}"
+msgstr "분대 ({1}): {2}"
+
+msgid "Default rank for everyone in squad '{1}' whose personal rank is Auto (overrides Faction base)."
+msgstr "개인 계급이 자동인 '{1}' 분대 전원의 기본 계급 (세력 기본값보다 우선)."
+
+msgid "Values: {1}"
+msgstr "가치관: {1}"
+
+msgid "Vocabulary: {1}   Stress style: {2}"
+msgstr "어휘: {1}   스트레스 대처: {2}"
+
+msgid "Formative scars: {1}"
+msgstr "성격을 만든 상흔: {1}"
+
+msgid "[Criminal]"
+msgstr "[범죄]"
+
+msgid "[Social]"
+msgstr "[사회]"
+
+msgid "{1} trait and other personality details not yet uncovered."
+msgid_plural "{1} traits and other personality details not yet uncovered."
+msgstr[0] "특성 {1}개와 그 밖의 성격이 아직 드러나지 않았습니다."
+
+msgid "Some personality details not yet uncovered through conversation."
+msgstr "일부 성격이 아직 대화로 드러나지 않았습니다."
+
+msgid "Directional Bonds ({1})"
+msgstr "방향성 유대 ({1})"
+
+msgid "No personal bonds recorded yet."
+msgstr "아직 기록된 개인 유대가 없습니다."
+
+msgid "Fighting side by side, bandaging, carrying, trading or traveling together builds them."
+msgstr "나란히 싸우거나, 붕대를 감아 주거나, 업어 나르거나, 함께 거래하거나 여행하면 쌓입니다."
+
+msgid "(calls \"{1}\")"
+msgstr "(\"{1}\"(이)라고 부름)"
+
+msgid "Memories: {1}"
+msgstr "기억: {1}"
+
+msgid "No dynamic lines spoken yet. Press a topic button on the Profile tab."
+msgstr "아직 나온 동적 대사가 없습니다. 프로필 탭에서 주제 버튼을 누르세요."
+
+msgid "Keep existing profiles"
+msgstr "기존 프로필 유지"
+
+msgid "Profile & Bonds"
+msgstr "프로필과 유대"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Reveal all (debug)"
+msgstr "모두 공개 (디버그)"
+
+msgid "Banter"
+msgstr "잡담"
+
+msgid "Patching Up"
+msgstr "치료"
+
+msgid "After Battle"
+msgstr "전투 후"
+
+msgid "Road Arrival"
+msgstr "길 위 도착"
+
+msgid "Crime"
+msgstr "범죄"
+
+msgid "Personality & bonds"
+msgstr "성격과 유대"
+
+msgid "Romance enabled (opt-in)"
+msgstr "로맨스 사용 (선택)"
+
+msgid "Enable opt-in romance mechanics and controls on the Bonds & Romance tab (Off by default; family members are always excluded)."
+msgstr "유대와 로맨스 탭에서 선택형 로맨스 기능과 조작을 켭니다 (기본은 꺼짐. 가족은 항상 제외)."
+
+msgid "Organic romance (autonomous courtship)"
+msgstr "자연스러운 로맨스 (스스로 구애)"
+
+msgid "When Romance is enabled, allow deeply bonded compatible characters to start courting on their own without requiring a player nudge (Off by default)."
+msgstr "로맨스가 켜져 있을 때, 깊이 유대를 쌓은 어울리는 캐릭터들이 플레이어가 밀어주지 않아도 스스로 구애를 시작하게 합니다 (기본은 꺼짐)."
+
+msgid "Leader"
+msgstr "지도자"
+
+msgid "Choose Personal Rank"
+msgstr "개인 계급 선택"
+
+msgid "Auto ({1})"
+msgstr "자동 ({1})"
+
+msgid "Inherit from Squad default, Faction default, or role"
+msgstr "분대 기본값, 세력 기본값 또는 역할을 따름"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals"
+msgstr "최고 지도자: 누구도 명령하거나 훈계하거나 나무라지 않음. 공동 지도자끼리는 대등하게 말함"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals."
+msgstr "최고 지도자: 누구도 명령하거나 훈계하거나 나무라지 않음. 공동 지도자끼리는 대등하게 말함."
+
+msgid "Senior field commander below sovereign Leader"
+msgstr "최고 지도자 아래의 고위 현장 지휘관"
+
+msgid "Senior field commander."
+msgstr "고위 현장 지휘관."
+
+msgid "Squad officer or veteran sergeant"
+msgstr "분대 장교 또는 노련한 부사관"
+
+msgid "Full standing member"
+msgstr "정식 구성원"
+
+msgid "Junior member or new hand"
+msgstr "하급 구성원 또는 신참"
+
+msgid "Subordinate slave rank"
+msgstr "하급 노예 계급"
+
+msgid "Squad Default Rank"
+msgstr "분대 기본 계급"
+
+msgid "Faction Default Rank"
+msgstr "세력 기본 계급"
+
+msgid "Infer naturally (Leader is personal-only, never a mass default)"
+msgstr "자연스럽게 추정 (지도자는 개인 지정만 가능, 일괄 기본값 불가)"
+
+msgid "Senior commanders by default"
+msgstr "기본적으로 고위 지휘관"
+
+msgid "Officers by default"
+msgstr "기본적으로 장교"
+
+msgid "Full members by default"
+msgstr "기본적으로 정식 구성원"
+
+msgid "Junior recruits by default"
+msgstr "기본적으로 신참"
+
+msgid "Slaves by default"
+msgstr "기본적으로 노예"
+
+msgid "Pick Character to Link"
+msgstr "연결할 캐릭터 선택"
+
+msgid "Currently"
+msgstr "현재"
+
+msgid "Your Squads"
+msgstr "내 분대"
+
+msgid "Townspeople"
+msgstr "마을 사람"
+
+msgid "Other Named Characters"
+msgstr "그 밖의 이름 있는 캐릭터"
+
+msgid "Choose Family or Mentor Tie"
+msgstr "가족 또는 사제 관계 선택"
+
+msgid "Blood Family ({1})"
+msgstr "혈연 가족 ({1})"
+
+msgid "Siblings (brother / sister)"
+msgstr "형제자매"
+
+msgid "{1} and {2} share parents (creates unseen parents if needed)"
+msgstr "{1}와(과) {2}은(는) 부모가 같음 (필요하면 보이지 않는 부모를 만듦)"
+
+msgid "{1} is parent of {2}"
+msgstr "{1}은(는) {2}의 부모"
+
+msgid "Biological parent and child"
+msgstr "친부모와 자식"
+
+msgid "{1} is child of {2}"
+msgstr "{1}은(는) {2}의 자식"
+
+msgid "Biological child and parent"
+msgstr "친자식과 부모"
+
+msgid "First cousins"
+msgstr "사촌"
+
+msgid "Links their parent branches as siblings in the family tree"
+msgstr "가계도에서 두 사람의 부모 쪽을 형제자매로 연결"
+
+msgid "{1} and {2} were born of the same hive clutch"
+msgstr "{1}와(과) {2}은(는) 같은 하이브 둥지에서 태어남"
+
+msgid "Clutch Kin"
+msgstr "한 둥지 혈족"
+
+msgid "Adoption & Marriage"
+msgstr "입양과 결혼"
+
+msgid "{1} adopted {2} (parent)"
+msgstr "{1}이(가) {2}을(를) 입양함 (부모)"
+
+msgid "Adoptive parent and child (works across all species, including robots)"
+msgstr "양부모와 양자식 (로봇을 포함해 모든 종족에 가능)"
+
+msgid "{1} was adopted by {2} (child)"
+msgstr "{1}은(는) {2}에게 입양됨 (자식)"
+
+msgid "Adoptive child and parent"
+msgstr "양자식과 양부모"
+
+msgid "Adoptive siblings"
+msgstr "입양 형제자매"
+
+msgid "Raised together as siblings by adoption"
+msgstr "입양으로 형제자매처럼 함께 자람"
+
+msgid "Married spouses"
+msgstr "결혼한 배우자"
+
+msgid "Marries {1} and {2} and links their relatives as in-laws"
+msgstr "{1}와(과) {2}을(를) 결혼시키고 친척을 사돈으로 연결"
+
+msgid "Found Family & Mentorship"
+msgstr "맺은 가족과 사제 관계"
+
+msgid "Sworn siblings (oath-bound)"
+msgstr "의형제 (맹세로 맺음)"
+
+msgid "Lifelong found-family sibling oath across any species"
+msgstr "어느 종족이든 평생을 맹세한 의형제"
+
+msgid "{1} mentors {2}"
+msgstr "{1}이(가) {2}을(를) 가르침"
+
+msgid "{1} is mentor; {2} is apprentice"
+msgstr "{1}은(는) 스승, {2}은(는) 제자"
+
+msgid "{1} is apprentice of {2}"
+msgstr "{1}은(는) {2}의 제자"
+
+msgid "{2} is mentor; {1} is apprentice"
+msgstr "{2}은(는) 스승, {1}은(는) 제자"
+
+msgid "Romance Mechanics (Opt-In)"
+msgstr "로맨스 기능 (선택)"
+
+msgid "Off (default)"
+msgstr "꺼짐 (기본)"
+
+msgid "No romance controls or courtship; bonds stay strictly platonic"
+msgstr "로맨스 조작과 구애 없음. 유대는 철저히 우정으로만 남음"
+
+msgid "Player-nudged only"
+msgstr "플레이어가 밀어줄 때만"
+
+msgid "Characters never start dating or break up unless you nudge or configure them"
+msgstr "직접 밀어주거나 설정하지 않으면 캐릭터들이 사귀거나 헤어지지 않음"
+
+msgid "Organic & player-nudged"
+msgstr "자연스럽게 + 플레이어 유도"
+
+msgid "Organic & nudged"
+msgstr "자연 + 유도"
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "Deeply bonded compatible pairs can spark courtship naturally, plus player nudges"
+msgstr "깊이 유대를 쌓은 어울리는 한 쌍이 자연스럽게 구애를 시작할 수 있고, 플레이어도 밀어줄 수 있음"
+
+msgid "Romance Availability"
+msgstr "로맨스 가능 대상"
+
+msgid "Open (any)"
+msgstr "열림 (누구나)"
+
+msgid "Eligible with men, women, or single-sex races"
+msgstr "남성, 여성 또는 단일 성별 종족과 가능"
+
+msgid "Men"
+msgstr "남성"
+
+msgid "Interested in men only"
+msgstr "남성에게만 관심"
+
+msgid "Women"
+msgstr "여성"
+
+msgid "Interested in women only"
+msgstr "여성에게만 관심"
+
+msgid "Not interested"
+msgstr "관심 없음"
+
+msgid "Strictly platonic; never enters courtship"
+msgstr "철저히 우정만. 절대 구애하지 않음"
+
+msgid "Configure Romantic Status"
+msgstr "연애 상태 설정"
+
+msgid "Nudge together (in-play)"
+msgstr "함께 밀어주기 (플레이 중)"
+
+msgid "Encourage them to pair up and test the waters naturally"
+msgstr "두 사람이 자연스럽게 짝을 이루고 마음을 떠보도록 북돋움"
+
+msgid "Set as Courting"
+msgstr "구애 중으로 설정"
+
+msgid "Configure active courtship with {1}"
+msgstr "{1}와(과)의 구애를 설정"
+
+msgid "Set as Partners"
+msgstr "연인으로 설정"
+
+msgid "Configure committed partnership with {1}"
+msgstr "{1}와(과)의 진지한 연인 관계를 설정"
+
+msgid "Set as Married Spouses"
+msgstr "결혼한 배우자로 설정"
+
+msgid "Marry them and connect their family trees as in-laws"
+msgstr "두 사람을 결혼시키고 가계도를 사돈으로 연결"
+
+msgid "Cool off (back to friends)"
+msgstr "식히기 (친구로 돌아감)"
+
+msgid "Step back cleanly to platonic comrades"
+msgstr "깔끔하게 우정 어린 동료로 돌아감"
+
+msgid "Pick Character for Romance / Nudge"
+msgstr "로맨스 / 밀어주기 캐릭터 선택"
+
+msgid "Search..."
+msgstr "검색..."
+
+msgid "No matching choices."
+msgstr "일치하는 항목이 없습니다."
+
+msgid "Drag to move window"
+msgstr "드래그하여 창 이동"
+
+msgid "Follow: On"
+msgstr "따라가기: 켜짐"
+
+msgid "Follow: Off"
+msgstr "따라가기: 꺼짐"
+
+msgid "Characters ({1})"
+msgstr "캐릭터 ({1})"
+
+msgid "Close window (Esc)"
+msgstr "창 닫기 (Esc)"
+
+msgid "When On, clicking a character in the game world automatically switches this window to them."
+msgstr "켜져 있으면 게임 세계에서 캐릭터를 클릭할 때 이 창이 자동으로 그 캐릭터로 바뀝니다."
+
+msgid "Search characters..."
+msgstr "캐릭터 검색..."
+
+msgid "Squad"
+msgstr "분대"
+
+msgid "Town"
+msgstr "마을"
+
+msgid "Other"
+msgstr "기타"
+
+msgid "All"
+msgstr "전체"
+
+msgid "No characters in this filter."
+msgstr "이 필터에 해당하는 캐릭터가 없습니다."
+
+msgid "Profile"
+msgstr "프로필"
+
+msgid "Family & Kin ({1})"
+msgstr "가족과 혈족 ({1})"
+
+msgid "Bonds ({1})"
+msgstr "유대 ({1})"
+
+msgid "Bonds & Romance ({1})"
+msgstr "유대와 로맨스 ({1})"
+
+msgid "Romance: {1} v"
+msgstr "로맨스: {1} v"
+
+msgid "Opt-in romance setting (Off by default; synced with Mod Settings)."
+msgstr "선택형 로맨스 설정 (기본은 꺼짐. 모드 설정과 동기화됨)."
+
+msgid "Command & Hierarchy"
+msgstr "지휘와 서열"
+
+msgid "Rank: Auto ({1}) v"
+msgstr "계급: 자동 ({1}) v"
+
+msgid "Rank: {1} v"
+msgstr "계급: {1} v"
+
+msgid "Choose this character's personal hierarchy rank (including sovereign Leader)."
+msgstr "이 캐릭터의 개인 서열 계급을 고릅니다 (최고 지도자 포함)."
+
+msgid "Faction: {1} v"
+msgstr "세력: {1} v"
+
+msgid "Default rank for Auto-ranked members of this faction."
+msgstr "이 세력에서 계급이 자동인 구성원의 기본 계급."
+
+msgid "Squad: {1} v"
+msgstr "분대: {1} v"
+
+msgid "Default rank for Auto-ranked members of squad '{1}'."
+msgstr "'{1}' 분대에서 계급이 자동인 구성원의 기본 계급."
+
+msgid "Temperament & Individuality"
+msgstr "기질과 개성"
+
+msgid "Temperament axes are uncovered as you hear this character speak."
+msgstr "이 캐릭터가 말하는 걸 들을수록 기질 축이 드러납니다."
+
+msgid "Behavioral & Social Traits"
+msgstr "행동 및 사회적 특성"
+
+msgid "Some personality details are still uncovered."
+msgstr "아직 드러나지 않은 성격이 있습니다."
+
+msgid "No behavioral traits on this character."
+msgstr "이 캐릭터에게는 행동 특성이 없습니다."
+
+msgid "Blood Vendettas ({1})"
+msgstr "피의 복수 ({1})"
+
+msgid "maimed"
+msgstr "불구로 만듦"
+
+msgid "enslaved"
+msgstr "노예로 만듦"
+
+msgid "killed"
+msgstr "죽임"
+
+msgid "Avenged"
+msgstr "복수함"
+
+msgid "Sworn"
+msgstr "맹세함"
+
+msgid "Hide testing & sandbox tools ^"
+msgstr "테스트 및 샌드박스 도구 숨기기 ^"
+
+msgid "Show testing & sandbox tools v"
+msgstr "테스트 및 샌드박스 도구 보기 v"
+
+msgid "Reveal all hidden details"
+msgstr "숨겨진 정보 모두 공개"
+
+msgid "+ Add family or mentor tie..."
+msgstr "+ 가족 또는 사제 관계 추가..."
+
+msgid "Clutch-born species (clutchmates, adoption & mentors)"
+msgstr "둥지 태생 종족 (한 둥지 형제, 입양, 스승)"
+
+msgid "Synthetic (adoptive, sworn & mentor ties)"
+msgstr "인조 존재 (입양, 의형제, 사제 관계)"
+
+msgid "Lineage species (full blood, adoptive & in-law tree)"
+msgstr "혈통 종족 (친혈육, 입양, 사돈 가계도)"
+
+msgid "No family, clutchmate, sworn-sibling, or mentor ties recorded for {1}."
+msgstr "{1}에게 기록된 가족, 한 둥지 형제, 의형제, 사제 관계가 없습니다."
+
+msgid "Use '+ Add family or mentor tie...' above to link parents, siblings, cousins, clutchmates, spouses, adoptive kin, sworn siblings, or mentors. Extended relationships (aunts, uncles, nieces, nephews, cousins, and in-laws) resolve automatically."
+msgstr "위의 '+ 가족 또는 사제 관계 추가...'로 부모, 형제자매, 사촌, 한 둥지 형제, 배우자, 입양 가족, 의형제, 스승을 연결하세요. 확장 관계(고모, 삼촌, 조카, 사촌, 사돈)는 자동으로 정해집니다."
+
+msgid "Immediate Family"
+msgstr "직계 가족"
+
+msgid "Extended Family & In-Laws"
+msgstr "친척과 사돈"
+
+msgid "Fallen & Remembered Kin"
+msgstr "세상을 떠난 혈족"
+
+msgid "Remove tie"
+msgstr "관계 삭제"
+
+msgid "Synthetic character: platonic, adoptive, sworn, and mentor bonds only."
+msgstr "인조 캐릭터: 우정, 입양, 의형제, 사제 유대만 가능."
+
+msgid "Canonical character: romance locked."
+msgstr "정식 캐릭터: 로맨스 잠김."
+
+msgid "Interested in: {1} v"
+msgstr "관심 대상: {1} v"
+
+msgid "+ Nudge or configure couple..."
+msgstr "+ 밀어주기 또는 커플 설정..."
+
+msgid "Fighting side by side, bandaging, carrying, trading, or traveling together builds directional Warmth, Trust, and Respect."
+msgstr "나란히 싸우거나, 붕대를 감아 주거나, 업어 나르거나, 함께 거래하거나 여행하면 방향성 있는 온기, 신뢰, 존중이 쌓입니다."
+
+msgid "Nudged"
+msgstr "밀어줌"
+
+msgid "calls \"{1}\""
+msgstr "\"{1}\"(이)라고 부름"
+
+msgid "Trust"
+msgstr "신뢰"
+
+msgid "Respect"
+msgstr "존중"
+
+msgid "Break apart"
+msgstr "갈라서기"
+
+msgid "Marry"
+msgstr "결혼"
+
+msgid "Break up"
+msgstr "헤어지기"
+
+msgid "Cool off"
+msgstr "식히기"
+
+msgid "Nudge"
+msgstr "밀어주기"
+
+msgid "Set... v"
+msgstr "설정... v"
+
+msgid "All conversations ({1})"
+msgstr "모든 대화 ({1})"
+
+msgid "Involving {1}"
+msgstr "{1} 관련"
+
+msgid "Traces: Shown"
+msgstr "흔적: 표시"
+
+msgid "Traces: Hover only"
+msgstr "흔적: 마우스 올릴 때만"
+
+msgid "No dynamic lines spoken yet."
+msgstr "아직 나온 동적 대사가 없습니다."
+
+msgid "{1} hidden trait (uncovered through behavior or conversation)."
+msgid_plural "{1} hidden traits (uncovered through behavior or conversation)."
+msgstr[0] "숨겨진 특성 {1}개 (행동이나 대화로 드러남)."
+
+msgid "Clutchmate"
+msgstr "한 둥지 형제"
+
+msgid "Fallen Clutchmate"
+msgstr "세상을 떠난 한 둥지 형제"
+
+msgid "Husband"
+msgstr "남편"
+
+msgid "Wife"
+msgstr "아내"
+
+msgid "Spouse"
+msgstr "배우자"
+
+msgid "Late Husband"
+msgstr "고인이 된 남편"
+
+msgid "Late Wife"
+msgstr "고인이 된 아내"
+
+msgid "Late Spouse"
+msgstr "고인이 된 배우자"
+
+msgid "Father"
+msgstr "아버지"
+
+msgid "Mother"
+msgstr "어머니"
+
+msgid "Parent"
+msgstr "부모"
+
+msgid "Adoptive Father"
+msgstr "양아버지"
+
+msgid "Adoptive Mother"
+msgstr "양어머니"
+
+msgid "Adoptive Parent"
+msgstr "양부모"
+
+msgid "Son"
+msgstr "아들"
+
+msgid "Daughter"
+msgstr "딸"
+
+msgid "Child"
+msgstr "자식"
+
+msgid "Adoptive Son"
+msgstr "양아들"
+
+msgid "Adoptive Daughter"
+msgstr "양딸"
+
+msgid "Adoptive Child"
+msgstr "양자식"
+
+msgid "Brother"
+msgstr "형제"
+
+msgid "Sister"
+msgstr "자매"
+
+msgid "Sibling"
+msgstr "형제자매"
+
+msgid "Adoptive Brother"
+msgstr "입양 형제"
+
+msgid "Adoptive Sister"
+msgstr "입양 자매"
+
+msgid "Adoptive Sibling"
+msgstr "입양 형제자매"
+
+msgid "Half-Brother"
+msgstr "이복형제"
+
+msgid "Half-Sister"
+msgstr "이복자매"
+
+msgid "Half-Sibling"
+msgstr "이복 형제자매"
+
+msgid "Grandfather"
+msgstr "할아버지"
+
+msgid "Grandmother"
+msgstr "할머니"
+
+msgid "Grandparent"
+msgstr "조부모"
+
+msgid "Adoptive Grandfather"
+msgstr "양할아버지"
+
+msgid "Adoptive Grandmother"
+msgstr "양할머니"
+
+msgid "Adoptive Grandparent"
+msgstr "양조부모"
+
+msgid "Grandson"
+msgstr "손자"
+
+msgid "Granddaughter"
+msgstr "손녀"
+
+msgid "Grandchild"
+msgstr "손주"
+
+msgid "Uncle"
+msgstr "삼촌"
+
+msgid "Aunt"
+msgstr "이모"
+
+msgid "Parent's Sibling"
+msgstr "부모의 형제자매"
+
+msgid "Nephew"
+msgstr "조카"
+
+msgid "Niece"
+msgstr "조카딸"
+
+msgid "Sibling's Child"
+msgstr "형제자매의 자식"
+
+msgid "Cousin"
+msgstr "사촌"
+
+msgid "Stepfather"
+msgstr "의붓아버지"
+
+msgid "Stepmother"
+msgstr "의붓어머니"
+
+msgid "Stepparent"
+msgstr "의붓부모"
+
+msgid "Stepson"
+msgstr "의붓아들"
+
+msgid "Stepdaughter"
+msgstr "의붓딸"
+
+msgid "Stepchild"
+msgstr "의붓자식"
+
+msgid "Stepbrother"
+msgstr "의붓형제"
+
+msgid "Stepsister"
+msgstr "의붓자매"
+
+msgid "Stepsibling"
+msgstr "의붓 형제자매"
+
+msgid "Father-in-law"
+msgstr "시아버지 / 장인"
+
+msgid "Mother-in-law"
+msgstr "시어머니 / 장모"
+
+msgid "Parent-in-law"
+msgstr "시부모 / 장인장모"
+
+msgid "Son-in-law"
+msgstr "사위"
+
+msgid "Daughter-in-law"
+msgstr "며느리"
+
+msgid "Child-in-law"
+msgstr "사위 / 며느리"
+
+msgid "Brother-in-law"
+msgstr "처남 / 시숙"
+
+msgid "Sister-in-law"
+msgstr "처제 / 시누이"
+
+msgid "Sibling-in-law"
+msgstr "인척 형제자매"
+
+msgid "Sworn Brother"
+msgstr "의형제"
+
+msgid "Sworn Sister"
+msgstr "의자매"
+
+msgid "Sworn Sibling"
+msgstr "의남매"
+
+msgid "Mentor"
+msgstr "스승"
+
+msgid "Apprentice"
+msgstr "제자"
+
+msgid "Extended Kin"
+msgstr "먼 친척"
+
+msgid "Courting"
+msgstr "구애 중"
+
+msgid "Partners"
+msgstr "연인"
+
+msgid "Spouses"
+msgstr "배우자"
+
+msgid "Ex-partner (amicable)"
+msgstr "전 연인 (원만)"
+
+msgid "Ex-partner (bitter)"
+msgstr "전 연인 (앙금)"
+
+msgid "Friend"
+msgstr "친구"
+
+msgid "Close Friend"
+msgstr "절친한 친구"
+
+msgid "Trusted Comrade"
+msgstr "믿을 만한 전우"
+
+msgid "Friendly Rival"
+msgstr "선의의 맞수"
+
+msgid "Bitter Rival"
+msgstr "앙숙"
+
+msgid "Disliked"
+msgstr "싫어함"
+
+msgid "Bitter Enemy"
+msgstr "철천지원수"
+
+msgid "Configure Relationship"
+msgstr "관계 설정"
+
+msgid "Personal Standing"
+msgstr "개인적 관계"
+
+msgid "Close Friends"
+msgstr "절친한 친구"
+
+msgid "Deep warmth, trust, and old-road loyalty"
+msgstr "깊은 정, 신뢰, 오랜 길동무의 의리"
+
+msgid "Friends"
+msgstr "친구"
+
+msgid "Warm, trusting camaraderie"
+msgstr "따뜻하고 믿음직한 동료애"
+
+msgid "Trusted Comrades"
+msgstr "믿을 만한 전우"
+
+msgid "High professional trust and respect without personal warmth"
+msgstr "개인적인 정은 없지만 직업적 신뢰와 존중이 높음"
+
+msgid "Friendly Rivals"
+msgstr "선의의 맞수"
+
+msgid "Competitive score-keeping and strong mutual respect"
+msgstr "승부를 겨루며 서로 깊이 존중함"
+
+msgid "Bitter Rivals"
+msgstr "앙숙"
+
+msgid "Cold personal dislike paired with grudging respect for their skill"
+msgstr "개인적으로는 싫지만 실력은 마지못해 인정함"
+
+msgid "Bitter Enemies"
+msgstr "철천지원수"
+
+msgid "Deep hostility, distrust, and sharp friction"
+msgstr "깊은 적대감, 불신, 날카로운 마찰"
+
+msgid "Neutral Acquaintances (reset)"
+msgstr "그냥 아는 사이 (초기화)"
+
+msgid "Reset scores and clear grudges back to a clean slate"
+msgstr "점수를 초기화하고 앙금을 지워 처음 상태로 돌림"
+
+msgid "Romance & History"
+msgstr "로맨스와 과거"
+
+msgid "Encourage them to pair up naturally as warmth grows"
+msgstr "정이 깊어지면서 자연스럽게 짝을 이루도록 북돋움"
+
+msgid "Active courtship with {1}"
+msgstr "{1}와(과) 구애 중"
+
+msgid "Committed partnership with {1}"
+msgstr "{1}와(과) 진지한 연인 관계"
+
+msgid "Set as Amicable Exes"
+msgstr "원만한 전 연인으로 설정"
+
+msgid "Former partners who parted on decent terms"
+msgstr "좋게 헤어진 옛 연인"
+
+msgid "Set as Bitter Exes"
+msgstr "앙금 남은 전 연인으로 설정"
+
+msgid "Former partners with unresolved breakup friction"
+msgstr "이별의 앙금이 풀리지 않은 옛 연인"
+
+msgid "Clear romantic status"
+msgstr "연애 상태 해제"
+
+msgid "Step back to a strictly non-romantic bond"
+msgstr "철저히 연애가 아닌 관계로 돌아감"
+
+msgid "Pick Character for Relationship"
+msgstr "관계를 설정할 캐릭터 선택"
+
+msgid "+ Set relationship or couple..."
+msgstr "+ 관계 또는 커플 설정..."
+
+msgid "+ Set relationship with character..."
+msgstr "+ 캐릭터와 관계 설정..."
+
+msgid "Bonds also unfold naturally in play"
+msgstr "유대는 플레이 중에도 자연스럽게 쌓입니다"
+
+msgid "Synthetic: platonic & rivalry bonds only"
+msgstr "인조 존재: 우정과 경쟁 유대만 가능"
+
+msgid "Canonical character: romance locked"
+msgstr "정식 캐릭터: 로맨스 잠김"
+
+msgid "Fighting side by side, bandaging, carrying, trading, arguing, or traveling together naturally forms friendships, rivalries, and grudges over time, or use '+ Set relationship...' above to seed a starting backstory."
+msgstr "나란히 싸우거나, 붕대를 감아 주거나, 업어 나르거나, 거래하거나, 말다툼하거나, 함께 여행하면 시간이 지나며 우정, 경쟁, 원한이 자연스럽게 생깁니다. 위의 '+ 관계 설정...'으로 처음 사연을 정할 수도 있습니다."
+
+msgid "Configure friendship, rivalry, enmity, or romance standing."
+msgstr "우정, 경쟁, 적대, 로맨스 관계를 설정합니다."
+
+msgid "Mourned fallen kin"
+msgstr "세상을 떠난 혈족을 애도함"
+
+msgid "Parted ways with an old comrade"
+msgstr "옛 전우와 갈라섬"
+
+msgid "Human"
+msgstr "인간"
+
+msgid "Hiver"
+msgstr "하이브인"
+
+msgid "Partner"
+msgstr "연인"
+
+msgid "Courted partner"
+msgstr "구애한 연인"
+
+msgid "Late {1}"
+msgstr "고인이 된 {1}"
+
+msgid "Traits"
+msgstr "특성"
+
+msgid "RESIDENT VOICES & TRAITS"
+msgstr "주민 목소리와 특성"
+
+msgid "{1} resident"
+msgid_plural "{1} residents"
+msgstr[0] "주민 {1}명"
+
+msgid "No residents in this town yet."
+msgstr "아직 이 마을에 주민이 없습니다."
+
+msgid "Unposted"
+msgstr "미배치"
+
+msgid "Inspect"
+msgstr "살펴보기"
+
+msgid "Not profiled yet"
+msgstr "아직 프로필 없음"
+
+msgid "{1} hidden"
+msgstr "{1}명 숨김"
+
+msgid "Linked {1} as {2} of {3}."
+msgstr "{1}을(를) {3}의 {2}(으)로 연결했습니다."
+
+msgid "Reset {1} and {2} to neutral acquaintances."
+msgstr "{1}와(과) {2}을(를) 그냥 아는 사이로 초기화했습니다."
+
+msgid "Set {1} and {3} as {2}."
+msgstr "{1}와(과) {3}을(를) {2}(으)로 설정했습니다."
+
+msgid "Cleared family or mentor tie between {1} and {2}."
+msgstr "{1}와(과) {2} 사이의 가족 또는 사제 관계를 지웠습니다."
+
+msgid "Extended or in-law ties are derived automatically; remove the direct parent or marriage tie instead."
+msgstr "확장 관계와 사돈 관계는 자동으로 정해집니다. 대신 직접적인 부모 관계나 결혼 관계를 지우세요."
+
+msgid "Romance mode set to {2}."
+msgstr "로맨스 모드를 {2}(으)로 설정했습니다."
+
+msgid "Updated romance preference for {1}."
+msgstr "{1}의 로맨스 선호를 업데이트했습니다."
+
+msgid "{1} and {2} stepped back to platonic comrades."
+msgstr "{1}와(과) {2}은(는) 우정 어린 동료로 돌아갔습니다."
+
+msgid "{1} and {2} broke apart bitterly."
+msgstr "{1}와(과) {2}은(는) 앙금을 남기고 갈라섰습니다."
+
+msgid "{1} and {2} parted ways amicably."
+msgstr "{1}와(과) {2}은(는) 좋게 헤어졌습니다."
+
+msgid "Turn Romance on in Mod Settings (or the Romance header menu) first."
+msgstr "먼저 모드 설정(또는 로맨스 머리글 메뉴)에서 로맨스를 켜세요."
+
+msgid "Robotic characters cannot enter romance (use sworn kin, adoption, or mentorship)."
+msgstr "로봇 캐릭터는 로맨스를 할 수 없습니다 (의형제, 입양, 사제 관계를 쓰세요)."
+
+msgid "Romance is blocked between family members, clutchmates, sworn siblings, and mentors."
+msgstr "가족, 한 둥지 형제, 의형제, 사제 사이에는 로맨스가 막혀 있습니다."
+
+msgid "{1} and {2} do not match each other's romance preferences."
+msgstr "{1}와(과) {2}은(는) 서로의 로맨스 선호가 맞지 않습니다."
+
+msgid "{1} and {2} flatly rejected the nudge - build trust between them first."
+msgstr "{1}와(과) {2}은(는) 밀어주기를 딱 잘라 거절했습니다. 먼저 두 사람 사이의 신뢰를 쌓으세요."
+
+msgid "A spark caught between {1} and {2} (now courting)."
+msgstr "{1}와(과) {2} 사이에 불꽃이 튀었습니다 (이제 구애 중)."
+
+msgid "{1} and {2} committed as partners."
+msgstr "{1}와(과) {2}은(는) 연인이 되기로 했습니다."
+
+msgid "Nudged {1} and {2} closer - they will seek each other out as warmth grows."
+msgstr "{1}와(과) {2}을(를) 더 가까워지게 밀어주었습니다. 정이 깊어지면 서로를 찾을 것입니다."
+
+msgid "Set {1} and {2} as bitter exes."
+msgstr "{1}와(과) {2}을(를) 앙금 남은 전 연인으로 설정했습니다."
+
+msgid "Set {1} and {2} as amicable exes."
+msgstr "{1}와(과) {2}을(를) 원만한 전 연인으로 설정했습니다."
+
+msgid "Set {1} and {3} to {2}."
+msgstr "{1}와(과) {3}을(를) {2}(으)로 설정했습니다."
+
+msgid "Pick two distinct characters."
+msgstr "서로 다른 두 캐릭터를 고르세요."
+
+msgid "Non-speaking creatures cannot hold family ties."
+msgstr "말하지 않는 생물은 가족 관계를 가질 수 없습니다."
+
+msgid "Break apart their romantic partnership before setting a family or mentor tie."
+msgstr "가족 또는 사제 관계를 설정하기 전에 연인 관계를 먼저 끝내세요."
+
+msgid "Biological parent ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "친부모 관계는 같은 혈통 종족의 두 캐릭터 사이에만 가능합니다 (대신 입양, 한 둥지 형제, 의형제를 쓰세요)."
+
+msgid "Biological child ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "친자식 관계는 같은 혈통 종족의 두 캐릭터 사이에만 가능합니다 (대신 입양, 한 둥지 형제, 의형제를 쓰세요)."
+
+msgid "Adoption is not available for these characters."
+msgstr "이 캐릭터들은 입양할 수 없습니다."
+
+msgid "Biological siblings require the same lineage species (use clutchmates for Hive races, or adoptive/sworn siblings across species)."
+msgstr "친형제자매는 같은 혈통 종족이어야 합니다 (하이브 종족은 한 둥지 형제, 다른 종족끼리는 입양이나 의형제를 쓰세요)."
+
+msgid "Biological cousins require the same lineage species."
+msgstr "친사촌은 같은 혈통 종족이어야 합니다."
+
+msgid "Clutchmates require two characters of the same clutch-born species."
+msgstr "한 둥지 형제는 같은 둥지 태생 종족의 두 캐릭터여야 합니다."
+
+msgid "Synthetic/robotic characters cannot marry (use sworn siblings, adoption, or mentorship instead)."
+msgstr "인조/로봇 캐릭터는 결혼할 수 없습니다 (대신 의형제, 입양, 사제 관계를 쓰세요)."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot marry."
+msgstr "가족, 한 둥지 형제, 의형제, 사제 사이에는 결혼할 수 없습니다."
+
+msgid "This character already has an active partner or spouse."
+msgstr "이 캐릭터에게는 이미 연인이나 배우자가 있습니다."
+
+msgid "The chosen character already has an active partner or spouse."
+msgstr "고른 캐릭터에게는 이미 연인이나 배우자가 있습니다."
+
+msgid "These characters already share a family or mentor tie."
+msgstr "이 캐릭터들은 이미 가족 또는 사제 관계입니다."
+
+msgid "That parent-child link already exists."
+msgstr "그 부모 자식 관계는 이미 있습니다."
+
+msgid "Cannot create a family loop (a descendant cannot be their own ancestor)."
+msgstr "가족 고리를 만들 수 없습니다 (자손이 자기 조상이 될 수 없음)."
+
+msgid "Already linked as parent."
+msgstr "이미 부모로 연결되어 있습니다."
+
+msgid "This character already has two parents recorded."
+msgstr "이 캐릭터에게는 이미 부모가 두 명 기록되어 있습니다."
+
+msgid "This character already has two parent slots filled."
+msgstr "이 캐릭터의 부모 칸 두 개가 이미 찼습니다."
+
+msgid "An ancestor and descendant cannot be siblings."
+msgstr "조상과 자손은 형제자매가 될 수 없습니다."
+
+msgid "These characters are already siblings."
+msgstr "이 캐릭터들은 이미 형제자매입니다."
+
+msgid "Both characters already have distinct full sets of parents."
+msgstr "두 캐릭터 모두 이미 서로 다른 부모가 다 있습니다."
+
+msgid "Close direct relatives cannot be set as first cousins."
+msgstr "가까운 직계 친척은 사촌으로 설정할 수 없습니다."
+
+msgid "These characters are already cousins."
+msgstr "이 캐릭터들은 이미 사촌입니다."
+
+msgid "Could not link parent branches for cousin relationship."
+msgstr "사촌 관계를 위해 부모 쪽을 연결하지 못했습니다."
+
+msgid "Already linked as mentor and apprentice."
+msgstr "이미 스승과 제자로 연결되어 있습니다."
+
+msgid "An apprentice cannot also be their own mentor's mentor."
+msgstr "제자가 자기 스승의 스승이 될 수는 없습니다."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot enter romance."
+msgstr "가족, 한 둥지 형제, 의형제, 사제 사이에는 로맨스를 할 수 없습니다."
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot be nudged into romance."
+msgstr "가족, 한 둥지 형제, 의형제, 사제 사이는 로맨스로 밀어줄 수 없습니다."
+
+msgid "Invalid pair."
+msgstr "잘못된 짝입니다."
+
+msgid "Squadmates only"
+msgstr "분대원만"
+
+msgid "List only bonds with this character's own faction."
+msgstr "이 캐릭터와 같은 세력의 유대만 보여 줍니다."
+
+msgid "Hide the fallen"
+msgstr "세상을 떠난 이 숨기기"
+
+msgid "Leave out bonds with people who have died."
+msgstr "죽은 사람과의 유대는 빼고 보여 줍니다."
+
+msgid "Showing {1} of {2}"
+msgstr "{2}개 중 {1}개 표시"
+
+msgid "No bonds match these filters."
+msgstr "이 필터에 맞는 유대가 없습니다."
+
+msgid "Change tie..."
+msgstr "관계 바꾸기..."
+
+msgid "Change this extended tie into an immediate family tie without removing marriages."
+msgstr "결혼은 지우지 않고 이 확장 관계를 직계 가족 관계로 바꿉니다."
+
+msgid "Change Extended Tie to Immediate Family"
+msgstr "확장 관계를 직계 가족으로 바꾸기"
+
+msgid "Adoption"
+msgstr "입양"
+
+msgid "Spouses or romantic partners cannot be linked as parent and child."
+msgstr "배우자나 연인은 부모와 자식으로 연결할 수 없습니다."
+
+msgid "Cannot link parent and child in a way that makes spouses or romantic partners ancestor and descendant."
+msgstr "배우자나 연인이 조상과 자손이 되는 식으로 부모와 자식을 연결할 수 없습니다."
+
+msgid "Spouses or romantic partners cannot be made biological siblings."
+msgstr "배우자나 연인은 친형제자매로 만들 수 없습니다."
+
+msgid "Spouses or romantic partners cannot share a clutch."
+msgstr "배우자나 연인은 같은 둥지를 공유할 수 없습니다."

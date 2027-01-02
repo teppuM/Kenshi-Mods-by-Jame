@@ -13,6 +13,10 @@ public static class KoreanParticles
     static readonly (string Pair, string Closed, string Open)[] s_pairs =
     [
         ("을(를)", "을", "를"),
+        ("(을)를", "을", "를"),
+        ("(은)는", "은", "는"),
+        ("(이)가", "이", "가"),
+        ("(과)와", "과", "와"),
         ("를(을)", "을", "를"),
         ("은(는)", "은", "는"),
         ("는(은)", "은", "는"),
