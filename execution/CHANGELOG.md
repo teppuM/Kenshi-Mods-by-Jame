@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- Fixed execution weapon swing animations getting stuck playing in an endless loop after an execution finished in both single-player and multiplayer.
+- Fixed stale cached swing views from a previous world or disconnected executioner remaining active across loads or despawns.
+
 ## 0.10.0
 
 - Added an optional **One-Strike Execution** setting under Settings -> Mods -> Execution (off by default), with a warning that turning it on makes it much easier to execute someone by accident.

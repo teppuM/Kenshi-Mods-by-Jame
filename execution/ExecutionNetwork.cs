@@ -59,10 +59,13 @@ static class ExecutionNetwork
     const string ExtraKey = "execution:state";
     const int MaxAttackers = 256;
 
-    static byte[]? s_lastPayload;
-    static ExecutionView? s_lastView;
+    sealed record CachedView(byte[]? Payload, ExecutionView View);
 
-    public static ExecutionView? LatestView => s_lastView;
+    static volatile CachedView? s_cached;
+
+    public static ExecutionView? LatestView => s_cached?.View;
+
+    public static void Reset() => s_cached = null;
 
     public static void Register(ModContext context)
     {
@@ -90,25 +93,30 @@ static class ExecutionNetwork
     {
         if (MpBridge.ReadSnapshotExtra<ExecutionView>(snapshot) is { } extra)
         {
-            s_lastView = extra;
+            s_cached = new CachedView(null, extra);
             return extra;
         }
         var payload = MpBridge.FindModExtraPayload(snapshot, ExtraKey);
-        if (payload is null) return s_lastView;
-        if (ReferenceEquals(payload, s_lastPayload) && s_lastView is not null) return s_lastView;
+        if (payload is null)
+        {
+            s_cached = null;
+            return null;
+        }
+        var cached = s_cached;
+        if (cached is not null && ReferenceEquals(payload, cached.Payload)) return cached.View;
 
         try
         {
             using var ms = new MemoryStream(payload, writable: false);
             using var br = new BinaryReader(ms);
-            s_lastView = ReadView(br);
-            s_lastPayload = payload;
+            var view = ReadView(br);
+            s_cached = new CachedView(payload, view);
+            return view;
         }
         catch
         {
-            // Ignore malformed payload
+            return s_cached?.View;
         }
-        return s_lastView;
     }
 
     static bool AllowSeat(World world, SimCommand command) => MpBridge.TrySeatOf(world, command) is not null;

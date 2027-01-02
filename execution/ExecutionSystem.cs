@@ -69,7 +69,7 @@ public sealed record SetOneStrikeExecution(bool On) : OrderCommand;
 /// it. An execution under way is not saved; the job is (the game saves a mod job in its place in the list), and the AI tab's Execute Neutrals option
 /// is, in the mod's own save data.
 /// </summary>
-public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwner, ITaskOwner, ITaskHandler, IJobSource, IModSaveData
+public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwner, ITaskOwner, ITaskHandler, IJobSource, IModSaveData, IDisposable
 {
     #region Setup
 
@@ -255,10 +255,12 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
         _animation = context.Find<AnimationSystem>();
     }
 
+    static volatile ExecutionSystem? s_current;
+
     /// <summary>
     /// The system of the world made last (the running game's), for the AI tab.
     /// </summary>
-    public static ExecutionSystem? Current { get; private set; }
+    public static ExecutionSystem? Current => s_current;
 
     /// <summary>
     /// The AI tab's Execute Neutrals option.
@@ -280,8 +282,18 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
     /// </summary>
     public static ITickSystem Remember(ExecutionSystem made)
     {
-        Current = made;
+        s_current = made;
+        ExecutionNetwork.Reset();
         return made;
+    }
+
+    /// <summary>
+    /// Clears <see cref="Current"/> and cached network state when this world is discarded (leaving a newer replacement world intact).
+    /// </summary>
+    public void Dispose()
+    {
+        if (ReferenceEquals(Interlocked.CompareExchange(ref s_current, null, this), this))
+            ExecutionNetwork.Reset();
     }
 
     /// <summary>
@@ -298,7 +310,7 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
     /// </summary>
     internal ExecutionView PublishView()
     {
-        if (!_viewDirty && _swings.IsEmpty && _cachedView is not null) return _cachedView;
+        if (!_viewDirty && _swings.IsEmpty && _cachedView is { Swings.Length: 0 }) return _cachedView;
         var factions = _strangersByFaction.IsEmpty
             ? Array.Empty<(int, bool)>()
             : [.. _strangersByFaction.ToArray().OrderBy(kv => kv.Key).Select(kv => (kv.Key, kv.Value))];
@@ -858,6 +870,8 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
         }
 
         _jobs.RemoveAll(j => j.Attacker == attacker);
+        if (_swings.TryRemove(attacker, out _)) _viewDirty = true;
+        if (table.Cold(slot) is { } prev && prev.ActionClip == Clip) prev.ActionClip = null;
         var job = new Job { Attacker = attacker, Victim = request.Target, Limbs = _startLimbs };
         _jobs.Add(job);
         if (table.TryResolveNext(request.Target, out int v)) Walk(world, slot, v, job);
@@ -888,7 +902,7 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
     {
         var attacker = table.IdOf(slot);
         _jobs.RemoveAll(j => j.Attacker == attacker);
-        _swings.TryRemove(attacker, out _);
+        if (_swings.TryRemove(attacker, out _)) _viewDirty = true;
         if (table.Cold(slot) is { } c && c.ActionClip == Clip) c.ActionClip = null;
     }
 
@@ -918,6 +932,7 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
         if (!table.TryResolveNext(job.Attacker, out int a))
         {
             _jobs.Remove(job);
+            if (_swings.TryRemove(job.Attacker, out _)) _viewDirty = true;
             return;
         }
         if (!Able(table.Cold(a)) || !table.TryResolveNext(job.Victim, out int v) || !Executable(table.Cold(v)))
@@ -1006,6 +1021,7 @@ public abstract class ExecutionSystem : ITickSystem, ICombatHitFilter, IOrderOwn
         // A weapon swing replaces the executioners' chop: the animation asks the mod's combat move what the character plays (ExecutionMod.Swing).
         cold.ActionClip = null;
         _swings[job.Attacker] = (technique, world.Tick, Math.Max(1, (long)MathF.Round(seconds / world.TickSeconds)));
+        _viewDirty = true;
     }
 
     /// <summary>

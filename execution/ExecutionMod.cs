@@ -124,7 +124,7 @@ public sealed partial class ExecutionMod : IMod
     /// from the swings the system's serial step set (<see cref="ExecutionSystem.SwingOf"/>).
     /// </summary>
     static CombatMove? Swing(World world, CharacterId id, long tick) =>
-        (ExecutionSystem.Current?.SwingOf(id, tick) ?? ExecutionNetwork.LatestView?.SwingOf(id, tick)) is { } swing
+        (ExecutionSystem.Current is { } sys ? sys.SwingOf(id, tick) : ExecutionNetwork.LatestView?.SwingOf(id, tick)) is { } swing
             ? new CombatMove(swing.Technique, swing.Progress)
             : null;
 }
