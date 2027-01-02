@@ -13,6 +13,12 @@ public sealed partial class FiefdomSystem
         // World / view / hook caches
         InvalidateWorldIndex();
         _foliageResourceCache.Clear();
+        _regularFoodRecordCache.Clear();
+        _crossbowAmmoCache.Clear();
+        _citySeenCharacters.Clear();
+        _citySeenTowns.Clear();
+        _npcShopGridsScratch.Clear();
+        InvalidateBuyCaches();
         _cachedBuyableItems = null;
         _repairedTownRadii.Clear();
         _detachedAnyFoliageRock = false;

@@ -1137,6 +1137,7 @@ public sealed partial class FiefdomSystem
     void StepTraders(World world)
     {
         if (world.Tick % 30 != 0) return;
+        InvalidateDesiredDeficitCache();
         StepRoadSquads(world);
         if (_traders.Count == 0 && _caravanGuards.Count == 0 && _caravans.Count == 0) return;
         StepCaravans(world);
@@ -1144,6 +1145,7 @@ public sealed partial class FiefdomSystem
         var table = world.Characters;
         foreach (var (id, key) in _traders.ToList())
         {
+            InvalidateDesiredDeficitCache();
             if (!_residents.TryGetValue(id, out var r) || r.Town != key || FindTown(world, key) is not { } town)
             {
                 if (_traderTrips.Remove(id, out var lost))
@@ -3162,7 +3164,8 @@ public sealed partial class FiefdomSystem
 
     void BuyDesiredGoodsAtDestinationTown(World world, PlayerTown town, TownState state, CharacterCold cold, TraderTrip trip, Inventory buyInv, Vector3 traderPos)
     {
-        var deficits = ComputeDesiredDeficits(world, town, state);
+        InvalidateDesiredDeficitCache();
+        var deficits = new Dictionary<string, int>(ComputeDesiredDeficits(world, town, state), StringComparer.Ordinal);
         if (deficits.Count == 0 || state.BuyingBudget <= 0) return;
 
         var destSite = FindDestinationSite(trip.DestinationId);

@@ -63,8 +63,40 @@ public sealed partial class FiefdomSystem
     internal static bool MatchesCollectiveFood(ItemInstance item) =>
         item.IsFood && item.Quantity > 0 && item.Charges > 0f && !item.LockedOn && item.Contents is null;
 
-    bool IsRegularFoodRecord(string record) =>
-        _data?.Db.Find(record) is { } rec && ItemInfo.From(rec).IsFood;
+    readonly Dictionary<string, bool> _regularFoodRecordCache = new(StringComparer.Ordinal);
+
+    bool IsRegularFoodRecord(string record)
+    {
+        if (_regularFoodRecordCache.TryGetValue(record, out bool isFood)) return isFood;
+        isFood = _data?.Db.Find(record) is { } rec && ItemInfo.From(rec).IsFood;
+        _regularFoodRecordCache[record] = isFood;
+        return isFood;
+    }
+
+    readonly Dictionary<string, Dictionary<string, int>> _desiredDeficitCache = new(StringComparer.Ordinal);
+    long _desiredDeficitTick = -1;
+    long _desiredDeficitMachines = -1;
+    long _desiredDeficitCarryRev = -1;
+    long _desiredDeficitEpoch = -1;
+    long _buyCacheEpoch;
+    long _carryRevision;
+
+    /// <summary>Drops cached Desired-item deficits (and local-buy shop match caches keyed by them) after a state change.</summary>
+    void InvalidateDesiredDeficitCache()
+    {
+        _buyCacheEpoch++;
+        _desiredDeficitCache.Clear();
+        _desiredDeficitTick = -1;
+        _desiredDeficitMachines = -1;
+        _desiredDeficitCarryRev = -1;
+    }
+
+    /// <summary>Drops all cached Desired-item deficits and local-buy shop planning data.</summary>
+    void InvalidateBuyCaches()
+    {
+        InvalidateDesiredDeficitCache();
+        InvalidateLocalBuyShopCache();
+    }
 
     /// <summary>
     /// Cached sorted list of buyable item records from the merged game database for the UI's "+ Add desired item" picker.
@@ -219,6 +251,7 @@ public sealed partial class FiefdomSystem
             ? $"{ActorPrefix(world, cmd)}removed {name} from desired goods"
             : $"{ActorPrefix(world, cmd)}marked {name} as desired (target {clamped})");
         Log($"{town.Name}: desired good {cmd.ItemRecord} ({name}) = {clamped}");
+        InvalidateBuyCaches();
         _dirty = true;
     }
 
@@ -286,9 +319,27 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Counts how many units of each Desired item record (and <see cref="DesiredAnyFoodKey"/> for collective food) <paramref name="town"/>
     /// still needs (subtracting current Town Stock, Drop Storage, and incoming purchased cargo already in transit on this town's caravans and
-    /// porters).
+    /// porters). The returned dictionary is a shared per-tick cache: callers must not mutate it (copy it before changing entries).
     /// </summary>
     internal Dictionary<string, int> ComputeDesiredDeficits(World world, PlayerTown town, TownState state)
+    {
+        long machineVersion = world.Machines.Version;
+        if (_desiredDeficitEpoch != _buyCacheEpoch || _desiredDeficitTick != world.Tick
+            || _desiredDeficitMachines != machineVersion || _desiredDeficitCarryRev != _carryRevision)
+        {
+            _desiredDeficitCache.Clear();
+            _desiredDeficitTick = world.Tick;
+            _desiredDeficitMachines = machineVersion;
+            _desiredDeficitCarryRev = _carryRevision;
+            _desiredDeficitEpoch = _buyCacheEpoch;
+        }
+        if (_desiredDeficitCache.TryGetValue(state.Key, out var cached)) return cached;
+        var computed = ComputeDesiredDeficitsCore(world, town, state);
+        _desiredDeficitCache[state.Key] = computed;
+        return computed;
+    }
+
+    Dictionary<string, int> ComputeDesiredDeficitsCore(World world, PlayerTown town, TownState state)
     {
         var deficits = new Dictionary<string, int>(StringComparer.Ordinal);
         if (state.DesiredGoods.Count == 0) return deficits;
@@ -304,7 +355,7 @@ public sealed partial class FiefdomSystem
             foreach (var it in stock.Items)
             {
                 if (it.Quantity <= 0) continue;
-                if (trackAnyFood && it.IsFood) anyFoodHave += it.Quantity;
+                if (trackAnyFood && MatchesCollectiveFood(it)) anyFoodHave += it.Quantity;
                 if (state.DesiredGoods.ContainsKey(it.Record))
                     have[it.Record] = have.GetValueOrDefault(it.Record) + it.Quantity;
             }
@@ -363,19 +414,30 @@ public sealed partial class FiefdomSystem
     /// Checks whether <paramref name="shopSquad"/> currently stocks at least one item matching <paramref name="deficits"/> (including
     /// <see cref="DesiredAnyFoodKey"/>) that fits within <paramref name="budget"/> and <paramref name="buyerInv"/>.
     /// </summary>
+    readonly List<Inventory> _npcShopGridsScratch = [];
+
     bool ShopHasAffordableDesiredItem(World world, Squad shopSquad, Dictionary<string, int> deficits, long budget, int buyerFaction,
         Inventory? buyerInv = null, int townNumberForUnloadCheck = 0)
     {
         if (budget <= 0 || deficits.Count == 0 || shopSquad.Shop is not { } shop) return false;
-        var grids = new List<Inventory>(4);
+        var grids = _npcShopGridsScratch;
+        grids.Clear();
         CollectNpcShopInventories(world, shop, grids);
-        if (grids.Count == 0) return false;
+        return ShopHasAffordableDesiredItem(world, shop, grids, deficits, budget, buyerFaction, buyerInv, townNumberForUnloadCheck);
+    }
+
+    bool ShopHasAffordableDesiredItem(World world, Shop shop, IReadOnlyList<Inventory> grids, Dictionary<string, int> deficits, long budget,
+        int buyerFaction, Inventory? buyerInv = null, int townNumberForUnloadCheck = 0)
+    {
+        if (budget <= 0 || deficits.Count == 0 || grids.Count == 0) return false;
         bool wantAnyFood = deficits.TryGetValue(DesiredAnyFoodKey, out int anyFoodNeed) && anyFoodNeed > 0;
         var market = TraderMarket(world);
         for (int gi = 0; gi < grids.Count; gi++)
         {
-            foreach (var it in grids[gi].Items)
+            var items = grids[gi].Items;
+            for (int ii = 0; ii < items.Count; ii++)
             {
+                var it = items[ii];
                 if (it.Quantity <= 0 || it.LockedOn || it.Contents is not null) continue;
                 bool wanted = (deficits.TryGetValue(it.Record, out int need) && need > 0)
                     || (wantAnyFood && MatchesCollectiveFood(it));
@@ -546,6 +608,7 @@ public sealed partial class FiefdomSystem
         if (totalUnits > 0)
         {
             world.Machines.Touch();
+            InvalidateBuyCaches();
             int day = TownState.DayOf(world.GameHours);
             float hour = (float)(world.GameHours - Math.Floor(world.GameHours / 24.0) * 24.0);
             string sName = string.IsNullOrWhiteSpace(shopName) ? "Shop" : shopName;

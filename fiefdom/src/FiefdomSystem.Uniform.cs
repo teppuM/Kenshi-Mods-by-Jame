@@ -300,9 +300,22 @@ public sealed partial class FiefdomSystem
     /// The uniform piece <paramref name="record"/> a character wears in a uniform slot, or null: for the weapon, either ready weapon (back or hip)
     /// counts, so a guard carrying the uniform weapon beside another is not issued a second.
     /// </summary>
-    static ItemInstance? UniformPieceOn(Inventory inv, string slot, string record) => slot == WeaponSlot
-        ? inv.Items.Find(i => i.Section is "back" or "hip" && IsWeaponItem(i) && i.Record == record)
-        : inv.Items.Find(i => i.Section == slot && i.Record == record);
+    static ItemInstance? UniformPieceOn(Inventory inv, string slot, string record)
+    {
+        var items = inv.Items;
+        if (slot == WeaponSlot)
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                var it = items[i];
+                if (it.Section is "back" or "hip" && IsWeaponItem(it) && it.Record == record) return it;
+            }
+            return null;
+        }
+        for (int i = 0; i < items.Count; i++)
+            if (items[i].Section == slot && items[i].Record == record) return items[i];
+        return null;
+    }
 
     /// <summary>
     /// Sets or clears a town's uniform from what a player-faction character wears.

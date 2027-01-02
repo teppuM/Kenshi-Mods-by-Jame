@@ -230,6 +230,7 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
         _lastStoresSignature = 0;
         _hasStoresSignature = false;
         _lastStoresBoxTick = -1000;
+        InvalidateBuyCaches();
     }
 
     ulong ComputeStoreSignature(World world)

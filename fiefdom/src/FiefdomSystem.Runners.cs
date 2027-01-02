@@ -3,10 +3,12 @@ using Meitou.Data.Gameplay.Ai;
 using Meitou.Simulation;
 using Meitou.Simulation.Ai;
 using Meitou.Simulation.Construction;
+using Meitou.Simulation.Factions;
 using Meitou.Simulation.Items;
 using Meitou.Simulation.Movement;
 using Meitou.Simulation.Player;
 using Meitou.Simulation.Production;
+using Meitou.Simulation.Trading;
 
 namespace Fiefdom;
 
@@ -223,6 +225,32 @@ public sealed partial class FiefdomSystem
     /// </summary>
     readonly Dictionary<int, long> _localBuySkip = [];
 
+    sealed class LocalBuyShopCandidate
+    {
+        internal required Squad Squad;
+        internal required Shop Shop;
+        internal required string BuildingId;
+        internal required string ShopName;
+        internal required Vector3 Pos;
+        internal required Inventory[] Grids;
+        internal readonly List<ItemInstance> Matches = [];
+        internal Dictionary<string, int>? MatchDeficits;
+        internal long MatchBudget = -1;
+        internal int MatchFaction = -1;
+        internal int MatchTown;
+    }
+
+    readonly Dictionary<string, List<LocalBuyShopCandidate>> _localBuyShopCandidates = new(StringComparer.Ordinal);
+    long _localBuyShopCandidateTick = -1;
+    long _localBuyShopCandidateEpoch = -1;
+
+    void InvalidateLocalBuyShopCache()
+    {
+        _localBuyShopCandidates.Clear();
+        _localBuyShopCandidateTick = -1;
+        _localBuyShopCandidateEpoch = -1;
+    }
+
     /// <summary>
     /// Porters whose armory or unload rounds wait until a given tick after one failed (no room in the pack, a walk that timed out), by lasting
     /// id, so a round that cannot be done is not planned again every tick. Not saved.
@@ -287,6 +315,7 @@ public sealed partial class FiefdomSystem
         _outsideThreatPool.Clear();
         _outsideThreatWorld = null;
         _outsideThreatCacheTick = -1;
+        InvalidateLocalBuyShopCache();
         ClearButcherRuntime();
     }
 
@@ -944,16 +973,15 @@ public sealed partial class FiefdomSystem
         return bestId;
     }
 
-    /// <summary>
-    /// Finds the nearest open, non-hostile local shop (host NPC city shops for City Properties, or non-hostile traveling/visiting merchant squads
-    /// in or near either City Properties or Player Outposts) that carries at least one affordable Desired item for <paramref name="town"/>.
-    /// </summary>
-    (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? FindLocalBuyShop(
-        World world, PlayerTown town, TownState state, Vector3 from, Inventory inv, HashSet<int> claimedShops)
+    List<LocalBuyShopCandidate> LocalBuyShopCandidates(World world, PlayerTown town, TownState state)
     {
-        if (state.BuyingBudget <= 0 || state.DesiredGoods.Count == 0) return null;
-        var deficits = ComputeDesiredDeficits(world, town, state);
-        if (deficits.Count == 0) return null;
+        if (_localBuyShopCandidateTick != world.Tick || _localBuyShopCandidateEpoch != _buyCacheEpoch)
+        {
+            _localBuyShopCandidates.Clear();
+            _localBuyShopCandidateTick = world.Tick;
+            _localBuyShopCandidateEpoch = _buyCacheEpoch;
+        }
+        if (_localBuyShopCandidates.TryGetValue(state.Key, out var cached)) return cached;
 
         bool isCity = IsCityProperty(town);
         int citySiteIndex = isCity ? CitySiteIndexOf(world, town.Number) : -1;
@@ -968,17 +996,12 @@ public sealed partial class FiefdomSystem
         var centre = Centre(town);
         float maxMobileR = MathF.Max(town.Radius, 400f) + 350f;
         float maxMobileR2 = maxMobileR * maxMobileR;
-        var from2 = new Vector2(from.X, from.Z);
         var table = world.Characters;
-
-        (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? best = null;
-        float bestD2 = float.MaxValue;
+        var list = new List<LocalBuyShopCandidate>();
 
         foreach (var squad in world.Squads.All)
         {
             if (squad.Dead || squad.Shop is not { } shop) continue;
-            if (claimedShops.Contains(squad.Id)) continue;
-            if (_localBuySkip.TryGetValue(squad.Id, out long skipUntil) && skipUntil > world.Tick) continue;
             if (squad.Faction < 0 || squad.Faction == town.Owner || IsHumanFaction(world, squad.Faction)) continue;
             if (IsLiveEnemy(town.Owner, squad.Faction)) continue;
             if (_aggro is not null && (_aggro.Relations.IsHostile(town.Owner, squad.Faction) || _aggro.Relations.AtWar(town.Owner, squad.Faction)))
@@ -1026,13 +1049,89 @@ public sealed partial class FiefdomSystem
                 if (!OutsideSpotSafe(world, town, state.Key, shopPos)) continue;
             }
 
-            if (!ShopHasAffordableDesiredItem(world, squad, deficits, state.BuyingBudget, town.Owner, inv, townNumberForUnloadCheck: town.Number)) continue;
-
-            float d2 = Vector2.DistanceSquared(from2, new(shopPos.X, shopPos.Z));
-            if (best is null || d2 < bestD2 || (MathF.Abs(d2 - bestD2) < 1f && squad.Id < best.Value.SquadId))
+            var grids = new List<Inventory>(4);
+            CollectNpcShopInventories(world, shop, grids);
+            if (grids.Count == 0) continue;
+            list.Add(new LocalBuyShopCandidate
             {
-                string sName = !string.IsNullOrWhiteSpace(squad.Name) ? squad.Name : "Shop";
-                best = (squad.Id, isHostShop && bId.Length > 0 ? bId : null, sName, shopPos);
+                Squad = squad,
+                Shop = shop,
+                BuildingId = isHostShop && bId.Length > 0 ? bId : "",
+                ShopName = !string.IsNullOrWhiteSpace(squad.Name) ? squad.Name : "Shop",
+                Pos = shopPos,
+                Grids = [.. grids],
+            });
+        }
+        return _localBuyShopCandidates[state.Key] = list;
+    }
+
+    bool LocalBuyCandidateHasAffordableDesiredItem(World world, LocalBuyShopCandidate candidate, Dictionary<string, int> deficits, long budget,
+        int buyerFaction, Inventory? buyerInv, int townNumberForUnloadCheck)
+    {
+        if (!ReferenceEquals(candidate.MatchDeficits, deficits) || candidate.MatchBudget != budget
+            || candidate.MatchFaction != buyerFaction || candidate.MatchTown != townNumberForUnloadCheck)
+        {
+            candidate.Matches.Clear();
+            candidate.MatchDeficits = deficits;
+            candidate.MatchBudget = budget;
+            candidate.MatchFaction = buyerFaction;
+            candidate.MatchTown = townNumberForUnloadCheck;
+            if (budget > 0 && deficits.Count > 0)
+            {
+                bool wantAnyFood = deficits.TryGetValue(DesiredAnyFoodKey, out int anyFoodNeed) && anyFoodNeed > 0;
+                var market = TraderMarket(world);
+                for (int gi = 0; gi < candidate.Grids.Length; gi++)
+                {
+                    var items = candidate.Grids[gi].Items;
+                    for (int ii = 0; ii < items.Count; ii++)
+                    {
+                        var it = items[ii];
+                        if (it.Quantity <= 0 || it.LockedOn || it.Contents is not null) continue;
+                        bool wanted = (deficits.TryGetValue(it.Record, out int need) && need > 0)
+                            || (wantAnyFood && MatchesCollectiveFood(it));
+                        if (!wanted) continue;
+                        long unitPrice = ShopBuyUnitPrice(market, candidate.Shop.Terms, it, buyerFaction);
+                        if (unitPrice <= 0 || unitPrice > budget) continue;
+                        var sample = it.Quantity == 1 ? it : it.WithQuantity(1);
+                        if (townNumberForUnloadCheck != 0 && FindPurchaseUnloadBox(world, townNumberForUnloadCheck, sample) is null) continue;
+                        candidate.Matches.Add(sample);
+                    }
+                }
+            }
+        }
+        if (candidate.Matches.Count == 0) return false;
+        if (buyerInv is null) return true;
+        for (int i = 0; i < candidate.Matches.Count; i++)
+            if (HasRoomForItem(buyerInv, candidate.Matches[i])) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Finds the nearest open, non-hostile local shop (host NPC city shops for City Properties, or non-hostile traveling/visiting merchant squads
+    /// in or near either City Properties or Player Outposts) that carries at least one affordable Desired item for <paramref name="town"/>.
+    /// </summary>
+    (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? FindLocalBuyShop(
+        World world, PlayerTown town, TownState state, Vector3 from, Inventory inv, HashSet<int> claimedShops)
+    {
+        if (state.BuyingBudget <= 0 || state.DesiredGoods.Count == 0) return null;
+        var deficits = ComputeDesiredDeficits(world, town, state);
+        if (deficits.Count == 0) return null;
+
+        var from2 = new Vector2(from.X, from.Z);
+        (int SquadId, string? BuildingId, string ShopName, Vector3 Pos)? best = null;
+        float bestD2 = float.MaxValue;
+
+        foreach (var candidate in LocalBuyShopCandidates(world, town, state))
+        {
+            int squadId = candidate.Squad.Id;
+            if (claimedShops.Contains(squadId)) continue;
+            if (_localBuySkip.TryGetValue(squadId, out long skipUntil) && skipUntil > world.Tick) continue;
+            if (!LocalBuyCandidateHasAffordableDesiredItem(world, candidate, deficits, state.BuyingBudget, town.Owner, inv, town.Number)) continue;
+
+            float d2 = Vector2.DistanceSquared(from2, new(candidate.Pos.X, candidate.Pos.Z));
+            if (best is null || d2 < bestD2 || (MathF.Abs(d2 - bestD2) < 1f && squadId < best.Value.SquadId))
+            {
+                best = (squadId, candidate.BuildingId.Length > 0 ? candidate.BuildingId : null, candidate.ShopName, candidate.Pos);
                 bestD2 = d2;
             }
         }
@@ -1048,6 +1147,7 @@ public sealed partial class FiefdomSystem
     void StepRunners(World world)
     {
         if (_runners.Count == 0 && _customJobHolders.Count == 0) return;
+        InvalidateBuyCaches();
         if (_tidySkip.Count > 0)
             foreach (var (gid, until) in _tidySkip.ToList())
                 if (until <= world.Tick || world.GroundItems.Find(gid) is null) _tidySkip.Remove(gid);
@@ -1422,7 +1522,7 @@ public sealed partial class FiefdomSystem
                     else
                     {
                         var st = TownOf(key);
-                        var deficits = ComputeDesiredDeficits(world, town, st);
+                        var deficits = new Dictionary<string, int>(ComputeDesiredDeficits(world, town, st), StringComparer.Ordinal);
                         if (!ShopHasAffordableDesiredItem(world, shopSquad, deficits, st.BuyingBudget, town.Owner, inv, townNumberForUnloadCheck: town.Number))
                         {
                             _localBuySkip[round.BuyShopSquadId] = world.Tick + TidySkipTicks;

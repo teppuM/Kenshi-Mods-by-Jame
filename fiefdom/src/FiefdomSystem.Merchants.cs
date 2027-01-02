@@ -179,11 +179,13 @@ public sealed partial class FiefdomSystem : IChooserOwner
     /// </summary>
     void Carry(ulong id, string record, int units)
     {
+        if (units == 0) return;
         if (!_carrying.TryGetValue(id, out var goods)) _carrying[id] = goods = new(StringComparer.Ordinal);
         int left = goods.GetValueOrDefault(record) + units;
         if (left > 0) goods[record] = left;
         else goods.Remove(record);
         if (goods.Count == 0) _carrying.Remove(id);
+        _carryRevision++;
     }
 
     /// <summary>
