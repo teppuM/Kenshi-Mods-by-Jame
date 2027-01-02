@@ -33,6 +33,11 @@ public static class EngineHooks
     internal static bool SupportsInteriorOpenerFilter { get; private set; }
 
     /// <summary>
+    /// Whether the running MeitouClient build supplies <c>Meitou.Simulation.Production.IProductionHold</c> (0.27.1+).
+    /// </summary>
+    internal static bool SupportsProductionHold { get; private set; }
+
+    /// <summary>
     /// Compiled zero-reflection delegate for <c>FixtureRegistry.CustomNameOf(string)</c> on 0.28+ builds (null on 0.27.0).
     /// </summary>
     static readonly Func<Meitou.Simulation.Locks.FixtureRegistry, string, string?>? s_fixtureCustomName = BindFixtureCustomName();
@@ -48,6 +53,7 @@ public static class EngineHooks
     internal static int TownSiteIndexOf(BuildSite site) => s_siteTownSiteIndex is not null ? s_siteTownSiteIndex(site) : -1;
 
     static readonly Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>? s_craftNextJob = BindCraftNextJob();
+    static readonly Func<CharacterCold, Meitou.Data.Gameplay.Ai.TaskType, string?, string?>? s_jobStuckReason = BindJobStuckReason();
 
     static Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>? BindCraftNextJob()
     {
@@ -61,12 +67,114 @@ public static class EngineHooks
         catch { return null; }
     }
 
+    static Func<CharacterCold, Meitou.Data.Gameplay.Ai.TaskType, string?, string?>? BindJobStuckReason()
+    {
+        try
+        {
+            var coldType = typeof(CharacterCold);
+            var stuckProp = coldType.GetProperty("StuckJobs", BindingFlags.Public | BindingFlags.Instance);
+            if (stuckProp?.GetMethod is null) return null;
+            var marksType = stuckProp.PropertyType;
+            var jobsProp = coldType.GetProperty("Jobs", BindingFlags.Public | BindingFlags.Instance);
+            if (jobsProp?.GetMethod is null) return null;
+            var forMethod = marksType.GetMethod("For", BindingFlags.Public | BindingFlags.Instance, [typeof(IReadOnlyList<Meitou.Simulation.Production.PermaJob>)]);
+            if (forMethod is null) return null;
+            var retType = forMethod.ReturnType;
+            if (!retType.IsGenericType) return null;
+            var elemType = retType.GetGenericArguments()[0];
+            var shownProp = elemType.GetProperty("Shown", BindingFlags.Public | BindingFlags.Instance);
+            var textProp = elemType.GetProperty("Text", BindingFlags.Public | BindingFlags.Instance);
+            var countProp = typeof(System.Collections.ICollection).IsAssignableFrom(retType)
+                ? retType.GetProperty("Count")
+                : typeof(IReadOnlyCollection<>).MakeGenericType(elemType).GetProperty("Count");
+            var indexerProp = typeof(IReadOnlyList<>).MakeGenericType(elemType).GetProperty("Item");
+            if (shownProp?.GetMethod is null || textProp?.GetMethod is null || countProp?.GetMethod is null || indexerProp?.GetMethod is null)
+                return null;
+
+            // Compile a zero-reflection expression: find matching job in cold.Jobs, read StuckJobs.For(cold.Jobs)[i], return Text if Shown.
+            var pCold = Expression.Parameter(coldType, "cold");
+            var pType = Expression.Parameter(typeof(Meitou.Data.Gameplay.Ai.TaskType), "jobType");
+            var pSite = Expression.Parameter(typeof(string), "site");
+
+            var vMarks = Expression.Variable(marksType, "marks");
+            var vJobs = Expression.Variable(typeof(List<Meitou.Simulation.Production.PermaJob>), "jobs");
+            var vCauses = Expression.Variable(retType, "causes");
+            var vCount = Expression.Variable(typeof(int), "count");
+            var vI = Expression.Variable(typeof(int), "i");
+            var vJob = Expression.Variable(typeof(Meitou.Simulation.Production.PermaJob), "job");
+            var vCause = Expression.Variable(elemType, "cause");
+            var vWantSite = Expression.Variable(typeof(string), "wantSite");
+            var vJobSite = Expression.Variable(typeof(string), "jobSite");
+
+            var retLabel = Expression.Label(typeof(string));
+            var breakLabel = Expression.Label();
+            var eqOrdinal = typeof(string).GetMethod(nameof(string.Equals), [typeof(string), typeof(string), typeof(StringComparison)])!;
+            var jobsCount = typeof(List<Meitou.Simulation.Production.PermaJob>).GetProperty("Count")!;
+            var jobsItem = typeof(List<Meitou.Simulation.Production.PermaJob>).GetProperty("Item")!;
+            var jobTypeProp = typeof(Meitou.Simulation.Production.PermaJob).GetProperty("Type")!;
+            var jobSiteProp = typeof(Meitou.Simulation.Production.PermaJob).GetProperty("Site")!;
+
+            var body = Expression.Block(
+                [vMarks, vJobs, vCauses, vCount, vI, vJob, vCause, vWantSite, vJobSite],
+                Expression.Assign(vMarks, Expression.Property(pCold, stuckProp)),
+                Expression.IfThen(Expression.Equal(vMarks, Expression.Constant(null, marksType)),
+                    Expression.Return(retLabel, Expression.Constant(null, typeof(string)))),
+                Expression.Assign(vJobs, Expression.Property(pCold, jobsProp)),
+                Expression.Assign(vCauses, Expression.Call(vMarks, forMethod, vJobs)),
+                Expression.Assign(vCount, Expression.Property(vCauses, countProp)),
+                Expression.IfThen(Expression.LessThanOrEqual(vCount, Expression.Constant(0)),
+                    Expression.Return(retLabel, Expression.Constant(null, typeof(string)))),
+                Expression.Assign(vWantSite, Expression.Coalesce(pSite, Expression.Constant(""))),
+                Expression.Assign(vI, Expression.Constant(0)),
+                Expression.Loop(
+                    Expression.Block(
+                        Expression.IfThen(
+                            Expression.OrElse(
+                                Expression.GreaterThanOrEqual(vI, vCount),
+                                Expression.GreaterThanOrEqual(vI, Expression.Property(vJobs, jobsCount))),
+                            Expression.Break(breakLabel)),
+                        Expression.Assign(vJob, Expression.Property(vJobs, jobsItem, vI)),
+                        Expression.Assign(vJobSite, Expression.Coalesce(Expression.Property(vJob, jobSiteProp), Expression.Constant(""))),
+                        Expression.IfThen(
+                            Expression.AndAlso(
+                                Expression.Equal(Expression.Property(vJob, jobTypeProp), pType),
+                                Expression.Call(eqOrdinal, vJobSite, vWantSite, Expression.Constant(StringComparison.Ordinal))),
+                            Expression.Block(
+                                Expression.Assign(vCause, Expression.Property(vCauses, indexerProp, vI)),
+                                Expression.IfThen(
+                                    Expression.Property(vCause, shownProp),
+                                    Expression.Return(retLabel, Expression.Property(vCause, textProp))),
+                                Expression.Return(retLabel, Expression.Constant(null, typeof(string))))),
+                        Expression.PostIncrementAssign(vI)),
+                    breakLabel),
+                Expression.Label(retLabel, Expression.Constant(null, typeof(string))));
+
+            return Expression.Lambda<Func<CharacterCold, Meitou.Data.Gameplay.Ai.TaskType, string?, string?>>(body, pCold, pType, pSite).Compile();
+        }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// Returns the active runnable <see cref="Meitou.Simulation.Production.CraftJob"/> for <paramref name="craft"/> (<c>NextCraft</c> on 0.62+
+    /// where stock-target bills may pause queued entries, falling back to <c>Queue[0]</c> on older builds), or null when no craft can run.
+    /// Zero allocations, thread-safe.
+    /// </summary>
+    internal static Meitou.Simulation.Production.CraftJob? ActiveCraftJob(Meitou.Simulation.Production.CraftState craft) =>
+        s_craftNextJob is not null ? s_craftNextJob(craft) : (craft.Queue.Count > 0 ? craft.Queue[0] : null);
+
     /// <summary>
     /// Whether <paramref name="craft"/> currently has an active runnable queued job (<c>NextCraft != null</c> on 0.62+ where stock-target bills
     /// may pause queued entries, falling back to <c>Queue.Count &gt; 0</c> on older builds). Zero allocations, thread-safe.
     /// </summary>
     internal static bool HasRunnableCraft(Meitou.Simulation.Production.CraftState craft) =>
-        s_craftNextJob is not null ? s_craftNextJob(craft) is not null : craft.Queue.Count > 0;
+        ActiveCraftJob(craft) is not null;
+
+    /// <summary>
+    /// Returns the engine's recorded <c>JobStuck.Text</c> for the matching job on <paramref name="cold"/> (MeitouClient 0.54+), or null when not
+    /// stuck or running on an older build. Zero allocations on non-stuck paths.
+    /// </summary>
+    internal static string? GetJobStuckReason(CharacterCold cold, Meitou.Data.Gameplay.Ai.TaskType jobType, string? site) =>
+        s_jobStuckReason?.Invoke(cold, jobType, site);
 
     static Func<T, bool>? BindBoolProperty<T>(string name)
     {
@@ -515,6 +623,95 @@ public static class EngineHooks
     public static void RegisterSlaveInventoryAccess(ModContext context)
     {
         context.Log("town slave inventory access hook active (faction-scoped Inventory row, no theft)");
+    }
+
+    static Type? s_productionHoldAdapterType;
+
+    /// <summary>
+    /// Registers a runtime-emitted <c>Meitou.Simulation.Production.IProductionHold</c> tick system on MeitouClient 0.27.1+ so per-item production
+    /// caps pause machine production and automatic-machine emptying directly in the engine with zero reflection in hot paths.
+    /// Gracefully skips on 0.27.0 where Fiefdom falls back to skipping capped automatic machines in Porter hauling.
+    /// </summary>
+    public static void RegisterProductionHold(ModContext context)
+    {
+        try
+        {
+            var adapterType = s_productionHoldAdapterType ??= BuildProductionHoldAdapterType();
+            if (adapterType is null)
+            {
+                SupportsProductionHold = false;
+                context.Log("production cap hold hook inactive (pre-0.27.1 build; using porter automatic-machine cap fallback)");
+                return;
+            }
+            context.AddSystem(FiefdomSystem.ModId + ":production-hold",
+                _ => (ITickSystem)Activator.CreateInstance(adapterType)!,
+                SystemAnchor.End);
+            SupportsProductionHold = true;
+            context.Log("production cap hold hook active (IProductionHold)");
+        }
+        catch (Exception ex)
+        {
+            SupportsProductionHold = false;
+            context.Log($"production cap hold hook unavailable ({ex.GetType().Name}: {ex.Message})");
+        }
+    }
+
+    internal static Type? BuildProductionHoldAdapterType()
+    {
+        var simAsm = typeof(World).Assembly;
+        var holdIface = simAsm.GetType("Meitou.Simulation.Production.IProductionHold");
+        var askType = simAsm.GetType("Meitou.Simulation.Production.ProductionHoldAsk");
+        if (holdIface is null || askType is null) return null;
+
+        var holdsMethod = holdIface.GetMethod("Holds", BindingFlags.Public | BindingFlags.Instance);
+        var siteGetter = askType.GetProperty("Site", BindingFlags.Public | BindingFlags.Instance)?.GetMethod;
+        var itemGetter = askType.GetProperty("Item", BindingFlags.Public | BindingFlags.Instance)?.GetMethod;
+        var targetMethod = typeof(FiefdomSystem).GetMethod(
+            nameof(FiefdomSystem.CheckProductionHold),
+            BindingFlags.Public | BindingFlags.Static,
+            [typeof(World), typeof(string), typeof(string)]);
+        if (holdsMethod is null || siteGetter is null || itemGetter is null || targetMethod is null) return null;
+
+        var ifaceParams = holdsMethod.GetParameters();
+        if (ifaceParams.Length != 2) return null;
+        var paramTypes = new[] { ifaceParams[0].ParameterType, ifaceParams[1].ParameterType };
+        var reqMods = new[] { ifaceParams[0].GetRequiredCustomModifiers(), ifaceParams[1].GetRequiredCustomModifiers() };
+        var optMods = new[] { ifaceParams[0].GetOptionalCustomModifiers(), ifaceParams[1].GetOptionalCustomModifiers() };
+
+        var asmName = new AssemblyName("Fiefdom.ProductionHoldAdapter");
+        var ab = System.Reflection.Emit.AssemblyBuilder.DefineDynamicAssembly(asmName, System.Reflection.Emit.AssemblyBuilderAccess.Run);
+        var mb = ab.DefineDynamicModule("Main");
+        var tb = mb.DefineType(
+            "Fiefdom.DynamicProductionHoldSystem",
+            TypeAttributes.Public | TypeAttributes.Sealed | TypeAttributes.Class,
+            typeof(object),
+            [typeof(ITickSystem), holdIface]);
+
+        var mbHolds = tb.DefineMethod(
+            holdsMethod.Name,
+            MethodAttributes.Public | MethodAttributes.Virtual | MethodAttributes.Final | MethodAttributes.HideBySig | MethodAttributes.NewSlot,
+            CallingConventions.Standard,
+            typeof(bool),
+            null,
+            null,
+            paramTypes,
+            reqMods,
+            optMods);
+        mbHolds.DefineParameter(1, ifaceParams[0].Attributes, ifaceParams[0].Name);
+        mbHolds.DefineParameter(2, ifaceParams[1].Attributes, ifaceParams[1].Name);
+
+        var il = mbHolds.GetILGenerator();
+        // return FiefdomSystem.CheckProductionHold(world, ask.Site, ask.Item);
+        il.Emit(System.Reflection.Emit.OpCodes.Ldarg_1);
+        il.Emit(System.Reflection.Emit.OpCodes.Ldarg_2);
+        il.Emit(System.Reflection.Emit.OpCodes.Call, siteGetter);
+        il.Emit(System.Reflection.Emit.OpCodes.Ldarg_2);
+        il.Emit(System.Reflection.Emit.OpCodes.Call, itemGetter);
+        il.Emit(System.Reflection.Emit.OpCodes.Call, targetMethod);
+        il.Emit(System.Reflection.Emit.OpCodes.Ret);
+
+        tb.DefineMethodOverride(mbHolds, holdsMethod);
+        return tb.CreateType();
     }
 
     /// <summary>

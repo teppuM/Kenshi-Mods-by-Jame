@@ -651,7 +651,7 @@ public sealed partial class FiefdomSystem
         _idleSince.Remove(id);
         _cosmeticWalking.Remove(id);
         _trips.Remove(id);
-        _carrying.Remove(id);
+        if (_carrying.Remove(id)) _carryRevision++;
         _shareOwed.Remove(id);
         _fineOwed.Remove(id);
         _caravanReturnWalk.Remove(id);

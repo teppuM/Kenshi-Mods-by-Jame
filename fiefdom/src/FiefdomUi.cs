@@ -1891,6 +1891,8 @@ sealed partial class FiefdomUi : IUiExtension
                 Send(new SetReserveFloor(numTown.Number, false, target["floor:i:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
             else if (target.StartsWith("desired:", StringComparison.Ordinal))
                 Send(new SetDesiredGood(numTown.Number, target["desired:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
+            else if (target.StartsWith("cap:", StringComparison.Ordinal))
+                Send(new SetProductionCap(numTown.Number, target["cap:".Length..], (int)Math.Clamp(val, 0, 99999)) { Tick = 0 });
             else if (target.StartsWith("places:", StringComparison.Ordinal) && ActiveLine(numTown) is { AllPlaces: >= 0 } pLine
                 && string.Equals(target["places:".Length..], pLine.Key, StringComparison.Ordinal))
             {

@@ -499,7 +499,7 @@ public sealed partial class FiefdomSystem
             int oldX = old.X, oldY = old.Y;
             Inventory? destBox = null;
             string? where = null;
-            if (FindTidyBox(world, town.Number, old) is { } boxId && !armoryIds.Contains(boxId)
+            if (FindTidyBox(world, town.Number, old, allowGeneralOverflow: true) is { } boxId && !armoryIds.Contains(boxId)
                 && world.Machines.Find(boxId)?.Storage is { } box
                 && box.FindCell(Carried, old.Width, old.Height, out int bx, out int by))
             {
@@ -671,7 +671,7 @@ public sealed partial class FiefdomSystem
         {
             if (UniformPieceOn(inv, slotName, record) is not { } piece) continue;
             Inventory? to = armories.FirstOrDefault(a => a.Stock.HasRoomIn(Carried, piece)).Stock;
-            if (to is null && FindTidyBox(world, town.Number, piece) is { } boxId) to = world.Machines.Find(boxId)?.Storage;
+            if (to is null && FindTidyBox(world, town.Number, piece, allowGeneralOverflow: true) is { } boxId) to = world.Machines.Find(boxId)?.Storage;
             if (to is null || ItemMoves.Move(inv, piece, 1, to, Carried) == 0) continue;
             handedIn = true;
             Log($"{cold.Name}: handed in the uniform's {piece.Name}");
@@ -940,7 +940,7 @@ public sealed partial class FiefdomSystem
         foreach (var (slotName, record) in UniformEntries(entries))
         {
             if (UniformPieceOn(inv, slotName, record) is not { LockedOn: false } piece) continue;
-            if (FindTidyBox(world, town.Number, piece) is not { } boxId || allArmories.Contains(boxId)) continue;
+            if (FindTidyBox(world, town.Number, piece, allowGeneralOverflow: true) is not { } boxId || allArmories.Contains(boxId)) continue;
             if (world.Machines.Find(boxId)?.Storage is not { } to || !to.HasRoomIn(Carried, piece)) continue;
             if (ItemMoves.Move(inv, piece, 1, to, Carried) == 0) continue;
             handedIn = true;

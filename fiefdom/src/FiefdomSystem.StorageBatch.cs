@@ -55,7 +55,8 @@ public sealed record StockReserveLine(
     int AutoReserve = 0,
     int CustomFloor = 0,
     int NeverSellHeld = 0,
-    int DesiredTarget = 0);
+    int DesiredTarget = 0,
+    int ProductionCap = 0);
 
 /// <summary>
 /// Per-building storage summary for batch storage controls on the Economy &amp; Stock tab.
@@ -198,7 +199,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     internal string? FindPurchaseUnloadBox(World world, int town, ItemInstance item, System.Numerics.Vector3? near = null, string? excludeBox = null,
         HashSet<string>? skipped = null) =>
-        FindDropStorageBox(world, town, item, near, excludeBox, skipped) ?? FindTidyBox(world, town, item, near, excludeBox);
+        FindDropStorageBox(world, town, item, near, excludeBox, skipped) ?? FindTidyBox(world, town, item, near, excludeBox, allowGeneralOverflow: true);
 
     void ApplySetReserveFloor(World world, SetReserveFloor cmd)
     {
@@ -352,7 +353,8 @@ public sealed partial class FiefdomSystem
         bool IsFirstAid,
         bool IsRobotKit,
         Goods Kind,
-        int DesiredTarget = 0);
+        int DesiredTarget = 0,
+        int ProductionCap = 0);
 
     /// <summary>
     /// Pure helper producing sorted <see cref="StockReserveLine"/> rows from measured town-stock totals and reserves.
@@ -429,10 +431,12 @@ public sealed partial class FiefdomSystem
             }
             int effectiveFloor = Math.Max(entry.CustomFloor, entry.DesiredTarget);
             int surplus = CalcSurplus(entry.Total, entry.NeverSell, entry.AutoReserve, effectiveFloor, cap);
-            string category = entry.DesiredTarget > 0 ? "Desired" : (entry.AutoReserve > 0 || entry.CustomFloor > 0 ? "Reserved" : GoodsLabel(entry.Kind));
+            string category = entry.DesiredTarget > 0
+                ? "Desired"
+                : (entry.ProductionCap > 0 ? "Capped" : (entry.AutoReserve > 0 || entry.CustomFloor > 0 ? "Reserved" : GoodsLabel(entry.Kind)));
             list.Add(new StockReserveLine(entry.Name, category, entry.Total, entry.Total - surplus, surplus,
                 Key: entry.Record, IsCategory: false, AutoReserve: entry.AutoReserve, CustomFloor: entry.CustomFloor, NeverSellHeld: entry.NeverSell,
-                DesiredTarget: entry.DesiredTarget));
+                DesiredTarget: entry.DesiredTarget, ProductionCap: entry.ProductionCap));
         }
         return list;
     }
@@ -525,6 +529,42 @@ public sealed partial class FiefdomSystem
         allKeys.UnionWith(needs.Keys);
         allKeys.UnionWith(state.ItemReserveFloors.Keys);
         allKeys.UnionWith(state.DesiredGoods.Keys);
+        allKeys.UnionWith(state.ProductionCaps.Keys);
+        HashSet<string>? producedKeys = null;
+        void AddProduced(Meitou.Simulation.Production.Machine m)
+        {
+            if (m.Data.IsStorage) return;
+            if (m.Data.Output is { } outp && !string.IsNullOrEmpty(outp.Item))
+            {
+                allKeys.Add(outp.Item);
+                (producedKeys ??= new HashSet<string>(StringComparer.Ordinal)).Add(outp.Item);
+            }
+            if (m.Craft is { Queue.Count: > 0 } craft)
+            {
+                for (int qi = 0; qi < craft.Queue.Count; qi++)
+                {
+                    var job = craft.Queue[qi];
+                    if (string.IsNullOrEmpty(job.Option.Item)) continue;
+                    allKeys.Add(job.Option.Item);
+                    (producedKeys ??= new HashSet<string>(StringComparer.Ordinal)).Add(job.Option.Item);
+                }
+            }
+        }
+        var widx = GetWorldIndex(world);
+        foreach (var (m, _) in widx.ForTown(town.Number).CompleteMachines)
+            AddProduced(m);
+        if (!IsCityProperty(town) && town.Number > 0)
+        {
+            foreach (var nm in widx.UnboundOperableMachines)
+                if (TryMakeNaturalSite(world, nm.Site, town, out _))
+                    AddProduced(nm);
+        }
+        else if (EnsureCityPropertyRuntime(world).PublicMachinesByTown.TryGetValue(town.Number, out var pubSites))
+        {
+            for (int i = 0; i < pubSites.Count; i++)
+                if (world.Machines.Find(pubSites[i].Id) is { } pm)
+                    AddProduced(pm);
+        }
         allKeys.Remove(DesiredAnyFoodKey);
 
         var measured = new List<MeasuredStockItem>(allKeys.Count);
@@ -533,16 +573,17 @@ public sealed partial class FiefdomSystem
             int autoReq = needs.GetValueOrDefault(rec);
             int customFloor = state.ItemReserveFloors.GetValueOrDefault(rec);
             int desiredTarget = state.DesiredGoods.GetValueOrDefault(rec);
+            int prodCap = state.ProductionCaps.GetValueOrDefault(rec);
             if (itemMeta.TryGetValue(rec, out var m))
             {
                 measured.Add(new MeasuredStockItem(rec, m.Name, m.Total, m.NeverSell, autoReq, customFloor,
-                    m.IsFood, m.IsAnimalFood, m.IsFirstAid, m.IsRobotKit, m.Kind, desiredTarget));
+                    m.IsFood, m.IsAnimalFood, m.IsFirstAid, m.IsRobotKit, m.Kind, desiredTarget, prodCap));
             }
-            else if (autoReq > 0 || customFloor > 0 || desiredTarget > 0)
+            else if (autoReq > 0 || customFloor > 0 || desiredTarget > 0 || prodCap > 0 || (producedKeys is not null && producedKeys.Contains(rec)))
             {
                 var dkind = _data.Db.Find(rec) is { } drec ? KindOfRecord(drec) : Goods.Other;
                 measured.Add(new MeasuredStockItem(rec, DisplayItemName(rec), 0, 0, autoReq, customFloor,
-                    false, false, false, false, dkind, desiredTarget));
+                    false, false, false, false, dkind, desiredTarget, prodCap));
             }
         }
 

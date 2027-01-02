@@ -679,7 +679,7 @@ public sealed partial class FiefdomSystem
             (rec, qty) => _data.Items.Create(rec, qty),
             blocking =>
             {
-                if (town != 0 && FindTidyBox(world, town, blocking) is { } destId && world.Machines.Find(destId)?.Storage is { } stock
+                if (town != 0 && FindTidyBox(world, town, blocking, allowGeneralOverflow: true) is { } destId && world.Machines.Find(destId)?.Storage is { } stock
                     && ItemMoves.Move(target.Inventory!, blocking, blocking.Quantity, stock, null) > 0)
                 {
                     world.Machines.Touch();
@@ -2499,7 +2499,7 @@ public sealed partial class FiefdomSystem
         foreach (var item in wornGear)
         {
             bool moved = false;
-            if (FindTidyBox(world, town, item) is { } destId && world.Machines.Find(destId)?.Storage is { } stock)
+            if (FindTidyBox(world, town, item, allowGeneralOverflow: true) is { } destId && world.Machines.Find(destId)?.Storage is { } stock)
             {
                 if (item.Quantity <= 1)
                 {

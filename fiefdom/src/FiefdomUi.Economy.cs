@@ -287,13 +287,14 @@ sealed partial class FiefdomUi
             Enabled = canManage, Action = keys.Do, Argument = "dd:reserve-cat",
         });
 
-        // Column header: ITEM | STOCK | SURPLUS | FLOOR (editable) | DESIRED (editable)
+        // Column header: ITEM | STOCK | SURPLUS | FLOOR (editable) | DESIRED (editable) | CAP (editable)
         var shead = new UiNode(keys.Node("ec-stock-head")) { Placement = P(rightW - 12f, 20f, 6f, 54f), Style = keys.HeaderBar, Pickable = false };
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-1"), UiNodeKind.Label) { Placement = P(new UiLength(-262f, 1f), 18f, 6f, 1f), Style = keys.CardTitle, Text = "ITEM / POOL" });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-2"), UiNodeKind.Label) { Placement = P(46f, 18f, Right: 204f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}STOCK") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-4"), UiNodeKind.Label) { Placement = P(52f, 18f, Right: 146f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}SURPLUS") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-5"), UiNodeKind.Label) { Placement = P(64f, 18f, Right: 76f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexDim}FLOOR") });
-        shead.Children.Add(new UiNode(keys.Node("ec-sh-6"), UiNodeKind.Label) { Placement = P(68f, 18f, Right: 4f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexGold}DESIRED") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-1"), UiNodeKind.Label) { Placement = P(new UiLength(-312f, 1f), 18f, 6f, 1f), Style = keys.CardTitle, Text = "ITEM / POOL" });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-2"), UiNodeKind.Label) { Placement = P(44f, 18f, Right: 258f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}STOCK") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-4"), UiNodeKind.Label) { Placement = P(48f, 18f, Right: 204f, Top: 1f), Style = keys.RightText, Text = FiefdomText.T($"{HexDim}SURPLUS") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-5"), UiNodeKind.Label) { Placement = P(58f, 18f, Right: 138f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexDim}FLOOR") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-6"), UiNodeKind.Label) { Placement = P(58f, 18f, Right: 72f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexGold}DESIRED") });
+        shead.Children.Add(new UiNode(keys.Node("ec-sh-7"), UiNodeKind.Label) { Placement = P(60f, 18f, Right: 4f, Top: 1f), Style = keys.CenterText, Text = FiefdomText.T($"{HexGood}CAP") });
         stockCard.Children.Add(shead);
 
         var stockScroll = new UiNode(keys.Node("ec-stock-scroll"), UiNodeKind.ScrollView)
@@ -302,7 +303,7 @@ sealed partial class FiefdomUi
         };
         string sq = s_stockSearch.Trim();
         int shown = 0;
-        float itemColW = Math.Max(64f, rightW - 284f);
+        float itemColW = Math.Max(64f, rightW - 334f);
         for (int i = 0; i < town.StockReserves.Count; i++)
         {
             var sr = town.StockReserves[i];
@@ -319,28 +320,29 @@ sealed partial class FiefdomUi
             string styledLbl = dot >= 0
                 ? $"{HexBright}{Esc(fitLbl[..dot])} {HexDim}{Esc(fitLbl[(dot + 1)..])}"
                 : $"{HexBright}{Esc(fitLbl)}";
-            string heldTip = FiefdomText.T($"Auto reserve: {sr.AutoReserve} | Custom floor: {(sr.CustomFloor > 0 ? sr.CustomFloor.ToString() : "Auto")} | Never-sell boxes: {sr.NeverSellHeld} | Desired target: {(sr.DesiredTarget > 0 ? sr.DesiredTarget.ToString() : "Off")}");
+            bool isCappedNow = sr.ProductionCap > 0 && sr.TotalInStock >= sr.ProductionCap;
+            string heldTip = FiefdomText.T($"Auto reserve: {sr.AutoReserve} | Custom floor: {(sr.CustomFloor > 0 ? sr.CustomFloor.ToString() : "Auto")} | Never-sell boxes: {sr.NeverSellHeld} | Desired target: {(sr.DesiredTarget > 0 ? sr.DesiredTarget.ToString() : "Off")} | Production cap: {(sr.ProductionCap > 0 ? sr.ProductionCap.ToString() + (isCappedNow ? " (paused)" : "") : "Unlimited")}");
             row.Children.Add(new UiNode(keys.Node($"ec-sr-l-{i}"), UiNodeKind.Label)
             {
-                Placement = P(new UiLength(-262f, 1f), 22f, 6f, 1f), Style = keys.Text,
+                Placement = P(new UiLength(-312f, 1f), 22f, 6f, 1f), Style = keys.Text,
                 Text = styledLbl, Tooltip = lblFull + "\n" + heldTip,
             });
             int targetReserve = Math.Max(Math.Max(sr.AutoReserve, sr.CustomFloor), sr.DesiredTarget);
-            string stockHex = sr.TotalInStock == 0 && targetReserve > 0 ? HexBad : sr.TotalInStock < targetReserve ? HexGold : HexInk;
+            string stockHex = sr.TotalInStock == 0 && targetReserve > 0 ? HexBad : isCappedNow ? HexGood : sr.TotalInStock < targetReserve ? HexGold : HexInk;
             row.Children.Add(new UiNode(keys.Node($"ec-sr-t-{i}"), UiNodeKind.Label)
             {
-                Placement = P(46f, 22f, Right: 204f, Top: 1f), Style = keys.RightText,
+                Placement = P(44f, 22f, Right: 258f, Top: 1f), Style = keys.RightText,
                 Text = $"{stockHex}{FiefdomView.FormatNum(sr.TotalInStock)}", Tooltip = heldTip,
             });
             row.Children.Add(new UiNode(keys.Node($"ec-sr-s-{i}"), UiNodeKind.Label)
             {
-                Placement = P(52f, 22f, Right: 146f, Top: 1f), Style = keys.RightText,
+                Placement = P(48f, 22f, Right: 204f, Top: 1f), Style = keys.RightText,
                 Text = $"{(sr.Surplus > 0 ? HexGood : HexDim)}{FiefdomView.FormatNum(sr.Surplus)}",
             });
             string floorKey = $"floor:{(sr.IsCategory ? "c" : "i")}:{sr.Key}";
             row.Children.Add(new UiNode(keys.Node($"ec-sr-f-{i}"), UiNodeKind.TextBox)
             {
-                Placement = P(64f, 20f, Right: 76f, Top: 2f), Style = keys.Input,
+                Placement = P(58f, 20f, Right: 138f, Top: 2f), Style = keys.Input,
                 Text = NumDraft(floorKey, sr.CustomFloor.ToString(CultureInfo.InvariantCulture)),
                 Tooltip = FiefdomText.T($"Type minimum reserve floor for {sr.Label} (0 = automatic)."),
                 Enabled = canManage && sr.Key.Length > 0,
@@ -356,7 +358,7 @@ sealed partial class FiefdomUi
                     : FiefdomText.T($"Type Desired stock target for {sr.Label} (0 = off). Caravans and local porters buy up to this count using the Buying budget.");
                 row.Children.Add(new UiNode(keys.Node($"ec-sr-d-{i}"), UiNodeKind.TextBox)
                 {
-                    Placement = P(66f, 20f, Right: 4f, Top: 2f), Style = keys.Input,
+                    Placement = P(58f, 20f, Right: 72f, Top: 2f), Style = keys.Input,
                     Text = NumDraft(desKey, sr.DesiredTarget.ToString(CultureInfo.InvariantCulture)),
                     Tooltip = desTip,
                     Enabled = canManage,
@@ -367,7 +369,27 @@ sealed partial class FiefdomUi
             {
                 row.Children.Add(new UiNode(keys.Node($"ec-sr-d-{i}"), UiNodeKind.Label)
                 {
-                    Placement = P(66f, 20f, Right: 4f, Top: 2f), Style = keys.CenterText,
+                    Placement = P(58f, 20f, Right: 72f, Top: 2f), Style = keys.CenterText,
+                    Text = $"{HexDim}--",
+                });
+            }
+            if (!sr.IsCategory && sr.Key.Length > 0)
+            {
+                string capKey = $"cap:{sr.Key}";
+                row.Children.Add(new UiNode(keys.Node($"ec-sr-c-{i}"), UiNodeKind.TextBox)
+                {
+                    Placement = P(60f, 20f, Right: 4f, Top: 2f), Style = keys.Input,
+                    Text = NumDraft(capKey, sr.ProductionCap.ToString(CultureInfo.InvariantCulture)),
+                    Tooltip = FiefdomText.T($"Type maximum Town Stock production cap for {sr.Label} (0 = unlimited). Once Town Stock reaches this count, machines and porters pause making or emptying {sr.Label} until stock drops below the cap."),
+                    Enabled = canManage,
+                    Action = keys.TextAction, Argument = $"num:{capKey}", MaxLength = 5,
+                });
+            }
+            else
+            {
+                row.Children.Add(new UiNode(keys.Node($"ec-sr-c-{i}"), UiNodeKind.Label)
+                {
+                    Placement = P(60f, 20f, Right: 4f, Top: 2f), Style = keys.CenterText,
                     Text = $"{HexDim}--",
                 });
             }

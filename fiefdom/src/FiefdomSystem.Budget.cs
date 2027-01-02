@@ -25,6 +25,12 @@ public sealed record SetTownBudgetPolicy(int Town, long Cap, int SharePercent, b
 public sealed record SetDesiredGood(int Town, string ItemRecord, int Target) : SimCommand, IPausedCommand;
 
 /// <summary>
+/// Sets an optional per-item maximum Town Stock production cap in a Fiefdom town (0 removes the cap).
+/// Once Town Stock reaches or exceeds the cap, machines and porters pause making or emptying that item until stock drops below the cap.
+/// </summary>
+public sealed record SetProductionCap(int Town, string ItemRecord, int Cap) : SimCommand, IPausedCommand;
+
+/// <summary>
 /// One buyable item from the merged game database selectable in the Economy &amp; Stock "+ Add desired item" picker.
 /// </summary>
 public sealed record BuyableItemOption(string Record, string Name, string Category);
@@ -67,8 +73,9 @@ public sealed partial class FiefdomSystem
 
     bool IsRegularFoodRecord(string record)
     {
+        if (_data is null) return false;
         if (_regularFoodRecordCache.TryGetValue(record, out bool isFood)) return isFood;
-        isFood = _data?.Db.Find(record) is { } rec && ItemInfo.From(rec).IsFood;
+        isFood = _data.Db.Find(record) is { } rec && ItemInfo.From(rec).IsFood;
         _regularFoodRecordCache[record] = isFood;
         return isFood;
     }
@@ -185,6 +192,9 @@ public sealed partial class FiefdomSystem
             case SetDesiredGood desired:
                 ApplySetDesiredGood(world, desired);
                 return true;
+            case SetProductionCap cap:
+                ApplySetProductionCap(world, cap);
+                return true;
             default:
                 return false;
         }
@@ -255,6 +265,26 @@ public sealed partial class FiefdomSystem
         _dirty = true;
     }
 
+    void ApplySetProductionCap(World world, SetProductionCap cmd)
+    {
+        if (string.IsNullOrEmpty(cmd.ItemRecord) || cmd.ItemRecord == DesiredAnyFoodKey) return;
+        if (FindTownByNumber(world, cmd.Town) is not { } town || !IsFiefdom(world, town) || KeyOf(town) is not { } key) return;
+        var state = TownOf(key);
+        int clamped = Math.Clamp(cmd.Cap, 0, 99999);
+        int prev = state.ProductionCaps.GetValueOrDefault(cmd.ItemRecord);
+        if (prev == clamped) return;
+        if (clamped <= 0) state.ProductionCaps.Remove(cmd.ItemRecord);
+        else state.ProductionCaps[cmd.ItemRecord] = clamped;
+        string name = DisplayItemName(cmd.ItemRecord);
+        state.Tell(world.GameHours, clamped <= 0
+            ? $"{ActorPrefix(world, cmd)}removed the production cap on {name}"
+            : $"{ActorPrefix(world, cmd)}capped {name} production at {clamped} in town stock");
+        Log($"{town.Name}: production cap {cmd.ItemRecord} ({name}) = {clamped}");
+        _holdsDirty = true;
+        RefreshProductionHolds(world, force: true);
+        _dirty = true;
+    }
+
     /// <summary>
     /// Builds (once per system) a sorted catalog of buyable item records from the merged game database so players can mark any item as Desired
     /// even when the town currently holds zero in stock.
@@ -321,7 +351,7 @@ public sealed partial class FiefdomSystem
     /// still needs (subtracting current Town Stock, Drop Storage, and incoming purchased cargo already in transit on this town's caravans and
     /// porters). The returned dictionary is a shared per-tick cache: callers must not mutate it (copy it before changing entries).
     /// </summary>
-    internal Dictionary<string, int> ComputeDesiredDeficits(World world, PlayerTown town, TownState state)
+    internal IReadOnlyDictionary<string, int> ComputeDesiredDeficits(World world, PlayerTown town, TownState state)
     {
         long machineVersion = world.Machines.Version;
         if (_desiredDeficitEpoch != _buyCacheEpoch || _desiredDeficitTick != world.Tick
@@ -416,7 +446,7 @@ public sealed partial class FiefdomSystem
     /// </summary>
     readonly List<Inventory> _npcShopGridsScratch = [];
 
-    bool ShopHasAffordableDesiredItem(World world, Squad shopSquad, Dictionary<string, int> deficits, long budget, int buyerFaction,
+    bool ShopHasAffordableDesiredItem(World world, Squad shopSquad, IReadOnlyDictionary<string, int> deficits, long budget, int buyerFaction,
         Inventory? buyerInv = null, int townNumberForUnloadCheck = 0)
     {
         if (budget <= 0 || deficits.Count == 0 || shopSquad.Shop is not { } shop) return false;
@@ -426,7 +456,7 @@ public sealed partial class FiefdomSystem
         return ShopHasAffordableDesiredItem(world, shop, grids, deficits, budget, buyerFaction, buyerInv, townNumberForUnloadCheck);
     }
 
-    bool ShopHasAffordableDesiredItem(World world, Shop shop, IReadOnlyList<Inventory> grids, Dictionary<string, int> deficits, long budget,
+    bool ShopHasAffordableDesiredItem(World world, Shop shop, IReadOnlyList<Inventory> grids, IReadOnlyDictionary<string, int> deficits, long budget,
         int buyerFaction, Inventory? buyerInv = null, int townNumberForUnloadCheck = 0)
     {
         if (budget <= 0 || deficits.Count == 0 || grids.Count == 0) return false;

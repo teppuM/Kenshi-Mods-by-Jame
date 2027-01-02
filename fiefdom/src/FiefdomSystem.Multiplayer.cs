@@ -425,6 +425,8 @@ public sealed partial class FiefdomSystem
                 return TownManageableBySeat(world, stbp.Town, seat);
             case SetDesiredGood sdg:
                 return TownManageableBySeat(world, sdg.Town, seat);
+            case SetProductionCap spc:
+                return TownManageableBySeat(world, spc.Town, seat);
             case SetNaturalResourceAllowed snra:
                 return snra.Town > 0 && TownManageableBySeat(world, snra.Town, seat) && IsTownNaturalVein(world, snra.Town, snra.Site);
             case SetInsideWallsMiningOnly siwmo:

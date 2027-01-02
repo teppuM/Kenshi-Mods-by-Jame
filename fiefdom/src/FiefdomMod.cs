@@ -64,6 +64,7 @@ public sealed class FiefdomMod : IMod
             context.Log("single-player MeitouClient build detected (multiplayer bridge inactive)");
         }
         EngineHooks.RegisterSlaveInventoryAccess(context);
+        EngineHooks.RegisterProductionHold(context);
         context.Log(Spawns.SupportsAllowedRaces
             ? "settler race spawn filter active (SpawnOptions.AllowedRaces)"
             : "settler race spawn filter inactive (waiting for MeitouClient with SpawnOptions.AllowedRaces; using arrival partial admission)");
@@ -444,6 +445,22 @@ public sealed class FiefdomMod : IMod
             string rec = parts[0].Equals("food", StringComparison.OrdinalIgnoreCase) ? FiefdomSystem.DesiredAnyFoodKey : parts[0];
             context.Enqueue(new SetDesiredGood(town.Number, rec, target) { Tick = context.Tick });
             return $"{town.Name}: desired {rec} = {target}.";
+        }, hasField: true);
+        AddRow(context, "Fiefdom: production cap (testing)", context =>
+        {
+            var town = FiefdomSystem.View.Details.Values.OrderBy(t => t.Number).FirstOrDefault();
+            if (town is null) return "No Fiefdom town.";
+            string raw = (context.Field ?? "").Trim();
+            if (raw.Length == 0)
+            {
+                var caps = town.StockReserves.Where(sr => !sr.IsCategory && sr.ProductionCap > 0)
+                    .Select(sr => $"{sr.Key}:{sr.ProductionCap}");
+                return $"{town.Name}: caps = {string.Join(", ", caps)}";
+            }
+            var parts = raw.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 2 || !int.TryParse(parts[1], out int cap)) return "Use: <itemRecord> <cap>.";
+            context.Enqueue(new SetProductionCap(town.Number, parts[0], cap) { Tick = context.Tick });
+            return $"{town.Name}: production cap {parts[0]} = {cap}.";
         }, hasField: true);
         AddRow(context, "Fiefdom: natural veins (testing)", context =>
         {

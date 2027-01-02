@@ -1227,9 +1227,14 @@ public sealed partial class FiefdomSystem
         var autoOutSites = new List<string>();
         var autoFillSites = new List<string>();
         var manualFillSites = new List<string>();
+        var holds = _productionHolds;
+        bool checkCapFallback = !EngineHooks.SupportsProductionHold && !holds.IsEmpty;
         foreach (var (m, site) in GetWorldIndex(world).ForTown(town.Number).CompleteMachines)
         {
             if (!CanQueueAutoHaulOn(m, site)) continue;
+            if (checkCapFallback && m.Data.IsAutomatic && m.Output is { Recipe.Item: { Length: > 0 } capItem }
+                && holds.Holds(world, site.Id, capItem))
+                continue;
             var (emptyAuto, fillAuto, fillManual) = ClassifyWorkstationService(m.Data, m.Inputs.Length);
             if (emptyAuto) autoOutSites.Add(site.Id);
             if (fillAuto) autoFillSites.Add(site.Id);
@@ -2089,33 +2094,36 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Like <see cref="FindTidyBox"/>, skipping any container currently on unreachable cooldown for resident <paramref name="residentId"/>.
     /// </summary>
-    string? FindTidyBoxForWorker(World world, int town, ulong residentId, ItemInstance item)
+    internal string? FindTidyBoxForWorker(World world, int town, ulong residentId, ItemInstance item)
     {
         string? bestSpec = null, bestGen = null;
+        bool hasDedicatedBox = false;
         foreach (var (m, site) in GetWorldIndex(world).ForTown(town).CompleteMachines)
         {
             if (!m.Data.IsStorage || m.Closed || m.Storage is not { } stock) continue;
             if (!IsTownStock(world, site) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
-            if (_unloadBoxSkip.TryGetValue((residentId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
 
             bool specialized = m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != FcsRecordType.Item;
             if (specialized)
             {
                 if (!m.Data.Accepts(item.Record, item.Type)) continue;
+                hasDedicatedBox = true;
+                if (_unloadBoxSkip.TryGetValue((residentId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
                 if (bestSpec is not null && StringComparer.Ordinal.Compare(site.Id, bestSpec) >= 0) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
                 bestSpec = site.Id;
             }
             else
             {
+                if (_unloadBoxSkip.TryGetValue((residentId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
                 if (!m.Data.TakesByHand(item.Record, item.Type)) continue;
-                if (bestSpec is not null) continue;
+                if (bestSpec is not null || hasDedicatedBox) continue;
                 if (bestGen is not null && StringComparer.Ordinal.Compare(site.Id, bestGen) >= 0) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
                 bestGen = site.Id;
             }
         }
-        return bestSpec ?? bestGen;
+        return bestSpec ?? (hasDedicatedBox ? null : bestGen);
     }
 
     static bool BoxAcceptsWorkerItem(Machine box, ItemInstance item)
@@ -2201,7 +2209,7 @@ public sealed partial class FiefdomSystem
                     for (int i = 0; i < _clutterScratch.Count; i++)
                     {
                         var (container, item) = _clutterScratch[i];
-                        if (!BoxAcceptsWorkerItem(box, item)) continue;
+                        if (!BoxAcceptsWorkerItem(box, item) || IsGeneralOverflowBlocked(world, town.Number, box, item)) continue;
                         moved += ItemMoves.Move(container, item, item.Quantity, stock, Carried);
                     }
                     if (moved > 0)

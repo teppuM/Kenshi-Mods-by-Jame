@@ -234,7 +234,7 @@ public sealed partial class FiefdomSystem
         internal required Vector3 Pos;
         internal required Inventory[] Grids;
         internal readonly List<ItemInstance> Matches = [];
-        internal Dictionary<string, int>? MatchDeficits;
+        internal IReadOnlyDictionary<string, int>? MatchDeficits;
         internal long MatchBudget = -1;
         internal int MatchFaction = -1;
         internal int MatchTown;
@@ -729,16 +729,18 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Finds a complete town-stock storage container in <paramref name="town"/>, not a guardhouse's armory, that accepts <paramref name="item"/>
     /// and has room for it: specialized storage (item-limited or non-Item record type) first, then general town-stock chests. Ties break by building id.
+    /// When <paramref name="allowGeneralOverflow"/> is false (the default for tidying and unloading), stops items that already have at least one
+    /// dedicated town-stock container in town from spilling into general storage chests when those dedicated containers are full.
     /// </summary>
-    string? FindTidyBox(World world, int town, ItemInstance item, Vector3? near = null, string? excludeBox = null)
+    internal string? FindTidyBox(World world, int town, ItemInstance item, Vector3? near = null, string? excludeBox = null, bool allowGeneralOverflow = false)
     {
         string? bestSpec = null, bestGen = null;
+        bool hasDedicatedBox = false;
         float bestSpecD2 = float.MaxValue, bestGenD2 = float.MaxValue;
         Vector2 from2 = near is { } np ? new(np.X, np.Z) : default;
         bool useDist = near.HasValue;
         foreach (var (m, site) in GetWorldIndex(world).ForTown(town).CompleteMachines)
         {
-            if (excludeBox is not null && site.Id == excludeBox) continue;
             if (!m.Data.IsStorage || m.Closed || m.Storage is not { } stock) continue;
             if (!IsTownStock(world, site) || IsDisposalBox(site.Id)) continue;
             if (IsArmory(site)) continue;   // a guardhouse's armory holds the guard uniform only
@@ -747,6 +749,8 @@ public sealed partial class FiefdomSystem
             if (specialized)
             {
                 if (!m.Data.Accepts(item.Record, item.Type)) continue;
+                hasDedicatedBox = true;
+                if (excludeBox is not null && site.Id == excludeBox) continue;
                 float d2 = useDist ? Vector2.DistanceSquared(from2, new(site.Position.X, site.Position.Z)) : 0f;
                 if (bestSpec is not null && (useDist ? (d2 > bestSpecD2 || (d2 == bestSpecD2 && StringComparer.Ordinal.Compare(site.Id, bestSpec) >= 0)) : StringComparer.Ordinal.Compare(site.Id, bestSpec) >= 0)) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
@@ -755,8 +759,9 @@ public sealed partial class FiefdomSystem
             }
             else
             {
+                if (excludeBox is not null && site.Id == excludeBox) continue;
                 if (!m.Data.TakesByHand(item.Record, item.Type)) continue;
-                if (bestSpec is not null) continue;
+                if (bestSpec is not null || (!allowGeneralOverflow && hasDedicatedBox)) continue;
                 float d2 = useDist ? Vector2.DistanceSquared(from2, new(site.Position.X, site.Position.Z)) : 0f;
                 if (bestGen is not null && (useDist ? (d2 > bestGenD2 || (d2 == bestGenD2 && StringComparer.Ordinal.Compare(site.Id, bestGen) >= 0)) : StringComparer.Ordinal.Compare(site.Id, bestGen) >= 0)) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
@@ -764,7 +769,26 @@ public sealed partial class FiefdomSystem
                 bestGenD2 = d2;
             }
         }
-        return bestSpec ?? bestGen;
+        return bestSpec ?? (!allowGeneralOverflow && hasDedicatedBox ? null : bestGen);
+    }
+
+    /// <summary>
+    /// Returns true when <paramref name="box"/> is a non-specialized (general) storage container and <paramref name="town"/> already has at least
+    /// one specialized, non-armory, non-disposal Town Stock container accepting <paramref name="item"/>, blocking mixed-load spillover into general
+    /// storage chests.
+    /// </summary>
+    internal bool IsGeneralOverflowBlocked(World world, int town, Machine box, ItemInstance item)
+    {
+        if (IsDropBox(box.Site) || box.Data.StorageLimit.Count > 0 || box.Data.ItemTypeLimit != Meitou.Data.Fcs.FcsRecordType.Item)
+            return false;
+        foreach (var (m, site) in GetWorldIndex(world).ForTown(town).CompleteMachines)
+        {
+            if (!m.Data.IsStorage || m.Closed || m.Storage is null) continue;
+            if (!IsTownStock(world, site) || IsDisposalBox(site.Id) || IsArmory(site)) continue;
+            bool specialized = m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != Meitou.Data.Fcs.FcsRecordType.Item;
+            if (specialized && m.Data.Accepts(item.Record, item.Type)) return true;
+        }
+        return false;
     }
 
     string? FindArmoryBoxForPiece(World world, string? prevArmoryId, ItemInstance piece)
@@ -1049,7 +1073,8 @@ public sealed partial class FiefdomSystem
                 if (!OutsideSpotSafe(world, town, state.Key, shopPos)) continue;
             }
 
-            var grids = new List<Inventory>(4);
+            var grids = _npcShopGridsScratch;
+            grids.Clear();
             CollectNpcShopInventories(world, shop, grids);
             if (grids.Count == 0) continue;
             list.Add(new LocalBuyShopCandidate
@@ -1065,7 +1090,7 @@ public sealed partial class FiefdomSystem
         return _localBuyShopCandidates[state.Key] = list;
     }
 
-    bool LocalBuyCandidateHasAffordableDesiredItem(World world, LocalBuyShopCandidate candidate, Dictionary<string, int> deficits, long budget,
+    bool LocalBuyCandidateHasAffordableDesiredItem(World world, LocalBuyShopCandidate candidate, IReadOnlyDictionary<string, int> deficits, long budget,
         int buyerFaction, Inventory? buyerInv, int townNumberForUnloadCheck)
     {
         if (!ReferenceEquals(candidate.MatchDeficits, deficits) || candidate.MatchBudget != budget
@@ -1838,6 +1863,7 @@ public sealed partial class FiefdomSystem
                             if (tracked <= 0) continue;
                             if (round.TidyRecords is { Count: > 0 } recs && !recs.Contains(piece.Record)) continue;
                             if (!BoxAcceptsWorkerItem(boxMachine, piece)) continue;
+                            if (!round.PreferDropUnload && IsGeneralOverflowBlocked(world, town.Number, boxMachine, piece)) continue;
                             int want = Math.Min(piece.Quantity, tracked);
                             int put = ItemMoves.Move(container, piece, want, stock, Carried);
                             if (put > 0)

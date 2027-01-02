@@ -12,7 +12,7 @@ public sealed class FiefdomViewCodec
 {
     public const string ExtraName = "view";
     public const string ExtraKey = FiefdomSystem.ModId + ":" + ExtraName;
-    const byte WireVersion = 20;
+    const byte WireVersion = 21;
 
     readonly object _encodeLock = new();
     volatile bool _hasWritten;
@@ -105,7 +105,7 @@ public sealed class FiefdomViewCodec
     public FiefdomView Read(BinaryReader r)
     {
         byte ver = r.ReadByte();
-        if (ver is not (13 or 14 or 15 or 16 or 17 or 18 or 19 or WireVersion)) return FiefdomView.Empty;
+        if (ver is not (13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or WireVersion)) return FiefdomView.Empty;
 
         int n = r.ReadInt32();
         var towns = new HashSet<int>(n);
@@ -488,7 +488,7 @@ public sealed class FiefdomViewCodec
         {
             w.Write(sr.Label); w.Write(sr.Category); w.Write(sr.TotalInStock); w.Write(sr.Reserved); w.Write(sr.Surplus);
             w.Write(sr.Key); w.Write(sr.IsCategory); w.Write(sr.AutoReserve); w.Write(sr.CustomFloor); w.Write(sr.NeverSellHeld);
-            w.Write(sr.DesiredTarget);
+            w.Write(sr.DesiredTarget); w.Write(sr.ProductionCap);
         }
         w.Write(t.BuildingBoxes.Count);
         foreach (var bb in t.BuildingBoxes)
@@ -607,7 +607,8 @@ public sealed class FiefdomViewCodec
             stockReserves.Add(new StockReserveLine(
                 r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(),
                 r.ReadString(), r.ReadBoolean(), r.ReadInt32(), r.ReadInt32(), r.ReadInt32(),
-                ver >= 19 ? r.ReadInt32() : 0));
+                ver >= 19 ? r.ReadInt32() : 0,
+                ver >= 21 ? r.ReadInt32() : 0));
         n = r.ReadInt32(); var buildingBoxes = new List<BuildingBoxSummary>(n);
         for (int i = 0; i < n; i++)
             buildingBoxes.Add(new BuildingBoxSummary(r.ReadString(), r.ReadString(), r.ReadInt32(), r.ReadInt32(), r.ReadBoolean()));

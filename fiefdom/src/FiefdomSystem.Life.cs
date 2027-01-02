@@ -425,7 +425,9 @@ public sealed partial class FiefdomSystem
                     NoteCitySeen(world, state, owner, race, faction);
                 }
             }
+            _citySeenCharacters.Clear();
         }
+        _citySeenTowns.Clear();
 
         // Stand down any muster whose town was turned off or destroyed since the last tick.
         if (_mustered.Count > 0)

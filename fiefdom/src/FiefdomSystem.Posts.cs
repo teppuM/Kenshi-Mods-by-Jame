@@ -2255,6 +2255,9 @@ public sealed partial class FiefdomSystem
         var pay = PayOf(id);
         bool hungry = TooHungry(cold!, pay, r!.Name);
         bool on = OnShiftFor(world, id, holder.Shift, now, !hungry) && !hungry && !StoppedUnpaid(id, pay.Unpaid);
+        if (on && !InLentSquad(cold!) && world.Squads.Find(cold!.SquadId) is { Independent: true }
+            && (cold!.Orders & Meitou.Simulation.Player.CharacterOrders.Jobs) == 0)
+            cold.Orders |= Meitou.Simulation.Player.CharacterOrders.Jobs;
         var own = new GivenJob(post.Job, holder.Site);
         bool had = Has(world, cold!, own);
         if (on && had) pay.Worked |= ShiftWorkedBit(holder.Shift, now);
@@ -2431,8 +2434,9 @@ public sealed partial class FiefdomSystem
                 foreach (var (sm, ssite) in GetWorldIndex(world).ForTown(town).CompleteMachines)
                 {
                     if (sm.Closed || !sm.Data.IsStorageBuilding || sm.Storage is null || !CanQueueAutoHaulOn(sm, ssite)) continue;
-                    if (!IsTownStock(world, ssite) || IsArmory(ssite)) continue;
-                    storageSites.Add(ssite.Id);
+                    if (!IsTownStock(world, ssite) || IsArmory(ssite) || IsDisposalBox(ssite.Id)) continue;
+                    if (StorageAcceptsWorkPostOutputs(world, sm, ownMachine, peers, jackMachines))
+                        storageSites.Add(ssite.Id);
                 }
                 storageSites.Sort(StringComparer.Ordinal);
                 foreach (string sid in storageSites)
@@ -2442,6 +2446,112 @@ public sealed partial class FiefdomSystem
                 }
             }
         }
+    }
+
+    sealed class MachineOutputProfile(Dictionary<string, FcsRecordType> items, Dictionary<FcsRecordType, string> sampleByType)
+    {
+        public readonly Dictionary<string, FcsRecordType> Items = items;
+        public readonly Dictionary<FcsRecordType, string> SampleByType = sampleByType;
+    }
+
+    readonly Dictionary<MachineData, MachineOutputProfile> _machineOutputProfiles = new(ReferenceEqualityComparer.Instance);
+
+    static FcsRecordType RecordTypeOfCraftKind(CraftKind kind) => kind switch
+    {
+        CraftKind.Armour => FcsRecordType.Armour,
+        CraftKind.Weapon => FcsRecordType.Weapon,
+        CraftKind.Crossbow => FcsRecordType.Crossbow,
+        CraftKind.Backpack => FcsRecordType.Container,
+        CraftKind.Robotics => FcsRecordType.LimbReplacement,
+        _ => FcsRecordType.Item,
+    };
+
+    MachineOutputProfile GetMachineOutputProfile(MachineData data)
+    {
+        if (_machineOutputProfiles.TryGetValue(data, out var cached)) return cached;
+        var items = new Dictionary<string, FcsRecordType>(StringComparer.Ordinal);
+        var samples = new Dictionary<FcsRecordType, string>();
+        void Add(string record, FcsRecordType type)
+        {
+            if (string.IsNullOrEmpty(record)) return;
+            items.TryAdd(record, type);
+            samples.TryAdd(type, record);
+        }
+        if (data.Output is { Item.Length: > 0 } outp)
+            Add(outp.Item, _data?.Db.Find(outp.Item)?.Type ?? FcsRecordType.Item);
+        if (data.Craft is { Options: { Count: > 0 } opts })
+        {
+            for (int i = 0; i < opts.Count; i++)
+            {
+                var opt = opts[i];
+                Add(opt.Item, RecordTypeOfCraftKind(opt.Kind));
+            }
+        }
+        cached = new MachineOutputProfile(items, samples);
+        _machineOutputProfiles[data] = cached;
+        return cached;
+    }
+
+    internal bool StorageAcceptsMachineOutput(Machine store, Machine producer)
+    {
+        var storeData = store.Data;
+        var profile = GetMachineOutputProfile(producer.Data);
+        if (profile.Items.Count > 0)
+        {
+            var limits = storeData.StorageLimit;
+            if (limits.Count == 0)
+            {
+                if (profile.SampleByType.TryGetValue(storeData.ItemTypeLimit, out string? sample))
+                {
+                    if (storeData.Accepts(sample, storeData.ItemTypeLimit)) return true;
+                    foreach (var (rec, recType) in profile.Items)
+                        if (recType == storeData.ItemTypeLimit && storeData.Accepts(rec, recType))
+                            return true;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < limits.Count; i++)
+                {
+                    string lim = limits[i];
+                    if (profile.Items.TryGetValue(lim, out var recType) && storeData.Accepts(lim, recType))
+                        return true;
+                }
+            }
+        }
+
+        // Also match any live output or finished crafted item on the machine (covers dynamic or modded outputs).
+        if (producer.Output is { Recipe.Item.Length: > 0 } liveOut
+            && storeData.Accepts(liveOut.Recipe.Item, _data?.Db.Find(liveOut.Recipe.Item)?.Type ?? FcsRecordType.Item))
+            return true;
+        if (producer.Craft is { Done.Count: > 0 } liveCraft)
+        {
+            for (int i = 0; i < liveCraft.Done.Count; i++)
+            {
+                var done = liveCraft.Done[i];
+                if (storeData.Accepts(done.Record, done.Type)) return true;
+            }
+        }
+        return false;
+    }
+
+    bool StorageAcceptsWorkPostOutputs(World world, Machine store, Machine ownMachine, List<WorkPost> peers, List<WorkPost>? jackMachines = null)
+    {
+        if (StorageAcceptsMachineOutput(store, ownMachine)) return true;
+        bool CheckList(List<WorkPost> list)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                var peer = list[i];
+                if (peer.Kind != PostKind.Machine) continue;
+                if (world.Machines.Find(peer.Site.Id) is { } pm && !ReferenceEquals(pm.Data, ownMachine.Data)
+                    && StorageAcceptsMachineOutput(store, pm))
+                    return true;
+            }
+            return false;
+        }
+        if (CheckList(peers)) return true;
+        return jackMachines is not null && CheckList(jackMachines);
     }
 
     /// <summary>

@@ -135,30 +135,33 @@ public sealed partial class FiefdomSystem
     string? FindButcherStashBox(World world, int town, ulong butcherId, ItemInstance item)
     {
         string? bestSpec = null, bestGen = null;
+        bool hasDedicatedBox = false;
         foreach (var (m, site) in GetWorldIndex(world).ForTown(town).CompleteMachines)
         {
             if (!m.Data.IsStorage || m.Closed || m.Storage is not { } stock) continue;
             if (!IsTownStock(world, site) || IsArmory(site) || IsDisposalBox(site.Id)) continue;
-            if (_butcherBoxSkip.TryGetValue((butcherId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
 
             bool specialized = m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != FcsRecordType.Item;
             if (specialized)
             {
                 if (!m.Data.Accepts(item.Record, item.Type)) continue;
+                hasDedicatedBox = true;
+                if (_butcherBoxSkip.TryGetValue((butcherId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
                 if (bestSpec is not null && StringComparer.Ordinal.Compare(site.Id, bestSpec) >= 0) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
                 bestSpec = site.Id;
             }
             else
             {
+                if (_butcherBoxSkip.TryGetValue((butcherId, site.Id), out long skipUntil) && skipUntil > world.Tick) continue;
                 if (!m.Data.TakesByHand(item.Record, item.Type)) continue;
-                if (bestSpec is not null) continue;
+                if (bestSpec is not null || hasDedicatedBox) continue;
                 if (bestGen is not null && StringComparer.Ordinal.Compare(site.Id, bestGen) >= 0) continue;
                 if (!stock.HasRoomIn(Carried, item)) continue;
                 bestGen = site.Id;
             }
         }
-        return bestSpec ?? bestGen;
+        return bestSpec ?? (hasDedicatedBox ? null : bestGen);
     }
 
     /// <summary>
@@ -413,7 +416,7 @@ public sealed partial class FiefdomSystem
                         {
                             int want = Math.Min(piece.Quantity, left);
                             if (want <= 0) break;
-                            if (!BoxAcceptsWorkerItem(box, piece)) break;
+                            if (!BoxAcceptsWorkerItem(box, piece) || IsGeneralOverflowBlocked(world, town.Number, box, piece)) break;
                             int put = ItemMoves.Move(container, piece, want, stock, Carried);
                             if (put > 0)
                             {

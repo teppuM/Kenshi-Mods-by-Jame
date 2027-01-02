@@ -4,6 +4,7 @@ using Meitou.Simulation;
 using Meitou.Simulation.Ai;
 using Meitou.Simulation.Construction;
 using Meitou.Simulation.Items;
+using Meitou.Simulation.Movement;
 using Meitou.Simulation.Population;
 using Meitou.Simulation.Production;
 
@@ -317,12 +318,24 @@ public sealed partial class FiefdomSystem
 
     bool AnyTownStockCanStore(string record, List<(Machine Box, Inventory Stock)> boxes, bool resourceStorageOnly = false)
     {
-        if (boxes.Count == 0 || _data.Items.Create(record, 1) is not { } sample) return false;
-        foreach (var (box, stock) in boxes)
+        if (boxes.Count == 0 || _data?.Items.Create(record, 1) is not { } sample) return false;
+        return AnyTownStockCanStore(sample, boxes, resourceStorageOnly);
+    }
+
+    static bool AnyTownStockCanStore(ItemInstance sample, List<(Machine Box, Inventory Stock)> boxes, bool resourceStorageOnly = false)
+    {
+        if (boxes.Count == 0) return false;
+        for (int i = 0; i < boxes.Count; i++)
         {
-            if (resourceStorageOnly ? !box.Data.IsStorageBuilding : !box.Data.IsStorage) continue;
-            if (box.Data.StorageLimit.Count > 0 && !box.Data.StorageLimit.Contains(record)) continue;
-            if (box.Data.ItemTypeLimit != FcsRecordType.Item && box.Data.ItemTypeLimit != sample.Type) continue;
+            var (box, stock) = boxes[i];
+            if (resourceStorageOnly)
+            {
+                if (!box.Data.IsStorageBuilding || !box.Data.Accepts(sample.Record, sample.Type)) continue;
+            }
+            else
+            {
+                if (!box.Data.IsStorage || !box.Data.TakesByHand(sample.Record, sample.Type)) continue;
+            }
             if (stock.HasRoomFor(sample)) return true;
         }
         return false;
@@ -332,12 +345,29 @@ public sealed partial class FiefdomSystem
         record == DesiredAnyFoodKey ? "Any Food (Collective)"
         : _data.Db.Find(record) is { Name.Length: > 0 } rec ? rec.Name : record;
 
+    internal static bool IsCraftOutputFull(CraftState craft, Machine m)
+    {
+        if (craft.Done.Count == 0) return false;
+        if (EngineHooks.ActiveCraftJob(craft) is not { } next) return false;
+        int doneCount = 0;
+        bool hasRoomInStack = false;
+        for (int i = 0; i < craft.Done.Count; i++)
+        {
+            var d = craft.Done[i];
+            if (d.Record != next.Option.Item) continue;
+            doneCount += d.Quantity;
+            if (d.Quantity < d.StackLimit) hasRoomInStack = true;
+        }
+        return doneCount >= next.Option.Store || !hasRoomInStack || m.Status == 1;
+    }
+
     /// <summary>
     /// Checks whether a staffed machine at <paramref name="siteId"/> is currently stalled (no power, full output with nowhere to unload,
-    /// or missing input material in both machine and town stock).
+    /// empty/paused craft queue, input leftovers, or missing input material in both machine and town stock).
     /// </summary>
-    bool TryDescribeMachineStall(World world, string siteId, HashSet<string> stockRecords, List<(Machine Box, Inventory Stock)> stockBoxes,
-        out string reason, out bool isPower, out bool isFullOutput, out bool isMissingInput, out string missingItemName)
+    internal bool TryDescribeMachineStall(World world, string siteId, HashSet<string> stockRecords, List<(Machine Box, Inventory Stock)> stockBoxes,
+        out string reason, out bool isPower, out bool isFullOutput, out bool isMissingInput, out string missingItemName,
+        bool includeNoCraftQueue = false)
     {
         reason = "";
         isPower = false;
@@ -355,7 +385,53 @@ public sealed partial class FiefdomSystem
             return true;
         }
 
-        if (m.Output is { Full: true } mo)
+        if (m.Craft is { } craftState)
+        {
+            if (!EngineHooks.HasRunnableCraft(craftState))
+            {
+                if (!includeNoCraftQueue) return false;
+                reason = craftState.Queue.Count > 0
+                    ? FiefdomText.T("Craft queue paused")
+                    : FiefdomText.T("No craft queued");
+                return true;
+            }
+            if (!_productionHolds.IsEmpty
+                && EngineHooks.ActiveCraftJob(craftState) is { } activeCraft
+                && _productionHolds.Holds(world, siteId, activeCraft.Option.Item))
+            {
+                if (!includeNoCraftQueue) return false;
+                reason = FiefdomText.T("Paused (stock cap reached)");
+                return true;
+            }
+            for (int i = 0; i < m.Inputs.Length; i++)
+            {
+                if (m.Inputs[i].Invalid)
+                {
+                    reason = FiefdomText.T("Leftovers blocking bench");
+                    return true;
+                }
+            }
+            if (IsCraftOutputFull(craftState, m))
+            {
+                // MeitouClient's TakesOutput only auto-hauls crafted output into Function-2 resource/gear storage (e.g. Weapon Cabinet, Armour Storage),
+                // never into Function-13 General Storage Chests.
+                if (!AnyTownStockCanStore(craftState.Done[0], stockBoxes, resourceStorageOnly: true))
+                {
+                    isFullOutput = true;
+                    reason = FiefdomText.T("Output full (needs storage)");
+                    return true;
+                }
+            }
+        }
+        else if (!_productionHolds.IsEmpty
+            && m.Output is { Recipe.Item: { Length: > 0 } prodItem }
+            && _productionHolds.Holds(world, siteId, prodItem))
+        {
+            if (!includeNoCraftQueue) return false;
+            reason = FiefdomText.T("Paused (stock cap reached)");
+            return true;
+        }
+        else if (m.Output is { Full: true } mo)
         {
             if (!AnyTownStockCanStore(mo.Recipe.Item, stockBoxes, resourceStorageOnly: true))
             {
@@ -364,17 +440,8 @@ public sealed partial class FiefdomSystem
                 return true;
             }
         }
-        else if (m.Craft is { Queue.Count: > 0, Done.Count: > 0 } craft && m.Status == 1)
-        {
-            if (!AnyTownStockCanStore(craft.Done[0].Record, stockBoxes))
-            {
-                isFullOutput = true;
-                reason = FiefdomText.T("Output full (needs storage)");
-                return true;
-            }
-        }
 
-        if (m.Inputs.Length > 0 && m.Craft is not { Queue.Count: 0 })
+        if (m.Inputs.Length > 0 && (m.Craft is null || EngineHooks.HasRunnableCraft(m.Craft)))
         {
             foreach (var input in m.Inputs)
             {
@@ -717,13 +784,41 @@ public sealed partial class FiefdomSystem
                     return (ResidentActivityKind.OffShift, FormatOffShiftActivity(h.Shift));
                 if (IsMerchant(world, h))
                     return (ResidentActivityKind.Working, _trips.ContainsKey(id) ? FiefdomText.T("Restocking shop") : FiefdomText.T("Tending shop counter"));
-                if (h.Site.Length > 0 && TryDescribeMachineStall(world, h.Site, stockRecords, stockBoxes, out string stallReason, out _, out _, out _, out _))
-                    return (ResidentActivityKind.Stalled, stallReason);
-                if (task is TaskType.OperateMachinery or TaskType.OperateAutomaticMachinery or TaskType.OperateStorage or TaskType.UseTurret or TaskType.ManATurret or TaskType.ManATurretPlayerJob)
-                    return (ResidentActivityKind.Working, FiefdomText.T($"Working at {NameOfSite(world, h.Site)}"));
+                // Check active work tasks before falling back to primary-station stalls so workers actively crafting on a covered peer bench,
+                // hauling output to storage, or clearing leftovers are shown as Working rather than falsely Stalled.
+                if (task is TaskType.OperateMachinery or TaskType.OperateAutomaticMachinery or TaskType.UseTurret or TaskType.ManATurret or TaskType.ManATurretPlayerJob)
+                {
+                    string activeSite = !string.IsNullOrEmpty(cold.OperateSite) ? cold.OperateSite : h.Site;
+                    return (ResidentActivityKind.Working, FiefdomText.T($"Working at {NameOfSite(world, activeSite)}"));
+                }
+                if (task == TaskType.OperateStorage)
+                {
+                    if (!string.IsNullOrEmpty(cold.HaulTo))
+                        return (ResidentActivityKind.Working, FiefdomText.T($"Hauling to {NameOfSite(world, cold.HaulTo)}"));
+                    string fillSite = !string.IsNullOrEmpty(cold.OperateSite) ? cold.OperateSite : h.Site;
+                    return (ResidentActivityKind.Working, FiefdomText.T($"Stocking {NameOfSite(world, fillSite)}"));
+                }
                 if (task == (TaskType)StandPostRow || _cosmeticWalking.ContainsKey(id))
                     return (ResidentActivityKind.Working, FiefdomText.T($"At {NameOfSite(world, h.Site)}"));
-                return (ResidentActivityKind.Working, FiefdomText.T($"Heading to {NameOfSite(world, h.Site)}"));
+                if (h.Site.Length > 0 && cold.IsUnreachable(h.Site, world.Tick))
+                    return (ResidentActivityKind.Stalled, FiefdomText.T("Cannot reach station"));
+                if (h.Site.Length > 0 && TryDescribeMachineStall(world, h.Site, stockRecords, stockBoxes, out string stallReason, out _, out _, out _, out _, includeNoCraftQueue: true))
+                    return (ResidentActivityKind.Stalled, stallReason);
+                if (h.Site.Length > 0)
+                {
+                    string? stuckReason = h.Offer != 0
+                        ? EngineHooks.GetJobStuckReason(cold, (TaskType)h.Offer, h.Site)
+                        : EngineHooks.GetJobStuckReason(cold, TaskType.OperateMachinery, h.Site)
+                          ?? EngineHooks.GetJobStuckReason(cold, TaskType.ManATurretPlayerJob, h.Site);
+                    if (!string.IsNullOrEmpty(stuckReason))
+                        return (ResidentActivityKind.Stalled, stuckReason);
+                }
+                if (task is (TaskType)IdleRestRow or (TaskType)RestRow)
+                    return (ResidentActivityKind.Resting, FiefdomText.T($"Waiting ({NameOfSite(world, h.Site)})"));
+                var charTask = (CharacterTask)table.Next[slot].Task;
+                return charTask == CharacterTask.GoTo
+                    ? (ResidentActivityKind.Working, FiefdomText.T($"Heading to {NameOfSite(world, h.Site)}"))
+                    : (ResidentActivityKind.Idle, FiefdomText.T($"Waiting for {NameOfSite(world, h.Site)}"));
             }
             case TownRole.Porter:
             {
@@ -826,7 +921,7 @@ public sealed partial class FiefdomSystem
                 foreach (var d in def.Duties)
                 {
                     if (d.Kind == CustomDutyKind.OperateMachine && d.Site.Length > 0
-                        && TryDescribeMachineStall(world, d.Site, stockRecords, stockBoxes, out string cjStall, out _, out _, out _, out _))
+                        && TryDescribeMachineStall(world, d.Site, stockRecords, stockBoxes, out string cjStall, out _, out _, out _, out _, includeNoCraftQueue: true))
                     {
                         if (task is not (TaskType.OperateMachinery or TaskType.OperateAutomaticMachinery or TaskType.OperateStorage or TaskType.UseTurret or TaskType.ManATurret or TaskType.ManATurretPlayerJob))
                             return (ResidentActivityKind.Stalled, cjStall);

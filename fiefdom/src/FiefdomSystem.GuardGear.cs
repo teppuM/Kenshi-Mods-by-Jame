@@ -1105,6 +1105,7 @@ public sealed partial class FiefdomSystem
             {
                 piece.Quantity += 1;
             }
+            source.MarkDirty();
             for (int r = moved.Count - 1; r >= 0; r--)
             {
                 var m = moved[r];
@@ -1125,7 +1126,7 @@ public sealed partial class FiefdomSystem
             string? where = null;
 
             // 1. Prefer non-armory Town Stock (matching container filter & room).
-            if (FindTidyBox(world, town.Number, old) is { } boxId && !armoryIds.Contains(boxId)
+            if (FindTidyBox(world, town.Number, old, allowGeneralOverflow: true) is { } boxId && !armoryIds.Contains(boxId)
                 && world.Machines.Find(boxId)?.Storage is { } box
                 && box.FindCell(Carried, old.Width, old.Height, out int bx, out int by))
             {

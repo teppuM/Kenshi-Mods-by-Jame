@@ -412,6 +412,12 @@ public sealed class TownState
     public SortedDictionary<string, int> ItemReserveFloors { get; } = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// Optional per-item maximum Town Stock production caps, keyed by item record id (0 or absent = unlimited; saved in format 56).
+    /// Once Town Stock reaches or exceeds the cap, machines and porters pause producing or emptying that item until stock drops below the cap.
+    /// </summary>
+    public SortedDictionary<string, int> ProductionCaps { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
     /// Maximum weapon/crossbow quality bucket (0..5) NPC caravan traders may export from Town Stock (default 5 = all; saved in format 46).
     /// </summary>
     public byte TraderMaxWeaponGrade { get; set; } = 5;
@@ -667,6 +673,11 @@ public sealed class TownState
             w.Write(TraderSales.Count);
             foreach (var s in TraderSales) w.Write(s.IsPurchase);
         }
+        if (version >= 56)
+        {
+            w.Write(ProductionCaps.Count);
+            foreach (var (k, v) in ProductionCaps) { w.Write(k); w.Write(v); }
+        }
     }
 
     /// <summary>
@@ -827,6 +838,15 @@ public sealed class TownState
                     town.TraderSales[i] = town.TraderSales[i] with { IsPurchase = true };
             }
         }
+        if (version >= 56)
+        {
+            for (int n = r.ReadInt32(); n > 0; n--)
+            {
+                string pk = r.ReadString();
+                int pv = Math.Clamp(r.ReadInt32(), 0, 99999);
+                if (pv > 0) town.ProductionCaps[pk] = pv;
+            }
+        }
         return town;
     }
 
@@ -927,6 +947,8 @@ public sealed class TownState
         h.Add(DesiredGoods.Count + 269);
         foreach (var (k, v) in DesiredGoods) { h.Add(Meitou.Simulation.Rng.StableHash(k) + 271); h.Add(v); }
         foreach (var s in TraderSales) h.Add(s.IsPurchase ? 277 : 281);
+        h.Add(ProductionCaps.Count + 283);
+        foreach (var (k, v) in ProductionCaps) { h.Add(Meitou.Simulation.Rng.StableHash(k) + 293); h.Add(v); }
     }
 }
 

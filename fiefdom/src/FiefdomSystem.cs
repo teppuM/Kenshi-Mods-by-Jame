@@ -68,7 +68,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
     /// The save data's format number. Each format adds to the one before and older ones still load; FEATURES.md "How it is built" lists what
     /// each adds.
     /// </summary>
-    internal const int SaveVersion = 55;
+    internal const int SaveVersion = 56;
 
     /// <summary>
     /// How often, in ticks, simulation pruning runs and the view is rebuilt while the Town window is open (or in multiplayer).
@@ -350,6 +350,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             EnsureTownNaturalResourceMachines(world);
             Forget(world);
             BuildStores(world, rebuildBoxes: true);
+            RefreshProductionHolds(world);
             RebuildBedFilter();
             RebuildTitles(world);
             _lastViewBuildTick = world.Tick;
@@ -448,6 +449,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
         }
         if (on != was) TownOf(key).Tell(world.GameHours, $"{actor}{(on ? "became a Fiefdom town" : "stopped being a Fiefdom town")}");
         InvalidateWorldIndex();
+        ResetStoreCache();
         if (on) EnsureTownNaturalResourceMachines(world);
         _dirty = true;
     }
@@ -469,6 +471,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             if (townNum != 0) PruneNeverSellBoxesOutsideTownStock(world, townNum);
         }
         if (TownOf(world, site) < 0) _cityPropertyRev++;
+        if (command.Rule is BuildingRule.TownStock or BuildingRule.Guards) ResetStoreCache();
         InvalidatePosts();
         _dirty = true;
     }
@@ -695,7 +698,11 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
 
         if (!simRefresh)
         {
-            if (settle) BuildStores(world, rebuildBoxes: StoresBoxesDue(world));
+            if (settle)
+            {
+                BuildStores(world, rebuildBoxes: StoresBoxesDue(world));
+                RefreshProductionHolds(world);
+            }
             if (viewRequested)
             {
                 _lastViewBuildTick = world.Tick;
@@ -715,6 +722,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             || world.Tick < _lastViewBuildTick
             || world.Tick - _lastViewBuildTick >= ClosedWindowRefreshEvery;
         BuildStores(world, rebuildBoxes: true, publishMapSets: !viewDue);
+        RefreshProductionHolds(world);
         RebuildBedFilter();
 
         if (viewDue)
@@ -939,6 +947,7 @@ public sealed partial class FiefdomSystem : ITickSystem, IPausedCommandHandler, 
             FindHaulsOnLoad(world);
         }
         BuildStores(world, rebuildBoxes: true);
+        RefreshProductionHolds(world, force: true);
         RebuildBedFilter();
         _lastViewBuildTick = world.Tick;
         PublishBuiltView(world);

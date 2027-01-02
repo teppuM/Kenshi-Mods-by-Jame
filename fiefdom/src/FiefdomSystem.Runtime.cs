@@ -13,6 +13,7 @@ public sealed partial class FiefdomSystem
         // World / view / hook caches
         InvalidateWorldIndex();
         _foliageResourceCache.Clear();
+        _machineOutputProfiles.Clear();
         _regularFoodRecordCache.Clear();
         _crossbowAmmoCache.Clear();
         _citySeenCharacters.Clear();
@@ -25,6 +26,14 @@ public sealed partial class FiefdomSystem
         _seenRevision = -1;
         _checkedDay = -1;
         _stores = TownStores.Empty;
+        _productionHolds = ProductionHoldSnapshot.Empty;
+        _holdsDirty = true;
+        _lastHoldMachinesVersion = -1;
+        _lastHoldMachinesRev = -1;
+        _lastHoldCityPropertyRev = -1;
+        _lastHoldHoldersRev = -1;
+        _hasHoldStamp = false;
+        _nonItemRecordTypes = null;
         _keepDitch = [];
         _bedFilter = BedFilterSnapshot.Empty;
         ResetStoreCache();

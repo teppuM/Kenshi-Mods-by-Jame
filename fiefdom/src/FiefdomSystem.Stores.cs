@@ -50,16 +50,43 @@ sealed class TownStores
     readonly HashSet<string> _dropBoxes;
 
     /// <summary>
-    /// A snapshot of the squads, town slaves, boxes, specialized box ids, and drop boxes; the collections are never changed afterwards.
+    /// Per-town dedicated storage coverage (item records and non-Item record types that have at least one specialized non-armory Town Stock
+    /// container in that town), preventing bulk resources from spilling into general storage chests when their dedicated containers are full.
+    /// </summary>
+    readonly Dictionary<int, (HashSet<string> Records, HashSet<FcsRecordType> Types)>? _dedicatedByTown;
+
+    /// <summary>
+    /// Immutable lookup from non-Item record id (Weapon, Armour, Crossbow, Container, LimbReplacement) to its <see cref="FcsRecordType"/>.
+    /// </summary>
+    readonly IReadOnlyDictionary<string, FcsRecordType>? _nonItemRecordTypes;
+
+    /// <summary>
+    /// A snapshot of the squads, town slaves, boxes, specialized box ids, drop boxes, and per-town dedicated-storage coverage;
+    /// the collections are never changed afterwards.
     /// </summary>
     public TownStores(Dictionary<int, int> squadTown, Dictionary<CharacterId, int> slaveTown, Dictionary<string, int> boxTown,
-        HashSet<string> specialized, HashSet<string>? dropBoxes = null)
+        HashSet<string> specialized, HashSet<string>? dropBoxes = null,
+        Dictionary<int, (HashSet<string> Records, HashSet<FcsRecordType> Types)>? dedicatedByTown = null,
+        IReadOnlyDictionary<string, FcsRecordType>? nonItemRecordTypes = null)
     {
         _squadTown = squadTown;
         _slaveTown = slaveTown;
         _boxTown = boxTown;
         _specialized = specialized;
         _dropBoxes = dropBoxes ?? new HashSet<string>(StringComparer.Ordinal);
+        _dedicatedByTown = dedicatedByTown;
+        _nonItemRecordTypes = nonItemRecordTypes;
+    }
+
+    bool HasDedicatedStorageFor(int town, string? record)
+    {
+        if (string.IsNullOrEmpty(record) || _dedicatedByTown is null || !_dedicatedByTown.TryGetValue(town, out var cov))
+            return false;
+        if (cov.Records.Count > 0 && cov.Records.Contains(record)) return true;
+        if (cov.Types.Count > 0 && _nonItemRecordTypes is not null
+            && _nonItemRecordTypes.TryGetValue(record, out var recType) && cov.Types.Contains(recType))
+            return true;
+        return false;
     }
 
     bool TryTownOf(World world, CharacterId who, out int town)
@@ -78,43 +105,86 @@ sealed class TownStores
     /// <summary>
     /// Whether <paramref name="who"/> may use <paramref name="storage"/>: anyone not of the mod's squads or town slaves may use anything (the
     /// game's own rules); a townsperson, guard, or enslaved town worker may use any storage that is not one of the player's boxes (a machine,
-    /// someone else's container) and, of the player's boxes, only the town stock of their own town. Reads only the last finished tick's state
-    /// (<see cref="CharacterTable.IsAlive"/> and the character's cold data, which the parallel steps do not change). Thread-safe, and allocates nothing.
+    /// someone else's container) and, of the player's boxes, only the town stock of their own town. When putting a specific item into a
+    /// non-specialized (general) town-stock box, refuses spillover if that town already has a dedicated town-stock container for that item.
+    /// Thread-safe, and allocates nothing.
     /// </summary>
-    public bool Allows(World world, CharacterId who, string storage, StorageUse use = StorageUse.Take)
+    public bool Allows(World world, CharacterId who, string storage, StorageUse use = StorageUse.Take, string? record = null)
     {
         if (_squadTown.Count == 0 && _slaveTown.Count == 0) return true;
         if (!TryTownOf(world, who, out int town)) return true;
-        return AllowsForTown(town, storage, use);
+        return AllowsForTown(town, storage, use, record);
     }
 
-    internal bool AllowsForTown(int town, string storage, StorageUse use)
+    internal bool AllowsForTown(int town, string storage, StorageUse use, string? record = null)
     {
         if (!_boxTown.TryGetValue(storage, out int boxTown)) return true;
         if (use == StorageUse.Put && _dropBoxes.Contains(storage)) return false;
-        return boxTown == town;
+        if (boxTown != town) return false;
+        if (use == StorageUse.Put && !_specialized.Contains(storage) && HasDedicatedStorageFor(town, record)) return false;
+        return true;
     }
 
     /// <summary>
     /// For <see cref="StorageUse.Put"/> by a Fiefdom townsperson or enslaved worker into their own town's town stock, ranks general storage chests
     /// (and guardhouse armories) as <see cref="StoragePriority.Deferred"/> so specialized storage containers (<see cref="StoragePriority.Normal"/>)
-    /// win over them regardless of distance, while any player-set box priority (such as <see cref="StoragePriority.Preferred"/> on a general chest)
-    /// still outranks unset specialized containers in <see cref="World.StorageRank(CharacterId, string, StorageUse, string?)"/>. Thread-safe, and
-    /// allocates nothing.
+    /// win over them regardless of distance, while blocking spillover into general chests when dedicated town stock exists for <paramref name="record"/>.
+    /// Thread-safe, and allocates nothing.
     /// </summary>
-    public StoragePriority Priority(World world, CharacterId who, string storage, StorageUse use)
+    public StoragePriority Priority(World world, CharacterId who, string storage, StorageUse use, string? record = null)
     {
         if (use != StorageUse.Put || (_squadTown.Count == 0 && _slaveTown.Count == 0)) return StoragePriority.Normal;
         if (!TryTownOf(world, who, out int town)) return StoragePriority.Normal;
-        return PriorityForTown(town, storage, use);
+        return PriorityForTown(town, storage, use, record);
     }
 
-    internal StoragePriority PriorityForTown(int town, string storage, StorageUse use)
+    internal StoragePriority PriorityForTown(int town, string storage, StorageUse use, string? record = null)
     {
         if (use != StorageUse.Put || !_boxTown.TryGetValue(storage, out int boxTown)) return StoragePriority.Normal;
         if (boxTown != town || _dropBoxes.Contains(storage)) return StoragePriority.Forbidden;
-        return _specialized.Contains(storage) ? StoragePriority.Normal : StoragePriority.Deferred;
+        if (_specialized.Contains(storage)) return StoragePriority.Normal;
+        if (HasDedicatedStorageFor(town, record)) return StoragePriority.Forbidden;
+        return StoragePriority.Deferred;
     }
+}
+
+/// <summary>
+/// Immutable, lock-free snapshot of active per-item production caps per town and site, read by <see cref="FiefdomSystem.CheckProductionHold"/>
+/// on parallel AI worker threads as well as serial ticks. Zero allocations on query.
+/// </summary>
+sealed class ProductionHoldSnapshot
+{
+    public static readonly ProductionHoldSnapshot Empty = new([], []);
+
+    readonly Dictionary<int, HashSet<string>> _cappedByTown;
+    readonly Dictionary<string, HashSet<string>> _cappedBySite;
+
+    public ProductionHoldSnapshot(Dictionary<int, HashSet<string>> cappedByTown, Dictionary<string, HashSet<string>> cappedBySite)
+    {
+        _cappedByTown = cappedByTown;
+        _cappedBySite = cappedBySite;
+    }
+
+    public bool IsEmpty => _cappedByTown.Count == 0 && _cappedBySite.Count == 0;
+
+    public bool Holds(World world, string site, string item)
+    {
+        if (IsEmpty || string.IsNullOrEmpty(site) || string.IsNullOrEmpty(item)) return false;
+        if (_cappedBySite.Count > 0 && _cappedBySite.TryGetValue(site, out var bySite))
+            return bySite.Contains(item);
+        if (_cappedByTown.Count > 0 && world.Buildings.Find(site) is { } b)
+        {
+            int bTown = b.Town;
+            if (bTown <= 0 && !string.IsNullOrEmpty(b.Parent) && world.Buildings.Find(b.Parent) is { Town: > 0 } p)
+                bTown = p.Town;
+            if (bTown > 0 && _cappedByTown.TryGetValue(bTown, out var byTown))
+                return byTown.Contains(item);
+        }
+        return false;
+    }
+
+    public bool IsItemCappedInTown(int townNumber, string item) =>
+        _cappedByTown.Count > 0 && _cappedByTown.TryGetValue(townNumber, out var set) && set.Contains(item);
 }
 
 public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, IDitchItemFilter
@@ -130,6 +200,155 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
     /// The latest snapshot of which boxes the townspeople may use, for the storage searches on any thread.
     /// </summary>
     volatile TownStores _stores = TownStores.Empty;
+
+    /// <summary>
+    /// Lock-free snapshot of active per-item production holds (<see cref="TownState.ProductionCaps"/>), read on any thread by
+    /// <see cref="CheckProductionHold"/>.
+    /// </summary>
+    volatile ProductionHoldSnapshot _productionHolds = ProductionHoldSnapshot.Empty;
+    bool _holdsDirty = true;
+    long _lastHoldMachinesVersion = -1;
+    long _lastHoldMachinesRev = -1;
+    BuildingCacheStamp _lastHoldBuildingStamp;
+    long _lastHoldCityPropertyRev = -1;
+    long _lastHoldHoldersRev = -1;
+    bool _hasHoldStamp;
+    IReadOnlyDictionary<string, FcsRecordType>? _nonItemRecordTypes;
+
+    /// <summary>
+    /// Called by the dynamically registered <c>IProductionHold</c> adapter (on MeitouClient 0.27.1+) on any thread to check whether production
+    /// or automatic-machine emptying of <paramref name="item"/> at <paramref name="site"/> is paused by a Fiefdom town stock cap.
+    /// </summary>
+    public static bool CheckProductionHold(World world, string site, string item) =>
+        s_byWorld.TryGetValue(world, out var sys) && sys._productionHolds.Holds(world, site, item);
+
+    /// <summary>
+    /// Rebuilds the lock-free <see cref="_productionHolds"/> snapshot when any town has <see cref="TownState.ProductionCaps"/> configured and
+    /// storage contents, buildings, or cap settings have changed. Zero allocations when no caps are active.
+    /// </summary>
+    internal void RefreshProductionHolds(World world, bool force = false)
+    {
+        s_byWorld.AddOrUpdate(world, this);
+        bool anyCaps = false;
+        foreach (var st in _towns.Values)
+            if (st.ProductionCaps.Count > 0) { anyCaps = true; break; }
+        if (!anyCaps)
+        {
+            if (!_productionHolds.IsEmpty) _productionHolds = ProductionHoldSnapshot.Empty;
+            _holdsDirty = false;
+            return;
+        }
+
+        long mVer = world.Machines.Version;
+        long mRev = s_machineRevision(world.Machines);
+        var bStamp = BuildingStampOf(world);
+        if (!force && !_holdsDirty && _hasHoldStamp && mVer == _lastHoldMachinesVersion && mRev == _lastHoldMachinesRev
+            && bStamp == _lastHoldBuildingStamp && _cityPropertyRev == _lastHoldCityPropertyRev && _holdersRev == _lastHoldHoldersRev)
+            return;
+        _holdsDirty = false;
+        _hasHoldStamp = true;
+        _lastHoldMachinesVersion = mVer;
+        _lastHoldMachinesRev = mRev;
+        _lastHoldBuildingStamp = bStamp;
+        _lastHoldCityPropertyRev = _cityPropertyRev;
+        _lastHoldHoldersRev = _holdersRev;
+
+        var cappedByTown = new Dictionary<int, HashSet<string>>();
+        var cappedBySite = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        var widx = GetWorldIndex(world);
+
+        static void AddSiteCaps(Dictionary<string, HashSet<string>> map, string siteId, HashSet<string> capped)
+        {
+            if (!map.TryGetValue(siteId, out var existing))
+            {
+                map[siteId] = capped;
+                return;
+            }
+            if (ReferenceEquals(existing, capped)) return;
+            var merged = new HashSet<string>(existing, StringComparer.Ordinal);
+            merged.UnionWith(capped);
+            map[siteId] = merged;
+        }
+
+        foreach (var (town, state) in LiveTowns(world))
+        {
+            if (state.ProductionCaps.Count == 0) continue;
+            var have = new Dictionary<string, int>(state.ProductionCaps.Count, StringComparer.Ordinal);
+            foreach (var (_, stock) in TownStock(world, town.Number))
+            {
+                var items = stock.Items;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    var it = items[i];
+                    if (it.Quantity <= 0 || !state.ProductionCaps.ContainsKey(it.Record)) continue;
+                    have[it.Record] = have.GetValueOrDefault(it.Record) + it.Quantity;
+                }
+            }
+
+            HashSet<string>? capped = null;
+            foreach (var (rec, cap) in state.ProductionCaps)
+            {
+                if (cap > 0 && have.GetValueOrDefault(rec) >= cap)
+                    (capped ??= new HashSet<string>(StringComparer.Ordinal)).Add(rec);
+            }
+            if (capped is null) continue;
+
+            if (!IsCityProperty(town) && town.Number > 0)
+            {
+                cappedByTown[town.Number] = capped;
+                // Foliage rock mines and interior benches with BuildSite.Town == 0 live in CompleteMachines; register them explicitly by site id.
+                foreach (var (_, site) in widx.ForTown(town.Number).CompleteMachines)
+                {
+                    if (site.Town != town.Number)
+                        AddSiteCaps(cappedBySite, site.Id, capped);
+                }
+                // Unbound natural resource rocks have no BuildSite in world.Buildings, so register their "natural:" keys in cappedBySite.
+                foreach (var nm in widx.UnboundOperableMachines)
+                {
+                    if (TryMakeNaturalSite(world, nm.Site, town, out _))
+                        AddSiteCaps(cappedBySite, nm.Site, capped);
+                }
+            }
+            else
+            {
+                foreach (var (_, site) in widx.ForTown(town.Number).CompleteMachines)
+                    AddSiteCaps(cappedBySite, site.Id, capped);
+                if (EnsureCityPropertyRuntime(world).PublicMachinesByTown.TryGetValue(town.Number, out var pubSites))
+                {
+                    for (int i = 0; i < pubSites.Count; i++)
+                        AddSiteCaps(cappedBySite, pubSites[i].Id, capped);
+                }
+            }
+        }
+
+        _productionHolds = (cappedByTown.Count == 0 && cappedBySite.Count == 0)
+            ? ProductionHoldSnapshot.Empty
+            : new ProductionHoldSnapshot(cappedByTown, cappedBySite);
+    }
+
+    IReadOnlyDictionary<string, FcsRecordType> GetNonItemRecordTypes()
+    {
+        if (_nonItemRecordTypes is not null) return _nonItemRecordTypes;
+        var map = new Dictionary<string, FcsRecordType>(StringComparer.Ordinal);
+        if (_data?.Db is { } db)
+        {
+            FcsRecordType[] nonItemTypes =
+            [
+                FcsRecordType.Weapon,
+                FcsRecordType.Armour,
+                FcsRecordType.Crossbow,
+                FcsRecordType.Container,
+                FcsRecordType.LimbReplacement,
+            ];
+            for (int ti = 0; ti < nonItemTypes.Length; ti++)
+            {
+                var rt = nonItemTypes[ti];
+                foreach (var rec in db.OfType(rt))
+                    map.TryAdd(rec.StringId, rt);
+            }
+        }
+        return _nonItemRecordTypes = map;
+    }
 
     /// <summary>
     /// Characters whose carried items are kept out of automatic resource ditching (all assigned caravan traders, plus active porters, jailors and
@@ -208,14 +427,14 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
     /// stays the player's. The player's own characters, other squads and what the player does by hand are never refused. Called on the AI's
     /// worker threads, up to many times a tick; with no Fiefdom squads it is one count check.
     /// </summary>
-    public bool Allows(World world, CharacterId who, string storage, StorageUse use, string? record) => _stores.Allows(world, who, storage, use);
+    public bool Allows(World world, CharacterId who, string storage, StorageUse use, string? record) => _stores.Allows(world, who, storage, use, record);
 
     /// <summary>
     /// Ranks specialized town-stock storage ahead of general storage chests when a Fiefdom townsperson deposits items (<see cref="StorageUse.Put"/>),
-    /// so ditched resources and hauled outputs land in dedicated containers before general chests. Player-set box priorities still win.
+    /// and blocks spillover into general chests when dedicated town stock exists for the item. Player-set box priorities still win among allowed boxes.
     /// </summary>
     public StoragePriority Priority(World world, CharacterId who, string storage, StorageUse use, string? record) =>
-        _stores.Priority(world, who, storage, use);
+        _stores.Priority(world, who, storage, use, record);
 
     /// <summary>
     /// Builds a new snapshot from the mod's squads and the player's boxes, and tells a Fiefdom town with townspeople and no town stock how to
@@ -230,6 +449,7 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
         _lastStoresSignature = 0;
         _hasStoresSignature = false;
         _lastStoresBoxTick = -1000;
+        _holdsDirty = true;
         InvalidateBuyCaches();
     }
 
@@ -345,8 +565,8 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
             return;
         }
 
-        var (boxes, specialized, dropBoxes) = BoxTowns(world);
-        _stores = new TownStores(squads, slaves, boxes, specialized, dropBoxes);
+        var (boxes, specialized, dropBoxes, dedicated) = BoxTowns(world);
+        _stores = new TownStores(squads, slaves, boxes, specialized, dropBoxes, dedicated, GetNonItemRecordTypes());
         TellNoStock(world, squads, boxes);
     }
 
@@ -545,13 +765,15 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
 
     /// <summary>
     /// Each of the player's complete storage boxes, with the number of the town whose town stock it is (0 when kept for the player or standing in
-    /// no town), and the set of boxes that are specialized (restricted by item list or item type).
+    /// no town), the set of boxes that are specialized (restricted by item list or item type), drop boxes, and per-town dedicated storage coverage.
     /// </summary>
-    (Dictionary<string, int> Boxes, HashSet<string> Specialized, HashSet<string> DropBoxes) BoxTowns(World world)
+    (Dictionary<string, int> Boxes, HashSet<string> Specialized, HashSet<string> DropBoxes,
+        Dictionary<int, (HashSet<string> Records, HashSet<FcsRecordType> Types)> Dedicated) BoxTowns(World world)
     {
         var boxes = new Dictionary<string, int>(StringComparer.Ordinal);
         var specialized = new HashSet<string>(StringComparer.Ordinal);
         var dropBoxes = new HashSet<string>(StringComparer.Ordinal);
+        var dedicated = new Dictionary<int, (HashSet<string> Records, HashSet<FcsRecordType> Types)>();
         var customHaulSites = new HashSet<string>(StringComparer.Ordinal);
         foreach (var def in _customJobs.Values)
             foreach (var d in def.Duties)
@@ -566,12 +788,30 @@ public sealed partial class FiefdomSystem : IStorageFilter, IStoragePriority, ID
                 dropBoxes.Add(site.Id);
                 continue;
             }
-            boxes[site.Id] = IsDisposalBox(site.Id) ? 0
-                : (IsTownStock(world, site) || customHaulSites.Contains(site.Id) ? TownOf(world, site) : 0);
+            bool isStock = !IsDisposalBox(site.Id) && IsTownStock(world, site);
+            int boxTown = IsDisposalBox(site.Id) ? 0
+                : (isStock || customHaulSites.Contains(site.Id) ? TownOf(world, site) : 0);
+            boxes[site.Id] = boxTown;
             if (!IsArmory(site) && (m.Data.StorageLimit.Count > 0 || m.Data.ItemTypeLimit != FcsRecordType.Item))
+            {
                 specialized.Add(site.Id);
+                if (isStock && boxTown != 0 && !m.Closed)
+                {
+                    if (!dedicated.TryGetValue(boxTown, out var cov))
+                        dedicated[boxTown] = cov = (new HashSet<string>(StringComparer.Ordinal), []);
+                    if (m.Data.StorageLimit.Count > 0)
+                    {
+                        for (int li = 0; li < m.Data.StorageLimit.Count; li++)
+                            cov.Records.Add(m.Data.StorageLimit[li]);
+                    }
+                    else if (m.Data.ItemTypeLimit != FcsRecordType.Item)
+                    {
+                        cov.Types.Add(m.Data.ItemTypeLimit);
+                    }
+                }
+            }
         }
-        return (boxes, specialized, dropBoxes);
+        return (boxes, specialized, dropBoxes, dedicated);
     }
 
     /// <summary>
