@@ -1,0 +1,1957 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja_JP\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Thrifty"
+msgstr "倹約家"
+
+msgid "Greedy"
+msgstr "強欲"
+
+msgid "Loyal"
+msgstr "忠実"
+
+msgid "Fickle"
+msgstr "移り気"
+
+msgid "Spendthrift"
+msgstr "浪費家"
+
+msgid "Jack of all trades"
+msgstr "器用貧乏"
+
+msgid "Workhorse"
+msgstr "働き者"
+
+msgid "Idler"
+msgstr "怠け者"
+
+msgid "Hardy"
+msgstr "頑健"
+
+msgid "Heavy sleeper"
+msgstr "寝坊助"
+
+msgid "Well liked"
+msgstr "人望がある"
+
+msgid "Troublemaker"
+msgstr "トラブルメーカー"
+
+msgid "Recruiter"
+msgstr "勧誘上手"
+
+msgid "Light-fingered"
+msgstr "手癖が悪い"
+
+msgid "Corrupt"
+msgstr "腐敗"
+
+msgid "Upright"
+msgstr "清廉"
+
+msgid "Gossip"
+msgstr "噂好き"
+
+msgid "Snitch"
+msgstr "密告屋"
+
+msgid "Paranoid"
+msgstr "疑り深い"
+
+msgid "Shrewd"
+msgstr "抜け目ない"
+
+msgid "Soft-hearted"
+msgstr "情にもろい"
+
+msgid "Silver tongue"
+msgstr "口達者"
+
+msgid "Strict"
+msgstr "厳格"
+
+msgid "Zealous"
+msgstr "熱狂的"
+
+msgid "Organized"
+msgstr "几帳面"
+
+msgid "Stalwart"
+msgstr "不屈"
+
+msgid "Cautious"
+msgstr "慎重"
+
+msgid "Sharp-eyed"
+msgstr "目ざとい"
+
+msgid "Gullible"
+msgstr "騙されやすい"
+
+msgid "Loner"
+msgstr "一匹狼"
+
+msgid "Fast friend"
+msgstr "すぐ打ち解ける"
+
+msgid "Cliquish"
+msgstr "身内びいき"
+
+msgid "Grudge-holder"
+msgstr "根に持つ"
+
+msgid "Forgiving"
+msgstr "寛容"
+
+msgid "Peacemaker"
+msgstr "仲裁役"
+
+msgid "Deferential"
+msgstr "恭順"
+
+msgid "Cynical"
+msgstr "皮肉屋"
+
+msgid "Protective"
+msgstr "庇護者"
+
+msgid "Watches coin and supplies closely, speaks sparingly about spending, and respects practical deeds."
+msgstr "金と物資に目を光らせ、出費の話は控えめで、実際の行いを重んじる。"
+
+msgid "Pushes for bigger shares, complains about lean spoils, and loses trust quickly when stiffed."
+msgstr "取り分を増やせと迫り、戦利品が少ないとぼやき、ケチられるとすぐに信用をなくす。"
+
+msgid "Earned warmth and trust hold steady over long quiet stretches, and stands by allies in speech."
+msgstr "一度得た好意と信頼は長く静かな日々の間も揺るがず、言葉でも仲間の側に立つ。"
+
+msgid "Bonds drift back toward neutral faster and spirits sour quickly after rough stretches."
+msgstr "絆はすぐ中立に戻り、苦しい時期のあとは気分もすぐに荒む。"
+
+msgid "Lively around taverns and trade, quick to talk about buying rounds and enjoying hard-earned coin."
+msgstr "酒場や商売の場で活き活きとし、一杯おごる話や苦労して稼いだ金で楽しむ話をすぐ始める。"
+
+msgid "Practical and adaptable, quick with hands-on remarks on the road and at camp."
+msgstr "現実的で順応が早く、旅路や野営で実践的な一言をすぐ口にする。"
+
+msgid "Shrugs off weariness longer than most, respects hard workers, and grumbles about slackers."
+msgstr "人より長く疲れを寄せつけず、働き者を認め、怠け者に文句を言う。"
+
+msgid "Grows weary sooner and jokes or grumbles about long marches and heavy chores."
+msgstr "疲れるのが早く、長い行軍や重い雑用について冗談を言ったりぼやいたりする。"
+
+msgid "Slow to show weariness or complain about wounds, brushing off injuries when patched up."
+msgstr "疲れを見せず傷の愚痴もこぼさず、手当てを受けると怪我を笑い飛ばす。"
+
+msgid "Groggy in early chatter and slow to warm up to dawn starts."
+msgstr "朝の会話ではぼんやりしていて、夜明けの出発にはなかなか調子が出ない。"
+
+msgid "Easy to get along with; others gain extra warmth toward them during everyday chatter."
+msgstr "付き合いやすく、日々の会話で周りから余分に好意を得る。"
+
+msgid "Stirs sharper teasing and higher tension in tavern talk, nudging rivals further apart."
+msgstr "酒場の話でからかいをきつくし緊張を高め、対立する者同士をさらに遠ざける。"
+
+msgid "Gives newcomers a warm welcome and builds quick initial rapport when new companions join."
+msgstr "新入りを温かく迎え、仲間が加わるとすぐに打ち解ける。"
+
+msgid "Sticky fingers and an eye for unguarded pockets; stays hidden unless caught or exposed."
+msgstr "手癖が悪く、無防備な懐を見逃さない。捕まるか暴かれるまでは隠れたまま。"
+
+msgid "Sees every rule as negotiable and shrugs off witnessing minor crimes without losing respect."
+msgstr "規則はどれも交渉次第と考え、軽い犯罪を目にしても肩をすくめるだけで敬意を失わない。"
+
+msgid "Strict judge of character who loses trust and respect sharply toward anyone caught committing a crime."
+msgstr "人柄に厳しく、罪を犯すところを見られた者への信頼と敬意を大きく失う。"
+
+msgid "Talks often, spreads ripples of distrust after witnessed trouble, and uncovers hidden traits around them sooner."
+msgstr "よくしゃべり、揉め事を見ると不信の波紋を広げ、周りの隠れた特性を早く見抜く。"
+
+msgid "Drops trust sharply on witnessed crimes and brings them up quickly out of self-preservation."
+msgstr "犯罪を目撃すると信頼を大きく落とし、保身のためにすぐ話を持ち出す。"
+
+msgid "Discounts casual warmth heavily, builds trust very slowly, and keeps a suspicious tone around strangers."
+msgstr "気軽な好意をほとんど信じず、信頼を築くのがとても遅く、よそ者には疑いの調子を崩さない。"
+
+msgid "Measures deeds and margins over flattery, weighing every bargain and risk carefully."
+msgstr "おだてより行いと損得を量り、取引と危険をひとつひとつ慎重に見極める。"
+
+msgid "Gentle when patching up or grieving, and forms deep warmth and respect for anyone who helps an ally."
+msgstr "手当てや弔いの際に優しく、仲間を助けた者には深い好意と敬意を抱く。"
+
+msgid "Smooth talker whose casual chatter carries extra warmth and takes the sting out of tense moments."
+msgstr "口がうまく、何気ない会話に温かみがあり、張り詰めた場面の棘を抜く。"
+
+msgid "Stern and rule-minded in speech, expecting discipline after fights and holding little patience for slackers."
+msgstr "言葉が厳しく規則にうるさく、戦いのあとには規律を求め、怠け者には我慢がきかない。"
+
+msgid "Fierce and uncompromising in battle and crime reactions, respecting grit and scorning hesitation."
+msgstr "戦いや犯罪への反応が激しく妥協がなく、根性を認め、ためらいを軽蔑する。"
+
+msgid "Steady, methodical speaker who keeps track of gear, routes, and reliable companions."
+msgstr "落ち着いて几帳面に話し、装備や道筋、頼れる仲間をきちんと把握している。"
+
+msgid "Resists rattled nerves after heavy fights and knockouts, steadying allies when things turn rough."
+msgstr "激しい戦いや気絶のあとも動じず、事態が荒れたとき仲間を落ち着かせる。"
+
+msgid "Stays rattled longer after close calls and urges companions to check the flanks and patch up early."
+msgstr "危ない目に遭うと長く動揺が残り、仲間に側面の警戒と早めの手当てを促す。"
+
+msgid "Observant on the road and quick to spot trouble or suspicious movement nearby."
+msgstr "旅路でよく目が利き、近くの危険や怪しい動きをすぐに見つける。"
+
+msgid "Takes friendly talk at face value, warms up easily from chatter, and rarely suspects foul play."
+msgstr "親しげな話を額面どおりに受け取り、会話ですぐ打ち解け、裏があるとはまず疑わない。"
+
+msgid "Prefers solitude, initiates chatter rarely, warms up very slowly, and keeps replies brief."
+msgstr "孤独を好み、自分から話しかけることは少なく、打ち解けるのがとても遅く、返事も短い。"
+
+msgid "Warms up quickly to new faces, starts friendly chatter often, and bonds rapidly with companions."
+msgstr "新しい顔にすぐ打ち解け、よく親しげに話しかけ、仲間とすぐに絆を結ぶ。"
+
+msgid "Builds deep bonds with their inner circle while staying cool and slow to warm up toward outsiders."
+msgstr "身内とは深い絆を結ぶが、よそ者には冷ややかでなかなか打ち解けない。"
+
+msgid "Hostility fades very slowly, avoidance lasts much longer, and old slights keep resurfacing in dialogue."
+msgstr "敵意はなかなか消えず、避ける期間もずっと長く、昔の侮辱が会話に何度も蒸し返される。"
+
+msgid "Bad blood softens faster over time, helpful deeds clear hostility quickly, and avoidance cools fast."
+msgstr "わだかまりは時とともに早く和らぎ、助けられればすぐ敵意が消え、避ける気持ちもすぐ冷める。"
+
+msgid "Softens tense exchanges when nearby and gradually cools down hostility between rivals in earshot."
+msgstr "近くにいると張り詰めたやり取りを和らげ、聞こえる範囲の対立する者同士の敵意を少しずつ冷ます。"
+
+msgid "Gains respect faster toward capable fighters, medics, and leaders, and speaks with open deference."
+msgstr "腕の立つ戦士や医者、指導者への敬意が早く高まり、はっきりと恭しく話す。"
+
+msgid "Shrugs off casual pleasantries and only shifts trust or respect through costly deeds, though once earned it holds."
+msgstr "気軽な社交辞令を受け流し、代償の大きい行いでしか信頼や敬意は動かないが、一度得れば揺るがない。"
+
+msgid "Takes harm or slights against close friends personally and pushes back sharply against whoever wronged them."
+msgstr "親しい友への危害や侮辱を我がことと受け止め、傷つけた相手には激しくやり返す。"
+
+msgid "Honorable"
+msgstr "高潔"
+
+msgid "Traitorous"
+msgstr "裏切り者"
+
+msgid "Smart"
+msgstr "賢い"
+
+msgid "Dumb"
+msgstr "愚か"
+
+msgid "Brave"
+msgstr "勇敢"
+
+msgid "Fearful"
+msgstr "臆病"
+
+msgid "Kind"
+msgstr "優しい"
+
+msgid "Cruel"
+msgstr "残酷"
+
+msgid "Normal"
+msgstr "普通"
+
+msgid "Maniacal"
+msgstr "狂気"
+
+msgid "Plain"
+msgstr "平凡"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Roll Kenshi's base personality naturally from the character or faction."
+msgstr "キャラクターや派閥からKenshi本来の性格を自然に決める。"
+
+msgid "Principled and duty-minded; favors Stoic and Warmhearted voices."
+msgstr "筋を通し義務を重んじる。「冷静」と「温厚」の声を好む。"
+
+msgid "Self-serving and opportunistic; favors Guarded, Smooth, and Dry Wit voices."
+msgstr "自分本位で日和見。「用心深い」「口達者」「皮肉屋」の声を好む。"
+
+msgid "Analytical and observant; favors Dry Wit, Guarded, and Smooth voices."
+msgstr "分析的で観察眼がある。「皮肉屋」「用心深い」「口達者」の声を好む。"
+
+msgid "Simple and straightforward; favors Blunt, Warmhearted, and Brash voices."
+msgstr "単純で率直。「ぶっきらぼう」「温厚」「向こう見ず」の声を好む。"
+
+msgid "Fearless in a fight; favors Brash and Stoic voices."
+msgstr "戦いを恐れない。「向こう見ず」と「冷静」の声を好む。"
+
+msgid "Cautious and jumpy; favors Rattled, Guarded, and Fatalist voices."
+msgstr "慎重で怖がり。「動揺」「用心深い」「運命論者」の声を好む。"
+
+msgid "Warm / Kind"
+msgstr "温かい / 優しい"
+
+msgid "Compassionate and open; favors Warmhearted, Earnest, and Dry Wit voices."
+msgstr "思いやりがあり開けっぴろげ。「温厚」「真面目」「皮肉屋」の声を好む。"
+
+msgid "Cold / Cruel"
+msgstr "冷たい / 残酷"
+
+msgid "Harsh and unsympathetic; favors Prickly, Blunt, and Brash voices."
+msgstr "辛辣で情がない。「気難しい」「ぶっきらぼう」「向こう見ず」の声を好む。"
+
+msgid "Everyday wasteland temperament; favors Dry Wit, Warmhearted, and Stoic voices."
+msgstr "荒野ではありふれた気性。「皮肉屋」「温厚」「冷静」の声を好む。"
+
+msgid "Unhinged and unpredictable; favors Brash, Eccentric, and Prickly voices."
+msgstr "常軌を逸して予測不能。「向こう見ず」「変わり者」「気難しい」の声を好む。"
+
+msgid "Detect speech culture automatically from race and faction."
+msgstr "種族と派閥から話し方の文化を自動で決める。"
+
+msgid "Wasteland"
+msgstr "荒野"
+
+msgid "General wasteland sayings with no regional accent."
+msgstr "地方訛りのない荒野の一般的な言い回し。"
+
+msgid "Shek"
+msgstr "シェク"
+
+msgid "Shek warrior idioms and honour-focused phrasing."
+msgstr "名誉を重んじるシェクの戦士らしい言い回し。"
+
+msgid "Hive"
+msgstr "ハイブ"
+
+msgid "Hiver speech patterns and hive-born idioms."
+msgstr "ハイバーの話し方と巣生まれの言い回し。"
+
+msgid "Skeleton"
+msgstr "スケルトン"
+
+msgid "Long-lived Skeleton perspective and old-world sayings."
+msgstr "長い時を生きたスケルトンの視点と旧世界の格言。"
+
+msgid "Holy Nation"
+msgstr "ホーリーネーション"
+
+msgid "Okranite phrasing and Holy Nation expressions."
+msgstr "オクラン教の言い回しとホーリーネーションの表現。"
+
+msgid "Swamp"
+msgstr "スワンプ"
+
+msgid "Swamper slang and gang-town expressions."
+msgstr "スワンパーの俗語とギャングの町の表現。"
+
+msgid "United Cities"
+msgstr "都市連合"
+
+msgid "Empire and Traders Guild expressions."
+msgstr "帝国とトレーダーズギルドの表現。"
+
+msgid "Roll vocabulary register naturally from culture, voice, and traits."
+msgstr "文化、声、特性から語彙の調子を自然に決める。"
+
+msgid "Everyday wasteland vocabulary."
+msgstr "荒野の日常的な語彙。"
+
+msgid "Street"
+msgstr "路地裏"
+
+msgid "Rough, clipped drifter and gutter slang."
+msgstr "放浪者やどぶ暮らしの荒っぽく短い俗語。"
+
+msgid "Formal"
+msgstr "格式"
+
+msgid "Measured, educated, noble or official phrasing."
+msgstr "落ち着いた、教養ある、貴族や役人の言い回し。"
+
+msgid "Mercenary"
+msgstr "傭兵"
+
+msgid "Hardened soldier and caravan-guard jargon."
+msgstr "歴戦の兵士や隊商護衛の専門用語。"
+
+msgid "Old-World"
+msgstr "旧世界"
+
+msgid "Archaic, solemn, ancient phrasing."
+msgstr "古めかしく厳かな、太古の言い回し。"
+
+msgid "Roll stress-coping style naturally from personality and traits."
+msgstr "性格と特性から重圧への向き合い方を自然に決める。"
+
+msgid "Aggressive"
+msgstr "攻撃的"
+
+msgid "Snaps and escalates under wounds, hunger, or crisis."
+msgstr "怪我や飢え、危機のときに噛みつき、事を荒立てる。"
+
+msgid "Withdrawn"
+msgstr "内にこもる"
+
+msgid "Clams up and falls into pointed silence under pressure."
+msgstr "重圧がかかると口を閉ざし、当てつけがましく黙り込む。"
+
+msgid "Appeasing"
+msgstr "宥める"
+
+msgid "Hedges, smooths tensions, and tries to de-escalate."
+msgstr "言葉を濁し、緊張を和らげ、事を収めようとする。"
+
+msgid "Deflective"
+msgstr "はぐらかす"
+
+msgid "Uses dry gallows humor and understatement to dodge pressure."
+msgstr "乾いたブラックユーモアと控えめな物言いで重圧をかわす。"
+
+msgid "Infer rank from squad leadership, unique status, or Fiefdom roles."
+msgstr "部隊の指揮、ユニークかどうか、Fiefdomの役職から階級を推定する。"
+
+msgid "Slave"
+msgstr "奴隷"
+
+msgid "Subordinate slave rank."
+msgstr "配下の奴隷の階級。"
+
+msgid "Recruit"
+msgstr "新入り"
+
+msgid "Junior member."
+msgstr "下っ端のメンバー。"
+
+msgid "Member"
+msgstr "メンバー"
+
+msgid "Full squad member."
+msgstr "部隊の正規メンバー。"
+
+msgid "Officer"
+msgstr "士官"
+
+msgid "Squad officer."
+msgstr "部隊の士官。"
+
+msgid "Commander"
+msgstr "指揮官"
+
+msgid "Top leader."
+msgstr "最高指導者。"
+
+msgid "Living Voices"
+msgstr "Living Voices"
+
+msgid "Base Personality"
+msgstr "基本の性格"
+
+msgid "Speech Culture"
+msgstr "話し方の文化"
+
+msgid "Vocabulary"
+msgstr "語彙"
+
+msgid "Stress Style"
+msgstr "重圧への対応"
+
+msgid "Rank"
+msgstr "階級"
+
+msgid "Custom Personality Axes"
+msgstr "性格軸のカスタム"
+
+msgid "Warmth"
+msgstr "温かさ"
+
+msgid "Boldness"
+msgstr "大胆さ"
+
+msgid "Pride"
+msgstr "誇り"
+
+msgid "Cadence"
+msgstr "話の間"
+
+msgid "Custom Traits"
+msgstr "特性のカスタム"
+
+msgid "Voice"
+msgstr "声"
+
+msgid "Roll a voice naturally from base personality and culture."
+msgstr "基本の性格と文化から声を自然に決める。"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Leave this trait slot empty."
+msgstr "この特性の枠を空けておく。"
+
+msgid "Never speaks Living Voices dialogue lines."
+msgstr "Living Voicesのセリフを一切話さない。"
+
+msgid "Axis centre: Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}."
+msgstr "軸の中心: 温かさ {1}、大胆さ {2}、誇り {3}、話の間 {4}。"
+
+msgid "Not available for Skeletons"
+msgstr "スケルトンには使えない"
+
+msgid "Already picked in another slot"
+msgstr "別の枠ですでに選ばれている"
+
+msgid "Clashes with {1}"
+msgstr "{1}と相容れない"
+
+msgid "Trait {1}"
+msgstr "特性 {1}"
+
+msgid "Steady"
+msgstr "安定"
+
+msgid "Weary"
+msgstr "疲労"
+
+msgid "Rattled"
+msgstr "動揺"
+
+msgid "Wounded"
+msgstr "負傷"
+
+msgid "Grim"
+msgstr "陰鬱"
+
+msgid "Buoyant"
+msgstr "上機嫌"
+
+msgid "Starvation-scarred"
+msgstr "飢えの傷跡"
+
+msgid "Betrayal-hardened"
+msgstr "裏切りで硬化"
+
+msgid "Battle-tested"
+msgstr "歴戦"
+
+msgid "Mercy-touched"
+msgstr "慈悲を知る"
+
+msgid "Limb-scarred"
+msgstr "四肢の傷跡"
+
+msgid "Patched me up"
+msgstr "手当てしてくれた"
+
+msgid "Carried me out of danger"
+msgstr "危険から担ぎ出してくれた"
+
+msgid "Got me into a bed"
+msgstr "ベッドに運んでくれた"
+
+msgid "Freed me from a cage"
+msgstr "檻から出してくれた"
+
+msgid "Fought side by side"
+msgstr "肩を並べて戦った"
+
+msgid "Hit me in a fight"
+msgstr "喧嘩で殴られた"
+
+msgid "Saw me go down"
+msgstr "倒れるところを見られた"
+
+msgid "Caught committing a crime"
+msgstr "罪を犯すところを見た"
+
+msgid "Traded together"
+msgstr "一緒に取引した"
+
+msgid "Joined up together"
+msgstr "一緒に仲間になった"
+
+msgid "Walked the same roads"
+msgstr "同じ道を歩いた"
+
+msgid "Shared a hard loss"
+msgstr "辛い喪失を分かち合った"
+
+msgid "Unfinished argument"
+msgstr "決着のつかない口論"
+
+msgid "Grew bolder"
+msgstr "大胆になった"
+
+msgid "Grew harder"
+msgstr "冷たくなった"
+
+msgid "Warmed up"
+msgstr "心を開いた"
+
+msgid "Was humbled"
+msgstr "鼻をへし折られた"
+
+msgid "Snapped at them in anger"
+msgstr "怒りに任せて食ってかかった"
+
+msgid "Locked me in a cage"
+msgstr "檻に閉じ込められた"
+
+msgid "Turned me in for a bounty"
+msgstr "賞金目当てに突き出された"
+
+msgid "Cold"
+msgstr "冷淡"
+
+msgid "Warm"
+msgstr "温かい"
+
+msgid "Neutral"
+msgstr "中立"
+
+msgid "Suspicious"
+msgstr "疑念"
+
+msgid "Trusting"
+msgstr "信頼"
+
+msgid "Contempt"
+msgstr "軽蔑"
+
+msgid "Reverent"
+msgstr "崇敬"
+
+msgid "Survival"
+msgstr "生存"
+
+msgid "Honor"
+msgstr "名誉"
+
+msgid "Gain"
+msgstr "利得"
+
+msgid "Loyalty"
+msgstr "忠誠"
+
+msgid "Truth"
+msgstr "真実"
+
+msgid "Autonomy"
+msgstr "自立"
+
+msgid "PatchingUp"
+msgstr "手当て"
+
+msgid "AfterBattle"
+msgstr "戦闘後"
+
+msgid "RoadArrival"
+msgstr "道中の到着"
+
+msgid "TavernChatter"
+msgstr "酒場の雑談"
+
+msgid "Grief"
+msgstr "悲嘆"
+
+msgid "CrimeReaction"
+msgstr "犯罪への反応"
+
+msgid "CombatTaunt"
+msgstr "戦闘の挑発"
+
+msgid "AllyDown"
+msgstr "仲間の負傷"
+
+msgid "{1} (weathered)"
+msgstr "{1}(古強者)"
+
+msgid "[grace]"
+msgstr "[猶予]"
+
+msgid "Stoic"
+msgstr "冷静"
+
+msgid "Dry Wit"
+msgstr "皮肉屋"
+
+msgid "Prickly"
+msgstr "気難しい"
+
+msgid "Warmhearted"
+msgstr "温厚"
+
+msgid "Guarded"
+msgstr "用心深い"
+
+msgid "Blunt"
+msgstr "ぶっきらぼう"
+
+msgid "Brash"
+msgstr "向こう見ず"
+
+msgid "Literally Silent"
+msgstr "本当に無口"
+
+msgid "Earnest"
+msgstr "真面目"
+
+msgid "Fatalist"
+msgstr "運命論者"
+
+msgid "Smooth"
+msgstr "口達者"
+
+msgid "Eccentric"
+msgstr "変わり者"
+
+msgid "Ambient chatter enabled"
+msgstr "自然な会話を有効にする"
+
+msgid "Allow squadmates to start idle tavern and wilderness conversations on their own."
+msgstr "部隊の仲間が酒場や荒野で自分から雑談を始められるようにする。"
+
+msgid "Ambient chatter interval (sec)"
+msgstr "自然な会話の間隔(秒)"
+
+msgid "Average game seconds between organic ambient conversations; each gap is random, from half to one and a half times this (higher = quieter travel; at 3x speed, 120s is about 40 real seconds)."
+msgstr "自然な会話の間のゲーム内秒数の平均。間隔は毎回この半分から1.5倍の間でランダムになる(大きいほど旅が静かになる。3倍速では120秒が実時間で約40秒)。"
+
+msgid "Combat barks enabled"
+msgstr "戦闘中の掛け声を有効にする"
+
+msgid "Allow mid-combat enemy taunts and ally-down callouts."
+msgstr "戦闘中の敵への挑発や仲間が倒れたときの叫びを許可する。"
+
+msgid "Combat bark cooldown (sec)"
+msgstr "戦闘の掛け声の待ち時間(秒)"
+
+msgid "Minimum game seconds between mid-combat barks across the squad."
+msgstr "部隊全体で戦闘中の掛け声の間に空けるゲーム内秒数の最小値。"
+
+msgid "Personality growth"
+msgstr "性格の成長"
+
+msgid "Let lived events slowly move a squadmate's personality: fights survived make them bolder, beatings humble them, losing friends hardens them, kindness thaws them."
+msgstr "経験した出来事で仲間の性格が少しずつ変わる。生き延びた戦いで大胆に、叩きのめされて謙虚に、友を失って冷たく、優しさで心を開く。"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Unknown voice"
+msgstr "不明な声"
+
+msgid "Unknown personality"
+msgstr "不明な性格"
+
+msgid "Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}. Right-click -> Personality & bonds to inspect."
+msgstr "温かさ {1}、大胆さ {2}、誇り {3}、話の間 {4}。右クリック -> 性格と絆で確認。"
+
+msgid "Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal."
+msgstr "会話のやり取りを通して明らかになる。右クリック -> 性格と絆で確認または公開。"
+
+msgid "Personality"
+msgstr "性格"
+
+msgid "Kenshi's own personality for this character, uncovered through conversation."
+msgstr "このキャラクターのKenshi本来の性格。会話を通して明らかになる。"
+
+msgid "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds)."
+msgstr "会話のやり取りで明らかになるまで隠れている(または性格と絆で公開)。"
+
+msgid "Living Voices - Update Saved Characters?"
+msgstr "Living Voices - 保存済みのキャラクターを更新しますか?"
+
+msgid "{1} non-speaking character (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgid_plural "{1} non-speaking characters (Fogmen, Fishmen, or Hive Queens) will be silenced."
+msgstr[0] "話さないキャラクター(フォグマン、フィッシュマン、ハイブクイーン){1}人が無口になります。"
+
+msgid "{1}, and {2} more"
+msgstr "{1}、他{2}人"
+
+msgid "{1} unique character has updated in-character presets ({2})."
+msgid_plural "{1} unique characters have updated in-character presets ({2})."
+msgstr[0] "ユニークキャラクター{1}人の役柄に合ったプリセットが更新されました({2})。"
+
+msgid "Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?"
+msgstr "これらのキャラクターに手動で加えた声や特性の変更はリセットされ、プリセットに合わせられます。今すぐ適用しますか?"
+
+msgid "Patch characters ({1})"
+msgstr "キャラクターに適用({1})"
+
+msgid "({1} profiles, {2} bonds)"
+msgstr "(プロフィール{1}件、絆{2}件)"
+
+msgid "Chatter ({1})"
+msgstr "雑談({1})"
+
+msgid "No profiled characters yet. Let a couple of seconds pass in game."
+msgstr "プロフィールのあるキャラクターはまだいません。ゲーム内で数秒待ってください。"
+
+msgid "Mood: {1}"
+msgstr "気分: {1}"
+
+msgid "Warmth {1}   Boldness {2}   Pride {3}   Cadence {4}"
+msgstr "温かさ {1}   大胆さ {2}   誇り {3}   話の間 {4}"
+
+msgid "Temperament: Unknown (uncovered through dialogue exchanges)"
+msgstr "気質: 不明(会話のやり取りで明らかになる)"
+
+msgid "Rank: Auto ({1})"
+msgstr "階級: 自動({1})"
+
+msgid "Rank: {1}"
+msgstr "階級: {1}"
+
+msgid "Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base)."
+msgstr "クリックでこのキャラクター個人の階級を切り替える(自動は部隊の基本、次に派閥の基本を引き継ぐ)。"
+
+msgid "Faction base: {1}"
+msgstr "派閥の基本: {1}"
+
+msgid "Default rank for everyone in this faction whose personal rank is Auto."
+msgstr "個人の階級が自動になっている、この派閥の全員の初期階級。"
+
+msgid "Squad ({1}): {2}"
+msgstr "部隊({1}): {2}"
+
+msgid "Default rank for everyone in squad '{1}' whose personal rank is Auto (overrides Faction base)."
+msgstr "個人の階級が自動になっている、部隊「{1}」の全員の初期階級(派閥の基本より優先)。"
+
+msgid "Values: {1}"
+msgstr "価値観: {1}"
+
+msgid "Vocabulary: {1}   Stress style: {2}"
+msgstr "語彙: {1}   重圧への対応: {2}"
+
+msgid "Formative scars: {1}"
+msgstr "人格を形づくった傷: {1}"
+
+msgid "[Criminal]"
+msgstr "[犯罪]"
+
+msgid "[Social]"
+msgstr "[社交]"
+
+msgid "{1} trait and other personality details not yet uncovered."
+msgid_plural "{1} traits and other personality details not yet uncovered."
+msgstr[0] "特性{1}個と他の性格の詳細がまだ明らかになっていない。"
+
+msgid "Some personality details not yet uncovered through conversation."
+msgstr "性格の詳細の一部はまだ会話で明らかになっていない。"
+
+msgid "Directional Bonds ({1})"
+msgstr "一方向の絆({1})"
+
+msgid "No personal bonds recorded yet."
+msgstr "個人的な絆はまだ記録されていない。"
+
+msgid "Fighting side by side, bandaging, carrying, trading or traveling together builds them."
+msgstr "肩を並べて戦う、手当てする、担ぐ、取引する、一緒に旅することで築かれる。"
+
+msgid "(calls \"{1}\")"
+msgstr "(「{1}」と呼ぶ)"
+
+msgid "Memories: {1}"
+msgstr "思い出: {1}"
+
+msgid "No dynamic lines spoken yet. Press a topic button on the Profile tab."
+msgstr "動的なセリフはまだ話されていない。プロフィールタブの話題ボタンを押してください。"
+
+msgid "Keep existing profiles"
+msgstr "既存のプロフィールを残す"
+
+msgid "Profile & Bonds"
+msgstr "プロフィールと絆"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Reveal all (debug)"
+msgstr "すべて公開(デバッグ)"
+
+msgid "Banter"
+msgstr "雑談"
+
+msgid "Patching Up"
+msgstr "手当て"
+
+msgid "After Battle"
+msgstr "戦闘後"
+
+msgid "Road Arrival"
+msgstr "道中の到着"
+
+msgid "Crime"
+msgstr "犯罪"
+
+msgid "Personality & bonds"
+msgstr "性格と絆"
+
+msgid "Romance enabled (opt-in)"
+msgstr "恋愛を有効にする(任意)"
+
+msgid "Enable opt-in romance mechanics and controls on the Bonds & Romance tab (Off by default; family members are always excluded)."
+msgstr "絆と恋愛タブで任意の恋愛の仕組みと操作を有効にする(既定はオフ。家族は常に除外)。"
+
+msgid "Organic romance (autonomous courtship)"
+msgstr "自然な恋愛(自発的な求愛)"
+
+msgid "When Romance is enabled, allow deeply bonded compatible characters to start courting on their own without requiring a player nudge (Off by default)."
+msgstr "恋愛が有効なとき、深い絆で結ばれた相性のよいキャラクターがプレイヤーの後押しなしに自分から求愛を始められるようにする(既定はオフ)。"
+
+msgid "Leader"
+msgstr "リーダー"
+
+msgid "Choose Personal Rank"
+msgstr "個人の階級を選ぶ"
+
+msgid "Auto ({1})"
+msgstr "自動({1})"
+
+msgid "Inherit from Squad default, Faction default, or role"
+msgstr "部隊の初期値、派閥の初期値、または役割から引き継ぐ"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals"
+msgstr "最高指導者: 部下が命令したり説教したり叱ったりしない。共同リーダー同士は対等に話す"
+
+msgid "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals."
+msgstr "最高指導者: 部下が命令したり説教したり叱ったりしない。共同リーダー同士は対等に話す。"
+
+msgid "Senior field commander below sovereign Leader"
+msgstr "最高指導者の下の上級現場指揮官"
+
+msgid "Senior field commander."
+msgstr "上級現場指揮官。"
+
+msgid "Squad officer or veteran sergeant"
+msgstr "部隊の士官か古参の軍曹"
+
+msgid "Full standing member"
+msgstr "正規メンバー"
+
+msgid "Junior member or new hand"
+msgstr "下っ端か新入り"
+
+msgid "Subordinate slave rank"
+msgstr "配下の奴隷の階級"
+
+msgid "Squad Default Rank"
+msgstr "部隊の初期階級"
+
+msgid "Faction Default Rank"
+msgstr "派閥の初期階級"
+
+msgid "Infer naturally (Leader is personal-only, never a mass default)"
+msgstr "自然に推定する(リーダーは個人専用で、一括の初期値にはならない)"
+
+msgid "Senior commanders by default"
+msgstr "初期値は上級指揮官"
+
+msgid "Officers by default"
+msgstr "初期値は士官"
+
+msgid "Full members by default"
+msgstr "初期値は正規メンバー"
+
+msgid "Junior recruits by default"
+msgstr "初期値は新入り"
+
+msgid "Slaves by default"
+msgstr "初期値は奴隷"
+
+msgid "Pick Character to Link"
+msgstr "繋ぐキャラクターを選ぶ"
+
+msgid "Currently"
+msgstr "現在"
+
+msgid "Your Squads"
+msgstr "自分の部隊"
+
+msgid "Townspeople"
+msgstr "町の人々"
+
+msgid "Other Named Characters"
+msgstr "他の名前付きキャラクター"
+
+msgid "Choose Family or Mentor Tie"
+msgstr "家族か師弟の繋がりを選ぶ"
+
+msgid "Blood Family ({1})"
+msgstr "血縁の家族({1})"
+
+msgid "Siblings (brother / sister)"
+msgstr "兄弟姉妹"
+
+msgid "{1} and {2} share parents (creates unseen parents if needed)"
+msgstr "{1}と{2}は同じ親を持つ(必要なら見えない親を作る)"
+
+msgid "{1} is parent of {2}"
+msgstr "{1}は{2}の親"
+
+msgid "Biological parent and child"
+msgstr "実の親子"
+
+msgid "{1} is child of {2}"
+msgstr "{1}は{2}の子"
+
+msgid "Biological child and parent"
+msgstr "実の子と親"
+
+msgid "First cousins"
+msgstr "いとこ"
+
+msgid "Links their parent branches as siblings in the family tree"
+msgstr "家系図で二人の親の系統を兄弟姉妹として繋ぐ"
+
+msgid "{1} and {2} were born of the same hive clutch"
+msgstr "{1}と{2}は同じハイブの卵から生まれた"
+
+msgid "Clutch Kin"
+msgstr "同じ巣の兄弟"
+
+msgid "Adoption & Marriage"
+msgstr "養子縁組と結婚"
+
+msgid "{1} adopted {2} (parent)"
+msgstr "{1}は{2}を養子にした(親)"
+
+msgid "Adoptive parent and child (works across all species, including robots)"
+msgstr "養親と養子(ロボットを含むすべての種族で使える)"
+
+msgid "{1} was adopted by {2} (child)"
+msgstr "{1}は{2}の養子になった(子)"
+
+msgid "Adoptive child and parent"
+msgstr "養子と養親"
+
+msgid "Adoptive siblings"
+msgstr "義兄弟姉妹"
+
+msgid "Raised together as siblings by adoption"
+msgstr "養子縁組によって兄弟姉妹として一緒に育った"
+
+msgid "Married spouses"
+msgstr "夫婦"
+
+msgid "Marries {1} and {2} and links their relatives as in-laws"
+msgstr "{1}と{2}を結婚させ、双方の親族を姻戚として繋ぐ"
+
+msgid "Found Family & Mentorship"
+msgstr "絆で結ばれた家族と師弟"
+
+msgid "Sworn siblings (oath-bound)"
+msgstr "義兄弟姉妹(誓いによる)"
+
+msgid "Lifelong found-family sibling oath across any species"
+msgstr "種族を越えた、生涯続く家族同然の兄弟姉妹の誓い"
+
+msgid "{1} mentors {2}"
+msgstr "{1}は{2}の師匠"
+
+msgid "{1} is mentor; {2} is apprentice"
+msgstr "{1}は師匠、{2}は弟子"
+
+msgid "{1} is apprentice of {2}"
+msgstr "{1}は{2}の弟子"
+
+msgid "{2} is mentor; {1} is apprentice"
+msgstr "{2}は師匠、{1}は弟子"
+
+msgid "Romance Mechanics (Opt-In)"
+msgstr "恋愛の仕組み(任意)"
+
+msgid "Off (default)"
+msgstr "オフ(既定)"
+
+msgid "No romance controls or courtship; bonds stay strictly platonic"
+msgstr "恋愛の操作も求愛もなし。絆はあくまでプラトニックのまま"
+
+msgid "Player-nudged only"
+msgstr "プレイヤーの後押しのみ"
+
+msgid "Characters never start dating or break up unless you nudge or configure them"
+msgstr "後押しや設定をしない限り、キャラクターが交際を始めたり別れたりすることはない"
+
+msgid "Organic & player-nudged"
+msgstr "自然発生とプレイヤーの後押し"
+
+msgid "Organic & nudged"
+msgstr "自然発生と後押し"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Deeply bonded compatible pairs can spark courtship naturally, plus player nudges"
+msgstr "深い絆で結ばれた相性のよい二人は自然に求愛を始めることがあり、プレイヤーの後押しも使える"
+
+msgid "Romance Availability"
+msgstr "恋愛の対象"
+
+msgid "Open (any)"
+msgstr "誰でも"
+
+msgid "Eligible with men, women, or single-sex races"
+msgstr "男性、女性、単性の種族のいずれとも可能"
+
+msgid "Men"
+msgstr "男性"
+
+msgid "Interested in men only"
+msgstr "男性にだけ関心がある"
+
+msgid "Women"
+msgstr "女性"
+
+msgid "Interested in women only"
+msgstr "女性にだけ関心がある"
+
+msgid "Not interested"
+msgstr "関心なし"
+
+msgid "Strictly platonic; never enters courtship"
+msgstr "あくまでプラトニック。求愛することはない"
+
+msgid "Configure Romantic Status"
+msgstr "恋愛の状態を設定"
+
+msgid "Nudge together (in-play)"
+msgstr "二人を近づける(プレイ中)"
+
+msgid "Encourage them to pair up and test the waters naturally"
+msgstr "二人が組むよう促し、自然に様子を見させる"
+
+msgid "Set as Courting"
+msgstr "求愛中にする"
+
+msgid "Configure active courtship with {1}"
+msgstr "{1}との求愛中の状態を設定"
+
+msgid "Set as Partners"
+msgstr "恋人にする"
+
+msgid "Configure committed partnership with {1}"
+msgstr "{1}との真剣な交際を設定"
+
+msgid "Set as Married Spouses"
+msgstr "夫婦にする"
+
+msgid "Marry them and connect their family trees as in-laws"
+msgstr "二人を結婚させ、家系図を姻戚として繋ぐ"
+
+msgid "Cool off (back to friends)"
+msgstr "熱を冷ます(友人に戻る)"
+
+msgid "Step back cleanly to platonic comrades"
+msgstr "すっきりとプラトニックな仲間に戻る"
+
+msgid "Pick Character for Romance / Nudge"
+msgstr "恋愛・後押しの相手を選ぶ"
+
+msgid "Search..."
+msgstr "検索..."
+
+msgid "No matching choices."
+msgstr "一致する選択肢がありません。"
+
+msgid "Drag to move window"
+msgstr "ドラッグでウィンドウを移動"
+
+msgid "Follow: On"
+msgstr "追従: オン"
+
+msgid "Follow: Off"
+msgstr "追従: オフ"
+
+msgid "Characters ({1})"
+msgstr "キャラクター({1})"
+
+msgid "Close window (Esc)"
+msgstr "ウィンドウを閉じる(Esc)"
+
+msgid "When On, clicking a character in the game world automatically switches this window to them."
+msgstr "オンにすると、ゲーム内でキャラクターをクリックしたときにこのウィンドウが自動でそのキャラクターに切り替わる。"
+
+msgid "Search characters..."
+msgstr "キャラクターを検索..."
+
+msgid "Squad"
+msgstr "部隊"
+
+msgid "Town"
+msgstr "町"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "No characters in this filter."
+msgstr "この絞り込みに該当するキャラクターはいません。"
+
+msgid "Profile"
+msgstr "プロフィール"
+
+msgid "Family & Kin ({1})"
+msgstr "家族と親族({1})"
+
+msgid "Bonds ({1})"
+msgstr "絆({1})"
+
+msgid "Bonds & Romance ({1})"
+msgstr "絆と恋愛({1})"
+
+msgid "Romance: {1} v"
+msgstr "恋愛: {1} v"
+
+msgid "Opt-in romance setting (Off by default; synced with Mod Settings)."
+msgstr "任意の恋愛設定(既定はオフ。Mod設定と同期)。"
+
+msgid "Command & Hierarchy"
+msgstr "指揮と序列"
+
+msgid "Rank: Auto ({1}) v"
+msgstr "階級: 自動({1}) v"
+
+msgid "Rank: {1} v"
+msgstr "階級: {1} v"
+
+msgid "Choose this character's personal hierarchy rank (including sovereign Leader)."
+msgstr "このキャラクター個人の序列上の階級を選ぶ(最高指導者のリーダーを含む)。"
+
+msgid "Faction: {1} v"
+msgstr "派閥: {1} v"
+
+msgid "Default rank for Auto-ranked members of this faction."
+msgstr "この派閥で階級が自動のメンバーの初期階級。"
+
+msgid "Squad: {1} v"
+msgstr "部隊: {1} v"
+
+msgid "Default rank for Auto-ranked members of squad '{1}'."
+msgstr "部隊「{1}」で階級が自動のメンバーの初期階級。"
+
+msgid "Temperament & Individuality"
+msgstr "気質と個性"
+
+msgid "Temperament axes are uncovered as you hear this character speak."
+msgstr "気質の軸は、このキャラクターの話を聞くうちに明らかになる。"
+
+msgid "Behavioral & Social Traits"
+msgstr "行動と社交の特性"
+
+msgid "Some personality details are still uncovered."
+msgstr "性格の詳細の一部はまだ明らかになっていない。"
+
+msgid "No behavioral traits on this character."
+msgstr "このキャラクターには行動の特性がない。"
+
+msgid "Blood Vendettas ({1})"
+msgstr "血の復讐({1})"
+
+msgid "maimed"
+msgstr "手足を奪われた"
+
+msgid "enslaved"
+msgstr "奴隷にされた"
+
+msgid "killed"
+msgstr "殺された"
+
+msgid "Avenged"
+msgstr "復讐済み"
+
+msgid "Sworn"
+msgstr "誓った"
+
+msgid "Hide testing & sandbox tools ^"
+msgstr "テストとサンドボックスの道具を隠す ^"
+
+msgid "Show testing & sandbox tools v"
+msgstr "テストとサンドボックスの道具を表示 v"
+
+msgid "Reveal all hidden details"
+msgstr "隠れた詳細をすべて公開"
+
+msgid "+ Add family or mentor tie..."
+msgstr "+ 家族か師弟の繋がりを追加..."
+
+msgid "Clutch-born species (clutchmates, adoption & mentors)"
+msgstr "卵生まれの種族(同じ巣の兄弟、養子縁組、師弟)"
+
+msgid "Synthetic (adoptive, sworn & mentor ties)"
+msgstr "人工の存在(養子、誓い、師弟の繋がり)"
+
+msgid "Lineage species (full blood, adoptive & in-law tree)"
+msgstr "血統のある種族(血縁、養子、姻戚の家系図)"
+
+msgid "No family, clutchmate, sworn-sibling, or mentor ties recorded for {1}."
+msgstr "{1}には家族、同じ巣の兄弟、義兄弟姉妹、師弟の繋がりが記録されていない。"
+
+msgid "Use '+ Add family or mentor tie...' above to link parents, siblings, cousins, clutchmates, spouses, adoptive kin, sworn siblings, or mentors. Extended relationships (aunts, uncles, nieces, nephews, cousins, and in-laws) resolve automatically."
+msgstr "上の「+ 家族か師弟の繋がりを追加...」で、親、兄弟姉妹、いとこ、同じ巣の兄弟、配偶者、養子縁組の親族、義兄弟姉妹、師弟を繋げる。おじ、おば、甥、姪、いとこ、姻戚といった遠い関係は自動で決まる。"
+
+msgid "Immediate Family"
+msgstr "近親"
+
+msgid "Extended Family & In-Laws"
+msgstr "遠縁と姻戚"
+
+msgid "Fallen & Remembered Kin"
+msgstr "亡くなった、忘れられぬ親族"
+
+msgid "Remove tie"
+msgstr "繋がりを外す"
+
+msgid "Synthetic character: platonic, adoptive, sworn, and mentor bonds only."
+msgstr "人工のキャラクター: プラトニック、養子、誓い、師弟の絆のみ。"
+
+msgid "Canonical character: romance locked."
+msgstr "公式キャラクター: 恋愛はロック中。"
+
+msgid "Interested in: {1} v"
+msgstr "関心の対象: {1} v"
+
+msgid "+ Nudge or configure couple..."
+msgstr "+ 二人を後押しまたは設定..."
+
+msgid "Fighting side by side, bandaging, carrying, trading, or traveling together builds directional Warmth, Trust, and Respect."
+msgstr "肩を並べて戦う、手当てする、担ぐ、取引する、一緒に旅することで、一方向の温かさ、信頼、敬意が築かれる。"
+
+msgid "Nudged"
+msgstr "後押し済み"
+
+msgid "calls \"{1}\""
+msgstr "「{1}」と呼ぶ"
+
+msgid "Trust"
+msgstr "信頼"
+
+msgid "Respect"
+msgstr "敬意"
+
+msgid "Break apart"
+msgstr "引き離す"
+
+msgid "Marry"
+msgstr "結婚させる"
+
+msgid "Break up"
+msgstr "別れる"
+
+msgid "Cool off"
+msgstr "熱を冷ます"
+
+msgid "Nudge"
+msgstr "後押し"
+
+msgid "Set... v"
+msgstr "設定... v"
+
+msgid "All conversations ({1})"
+msgstr "すべての会話({1})"
+
+msgid "Involving {1}"
+msgstr "{1}の関わる会話"
+
+msgid "Traces: Shown"
+msgstr "痕跡: 表示"
+
+msgid "Traces: Hover only"
+msgstr "痕跡: ホバー時のみ"
+
+msgid "No dynamic lines spoken yet."
+msgstr "動的なセリフはまだ話されていない。"
+
+msgid "{1} hidden trait (uncovered through behavior or conversation)."
+msgid_plural "{1} hidden traits (uncovered through behavior or conversation)."
+msgstr[0] "隠れた特性{1}個(行動や会話を通して明らかになる)。"
+
+msgid "Clutchmate"
+msgstr "同じ巣の兄弟"
+
+msgid "Fallen Clutchmate"
+msgstr "亡き同じ巣の兄弟"
+
+msgid "Husband"
+msgstr "夫"
+
+msgid "Wife"
+msgstr "妻"
+
+msgid "Spouse"
+msgstr "配偶者"
+
+msgid "Late Husband"
+msgstr "亡き夫"
+
+msgid "Late Wife"
+msgstr "亡き妻"
+
+msgid "Late Spouse"
+msgstr "亡き配偶者"
+
+msgid "Father"
+msgstr "父"
+
+msgid "Mother"
+msgstr "母"
+
+msgid "Parent"
+msgstr "親"
+
+msgid "Adoptive Father"
+msgstr "養父"
+
+msgid "Adoptive Mother"
+msgstr "養母"
+
+msgid "Adoptive Parent"
+msgstr "養親"
+
+msgid "Son"
+msgstr "息子"
+
+msgid "Daughter"
+msgstr "娘"
+
+msgid "Child"
+msgstr "子"
+
+msgid "Adoptive Son"
+msgstr "養子(息子)"
+
+msgid "Adoptive Daughter"
+msgstr "養子(娘)"
+
+msgid "Adoptive Child"
+msgstr "養子"
+
+msgid "Brother"
+msgstr "兄弟"
+
+msgid "Sister"
+msgstr "姉妹"
+
+msgid "Sibling"
+msgstr "きょうだい"
+
+msgid "Adoptive Brother"
+msgstr "義理の兄弟"
+
+msgid "Adoptive Sister"
+msgstr "義理の姉妹"
+
+msgid "Adoptive Sibling"
+msgstr "義理のきょうだい"
+
+msgid "Half-Brother"
+msgstr "異母兄弟"
+
+msgid "Half-Sister"
+msgstr "異母姉妹"
+
+msgid "Half-Sibling"
+msgstr "異母きょうだい"
+
+msgid "Grandfather"
+msgstr "祖父"
+
+msgid "Grandmother"
+msgstr "祖母"
+
+msgid "Grandparent"
+msgstr "祖父母"
+
+msgid "Adoptive Grandfather"
+msgstr "養祖父"
+
+msgid "Adoptive Grandmother"
+msgstr "養祖母"
+
+msgid "Adoptive Grandparent"
+msgstr "養祖父母"
+
+msgid "Grandson"
+msgstr "孫息子"
+
+msgid "Granddaughter"
+msgstr "孫娘"
+
+msgid "Grandchild"
+msgstr "孫"
+
+msgid "Uncle"
+msgstr "おじ"
+
+msgid "Aunt"
+msgstr "おば"
+
+msgid "Parent's Sibling"
+msgstr "親のきょうだい"
+
+msgid "Nephew"
+msgstr "甥"
+
+msgid "Niece"
+msgstr "姪"
+
+msgid "Sibling's Child"
+msgstr "きょうだいの子"
+
+msgid "Cousin"
+msgstr "いとこ"
+
+msgid "Stepfather"
+msgstr "継父"
+
+msgid "Stepmother"
+msgstr "継母"
+
+msgid "Stepparent"
+msgstr "継親"
+
+msgid "Stepson"
+msgstr "継息子"
+
+msgid "Stepdaughter"
+msgstr "継娘"
+
+msgid "Stepchild"
+msgstr "継子"
+
+msgid "Stepbrother"
+msgstr "継兄弟"
+
+msgid "Stepsister"
+msgstr "継姉妹"
+
+msgid "Stepsibling"
+msgstr "継きょうだい"
+
+msgid "Father-in-law"
+msgstr "義父"
+
+msgid "Mother-in-law"
+msgstr "義母"
+
+msgid "Parent-in-law"
+msgstr "義理の親"
+
+msgid "Son-in-law"
+msgstr "婿"
+
+msgid "Daughter-in-law"
+msgstr "嫁"
+
+msgid "Child-in-law"
+msgstr "義理の子"
+
+msgid "Brother-in-law"
+msgstr "義兄弟"
+
+msgid "Sister-in-law"
+msgstr "義姉妹"
+
+msgid "Sibling-in-law"
+msgstr "義理のきょうだい"
+
+msgid "Sworn Brother"
+msgstr "義兄弟の契り"
+
+msgid "Sworn Sister"
+msgstr "義姉妹の契り"
+
+msgid "Sworn Sibling"
+msgstr "契りのきょうだい"
+
+msgid "Mentor"
+msgstr "師匠"
+
+msgid "Apprentice"
+msgstr "弟子"
+
+msgid "Extended Kin"
+msgstr "遠縁"
+
+msgid "Courting"
+msgstr "求愛中"
+
+msgid "Partners"
+msgstr "恋人"
+
+msgid "Spouses"
+msgstr "夫婦"
+
+msgid "Ex-partner (amicable)"
+msgstr "元恋人(円満)"
+
+msgid "Ex-partner (bitter)"
+msgstr "元恋人(険悪)"
+
+msgid "Friend"
+msgstr "友人"
+
+msgid "Close Friend"
+msgstr "親友"
+
+msgid "Trusted Comrade"
+msgstr "信頼する戦友"
+
+msgid "Friendly Rival"
+msgstr "好敵手"
+
+msgid "Bitter Rival"
+msgstr "宿敵"
+
+msgid "Disliked"
+msgstr "嫌いな相手"
+
+msgid "Bitter Enemy"
+msgstr "不倶戴天の敵"
+
+msgid "Configure Relationship"
+msgstr "関係を設定"
+
+msgid "Personal Standing"
+msgstr "個人的な間柄"
+
+msgid "Close Friends"
+msgstr "親友"
+
+msgid "Deep warmth, trust, and old-road loyalty"
+msgstr "深い温かさ、信頼、長い旅を共にした忠誠"
+
+msgid "Friends"
+msgstr "友人"
+
+msgid "Warm, trusting camaraderie"
+msgstr "温かく信頼し合う仲間意識"
+
+msgid "Trusted Comrades"
+msgstr "信頼する戦友"
+
+msgid "High professional trust and respect without personal warmth"
+msgstr "個人的な温かさはないが、仕事上の厚い信頼と敬意"
+
+msgid "Friendly Rivals"
+msgstr "好敵手"
+
+msgid "Competitive score-keeping and strong mutual respect"
+msgstr "張り合って勝ち負けを数え、互いに強く敬意を払う"
+
+msgid "Bitter Rivals"
+msgstr "宿敵"
+
+msgid "Cold personal dislike paired with grudging respect for their skill"
+msgstr "個人的には冷たく嫌っているが、腕前は渋々認めている"
+
+msgid "Bitter Enemies"
+msgstr "不倶戴天の敵"
+
+msgid "Deep hostility, distrust, and sharp friction"
+msgstr "深い敵意、不信、激しい摩擦"
+
+msgid "Neutral Acquaintances (reset)"
+msgstr "中立の知人(リセット)"
+
+msgid "Reset scores and clear grudges back to a clean slate"
+msgstr "数値を戻し、恨みを消して白紙に戻す"
+
+msgid "Romance & History"
+msgstr "恋愛と過去"
+
+msgid "Encourage them to pair up naturally as warmth grows"
+msgstr "温かさが増すにつれて自然に組むよう促す"
+
+msgid "Active courtship with {1}"
+msgstr "{1}と求愛中"
+
+msgid "Committed partnership with {1}"
+msgstr "{1}と真剣な交際"
+
+msgid "Set as Amicable Exes"
+msgstr "円満な元恋人にする"
+
+msgid "Former partners who parted on decent terms"
+msgstr "良い関係のまま別れた元恋人"
+
+msgid "Set as Bitter Exes"
+msgstr "険悪な元恋人にする"
+
+msgid "Former partners with unresolved breakup friction"
+msgstr "別れのわだかまりが残る元恋人"
+
+msgid "Clear romantic status"
+msgstr "恋愛の状態を解除"
+
+msgid "Step back to a strictly non-romantic bond"
+msgstr "恋愛とは無縁の絆に戻る"
+
+msgid "Pick Character for Relationship"
+msgstr "関係を結ぶ相手を選ぶ"
+
+msgid "+ Set relationship or couple..."
+msgstr "+ 関係か二人の仲を設定..."
+
+msgid "+ Set relationship with character..."
+msgstr "+ キャラクターとの関係を設定..."
+
+msgid "Bonds also unfold naturally in play"
+msgstr "絆はプレイ中にも自然に生まれる"
+
+msgid "Synthetic: platonic & rivalry bonds only"
+msgstr "人工の存在: プラトニックと対抗の絆のみ"
+
+msgid "Canonical character: romance locked"
+msgstr "公式キャラクター: 恋愛はロック中"
+
+msgid "Fighting side by side, bandaging, carrying, trading, arguing, or traveling together naturally forms friendships, rivalries, and grudges over time, or use '+ Set relationship...' above to seed a starting backstory."
+msgstr "肩を並べて戦う、手当てする、担ぐ、取引する、言い争う、一緒に旅することで、時とともに自然に友情、対抗心、恨みが生まれる。上の「+ 関係を設定...」で最初の経緯を仕込むこともできる。"
+
+msgid "Configure friendship, rivalry, enmity, or romance standing."
+msgstr "友情、対抗心、敵意、恋愛の間柄を設定する。"
+
+msgid "Mourned fallen kin"
+msgstr "亡き親族を弔った"
+
+msgid "Parted ways with an old comrade"
+msgstr "古い戦友と袂を分かった"
+
+msgid "Human"
+msgstr "人間"
+
+msgid "Hiver"
+msgstr "ハイバー"
+
+msgid "Partner"
+msgstr "相方"
+
+msgid "Courted partner"
+msgstr "求愛した相手"
+
+msgid "Late {1}"
+msgstr "亡き{1}"
+
+msgid "Traits"
+msgstr "特性"
+
+msgid "RESIDENT VOICES & TRAITS"
+msgstr "住人の声と特性"
+
+msgid "{1} resident"
+msgid_plural "{1} residents"
+msgstr[0] "住人{1}人"
+
+msgid "No residents in this town yet."
+msgstr "この町にはまだ住人がいません。"
+
+msgid "Unposted"
+msgstr "未配置"
+
+msgid "Inspect"
+msgstr "調べる"
+
+msgid "Not profiled yet"
+msgstr "まだプロフィールがない"
+
+msgid "{1} hidden"
+msgstr "{1}個が隠れている"
+
+msgid "Linked {1} as {2} of {3}."
+msgstr "{1}を{3}の{2}として繋いだ。"
+
+msgid "Reset {1} and {2} to neutral acquaintances."
+msgstr "{1}と{2}を中立の知人に戻した。"
+
+msgid "Set {1} and {3} as {2}."
+msgstr "{1}と{3}を{2}にした。"
+
+msgid "Cleared family or mentor tie between {1} and {2}."
+msgstr "{1}と{2}の家族か師弟の繋がりを外した。"
+
+msgid "Extended or in-law ties are derived automatically; remove the direct parent or marriage tie instead."
+msgstr "遠縁や姻戚の繋がりは自動で決まる。代わりに直接の親子か結婚の繋がりを外すこと。"
+
+msgid "Romance mode set to {2}."
+msgstr "恋愛モードを{2}にした。"
+
+msgid "Updated romance preference for {1}."
+msgstr "{1}の恋愛の好みを更新した。"
+
+msgid "{1} and {2} stepped back to platonic comrades."
+msgstr "{1}と{2}はプラトニックな仲間に戻った。"
+
+msgid "{1} and {2} broke apart bitterly."
+msgstr "{1}と{2}は険悪に別れた。"
+
+msgid "{1} and {2} parted ways amicably."
+msgstr "{1}と{2}は円満に別れた。"
+
+msgid "Turn Romance on in Mod Settings (or the Romance header menu) first."
+msgstr "先にMod設定(または恋愛の見出しメニュー)で恋愛をオンにしてください。"
+
+msgid "Robotic characters cannot enter romance (use sworn kin, adoption, or mentorship)."
+msgstr "ロボットのキャラクターは恋愛できない(義兄弟姉妹、養子縁組、師弟を使うこと)。"
+
+msgid "Romance is blocked between family members, clutchmates, sworn siblings, and mentors."
+msgstr "家族、同じ巣の兄弟、義兄弟姉妹、師弟の間の恋愛はできない。"
+
+msgid "{1} and {2} do not match each other's romance preferences."
+msgstr "{1}と{2}は互いの恋愛の好みに合わない。"
+
+msgid "{1} and {2} flatly rejected the nudge - build trust between them first."
+msgstr "{1}と{2}は後押しをきっぱり拒んだ。まず二人の間に信頼を築くこと。"
+
+msgid "A spark caught between {1} and {2} (now courting)."
+msgstr "{1}と{2}の間に火花が散った(求愛中)。"
+
+msgid "{1} and {2} committed as partners."
+msgstr "{1}と{2}は恋人として結ばれた。"
+
+msgid "Nudged {1} and {2} closer - they will seek each other out as warmth grows."
+msgstr "{1}と{2}を近づけた。温かさが増すにつれ互いを求めるようになる。"
+
+msgid "Set {1} and {2} as bitter exes."
+msgstr "{1}と{2}を険悪な元恋人にした。"
+
+msgid "Set {1} and {2} as amicable exes."
+msgstr "{1}と{2}を円満な元恋人にした。"
+
+msgid "Set {1} and {3} to {2}."
+msgstr "{1}と{3}を{2}にした。"
+
+msgid "Pick two distinct characters."
+msgstr "別々のキャラクターを二人選んでください。"
+
+msgid "Non-speaking creatures cannot hold family ties."
+msgstr "話さない生き物は家族の繋がりを持てない。"
+
+msgid "Break apart their romantic partnership before setting a family or mentor tie."
+msgstr "家族か師弟の繋がりを設定する前に、二人の恋愛関係を解消すること。"
+
+msgid "Biological parent ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "実の親の繋がりには同じ血統の種族の二人が必要(代わりに養子縁組、同じ巣の兄弟、義兄弟姉妹を使うこと)。"
+
+msgid "Biological child ties require two characters of the same lineage species (use adoption, clutchmates, or sworn kin instead)."
+msgstr "実の子の繋がりには同じ血統の種族の二人が必要(代わりに養子縁組、同じ巣の兄弟、義兄弟姉妹を使うこと)。"
+
+msgid "Adoption is not available for these characters."
+msgstr "このキャラクターたちは養子縁組できない。"
+
+msgid "Biological siblings require the same lineage species (use clutchmates for Hive races, or adoptive/sworn siblings across species)."
+msgstr "実の兄弟姉妹には同じ血統の種族が必要(ハイブの種族は同じ巣の兄弟を、種族を越えるなら義理か契りのきょうだいを使うこと)。"
+
+msgid "Biological cousins require the same lineage species."
+msgstr "実のいとこには同じ血統の種族が必要。"
+
+msgid "Clutchmates require two characters of the same clutch-born species."
+msgstr "同じ巣の兄弟には同じ卵生まれの種族の二人が必要。"
+
+msgid "Synthetic/robotic characters cannot marry (use sworn siblings, adoption, or mentorship instead)."
+msgstr "人工やロボットのキャラクターは結婚できない(代わりに義兄弟姉妹、養子縁組、師弟を使うこと)。"
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot marry."
+msgstr "家族、同じ巣の兄弟、義兄弟姉妹、師弟は結婚できない。"
+
+msgid "This character already has an active partner or spouse."
+msgstr "このキャラクターにはすでに恋人か配偶者がいる。"
+
+msgid "The chosen character already has an active partner or spouse."
+msgstr "選んだキャラクターにはすでに恋人か配偶者がいる。"
+
+msgid "These characters already share a family or mentor tie."
+msgstr "このキャラクターたちはすでに家族か師弟の繋がりを持っている。"
+
+msgid "That parent-child link already exists."
+msgstr "その親子の繋がりはすでにある。"
+
+msgid "Cannot create a family loop (a descendant cannot be their own ancestor)."
+msgstr "家族の輪は作れない(子孫が自分の祖先にはなれない)。"
+
+msgid "Already linked as parent."
+msgstr "すでに親として繋がっている。"
+
+msgid "This character already has two parents recorded."
+msgstr "このキャラクターにはすでに親が二人記録されている。"
+
+msgid "This character already has two parent slots filled."
+msgstr "このキャラクターの親の枠はすでに二つとも埋まっている。"
+
+msgid "An ancestor and descendant cannot be siblings."
+msgstr "祖先と子孫は兄弟姉妹になれない。"
+
+msgid "These characters are already siblings."
+msgstr "このキャラクターたちはすでに兄弟姉妹だ。"
+
+msgid "Both characters already have distinct full sets of parents."
+msgstr "二人とも、すでに別々の両親がそろっている。"
+
+msgid "Close direct relatives cannot be set as first cousins."
+msgstr "近い直系の親族はいとこにできない。"
+
+msgid "These characters are already cousins."
+msgstr "このキャラクターたちはすでにいとこだ。"
+
+msgid "Could not link parent branches for cousin relationship."
+msgstr "いとこ関係のために親の系統を繋げなかった。"
+
+msgid "Already linked as mentor and apprentice."
+msgstr "すでに師匠と弟子として繋がっている。"
+
+msgid "An apprentice cannot also be their own mentor's mentor."
+msgstr "弟子が自分の師匠の師匠を兼ねることはできない。"
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot enter romance."
+msgstr "家族、同じ巣の兄弟、義兄弟姉妹、師弟は恋愛できない。"
+
+msgid "Family members, clutchmates, sworn siblings, and mentors cannot be nudged into romance."
+msgstr "家族、同じ巣の兄弟、義兄弟姉妹、師弟を恋愛へ後押しすることはできない。"
+
+msgid "Invalid pair."
+msgstr "無効な組み合わせ。"
+
+msgid "Squadmates only"
+msgstr "部隊の仲間のみ"
+
+msgid "List only bonds with this character's own faction."
+msgstr "このキャラクター自身の派閥との絆だけを表示する。"
+
+msgid "Hide the fallen"
+msgstr "亡くなった者を隠す"
+
+msgid "Leave out bonds with people who have died."
+msgstr "死んだ人との絆を除外する。"
+
+msgid "Showing {1} of {2}"
+msgstr "{2}件中{1}件を表示"
+
+msgid "No bonds match these filters."
+msgstr "この絞り込みに合う絆はありません。"
+
+msgid "Change tie..."
+msgstr "繋がりを変更..."
+
+msgid "Change this extended tie into an immediate family tie without removing marriages."
+msgstr "結婚を外さずに、この遠縁の繋がりを近親の繋がりに変える。"
+
+msgid "Change Extended Tie to Immediate Family"
+msgstr "遠縁の繋がりを近親に変更"
+
+msgid "Adoption"
+msgstr "養子縁組"
+
+msgid "Spouses or romantic partners cannot be linked as parent and child."
+msgstr "配偶者や恋人を親子として繋ぐことはできない。"
+
+msgid "Cannot link parent and child in a way that makes spouses or romantic partners ancestor and descendant."
+msgstr "配偶者や恋人が祖先と子孫になるような親子の繋ぎ方はできない。"
+
+msgid "Spouses or romantic partners cannot be made biological siblings."
+msgstr "配偶者や恋人を実の兄弟姉妹にすることはできない。"
+
+msgid "Spouses or romantic partners cannot share a clutch."
+msgstr "配偶者や恋人を同じ巣の兄弟にすることはできない。"

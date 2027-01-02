@@ -1,0 +1,713 @@
+{
+  "Ancient Ruins": {
+    "name": "고대 유적"
+  },
+  "Anti-Slavers": {
+    "name": "반노예상"
+  },
+  "Band of Bones": {
+    "name": "뼈의 무리"
+  },
+  "Bandits": {
+    "name": "도적단"
+  },
+  "Bar Thugs": {
+    "name": "바 깡패"
+  },
+  "Beak Thing": {
+    "name": "부리"
+  },
+  "Berserkers": {
+    "name": "광전사"
+  },
+  "Black Desert Ninjas": {
+    "name": "검은 사막 닌자"
+  },
+  "Black Dog": {
+    "name": "검은 개"
+  },
+  "Black Dragon Ninjas": {
+    "name": "검은 용 닌자"
+  },
+  "Blackshifters": {
+    "name": "어둑서니"
+  },
+  "Bloodraiders": {
+    "name": "피의 추종자"
+  },
+  "Bounty Hunters": {
+    "name": "현상금 사냥꾼"
+  },
+  "Brigands": {
+    "name": "산적"
+  },
+  "Broken Cities": {
+    "name": "파괴된 도시"
+  },
+  "Broken Ones": {
+    "name": "파괴된 자들"
+  },
+  "Cannibal Hunters": {
+    "name": "식인종 사냥꾼"
+  },
+  "Cannibals": {
+    "name": "식인종"
+  },
+  "Cloud Ninjas": {
+    "name": "구름 닌자"
+  },
+  "Crab Raiders": {
+    "name": "게 추종자들"
+  },
+  "Crabs": {
+    "name": "게"
+  },
+  "Crimper": {
+    "name": "크림퍼"
+  },
+  "Dead Cat": {
+    "name": "데드캣"
+  },
+  "Deadcat": {
+    "name": "데드캣"
+  },
+  "Deadhive": {
+    "name": "안개인"
+  },
+  "Drifters": {
+    "name": "떠돌이들"
+  },
+  "Dust Bandits": {
+    "name": "먼지 도적단"
+  },
+  "Empire Peasants": {
+    "name": "제국의 천민"
+  },
+  "Error Skeletons": {
+    "name": "파괴된 자들"
+  },
+  "Fisher": {
+    "name": "어부"
+  },
+  "Fisherman": {
+    "name": "어부"
+  },
+  "Fishmen": {
+    "name": "어인"
+  },
+  "Floodland Ruins": {
+    "name": "잠겨버린 땅 폐허"
+  },
+  "Floodlands Ruins": {
+    "name": "잠겨버린 땅 폐허"
+  },
+  "Flotsam Ninjas": {
+    "name": "빈민 닌자"
+  },
+  "Fogmen": {
+    "name": "안개인"
+  },
+  "Free Traders": {
+    "name": "자유 상인"
+  },
+  "Gorillo": {
+    "name": "고릴로"
+  },
+  "Gorillo Bandits": {
+    "name": "고릴로 도적단"
+  },
+  "Gorillos": {
+    "name": "고릴로"
+  },
+  "Grass Pirates": {
+    "name": "초지 해적"
+  },
+  "Grayflayers": {
+    "name": "그레이의 백정들"
+  },
+  "Gurgler": {
+    "name": "꼴깍이"
+  },
+  "Gurglers": {
+    "name": "꼴깍이"
+  },
+  "Gutter": {
+    "name": "거터"
+  },
+  "Gutters": {
+    "name": "거터"
+  },
+  "Herbivore": {
+    "name": "초식 동물"
+  },
+  "Holy Nation": {
+    "name": "신성 왕국"
+  },
+  "Holy Nation Outlaws": {
+    "name": "신성 왕국 무법자"
+  },
+  "Hounds": {
+    "name": "사냥개"
+  },
+  "Hungry Bandits": {
+    "name": "굶주린 도적단"
+  },
+  "Imperial Lords": {
+    "name": "황실의 귀족"
+  },
+  "Kral's Chosen": {
+    "name": "크랄의 선택받은 자"
+  },
+  "Landbat": {
+    "name": "랜드뱃"
+  },
+  "Log-Head MkII": {
+    "name": "스켈레톤 MkII 대두"
+  },
+  "Machinists": {
+    "name": "기계공학자"
+  },
+  "Manhunters": {
+    "name": "인간 사냥꾼"
+  },
+  "Marauders": {
+    "name": "약탈자"
+  },
+  "Medic Guild": {
+    "name": "위생 조합"
+  },
+  "Medics": {
+    "name": "위생 조합"
+  },
+  "Medics Guild": {
+    "name": "위생 조합"
+  },
+  "Megacity": {
+    "name": "거대 도시"
+  },
+  "Mercenary Guild": {
+    "name": "용병 조합"
+  },
+  "Mercenary Police": {
+    "name": "용병 경찰"
+  },
+  "Nameless": {
+    "name": "아무개"
+  },
+  "No Faction": {
+    "name": "세력 없음"
+  },
+  "Nomads": {
+    "name": "유목민"
+  },
+  "Okranites": {
+    "name": "오크란 교인"
+  },
+  "Old Empire": {
+    "name": "옛 제국"
+  },
+  "Old Machines": {
+    "name": "오래된 기계"
+  },
+  "Outlaw": {
+    "name": "무법자"
+  },
+  "Outlaws": {
+    "name": "무법자"
+  },
+  "Police": {
+    "name": "경찰"
+  },
+  "Preacher Cult": {
+    "name": "광신교 설교사"
+  },
+  "Raptors": {
+    "name": "랩터"
+  },
+  "Reavers": {
+    "name": "약탈자"
+  },
+  "Rebel Farmers": {
+    "name": "농부 반란군"
+  },
+  "Rebel Swordsmen": {
+    "name": "반란군 검객"
+  },
+  "Rebirth Slaves": {
+    "name": "회개의 땅 노예"
+  },
+  "Red Sabres": {
+    "name": "붉은 세이버"
+  },
+  "Republic of Tertius": {
+    "name": "테르티우스 공화국"
+  },
+  "Sand Ninjas": {
+    "name": "모래 닌자"
+  },
+  "Sand ninjas": {
+    "name": "모래 닌자"
+  },
+  "Scavengers": {
+    "name": "청소부"
+  },
+  "Screamer MkII": {
+    "name": "스켈레톤 MkII 스크리머"
+  },
+  "Second Empire": {
+    "name": "두 번째 제국"
+  },
+  "Second Empire Exile": {
+    "name": "두 번째 제국 추방자"
+  },
+  "Shattered Cities": {
+    "name": "파괴된 도시"
+  },
+  "Shek Kingdom": {
+    "name": "셰크 왕국"
+  },
+  "Shinobi Thieves": {
+    "name": "시노비 도둑"
+  },
+  "Shrieking Bandits": {
+    "name": "울부짖는 도적단"
+  },
+  "Skeleton Bandits": {
+    "name": "스켈레톤 도적단"
+  },
+  "Skeleton Legion": {
+    "name": "스켈레톤 군단"
+  },
+  "Skeleton MkII": {
+    "name": "스켈레톤 MkII"
+  },
+  "Skeleton MkII Log Head": {
+    "name": "스켈레톤 MkII 대두"
+  },
+  "Skeleton MkII Screamer": {
+    "name": "스켈레톤 MkII 스크리머"
+  },
+  "Skeletons": {
+    "name": "스켈레톤"
+  },
+  "Skimmers": {
+    "name": "발발이"
+  },
+  "Skin Bandits": {
+    "name": "가죽 도적단"
+  },
+  "Skinners": {
+    "name": "가죽 도적단"
+  },
+  "Slave Hunters": {
+    "name": "추노꾼"
+  },
+  "Slave Masters": {
+    "name": "노예 상인"
+  },
+  "Slave Traders": {
+    "name": "노예 상인"
+  },
+  "Slaves": {
+    "name": "노예"
+  },
+  "Southern Hive": {
+    "name": "남부 하이브"
+  },
+  "Spiders": {
+    "name": "거미"
+  },
+  "Starving Bandits": {
+    "name": "굶주린 도적단"
+  },
+  "Stone Rats": {
+    "name": "바위 쥐"
+  },
+  "Swamp Creatures": {
+    "name": "습지 생물"
+  },
+  "Swamp Ninjas": {
+    "name": "습지 닌자"
+  },
+  "Swampers": {
+    "name": "습지인"
+  },
+  "Tech Hunters": {
+    "name": "기술 사냥꾼"
+  },
+  "Temple of Truth": {
+    "name": "진실의 사원"
+  },
+  "Temple of truth": {
+    "name": "진실의 사원"
+  },
+  "The Gorillo Bandits": {
+    "name": "고릴로 도적단"
+  },
+  "The Gorrillo Bandits": {
+    "name": "고릴로 도적단"
+  },
+  "The Holy Nation": {
+    "name": "신성 왕국"
+  },
+  "The Hounds": {
+    "name": "사냥개"
+  },
+  "The Old Empire": {
+    "name": "옛 제국"
+  },
+  "Thrall Masters": {
+    "name": "노비 주인"
+  },
+  "Trade Ninjas": {
+    "name": "상인 닌자"
+  },
+  "Traders Guild": {
+    "name": "상인 조합"
+  },
+  "Twinblades": {
+    "name": "쌍칼단"
+  },
+  "United Cities": {
+    "name": "도시 연합"
+  },
+  "United Heroes League": {
+    "name": "연합 영웅 연맹"
+  },
+  "Vagrants": {
+    "name": "유랑자"
+  },
+  "Western Hive": {
+    "name": "서부 하이브"
+  },
+  "White Eyebrow Clan": {
+    "name": "흰 눈썹 일당"
+  },
+  "Wildlife": {
+    "name": "야생 생명체"
+  },
+  "Wolves": {
+    "name": "늑대"
+  },
+  "Yabuta Outlaws": {
+    "name": "야부타 무법자"
+  },
+  "가죽 도적단": {
+    "name": "가죽 도적단"
+  },
+  "거대 도시": {
+    "name": "거대 도시"
+  },
+  "거미": {
+    "name": "거미"
+  },
+  "거터": {
+    "name": "거터"
+  },
+  "검은 개": {
+    "name": "검은 개"
+  },
+  "검은 사막 닌자": {
+    "name": "검은 사막 닌자"
+  },
+  "검은 용 닌자": {
+    "name": "검은 용 닌자"
+  },
+  "게": {
+    "name": "게"
+  },
+  "게 추종자들": {
+    "name": "게 추종자들"
+  },
+  "경찰": {
+    "name": "경찰"
+  },
+  "고대 유적": {
+    "name": "고대 유적"
+  },
+  "고릴로": {
+    "name": "고릴로"
+  },
+  "고릴로 도적단": {
+    "name": "고릴로 도적단"
+  },
+  "광신교 설교사": {
+    "name": "광신교 설교사"
+  },
+  "광전사": {
+    "name": "광전사"
+  },
+  "구름 닌자": {
+    "name": "구름 닌자"
+  },
+  "굶주린 도적단": {
+    "name": "굶주린 도적단"
+  },
+  "그레이의 백정들": {
+    "name": "그레이의 백정들"
+  },
+  "기계공학자": {
+    "name": "기계공학자"
+  },
+  "기술 사냥꾼": {
+    "name": "기술 사냥꾼"
+  },
+  "꼴깍이": {
+    "name": "꼴깍이"
+  },
+  "남부 하이브": {
+    "name": "남부 하이브"
+  },
+  "노비 주인": {
+    "name": "노비 주인"
+  },
+  "노예": {
+    "name": "노예"
+  },
+  "노예 상인": {
+    "name": "노예 상인"
+  },
+  "농부 반란군": {
+    "name": "농부 반란군"
+  },
+  "늑대": {
+    "name": "늑대"
+  },
+  "데드캣": {
+    "name": "데드캣"
+  },
+  "도시 연합": {
+    "name": "도시 연합"
+  },
+  "도적단": {
+    "name": "도적단"
+  },
+  "두 번째 제국": {
+    "name": "두 번째 제국"
+  },
+  "두 번째 제국 추방자": {
+    "name": "두 번째 제국 추방자"
+  },
+  "떠돌이들": {
+    "name": "떠돌이들"
+  },
+  "랜드뱃": {
+    "name": "랜드뱃"
+  },
+  "랩터": {
+    "name": "랩터"
+  },
+  "먼지 도적단": {
+    "name": "먼지 도적단"
+  },
+  "모래 닌자": {
+    "name": "모래 닌자"
+  },
+  "무법자": {
+    "name": "무법자"
+  },
+  "바 깡패": {
+    "name": "바 깡패"
+  },
+  "바위 쥐": {
+    "name": "바위 쥐"
+  },
+  "반노예상": {
+    "name": "반노예상"
+  },
+  "반란군 검객": {
+    "name": "반란군 검객"
+  },
+  "발발이": {
+    "name": "발발이"
+  },
+  "부리": {
+    "name": "부리"
+  },
+  "붉은 세이버": {
+    "name": "붉은 세이버"
+  },
+  "빈민 닌자": {
+    "name": "빈민 닌자"
+  },
+  "뼈의 무리": {
+    "name": "뼈의 무리"
+  },
+  "사냥개": {
+    "name": "사냥개"
+  },
+  "산적": {
+    "name": "산적"
+  },
+  "상인 닌자": {
+    "name": "상인 닌자"
+  },
+  "상인 조합": {
+    "name": "상인 조합"
+  },
+  "서부 하이브": {
+    "name": "서부 하이브"
+  },
+  "세력 없음": {
+    "name": "세력 없음"
+  },
+  "셰크 왕국": {
+    "name": "셰크 왕국"
+  },
+  "스켈레톤": {
+    "name": "스켈레톤"
+  },
+  "스켈레톤 MkII": {
+    "name": "스켈레톤 MkII"
+  },
+  "스켈레톤 MkII 대두": {
+    "name": "스켈레톤 MkII 대두"
+  },
+  "스켈레톤 MkII 스크리머": {
+    "name": "스켈레톤 MkII 스크리머"
+  },
+  "스켈레톤 군단": {
+    "name": "스켈레톤 군단"
+  },
+  "스켈레톤 도적단": {
+    "name": "스켈레톤 도적단"
+  },
+  "습지 닌자": {
+    "name": "습지 닌자"
+  },
+  "습지 생물": {
+    "name": "습지 생물"
+  },
+  "습지인": {
+    "name": "습지인"
+  },
+  "시노비 도둑": {
+    "name": "시노비 도둑"
+  },
+  "식인종": {
+    "name": "식인종"
+  },
+  "식인종 사냥꾼": {
+    "name": "식인종 사냥꾼"
+  },
+  "신성 왕국": {
+    "name": "신성 왕국"
+  },
+  "신성 왕국 무법자": {
+    "name": "신성 왕국 무법자"
+  },
+  "쌍칼단": {
+    "name": "쌍칼단"
+  },
+  "아무개": {
+    "name": "아무개"
+  },
+  "안개인": {
+    "name": "안개인"
+  },
+  "야부타 무법자": {
+    "name": "야부타 무법자"
+  },
+  "야생 생명체": {
+    "name": "야생 생명체"
+  },
+  "약탈자": {
+    "name": "약탈자"
+  },
+  "어둑서니": {
+    "name": "어둑서니"
+  },
+  "어부": {
+    "name": "어부"
+  },
+  "어인": {
+    "name": "어인"
+  },
+  "연합 영웅 연맹": {
+    "name": "연합 영웅 연맹"
+  },
+  "옛 제국": {
+    "name": "옛 제국"
+  },
+  "오래된 기계": {
+    "name": "오래된 기계"
+  },
+  "오크란 교인": {
+    "name": "오크란 교인"
+  },
+  "용병 경찰": {
+    "name": "용병 경찰"
+  },
+  "용병 조합": {
+    "name": "용병 조합"
+  },
+  "울부짖는 도적단": {
+    "name": "울부짖는 도적단"
+  },
+  "위생 조합": {
+    "name": "위생 조합"
+  },
+  "유랑자": {
+    "name": "유랑자"
+  },
+  "유목민": {
+    "name": "유목민"
+  },
+  "인간 사냥꾼": {
+    "name": "인간 사냥꾼"
+  },
+  "자유 상인": {
+    "name": "자유 상인"
+  },
+  "잠겨버린 땅 폐허": {
+    "name": "잠겨버린 땅 폐허"
+  },
+  "제국의 천민": {
+    "name": "제국의 천민"
+  },
+  "진실의 사원": {
+    "name": "진실의 사원"
+  },
+  "청소부": {
+    "name": "청소부"
+  },
+  "초식 동물": {
+    "name": "초식 동물"
+  },
+  "초지 해적": {
+    "name": "초지 해적"
+  },
+  "추노꾼": {
+    "name": "추노꾼"
+  },
+  "크랄의 선택받은 자": {
+    "name": "크랄의 선택받은 자"
+  },
+  "크림퍼": {
+    "name": "크림퍼"
+  },
+  "테르티우스 공화국": {
+    "name": "테르티우스 공화국"
+  },
+  "파괴된 도시": {
+    "name": "파괴된 도시"
+  },
+  "파괴된 자들": {
+    "name": "파괴된 자들"
+  },
+  "피의 추종자": {
+    "name": "피의 추종자"
+  },
+  "현상금 사냥꾼": {
+    "name": "현상금 사냥꾼"
+  },
+  "황실의 귀족": {
+    "name": "황실의 귀족"
+  },
+  "회개의 땅 노예": {
+    "name": "회개의 땅 노예"
+  },
+  "흰 눈썹 일당": {
+    "name": "흰 눈썹 일당"
+  }
+}

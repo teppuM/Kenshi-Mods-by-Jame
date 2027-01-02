@@ -1,0 +1,27 @@
+{
+  "crimes": {
+    "Theft": "крадіжку",
+    "Burglary": "злам",
+    "CropTheft": "крадіжку врожаю",
+    "UniformTheft": "крадіжку форми",
+    "Fencing": "збут краденого",
+    "Smuggling": "контрабанду",
+    "Looting": "мародерство",
+    "Trespassing": "вторгнення",
+    "Assault": "напад",
+    "Murder": "вбивство",
+    "AttackingNoble": "напад на знать",
+    "Enslaving": "поневолення",
+    "Kidnapping": "викрадення",
+    "Jailbreak": "втечу з в'язниці",
+    "FreeingPrisoners": "звільнення в'язнів"
+  },
+  "fallbacks": {
+    "speaker": "я",
+    "listener": "ти",
+    "subject": "товариш",
+    "hunter": "мисливці",
+    "hunt_kind": "мисливці",
+    "rival": "наш суперник"
+  }
+}

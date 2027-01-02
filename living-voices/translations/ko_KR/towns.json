@@ -1,0 +1,1189 @@
+{
+  "other": {
+    "name": "{name}"
+  },
+  "towns": {
+    "Abandoned Town": {
+      "name": "버려진 마을"
+    },
+    "Admag": {
+      "name": "아드마그"
+    },
+    "Ancient Labs": {
+      "name": "고대 연구소"
+    },
+    "Ancient Tech Lab": {
+      "name": "고대 기술 연구소"
+    },
+    "Archive Town": {
+      "name": "기록 보관소 마을"
+    },
+    "Ark": {
+      "name": "방주"
+    },
+    "Armoury Ruin": {
+      "name": "병기고 폐허"
+    },
+    "Ashland Dome I": {
+      "name": "재의 땅 돔 I"
+    },
+    "Ashland Dome II": {
+      "name": "재의 땅 돔 II"
+    },
+    "Ashland Dome III": {
+      "name": "재의 땅 돔 III"
+    },
+    "Ashland Dome IV": {
+      "name": "재의 땅 돔 IV"
+    },
+    "Ashland Dome Ruin": {
+      "name": "재의 땅 돔 유적"
+    },
+    "Bad Teeth": {
+      "name": "썩은 이빨"
+    },
+    "Bark": {
+      "name": "바크"
+    },
+    "Barrier Tower": {
+      "name": "장벽 탑"
+    },
+    "Bast": {
+      "name": "바스트"
+    },
+    "Berserker Village": {
+      "name": "광전사 마을"
+    },
+    "Black Desert City": {
+      "name": "검은 사막 도시"
+    },
+    "Black Dog HQ": {
+      "name": "검은 개 본부"
+    },
+    "Black Dragon Camp": {
+      "name": "검은 용 야영지"
+    },
+    "Black Scratch": {
+      "name": "블랙 스크래치"
+    },
+    "Blister Hill": {
+      "name": "물집 언덕"
+    },
+    "Blood Bandit Camp": {
+      "name": "피의 도적단 야영지"
+    },
+    "Boneyard Wolf Den": {
+      "name": "뼈 무덤 늑대 소굴"
+    },
+    "Bounty Hunter Camp": {
+      "name": "현상금 사냥꾼 야영지"
+    },
+    "Brink": {
+      "name": "브링크"
+    },
+    "Burn's Tower": {
+      "name": "번의 탑"
+    },
+    "Cactus Den": {
+      "name": "선인장 굴"
+    },
+    "Camp- Cannibal Hunters": {
+      "name": "식인종 사냥꾼 야영지"
+    },
+    "Cannibal Capital": {
+      "name": "식인종 수도"
+    },
+    "Cannibal Village": {
+      "name": "식인종 마을"
+    },
+    "Cat-Lon's Exile": {
+      "name": "캣론의 추방자"
+    },
+    "Catun": {
+      "name": "카툰"
+    },
+    "Clownsteady": {
+      "name": "광대놀음 마을"
+    },
+    "Crab Nest": {
+      "name": "게 둥지"
+    },
+    "Crab Town": {
+      "name": "게의 마을"
+    },
+    "Crab Village": {
+      "name": "게 마을"
+    },
+    "Crumbling Labs": {
+      "name": "무너지는 연구소"
+    },
+    "Cult Village": {
+      "name": "광신교 마을"
+    },
+    "Dead Fishing Village": {
+      "name": "죽은 어촌"
+    },
+    "Dead Workshop": {
+      "name": "멈춘 작업장"
+    },
+    "Deadhive Overrun": {
+      "name": "들끓는 죽음의 하이브"
+    },
+    "Deadland Workshop": {
+      "name": "죽은 땅 작업장"
+    },
+    "Distant Hive Village": {
+      "name": "먼 하이브 마을"
+    },
+    "Drifter's Last": {
+      "name": "떠돌이들의 마지막 보금자리"
+    },
+    "Drin": {
+      "name": "드린"
+    },
+    "Drowned Ruins": {
+      "name": "가라앉은 유적"
+    },
+    "Dust Bandit Camp": {
+      "name": "먼지 도적단 야영지"
+    },
+    "Dust King Tower": {
+      "name": "먼지 왕의 탑"
+    },
+    "Empire Village": {
+      "name": "제국의 마을"
+    },
+    "Empty Lab": {
+      "name": "빈 연구소"
+    },
+    "Empty Ruin": {
+      "name": "빈 유적"
+    },
+    "Empty Ruins": {
+      "name": "빈 유적"
+    },
+    "Endin": {
+      "name": "엔딘"
+    },
+    "Exile Camp": {
+      "name": "추방자 야영지"
+    },
+    "Expedition 4": {
+      "name": "원정 4"
+    },
+    "Expedition 5": {
+      "name": "원정 5"
+    },
+    "Eyesocket": {
+      "name": "눈구멍"
+    },
+    "Fallen Tower": {
+      "name": "무너진 탑"
+    },
+    "Farm Ruin": {
+      "name": "농장 폐허"
+    },
+    "Farm Ruins": {
+      "name": "농장 폐허"
+    },
+    "Farming Village": {
+      "name": "농촌"
+    },
+    "First Village": {
+      "name": "첫 번째 마을"
+    },
+    "Fish Isle": {
+      "name": "물고기 섬"
+    },
+    "Fishing Village": {
+      "name": "어촌"
+    },
+    "Flats Lagoon": {
+      "name": "플랫 라군"
+    },
+    "Flats lagoon": {
+      "name": "플랫 라군"
+    },
+    "Flotsam Safehouse": {
+      "name": "빈민 은신처"
+    },
+    "Flotsam Village": {
+      "name": "빈민 마을"
+    },
+    "Fog Deathyard": {
+      "name": "안개 죽음의 땅"
+    },
+    "Fog Deathyard Invasion": {
+      "name": "안개 죽음의 땅 침략"
+    },
+    "Fort Mirage": {
+      "name": "미라지 요새"
+    },
+    "Fort Simion": {
+      "name": "시미온 요새"
+    },
+    "Fort Yabuta": {
+      "name": "야부타 요새"
+    },
+    "Free Settlement": {
+      "name": "자유 정착지"
+    },
+    "Gatherer Village": {
+      "name": "채집가 마을"
+    },
+    "Ghost Village": {
+      "name": "유령 마을"
+    },
+    "Goat Herder's Camp": {
+      "name": "양치기의 야영지"
+    },
+    "Gorillo Nest": {
+      "name": "고릴로 둥지"
+    },
+    "Grayflayer Village": {
+      "name": "그레이의 백정들 마을"
+    },
+    "Guard Outpost": {
+      "name": "경비병 전초 기지"
+    },
+    "Gurgler Nest": {
+      "name": "꼴깍이 둥지"
+    },
+    "Heng": {
+      "name": "헹"
+    },
+    "Hive Village": {
+      "name": "하이브 마을"
+    },
+    "Hiver-Claimed Armoury": {
+      "name": "하이브인 병기고"
+    },
+    "Holy Farm": {
+      "name": "신성한 농장"
+    },
+    "Holy Military Base": {
+      "name": "신성한 군사 기지"
+    },
+    "Holy Mine": {
+      "name": "신성한 광산"
+    },
+    "Holy Mine Ruin": {
+      "name": "신성한 광산 폐허"
+    },
+    "Holy Mines": {
+      "name": "신성한 광산"
+    },
+    "Horrible Ruin": {
+      "name": "끔찍한 유적"
+    },
+    "Infested Lab": {
+      "name": "감염된 연구실"
+    },
+    "Iron HQ": {
+      "name": "철 본부"
+    },
+    "Island Lab": {
+      "name": "섬 연구소"
+    },
+    "Lab Ruin": {
+      "name": "연구소 폐허"
+    },
+    "Last Stand": {
+      "name": "최후의 보루"
+    },
+    "Leaning Tower": {
+      "name": "기울어진 탑"
+    },
+    "Library Ruins": {
+      "name": "도서관 폐허"
+    },
+    "Looted Ruins": {
+      "name": "도굴된 유적"
+    },
+    "Lost Armour Store": {
+      "name": "잊혀진 갑옷 상점"
+    },
+    "Lost Armoury": {
+      "name": "잊혀진 병기고"
+    },
+    "Lost Library": {
+      "name": "잊혀진 도서관"
+    },
+    "Lost Library Outpost": {
+      "name": "잊혀진 도서관 전초 기지"
+    },
+    "Lost Town": {
+      "name": "잊혀진 마을"
+    },
+    "Manhunter Base": {
+      "name": "인간 사냥꾼 기지"
+    },
+    "Mercenary Camp": {
+      "name": "용병 야영지"
+    },
+    "Mercenary base": {
+      "name": "용병 기지"
+    },
+    "Military Outpost": {
+      "name": "군사 전초 기지"
+    },
+    "Mongrel": {
+      "name": "몽그럴"
+    },
+    "Mourn": {
+      "name": "모른"
+    },
+    "Mud Town": {
+      "name": "진흙 도시"
+    },
+    "Narko's Trap": {
+      "name": "나르코의 함정"
+    },
+    "Nest of Beak Things": {
+      "name": "부리 둥지"
+    },
+    "New Kralia": {
+      "name": "새로운 크랄"
+    },
+    "Nowhere": {
+      "name": "아무 데도 아닌 곳"
+    },
+    "Okran's Fist": {
+      "name": "오크란의 주먹"
+    },
+    "Okran's Shield": {
+      "name": "오크란의 방패"
+    },
+    "Old Empire Supply Outpost": {
+      "name": "옛 제국의 보급 전초 기지"
+    },
+    "Old Empire Watchtower": {
+      "name": "옛 제국의 망루"
+    },
+    "Old Frontlines": {
+      "name": "오래된 전선"
+    },
+    "Old Village": {
+      "name": "오래된 도시"
+    },
+    "Police Barracks": {
+      "name": "경찰 막사"
+    },
+    "Port North": {
+      "name": "북쪽 항구"
+    },
+    "Port South": {
+      "name": "남쪽 항구"
+    },
+    "Post-Ancient Workshop": {
+      "name": "고대 이후 작업장"
+    },
+    "Raided Caravan": {
+      "name": "약탈당한 캐러밴"
+    },
+    "Raider Camp": {
+      "name": "약탈자 야영지"
+    },
+    "Raptor Island": {
+      "name": "랩터의 섬"
+    },
+    "Ravaged Hamlet": {
+      "name": "황폐화된 마을"
+    },
+    "Reaver Camp": {
+      "name": "약탈자 야영지"
+    },
+    "Rebel Base": {
+      "name": "반란군 기지"
+    },
+    "Rebirth": {
+      "name": "회개의 땅"
+    },
+    "Red Sabre Hideout": {
+      "name": "붉은 세이버의 은신처"
+    },
+    "Reprogramming Workshop": {
+      "name": "재프로그래밍 작업장"
+    },
+    "River Nest": {
+      "name": "강 둥지"
+    },
+    "Rot": {
+      "name": "부패한 마을"
+    },
+    "Ruined Control Tower": {
+      "name": "파괴된 통제탑"
+    },
+    "Ruined Farm": {
+      "name": "파괴된 농장"
+    },
+    "Ruined Tower": {
+      "name": "파괴된 탑"
+    },
+    "Scavenger Village": {
+      "name": "청소부 마을"
+    },
+    "Scout Post": {
+      "name": "정찰병 초소"
+    },
+    "Scraphouse": {
+      "name": "폐품 상점"
+    },
+    "Secret Drug Farm": {
+      "name": "비밀 마약 농장"
+    },
+    "Settled Nomad Village": {
+      "name": "정착한 유목민 마을"
+    },
+    "Settled Nomads": {
+      "name": "정착한 유목민"
+    },
+    "Shark": {
+      "name": "샤크"
+    },
+    "Shek Ruins": {
+      "name": "셰크 유적"
+    },
+    "Sho-Battai": {
+      "name": "쇼바타이"
+    },
+    "Ska": {
+      "name": "스카"
+    },
+    "Skimmer Nest": {
+      "name": "발발이 둥지"
+    },
+    "Skinhouse": {
+      "name": "가죽 도적단 서식지"
+    },
+    "Skinhouse HQ": {
+      "name": "가죽 도적단 서식지 본부"
+    },
+    "Slave Farm": {
+      "name": "노예 농장"
+    },
+    "Slave Farm South": {
+      "name": "남쪽 노예 농장"
+    },
+    "Slave Market": {
+      "name": "노예 시장"
+    },
+    "Slave Markets": {
+      "name": "노예 시장"
+    },
+    "Slaver Camp": {
+      "name": "노예 수용소"
+    },
+    "Small Skimmer Nest": {
+      "name": "소형 발발이 둥지"
+    },
+    "Smugglers Bar": {
+      "name": "밀수꾼 바"
+    },
+    "South Hive Village": {
+      "name": "남부 하이브 마을"
+    },
+    "South Slave Market": {
+      "name": "남쪽 노예 시장"
+    },
+    "South Stone Camp": {
+      "name": "남쪽 바위 마을"
+    },
+    "Southern Hive Village": {
+      "name": "남부 하이브 마을"
+    },
+    "Spider Factory": {
+      "name": "거미 공장"
+    },
+    "Spring": {
+      "name": "스프링"
+    },
+    "Squin": {
+      "name": "스퀸"
+    },
+    "Stack": {
+      "name": "스택"
+    },
+    "Stoat": {
+      "name": "스토트"
+    },
+    "Stone Camp": {
+      "name": "바위 마을"
+    },
+    "Stone Rat Village": {
+      "name": "바위 쥐 마을"
+    },
+    "Strange Camp": {
+      "name": "이상한 야영지"
+    },
+    "Suspicious Lab": {
+      "name": "수상한 연구소"
+    },
+    "Swamp Ninja Base": {
+      "name": "습지 닌자 기지"
+    },
+    "Swamp Raptor Nest": {
+      "name": "습지 랩터 둥지"
+    },
+    "Swamp Village": {
+      "name": "습지 마을"
+    },
+    "Swamped Lab": {
+      "name": "습지 연구소"
+    },
+    "Tengu's Vault": {
+      "name": "텐구의 감옥"
+    },
+    "The Bastion": {
+      "name": "보루"
+    },
+    "The Forgotten Throne": {
+      "name": "잊혀진 왕좌"
+    },
+    "The Free City": {
+      "name": "자유 도시"
+    },
+    "The Great Fortress": {
+      "name": "위대한 요새"
+    },
+    "The Hub": {
+      "name": "중심지"
+    },
+    "The Old Prison": {
+      "name": "오래된 감옥"
+    },
+    "Throne of the Bugmaster": {
+      "name": "벌레의 왕 왕좌"
+    },
+    "Tiny Settlement": {
+      "name": "작은 정착지"
+    },
+    "Tower Of Goats": {
+      "name": "염소의 탑"
+    },
+    "Tower Of Ninjas": {
+      "name": "닌자의 탑"
+    },
+    "Tower of Abuse": {
+      "name": "학대의 탑"
+    },
+    "Tower of Fog": {
+      "name": "안개의 탑"
+    },
+    "Tower of Spiders": {
+      "name": "거미 탑"
+    },
+    "Trader's Edge": {
+      "name": "상인의 협곡"
+    },
+    "Vagrant Camp": {
+      "name": "유랑자 야영지"
+    },
+    "Waystation": {
+      "name": "중간 정착지"
+    },
+    "Waystation Four": {
+      "name": "중간 정착지 4"
+    },
+    "Waystation Ruins": {
+      "name": "중간 정착지"
+    },
+    "White Eyebrow Camp": {
+      "name": "흰 눈썹 야영지"
+    },
+    "Wolf Den": {
+      "name": "늑대 소굴"
+    },
+    "Workshop Complex": {
+      "name": "작업장 단지"
+    },
+    "World's End": {
+      "name": "세상의 끝"
+    },
+    "Your Outpost": {
+      "name": "당신의 전초 기지"
+    },
+    "가라앉은 유적": {
+      "name": "가라앉은 유적"
+    },
+    "가죽 도적단 서식지": {
+      "name": "가죽 도적단 서식지"
+    },
+    "가죽 도적단 서식지 본부": {
+      "name": "가죽 도적단 서식지 본부"
+    },
+    "감염된 연구실": {
+      "name": "감염된 연구실"
+    },
+    "강 둥지": {
+      "name": "강 둥지"
+    },
+    "거미 공장": {
+      "name": "거미 공장"
+    },
+    "거미 탑": {
+      "name": "거미 탑"
+    },
+    "검은 개 본부": {
+      "name": "검은 개 본부"
+    },
+    "검은 사막 도시": {
+      "name": "검은 사막 도시"
+    },
+    "검은 용 야영지": {
+      "name": "검은 용 야영지"
+    },
+    "게 둥지": {
+      "name": "게 둥지"
+    },
+    "게 마을": {
+      "name": "게 마을"
+    },
+    "게의 마을": {
+      "name": "게의 마을"
+    },
+    "경비병 전초 기지": {
+      "name": "경비병 전초 기지"
+    },
+    "경찰 막사": {
+      "name": "경찰 막사"
+    },
+    "고대 기술 연구소": {
+      "name": "고대 기술 연구소"
+    },
+    "고대 연구소": {
+      "name": "고대 연구소"
+    },
+    "고대 이후 작업장": {
+      "name": "고대 이후 작업장"
+    },
+    "고릴로 둥지": {
+      "name": "고릴로 둥지"
+    },
+    "광대놀음 마을": {
+      "name": "광대놀음 마을"
+    },
+    "광신교 마을": {
+      "name": "광신교 마을"
+    },
+    "광전사 마을": {
+      "name": "광전사 마을"
+    },
+    "군사 전초 기지": {
+      "name": "군사 전초 기지"
+    },
+    "그레이의 백정들 마을": {
+      "name": "그레이의 백정들 마을"
+    },
+    "기록 보관소 마을": {
+      "name": "기록 보관소 마을"
+    },
+    "기울어진 탑": {
+      "name": "기울어진 탑"
+    },
+    "꼴깍이 둥지": {
+      "name": "꼴깍이 둥지"
+    },
+    "끔찍한 유적": {
+      "name": "끔찍한 유적"
+    },
+    "나르코의 함정": {
+      "name": "나르코의 함정"
+    },
+    "남부 하이브": {
+      "name": "남부 하이브"
+    },
+    "남부 하이브 마을": {
+      "name": "남부 하이브 마을"
+    },
+    "남쪽 노예 농장": {
+      "name": "남쪽 노예 농장"
+    },
+    "남쪽 노예 시장": {
+      "name": "남쪽 노예 시장"
+    },
+    "남쪽 바위 마을": {
+      "name": "남쪽 바위 마을"
+    },
+    "남쪽 항구": {
+      "name": "남쪽 항구"
+    },
+    "노예 농장": {
+      "name": "노예 농장"
+    },
+    "노예 수용소": {
+      "name": "노예 수용소"
+    },
+    "노예 시장": {
+      "name": "노예 시장"
+    },
+    "농장 폐허": {
+      "name": "농장 폐허"
+    },
+    "농촌": {
+      "name": "농촌"
+    },
+    "눈구멍": {
+      "name": "눈구멍"
+    },
+    "늑대 소굴": {
+      "name": "늑대 소굴"
+    },
+    "닌자의 탑": {
+      "name": "닌자의 탑"
+    },
+    "당신의 전초 기지": {
+      "name": "당신의 전초 기지"
+    },
+    "도굴된 유적": {
+      "name": "도굴된 유적"
+    },
+    "도서관 폐허": {
+      "name": "도서관 폐허"
+    },
+    "드린": {
+      "name": "드린"
+    },
+    "들끓는 죽음의 하이브": {
+      "name": "들끓는 죽음의 하이브"
+    },
+    "떠돌이들의 마지막 보금자리": {
+      "name": "떠돌이들의 마지막 보금자리"
+    },
+    "랩터의 섬": {
+      "name": "랩터의 섬"
+    },
+    "먼 하이브 마을": {
+      "name": "먼 하이브 마을"
+    },
+    "먼지 도적단 야영지": {
+      "name": "먼지 도적단 야영지"
+    },
+    "먼지 왕의 탑": {
+      "name": "먼지 왕의 탑"
+    },
+    "멈춘 작업장": {
+      "name": "멈춘 작업장"
+    },
+    "모른": {
+      "name": "모른"
+    },
+    "몽그럴": {
+      "name": "몽그럴"
+    },
+    "무너지는 연구소": {
+      "name": "무너지는 연구소"
+    },
+    "무너진 탑": {
+      "name": "무너진 탑"
+    },
+    "물고기 섬": {
+      "name": "물고기 섬"
+    },
+    "물집 언덕": {
+      "name": "물집 언덕"
+    },
+    "미라지 요새": {
+      "name": "미라지 요새"
+    },
+    "밀수꾼 바": {
+      "name": "밀수꾼 바"
+    },
+    "바스트": {
+      "name": "바스트"
+    },
+    "바위 마을": {
+      "name": "바위 마을"
+    },
+    "바위 쥐 마을": {
+      "name": "바위 쥐 마을"
+    },
+    "바크": {
+      "name": "바크"
+    },
+    "반란군 기지": {
+      "name": "반란군 기지"
+    },
+    "발발이 둥지": {
+      "name": "발발이 둥지"
+    },
+    "방주": {
+      "name": "방주"
+    },
+    "버려진 마을": {
+      "name": "버려진 마을"
+    },
+    "번의 탑": {
+      "name": "번의 탑"
+    },
+    "벌레의 왕 왕좌": {
+      "name": "벌레의 왕 왕좌"
+    },
+    "병기고 폐허": {
+      "name": "병기고 폐허"
+    },
+    "보루": {
+      "name": "보루"
+    },
+    "부리 둥지": {
+      "name": "부리 둥지"
+    },
+    "부패한 마을": {
+      "name": "부패한 마을"
+    },
+    "북쪽 항구": {
+      "name": "북쪽 항구"
+    },
+    "붉은 세이버의 은신처": {
+      "name": "붉은 세이버의 은신처"
+    },
+    "브링크": {
+      "name": "브링크"
+    },
+    "블랙 스크래치": {
+      "name": "블랙 스크래치"
+    },
+    "비밀 마약 농장": {
+      "name": "비밀 마약 농장"
+    },
+    "빈 연구소": {
+      "name": "빈 연구소"
+    },
+    "빈 유적": {
+      "name": "빈 유적"
+    },
+    "빈민 마을": {
+      "name": "빈민 마을"
+    },
+    "빈민 은신처": {
+      "name": "빈민 은신처"
+    },
+    "뼈 무덤 늑대 소굴": {
+      "name": "뼈 무덤 늑대 소굴"
+    },
+    "상인의 협곡": {
+      "name": "상인의 협곡"
+    },
+    "새로운 크랄": {
+      "name": "새로운 크랄"
+    },
+    "샤크": {
+      "name": "샤크"
+    },
+    "선인장 굴": {
+      "name": "선인장 굴"
+    },
+    "섬 연구소": {
+      "name": "섬 연구소"
+    },
+    "세상의 끝": {
+      "name": "세상의 끝"
+    },
+    "셰크 유적": {
+      "name": "셰크 유적"
+    },
+    "소형 발발이 둥지": {
+      "name": "소형 발발이 둥지"
+    },
+    "쇼바타이": {
+      "name": "쇼바타이"
+    },
+    "수상한 연구소": {
+      "name": "수상한 연구소"
+    },
+    "스카": {
+      "name": "스카"
+    },
+    "스퀸": {
+      "name": "스퀸"
+    },
+    "스택": {
+      "name": "스택"
+    },
+    "스토트": {
+      "name": "스토트"
+    },
+    "스프링": {
+      "name": "스프링"
+    },
+    "습지 닌자 기지": {
+      "name": "습지 닌자 기지"
+    },
+    "습지 랩터 둥지": {
+      "name": "습지 랩터 둥지"
+    },
+    "습지 마을": {
+      "name": "습지 마을"
+    },
+    "습지 연구소": {
+      "name": "습지 연구소"
+    },
+    "시미온 요새": {
+      "name": "시미온 요새"
+    },
+    "식인종 마을": {
+      "name": "식인종 마을"
+    },
+    "식인종 사냥꾼 야영지": {
+      "name": "식인종 사냥꾼 야영지"
+    },
+    "식인종 수도": {
+      "name": "식인종 수도"
+    },
+    "신성한 광산": {
+      "name": "신성한 광산"
+    },
+    "신성한 광산 폐허": {
+      "name": "신성한 광산 폐허"
+    },
+    "신성한 군사 기지": {
+      "name": "신성한 군사 기지"
+    },
+    "신성한 농장": {
+      "name": "신성한 농장"
+    },
+    "썩은 이빨": {
+      "name": "썩은 이빨"
+    },
+    "아드마그": {
+      "name": "아드마그"
+    },
+    "아무 데도 아닌 곳": {
+      "name": "아무 데도 아닌 곳"
+    },
+    "안개 죽음의 땅": {
+      "name": "안개 죽음의 땅"
+    },
+    "안개 죽음의 땅 침략": {
+      "name": "안개 죽음의 땅 침략"
+    },
+    "안개의 탑": {
+      "name": "안개의 탑"
+    },
+    "야부타 요새": {
+      "name": "야부타 요새"
+    },
+    "약탈당한 캐러밴": {
+      "name": "약탈당한 캐러밴"
+    },
+    "약탈자 야영지": {
+      "name": "약탈자 야영지"
+    },
+    "양치기의 야영지": {
+      "name": "양치기의 야영지"
+    },
+    "어촌": {
+      "name": "어촌"
+    },
+    "엔딘": {
+      "name": "엔딘"
+    },
+    "연구소 폐허": {
+      "name": "연구소 폐허"
+    },
+    "염소의 탑": {
+      "name": "염소의 탑"
+    },
+    "옛 제국의 망루": {
+      "name": "옛 제국의 망루"
+    },
+    "옛 제국의 보급 전초 기지": {
+      "name": "옛 제국의 보급 전초 기지"
+    },
+    "오래된 감옥": {
+      "name": "오래된 감옥"
+    },
+    "오래된 도시": {
+      "name": "오래된 도시"
+    },
+    "오래된 전선": {
+      "name": "오래된 전선"
+    },
+    "오크란의 방패": {
+      "name": "오크란의 방패"
+    },
+    "오크란의 주먹": {
+      "name": "오크란의 주먹"
+    },
+    "용병 기지": {
+      "name": "용병 기지"
+    },
+    "용병 야영지": {
+      "name": "용병 야영지"
+    },
+    "원정 4": {
+      "name": "원정 4"
+    },
+    "원정 5": {
+      "name": "원정 5"
+    },
+    "위대한 요새": {
+      "name": "위대한 요새"
+    },
+    "유랑자 야영지": {
+      "name": "유랑자 야영지"
+    },
+    "유령 마을": {
+      "name": "유령 마을"
+    },
+    "이상한 야영지": {
+      "name": "이상한 야영지"
+    },
+    "인간 사냥꾼 기지": {
+      "name": "인간 사냥꾼 기지"
+    },
+    "잊혀진 갑옷 상점": {
+      "name": "잊혀진 갑옷 상점"
+    },
+    "잊혀진 도서관": {
+      "name": "잊혀진 도서관"
+    },
+    "잊혀진 도서관 전초 기지": {
+      "name": "잊혀진 도서관 전초 기지"
+    },
+    "잊혀진 마을": {
+      "name": "잊혀진 마을"
+    },
+    "잊혀진 병기고": {
+      "name": "잊혀진 병기고"
+    },
+    "잊혀진 왕좌": {
+      "name": "잊혀진 왕좌"
+    },
+    "자유 도시": {
+      "name": "자유 도시"
+    },
+    "자유 정착지": {
+      "name": "자유 정착지"
+    },
+    "작업장 단지": {
+      "name": "작업장 단지"
+    },
+    "작은 정착지": {
+      "name": "작은 정착지"
+    },
+    "장벽 탑": {
+      "name": "장벽 탑"
+    },
+    "재의 땅 돔 I": {
+      "name": "재의 땅 돔 I"
+    },
+    "재의 땅 돔 II": {
+      "name": "재의 땅 돔 II"
+    },
+    "재의 땅 돔 III": {
+      "name": "재의 땅 돔 III"
+    },
+    "재의 땅 돔 IV": {
+      "name": "재의 땅 돔 IV"
+    },
+    "재의 땅 돔 유적": {
+      "name": "재의 땅 돔 유적"
+    },
+    "재프로그래밍 작업장": {
+      "name": "재프로그래밍 작업장"
+    },
+    "정착한 유목민": {
+      "name": "정착한 유목민"
+    },
+    "정착한 유목민 마을": {
+      "name": "정착한 유목민 마을"
+    },
+    "정찰병 초소": {
+      "name": "정찰병 초소"
+    },
+    "제국의 마을": {
+      "name": "제국의 마을"
+    },
+    "죽은 땅 작업장": {
+      "name": "죽은 땅 작업장"
+    },
+    "죽은 어촌": {
+      "name": "죽은 어촌"
+    },
+    "중간 정착지": {
+      "name": "중간 정착지"
+    },
+    "중간 정착지 4": {
+      "name": "중간 정착지 4"
+    },
+    "중심지": {
+      "name": "중심지"
+    },
+    "진흙 도시": {
+      "name": "진흙 도시"
+    },
+    "채집가 마을": {
+      "name": "채집가 마을"
+    },
+    "철 본부": {
+      "name": "철 본부"
+    },
+    "첫 번째 마을": {
+      "name": "첫 번째 마을"
+    },
+    "청소부 마을": {
+      "name": "청소부 마을"
+    },
+    "최후의 보루": {
+      "name": "최후의 보루"
+    },
+    "추방자 야영지": {
+      "name": "추방자 야영지"
+    },
+    "카툰": {
+      "name": "카툰"
+    },
+    "캣론의 추방자": {
+      "name": "캣론의 추방자"
+    },
+    "텐구의 감옥": {
+      "name": "텐구의 감옥"
+    },
+    "파괴된 농장": {
+      "name": "파괴된 농장"
+    },
+    "파괴된 탑": {
+      "name": "파괴된 탑"
+    },
+    "파괴된 통제탑": {
+      "name": "파괴된 통제탑"
+    },
+    "폐품 상점": {
+      "name": "폐품 상점"
+    },
+    "플랫 라군": {
+      "name": "플랫 라군"
+    },
+    "피의 도적단 야영지": {
+      "name": "피의 도적단 야영지"
+    },
+    "하이브 마을": {
+      "name": "하이브 마을"
+    },
+    "하이브인 병기고": {
+      "name": "하이브인 병기고"
+    },
+    "학대의 탑": {
+      "name": "학대의 탑"
+    },
+    "헤프트": {
+      "name": "헤프트"
+    },
+    "헹": {
+      "name": "헹"
+    },
+    "현상금 사냥꾼 야영지": {
+      "name": "현상금 사냥꾼 야영지"
+    },
+    "황폐화된 마을": {
+      "name": "황폐화된 마을"
+    },
+    "회개의 땅": {
+      "name": "회개의 땅"
+    },
+    "흰 눈썹 야영지": {
+      "name": "흰 눈썹 야영지"
+    }
+  }
+}

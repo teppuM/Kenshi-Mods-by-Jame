@@ -27,6 +27,13 @@ public static class SpokenLanguage
 
     static bool IsChinese => Code.StartsWith("zh", StringComparison.Ordinal);
 
+    static bool IsJapanese => Code.StartsWith("ja", StringComparison.Ordinal);
+
+    static bool IsKorean => Code.StartsWith("ko", StringComparison.Ordinal);
+
+    /// <summary>The comma a vocative or an address term takes: Chinese "，", Japanese "、", else ", ".</summary>
+    static string Comma => IsChinese ? "，" : IsJapanese ? "、" : ", ";
+
     /// <summary>Chooses the language and forgets what an earlier one loaded.</summary>
     public static void Use(string? code)
     {
@@ -93,7 +100,9 @@ public static class SpokenLanguage
     /// <summary>
     /// Fills a translated line's placeholders: <c>{me:his|her}</c> and <c>{you:his|her}</c> by the speaker's and the listener's sex, <c>{subject:his|her}</c> and
     /// <c>{dead:his|her}</c> by that of the person spoken of, <c>{town:in}</c> and
-    /// the other town forms, <c>{enemy}</c> and <c>{hunter}</c> (both factions) with their article or case (contracted with preceding prepositions in Spanish, French, and German dative), the crime words, and the names or this language's words for them.
+    /// the other town forms, <c>{enemy}</c> and <c>{hunter}</c> (both factions) with their article or case (contracted with preceding prepositions in
+    /// Spanish, French, Italian, Portuguese, and German dative), the crime words, and the names or this language's words for them. Korean particles
+    /// written in both forms after a name (<c>을(를)</c>) are fitted to it last.
     /// </summary>
     internal static string Fill(string text, string speaker, string subject, string listener, string hunter, string huntKind, string rival, in DialogueContext ctx, bool dropVocative = false)
     {
@@ -131,7 +140,8 @@ public static class SpokenLanguage
             sb.Append(value.Length > 0 && OpensSentence(sb) ? char.ToUpperInvariant(value[0]) + value[1..] : value);
             pos = close + 1;
         }
-        return sb.Append(s, pos, s.Length - pos).ToString();
+        sb.Append(s, pos, s.Length - pos);
+        return IsKorean ? KoreanParticles.Fit(sb.ToString()) : sb.ToString();
     }
 
     static string Named(string name, string kind) => name.Length > 0 ? name : s_fallbacks.GetValueOrDefault(kind) ?? "";
@@ -157,59 +167,73 @@ public static class SpokenLanguage
 
     /// <summary>
     /// Joins a faction's article to the preposition written right before it: Spanish ("de el" -> "del", "a el" -> "al"), French ("de le" -> "du",
-    /// "de les" -> "des", "à le" -> "au", "à les" -> "aux"), and German dative ("von dem" -> "vom", "bei dem" -> "beim", "zu dem" -> "zum",
-    /// "zu der" -> "zur", "in dem" -> "im", "an dem" -> "am"). The preposition already in <paramref name="before"/> is rewritten and the name
-    /// comes back without its article; anything else comes back as it was.
+    /// "de les" -> "des", "à le" -> "au", "à les" -> "aux"), German dative ("von dem" -> "vom", "bei dem" -> "beim", "zu dem" -> "zum",
+    /// "zu der" -> "zur", "in dem" -> "im", "an dem" -> "am"), Italian ("di", "a", "da", "in", "su" with "il", "lo", "la", "l'", "i", "gli", "le":
+    /// "della", "al", "dall'", "negli"...) and Portuguese ("de", "em", "a", "por" with "o", "a", "os", "as": "do", "na", "aos", "pelas"...).
+    /// The preposition already in <paramref name="before"/> is rewritten and the name comes back without its article; anything else comes back
+    /// as it was.
     /// </summary>
     static string Contract(StringBuilder before, string value)
     {
-        bool spanish = Code.StartsWith("es", StringComparison.Ordinal);
-        bool french = Code.StartsWith("fr", StringComparison.Ordinal);
-        bool german = Code.StartsWith("de", StringComparison.Ordinal);
-        if (!spanish && !french && !german) return value;
-        string article = spanish
-            ? value.StartsWith("el ", StringComparison.Ordinal) ? "el" : ""
-            : french
-                ? value.StartsWith("les ", StringComparison.Ordinal) ? "les" : value.StartsWith("le ", StringComparison.Ordinal) ? "le" : ""
-                : value.StartsWith("dem ", StringComparison.Ordinal) ? "dem" : value.StartsWith("der ", StringComparison.Ordinal) ? "der" : "";
-        if (article.Length == 0) return value;
-        string[] preps = spanish ? s_spanishJoins : french ? s_frenchJoins : article == "dem" ? s_germanDemJoins : s_germanDerJoins;
-        foreach (string preposition in preps)
+        string lang = Code.Length >= 2 ? Code[..2] : "";
+        if (!s_joins.TryGetValue(lang, out var joins)) return value;
+        foreach (var ((preposition, article), joined) in joins)
         {
+            bool elided = article.EndsWith('\'');
+            string opening = elided ? article : article + " ";
+            if (!value.StartsWith(opening, StringComparison.Ordinal)) continue;
             int at = before.Length - preposition.Length - 1;
             if (at < 0 || before[^1] != ' ' || (at > 0 && char.IsLetter(before[at - 1]))) continue;
             bool same = true;
             for (int i = 0; i < preposition.Length && same; i++) same = char.ToLowerInvariant(before[at + i]) == preposition[i];
             if (!same) continue;
-            string joined = (preposition, article) switch
-            {
-                ("de", "el") => "del",
-                ("a", "el") => "al",
-                ("de", "le") => "du",
-                ("de", "les") => "des",
-                ("à", "le") => "au",
-                ("à", "les") => "aux",
-                ("von", "dem") => "vom",
-                ("bei", "dem") => "beim",
-                ("zu", "dem") => "zum",
-                ("zu", "der") => "zur",
-                ("in", "dem") => "im",
-                ("an", "dem") => "am",
-                _ => "",
-            };
-            if (joined.Length == 0) continue;
             bool capital = char.IsUpper(before[at]);
             before.Length = at;
-            before.Append(capital ? char.ToUpperInvariant(joined[0]) + joined[1..] : joined).Append(' ');
-            return value[(article.Length + 1)..];
+            string word = capital ? char.ToUpperInvariant(joined[0]) + joined[1..] : joined;
+            // An elided article joins with no space ("dell'Impero").
+            if (elided) return word + value[opening.Length..];
+            before.Append(word).Append(' ');
+            return value[opening.Length..];
         }
         return value;
     }
 
-    static readonly string[] s_spanishJoins = ["de", "a"];
-    static readonly string[] s_frenchJoins = ["de", "à"];
-    static readonly string[] s_germanDemJoins = ["von", "bei", "zu", "in", "an"];
-    static readonly string[] s_germanDerJoins = ["zu"];
+    /// <summary>Each language's preposition and article pairs and the word they make.</summary>
+    static readonly Dictionary<string, List<((string Preposition, string Article) Pair, string Joined)>> s_joins = BuildJoins();
+
+    static Dictionary<string, List<((string, string), string)>> BuildJoins()
+    {
+        var joins = new Dictionary<string, List<((string, string), string)>>
+        {
+            ["es"] = [(("de", "el"), "del"), (("a", "el"), "al")],
+            ["fr"] = [(("de", "les"), "des"), (("à", "les"), "aux"), (("de", "le"), "du"), (("à", "le"), "au")],
+            // German joins only the dative forms: Fill contracts {enemy:dat} and {hunter:dat} alone.
+            ["de"] = [(("von", "dem"), "vom"), (("bei", "dem"), "beim"), (("zu", "dem"), "zum"), (("in", "dem"), "im"), (("an", "dem"), "am"),
+                (("zu", "der"), "zur")],
+        };
+        string[] italianArticles = ["il", "lo", "la", "l'", "i", "gli", "le"];
+        var italian = new List<((string, string), string)>();
+        foreach (var (prep, forms) in new[]
+        {
+            ("di", new[] { "del", "dello", "della", "dell'", "dei", "degli", "delle" }),
+            ("a", new[] { "al", "allo", "alla", "all'", "ai", "agli", "alle" }),
+            ("da", new[] { "dal", "dallo", "dalla", "dall'", "dai", "dagli", "dalle" }),
+            ("in", new[] { "nel", "nello", "nella", "nell'", "nei", "negli", "nelle" }),
+            ("su", new[] { "sul", "sullo", "sulla", "sull'", "sui", "sugli", "sulle" }),
+        })
+            for (int i = 0; i < italianArticles.Length; i++) italian.Add(((prep, italianArticles[i]), forms[i]));
+        joins["it"] = italian;
+        var portuguese = new List<((string, string), string)>();
+        foreach (var (prep, forms) in new[]
+        {
+            ("de", new[] { "dos", "das", "do", "da" }), ("em", new[] { "nos", "nas", "no", "na" }),
+            ("a", new[] { "aos", "às", "ao", "à" }), ("por", new[] { "pelos", "pelas", "pelo", "pela" }),
+        })
+            foreach (var (article, i) in new[] { ("os", 0), ("as", 1), ("o", 2), ("a", 3) })
+                portuguese.Add(((prep, article), forms[i]));
+        joins["pt"] = portuguese;
+        return joins;
+    }
 
     /// <summary>Resolves the words written in two forms, <c>{me:his|her}</c>, <c>{you:}</c>, <c>{subject:}</c>, <c>{dead:}</c>, <c>{origin:}</c>, and <c>{target:}</c>.</summary>
     internal static string ApplySexForms(string text, in DialogueContext ctx) => BySex(text, ctx);
@@ -253,7 +277,7 @@ public static class SpokenLanguage
         while (i < s.Length && s[i] is '¡' or '¿' or '«' or '"' or ' ') i++;
         if (!s.AsSpan(i).StartsWith("{listener}", StringComparison.Ordinal)) return false;
         int after = i + "{listener}".Length;
-        return after < s.Length && (s.AsSpan(after).StartsWith(", ", StringComparison.Ordinal) || s[after] == '，');
+        return after < s.Length && (s.AsSpan(after).StartsWith(", ", StringComparison.Ordinal) || s[after] is '，' or '、');
     }
 
     /// <summary>With nobody to name (or when vocative addressing is suppressed), a line loses the vocative name in either kind of comma.</summary>
@@ -261,7 +285,7 @@ public static class SpokenLanguage
     {
         const string token = "{listener}";
         if (!s.Contains(token, StringComparison.Ordinal)) return s;
-        s = s.Replace(", " + token, "", StringComparison.Ordinal).Replace("，" + token, "", StringComparison.Ordinal);
+        s = s.Replace(", " + token, "", StringComparison.Ordinal).Replace("，" + token, "", StringComparison.Ordinal).Replace("、" + token, "", StringComparison.Ordinal);
 
         // Strip leading "{listener}, " or "{listener}，", looking past Spanish inverted marks or opening quotes/guillemets.
         int lead = 0;
@@ -271,7 +295,7 @@ public static class SpokenLanguage
             int restAt = lead + token.Length + 2;
             s = restAt < s.Length ? s[..lead] + char.ToUpperInvariant(s[restAt]) + s[(restAt + 1)..] : s[..lead];
         }
-        else if (s.AsSpan(lead).StartsWith(token + "，", StringComparison.Ordinal))
+        else if (s.AsSpan(lead).StartsWith(token + "，", StringComparison.Ordinal) || s.AsSpan(lead).StartsWith(token + "、", StringComparison.Ordinal))
         {
             s = s[..lead] + s[(lead + token.Length + 1)..];
         }
@@ -289,7 +313,7 @@ public static class SpokenLanguage
                 int wrap = open;
                 while (wrap < s.Length && s[wrap] is '¡' or '¿' or '«' or '"') wrap++;
                 int sepLen = s.AsSpan(wrap).StartsWith(token + ", ", StringComparison.Ordinal) ? 2
-                    : s.AsSpan(wrap).StartsWith(token + "，", StringComparison.Ordinal) ? 1
+                    : s.AsSpan(wrap).StartsWith(token + "，", StringComparison.Ordinal) || s.AsSpan(wrap).StartsWith(token + "、", StringComparison.Ordinal) ? 1
                     : 0;
                 if (sepLen > 0)
                 {
@@ -333,8 +357,8 @@ public static class SpokenLanguage
     /// </summary>
     internal static string AttachAddress(string line, string address, bool inFront, bool keepFirstCapital)
     {
-        if (address.Length == 0 || line.Length < (IsChinese ? 3 : 6) || line.Contains(address, StringComparison.OrdinalIgnoreCase)) return line;
-        string comma = IsChinese ? "，" : ", ";
+        if (address.Length == 0 || line.Length < (IsChinese || IsJapanese ? 3 : 6) || line.Contains(address, StringComparison.OrdinalIgnoreCase)) return line;
+        string comma = Comma;
         // In front only of a line that opens on a word: one that opens on "...", a sound in asterisks or a bracket takes the term at its end.
         if (inFront && OpensOnWord(line))
             return char.ToUpperInvariant(address[0]) + address[1..] + comma + (keepFirstCapital ? line : LowerFirst(line));

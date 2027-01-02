@@ -1,0 +1,27 @@
+{
+  "crimes": {
+    "Theft": "절도",
+    "Burglary": "가택 침입 절도",
+    "CropTheft": "작물 절도",
+    "UniformTheft": "제복 절도",
+    "Fencing": "장물 거래",
+    "Smuggling": "밀수",
+    "Looting": "약탈",
+    "Trespassing": "무단 침입",
+    "Assault": "폭행",
+    "Murder": "살인",
+    "AttackingNoble": "귀족 공격",
+    "Enslaving": "노예 사냥",
+    "Kidnapping": "납치",
+    "Jailbreak": "탈옥",
+    "FreeingPrisoners": "죄수 탈출 방조"
+  },
+  "fallbacks": {
+    "speaker": "나",
+    "listener": "너",
+    "subject": "우리 쪽 사람",
+    "hunter": "사냥꾼들",
+    "hunt_kind": "현상금 사냥꾼",
+    "rival": "우리 적수"
+  }
+}

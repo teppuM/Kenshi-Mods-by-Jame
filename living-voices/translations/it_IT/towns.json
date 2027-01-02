@@ -1,0 +1,496 @@
+{
+  "other": {
+    "in": "a {name}",
+    "to": "a {name}",
+    "from": "da {name}",
+    "name": "{name}"
+  },
+  "towns": {
+    "Abandoned Town": {
+      "in": "nella Città Abbandonata",
+      "to": "alla Città Abbandonata",
+      "from": "dalla Città Abbandonata",
+      "name": "la Città Abbandonata"
+    },
+    "Ark": {
+      "in": "nell'Arca",
+      "to": "all'Arca",
+      "from": "dall'Arca",
+      "name": "l'Arca"
+    },
+    "Bad Teeth": {
+      "in": "a Bad Teeth",
+      "to": "a Bad Teeth",
+      "from": "da Bad Teeth",
+      "name": "Bad Teeth"
+    },
+    "Berserker Village": {
+      "in": "nel Villaggio dei Berserker",
+      "to": "al Villaggio dei Berserker",
+      "from": "dal Villaggio dei Berserker",
+      "name": "il Villaggio dei Berserker"
+    },
+    "Black Desert City": {
+      "in": "nella Città del Deserto Nero",
+      "to": "alla Città del Deserto Nero",
+      "from": "dalla Città del Deserto Nero",
+      "name": "la Città del Deserto Nero"
+    },
+    "Black Scratch": {
+      "in": "a Black Scratch",
+      "to": "a Black Scratch",
+      "from": "da Black Scratch",
+      "name": "Black Scratch"
+    },
+    "Blister Hill": {
+      "in": "a Blister Hill",
+      "to": "a Blister Hill",
+      "from": "da Blister Hill",
+      "name": "Blister Hill"
+    },
+    "Cannibal Capital": {
+      "in": "nella Capitale dei Cannibali",
+      "to": "alla Capitale dei Cannibali",
+      "from": "dalla Capitale dei Cannibali",
+      "name": "la Capitale dei Cannibali"
+    },
+    "Cannibal Village": {
+      "in": "nel Villaggio dei Cannibali",
+      "to": "al Villaggio dei Cannibali",
+      "from": "dal Villaggio dei Cannibali",
+      "name": "il Villaggio dei Cannibali"
+    },
+    "Crab Town": {
+      "in": "nella Città dei Granchi",
+      "to": "alla Città dei Granchi",
+      "from": "dalla Città dei Granchi",
+      "name": "la Città dei Granchi"
+    },
+    "Crab Village": {
+      "in": "nel Villaggio dei Granchi",
+      "to": "al Villaggio dei Granchi",
+      "from": "dal Villaggio dei Granchi",
+      "name": "il Villaggio dei Granchi"
+    },
+    "Cult Village": {
+      "in": "nel Villaggio del Culto",
+      "to": "al Villaggio del Culto",
+      "from": "dal Villaggio del Culto",
+      "name": "il Villaggio del Culto"
+    },
+    "Dead Fishing Village": {
+      "in": "nel Villaggio dei Pescatori Morti",
+      "to": "al Villaggio dei Pescatori Morti",
+      "from": "dal Villaggio dei Pescatori Morti",
+      "name": "il Villaggio dei Pescatori Morti"
+    },
+    "Distant Hive Village": {
+      "in": "nel Villaggio Alveare Lontano",
+      "to": "al Villaggio Alveare Lontano",
+      "from": "dal Villaggio Alveare Lontano",
+      "name": "il Villaggio Alveare Lontano"
+    },
+    "Drifter's Last": {
+      "in": "a Drifter's Last",
+      "to": "a Drifter's Last",
+      "from": "da Drifter's Last",
+      "name": "Drifter's Last"
+    },
+    "Empire Village": {
+      "in": "nel Villaggio Imperiale",
+      "to": "al Villaggio Imperiale",
+      "from": "dal Villaggio Imperiale",
+      "name": "il Villaggio Imperiale"
+    },
+    "Exile Camp": {
+      "in": "nel Campo degli Esuli",
+      "to": "al Campo degli Esuli",
+      "from": "dal Campo degli Esuli",
+      "name": "il Campo degli Esuli"
+    },
+    "First Village": {
+      "in": "nel Primo Villaggio",
+      "to": "al Primo Villaggio",
+      "from": "dal Primo Villaggio",
+      "name": "il Primo Villaggio"
+    },
+    "Fish Isle": {
+      "in": "nell'Isola dei Pesci",
+      "to": "all'Isola dei Pesci",
+      "from": "dall'Isola dei Pesci",
+      "name": "l'Isola dei Pesci"
+    },
+    "Flats lagoon": {
+      "in": "nella Laguna delle Piane",
+      "to": "alla Laguna delle Piane",
+      "from": "dalla Laguna delle Piane",
+      "name": "la Laguna delle Piane"
+    },
+    "Flats Lagoon": {
+      "in": "nella Laguna delle Piane",
+      "to": "alla Laguna delle Piane",
+      "from": "dalla Laguna delle Piane",
+      "name": "la Laguna delle Piane"
+    },
+    "Flotsam Safehouse": {
+      "in": "nel Rifugio Flotsam",
+      "to": "al Rifugio Flotsam",
+      "from": "dal Rifugio Flotsam",
+      "name": "il Rifugio Flotsam"
+    },
+    "Flotsam Village": {
+      "in": "nel Villaggio Flotsam",
+      "to": "al Villaggio Flotsam",
+      "from": "dal Villaggio Flotsam",
+      "name": "il Villaggio Flotsam"
+    },
+    "Free Settlement": {
+      "in": "nell'Insediamento Libero",
+      "to": "all'Insediamento Libero",
+      "from": "dall'Insediamento Libero",
+      "name": "l'Insediamento Libero"
+    },
+    "Gatherer Village": {
+      "in": "nel Villaggio dei Raccoglitori",
+      "to": "al Villaggio dei Raccoglitori",
+      "from": "dal Villaggio dei Raccoglitori",
+      "name": "il Villaggio dei Raccoglitori"
+    },
+    "Ghost Village": {
+      "in": "nel Villaggio Fantasma",
+      "to": "al Villaggio Fantasma",
+      "from": "dal Villaggio Fantasma",
+      "name": "il Villaggio Fantasma"
+    },
+    "Grayflayer Village": {
+      "in": "nel Villaggio dei Grayflayer",
+      "to": "al Villaggio dei Grayflayer",
+      "from": "dal Villaggio dei Grayflayer",
+      "name": "il Villaggio dei Grayflayer"
+    },
+    "Guard Outpost": {
+      "in": "nell'Avamposto di Guardia",
+      "to": "all'Avamposto di Guardia",
+      "from": "dall'Avamposto di Guardia",
+      "name": "l'Avamposto di Guardia"
+    },
+    "Heft": {
+      "in": "a Heft",
+      "to": "a Heft",
+      "from": "da Heft",
+      "name": "Heft"
+    },
+    "Hive Village": {
+      "in": "nel Villaggio Alveare",
+      "to": "al Villaggio Alveare",
+      "from": "dal Villaggio Alveare",
+      "name": "il Villaggio Alveare"
+    },
+    "Holy Farm": {
+      "in": "nella Fattoria Santa",
+      "to": "alla Fattoria Santa",
+      "from": "dalla Fattoria Santa",
+      "name": "la Fattoria Santa"
+    },
+    "Holy Military Base": {
+      "in": "nella Base Militare Santa",
+      "to": "alla Base Militare Santa",
+      "from": "dalla Base Militare Santa",
+      "name": "la Base Militare Santa"
+    },
+    "Holy Mines": {
+      "in": "nelle Miniere Sante",
+      "to": "alle Miniere Sante",
+      "from": "dalle Miniere Sante",
+      "name": "le Miniere Sante"
+    },
+    "Holy Mine": {
+      "in": "nella Miniera Santa",
+      "to": "alla Miniera Santa",
+      "from": "dalla Miniera Santa",
+      "name": "la Miniera Santa"
+    },
+    "Last Stand": {
+      "in": "nell'Ultimo Baluardo",
+      "to": "all'Ultimo Baluardo",
+      "from": "dall'Ultimo Baluardo",
+      "name": "l'Ultimo Baluardo"
+    },
+    "Lost Library": {
+      "in": "nella Biblioteca Perduta",
+      "to": "alla Biblioteca Perduta",
+      "from": "dalla Biblioteca Perduta",
+      "name": "la Biblioteca Perduta"
+    },
+    "Mud Town": {
+      "in": "a Mud Town",
+      "to": "a Mud Town",
+      "from": "da Mud Town",
+      "name": "Mud Town"
+    },
+    "Okran's Fist": {
+      "in": "a Okran's Fist",
+      "to": "a Okran's Fist",
+      "from": "da Okran's Fist",
+      "name": "Okran's Fist"
+    },
+    "Okran's Shield": {
+      "in": "a Okran's Shield",
+      "to": "a Okran's Shield",
+      "from": "da Okran's Shield",
+      "name": "Okran's Shield"
+    },
+    "Old Village": {
+      "in": "nel Vecchio Villaggio",
+      "to": "al Vecchio Villaggio",
+      "from": "dal Vecchio Villaggio",
+      "name": "il Vecchio Villaggio"
+    },
+    "Police Barracks": {
+      "in": "nella Caserma della Polizia",
+      "to": "alla Caserma della Polizia",
+      "from": "dalla Caserma della Polizia",
+      "name": "la Caserma della Polizia"
+    },
+    "Raptor Island": {
+      "in": "nell'Isola dei Raptor",
+      "to": "all'Isola dei Raptor",
+      "from": "dall'Isola dei Raptor",
+      "name": "l'Isola dei Raptor"
+    },
+    "Rebel Base": {
+      "in": "nella Base Ribelle",
+      "to": "alla Base Ribelle",
+      "from": "dalla Base Ribelle",
+      "name": "la Base Ribelle"
+    },
+    "Rebirth": {
+      "in": "a Rebirth",
+      "to": "a Rebirth",
+      "from": "da Rebirth",
+      "name": "Rebirth"
+    },
+    "Scout Post": {
+      "in": "nel Posto di Vedetta",
+      "to": "al Posto di Vedetta",
+      "from": "dal Posto di Vedetta",
+      "name": "il Posto di Vedetta"
+    },
+    "Scraphouse": {
+      "in": "nella Casa dei Rottami",
+      "to": "alla Casa dei Rottami",
+      "from": "dalla Casa dei Rottami",
+      "name": "la Casa dei Rottami"
+    },
+    "Settled Nomad Village": {
+      "in": "nel Villaggio dei Nomadi Stanziali",
+      "to": "al Villaggio dei Nomadi Stanziali",
+      "from": "dal Villaggio dei Nomadi Stanziali",
+      "name": "il Villaggio dei Nomadi Stanziali"
+    },
+    "Settled Nomads": {
+      "in": "nei Nomadi Stanziali",
+      "to": "ai Nomadi Stanziali",
+      "from": "dai Nomadi Stanziali",
+      "name": "i Nomadi Stanziali"
+    },
+    "Skinhouse HQ": {
+      "in": "nel Quartier Generale della Skinhouse",
+      "to": "al Quartier Generale della Skinhouse",
+      "from": "dal Quartier Generale della Skinhouse",
+      "name": "il Quartier Generale della Skinhouse"
+    },
+    "Skinhouse": {
+      "in": "nella Skinhouse",
+      "to": "alla Skinhouse",
+      "from": "dalla Skinhouse",
+      "name": "la Skinhouse"
+    },
+    "Slave Farm": {
+      "in": "nella Fattoria degli Schiavi",
+      "to": "alla Fattoria degli Schiavi",
+      "from": "dalla Fattoria degli Schiavi",
+      "name": "la Fattoria degli Schiavi"
+    },
+    "Slave Markets": {
+      "in": "nei Mercati degli Schiavi",
+      "to": "ai Mercati degli Schiavi",
+      "from": "dai Mercati degli Schiavi",
+      "name": "i Mercati degli Schiavi"
+    },
+    "Slave Market": {
+      "in": "nel Mercato degli Schiavi",
+      "to": "al Mercato degli Schiavi",
+      "from": "dal Mercato degli Schiavi",
+      "name": "il Mercato degli Schiavi"
+    },
+    "South Slave Market": {
+      "in": "nel Mercato degli Schiavi del Sud",
+      "to": "al Mercato degli Schiavi del Sud",
+      "from": "dal Mercato degli Schiavi del Sud",
+      "name": "il Mercato degli Schiavi del Sud"
+    },
+    "Slaver Camp": {
+      "in": "nel Campo degli Schiavisti",
+      "to": "al Campo degli Schiavisti",
+      "from": "dal Campo degli Schiavisti",
+      "name": "il Campo degli Schiavisti"
+    },
+    "Smugglers Bar": {
+      "in": "nel Bar dei Contrabbandieri",
+      "to": "al Bar dei Contrabbandieri",
+      "from": "dal Bar dei Contrabbandieri",
+      "name": "il Bar dei Contrabbandieri"
+    },
+    "Southern Hive": {
+      "in": "nell'Alveare del Sud",
+      "to": "all'Alveare del Sud",
+      "from": "dall'Alveare del Sud",
+      "name": "l'Alveare del Sud"
+    },
+    "Southern Hive Village": {
+      "in": "nel Villaggio dell'Alveare del Sud",
+      "to": "al Villaggio dell'Alveare del Sud",
+      "from": "dal Villaggio dell'Alveare del Sud",
+      "name": "il Villaggio dell'Alveare del Sud"
+    },
+    "South Hive Village": {
+      "in": "nel Villaggio dell'Alveare del Sud",
+      "to": "al Villaggio dell'Alveare del Sud",
+      "from": "dal Villaggio dell'Alveare del Sud",
+      "name": "il Villaggio dell'Alveare del Sud"
+    },
+    "Stone Camp": {
+      "in": "nel Campo di Pietra",
+      "to": "al Campo di Pietra",
+      "from": "dal Campo di Pietra",
+      "name": "il Campo di Pietra"
+    },
+    "Stone Rat Village": {
+      "in": "nel Villaggio dei Ratti di Pietra",
+      "to": "al Villaggio dei Ratti di Pietra",
+      "from": "dal Villaggio dei Ratti di Pietra",
+      "name": "il Villaggio dei Ratti di Pietra"
+    },
+    "Swamp Ninja Base": {
+      "in": "nella Base dei Ninja della Palude",
+      "to": "alla Base dei Ninja della Palude",
+      "from": "dalla Base dei Ninja della Palude",
+      "name": "la Base dei Ninja della Palude"
+    },
+    "Swamp Village": {
+      "in": "nel Villaggio della Palude",
+      "to": "al Villaggio della Palude",
+      "from": "dal Villaggio della Palude",
+      "name": "il Villaggio della Palude"
+    },
+    "The Bastion": {
+      "in": "nel Bastione",
+      "to": "al Bastione",
+      "from": "dal Bastione",
+      "name": "il Bastione"
+    },
+    "The Forgotten Throne": {
+      "in": "nel Trono Dimenticato",
+      "to": "al Trono Dimenticato",
+      "from": "dal Trono Dimenticato",
+      "name": "il Trono Dimenticato"
+    },
+    "The Free City": {
+      "in": "nella Città Libera",
+      "to": "alla Città Libera",
+      "from": "dalla Città Libera",
+      "name": "la Città Libera"
+    },
+    "The Great Fortress": {
+      "in": "nella Grande Fortezza",
+      "to": "alla Grande Fortezza",
+      "from": "dalla Grande Fortezza",
+      "name": "la Grande Fortezza"
+    },
+    "The Hub": {
+      "in": "all'Hub",
+      "to": "all'Hub",
+      "from": "dall'Hub",
+      "name": "l'Hub"
+    },
+    "The Old Prison": {
+      "in": "nella Vecchia Prigione",
+      "to": "alla Vecchia Prigione",
+      "from": "dalla Vecchia Prigione",
+      "name": "la Vecchia Prigione"
+    },
+    "Tiny Settlement": {
+      "in": "nel Piccolo Insediamento",
+      "to": "al Piccolo Insediamento",
+      "from": "dal Piccolo Insediamento",
+      "name": "il Piccolo Insediamento"
+    },
+    "Trade outpost": {
+      "in": "nell'Avamposto Commerciale",
+      "to": "all'Avamposto Commerciale",
+      "from": "dall'Avamposto Commerciale",
+      "name": "l'Avamposto Commerciale"
+    },
+    "Trader's Edge": {
+      "in": "a Trader's Edge",
+      "to": "a Trader's Edge",
+      "from": "da Trader's Edge",
+      "name": "Trader's Edge"
+    },
+    "Vagrant Camp": {
+      "in": "nel Campo dei Vagabondi",
+      "to": "al Campo dei Vagabondi",
+      "from": "dal Campo dei Vagabondi",
+      "name": "il Campo dei Vagabondi"
+    },
+    "Waystation Four": {
+      "in": "nella Stazione Quattro",
+      "to": "alla Stazione Quattro",
+      "from": "dalla Stazione Quattro",
+      "name": "la Stazione Quattro"
+    },
+    "Waystation": {
+      "in": "nella Stazione di Sosta",
+      "to": "alla Stazione di Sosta",
+      "from": "dalla Stazione di Sosta",
+      "name": "la Stazione di Sosta"
+    },
+    "Western Hive": {
+      "in": "nell'Alveare dell'Ovest",
+      "to": "all'Alveare dell'Ovest",
+      "from": "dall'Alveare dell'Ovest",
+      "name": "l'Alveare dell'Ovest"
+    },
+    "World's End": {
+      "in": "a World's End",
+      "to": "a World's End",
+      "from": "da World's End",
+      "name": "World's End"
+    },
+    "Your Outpost": {
+      "in": "nel nostro avamposto",
+      "to": "al nostro avamposto",
+      "from": "dal nostro avamposto",
+      "name": "il nostro avamposto"
+    },
+    "Farming Village": {
+      "in": "nel Villaggio Agricolo",
+      "to": "al Villaggio Agricolo",
+      "from": "dal Villaggio Agricolo",
+      "name": "il Villaggio Agricolo"
+    },
+    "Fishing Village": {
+      "in": "nel Villaggio dei Pescatori",
+      "to": "al Villaggio dei Pescatori",
+      "from": "dal Villaggio dei Pescatori",
+      "name": "il Villaggio dei Pescatori"
+    },
+    "Scavenger Village": {
+      "in": "nel Villaggio degli Spazzini",
+      "to": "al Villaggio degli Spazzini",
+      "from": "dal Villaggio degli Spazzini",
+      "name": "il Villaggio degli Spazzini"
+    }
+  }
+}

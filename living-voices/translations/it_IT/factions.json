@@ -1,0 +1,401 @@
+{
+  "Ancient Ruins": {
+    "name": "le Rovine Antiche"
+  },
+  "Anti-Slavers": {
+    "name": "gli Antischiavisti"
+  },
+  "Bar Thugs": {
+    "name": "i Teppisti del Bar"
+  },
+  "Berserkers": {
+    "name": "i Berserker"
+  },
+  "Black Desert Ninjas": {
+    "name": "i Ninja del Deserto Nero"
+  },
+  "Black Dog": {
+    "name": "il Cane Nero"
+  },
+  "Black Dragon Ninjas": {
+    "name": "i Ninja del Drago Nero"
+  },
+  "Blackshifters": {
+    "name": "i Blackshifter"
+  },
+  "Bloodraiders": {
+    "name": "i Predoni di Sangue"
+  },
+  "Bounty Hunters": {
+    "name": "i Cacciatori di Taglie"
+  },
+  "Broken Cities": {
+    "name": "le Città Distrutte"
+  },
+  "Broken Ones": {
+    "name": "i Rotti"
+  },
+  "Cannibal Hunters": {
+    "name": "i Cacciatori di Cannibali"
+  },
+  "Cannibals": {
+    "name": "i Cannibali"
+  },
+  "Crab Raiders": {
+    "name": "i Predoni Granchio"
+  },
+  "Crabs": {
+    "name": "i Granchi"
+  },
+  "Drifters": {
+    "name": "i Girovaghi"
+  },
+  "Dust Bandits": {
+    "name": "i Banditi della Polvere"
+  },
+  "Empire Peasants": {
+    "name": "i Contadini dell'Impero"
+  },
+  "Fisher": {
+    "name": "i Pescatori"
+  },
+  "Fishmen": {
+    "name": "gli Uomini Pesce"
+  },
+  "Floodland Ruins": {
+    "name": "le Rovine delle Terre Allagate"
+  },
+  "Floodlands Ruins": {
+    "name": "le Rovine delle Terre Allagate"
+  },
+  "Flotsam Ninjas": {
+    "name": "i Ninja Flotsam"
+  },
+  "Fogmen": {
+    "name": "gli Uomini della Nebbia"
+  },
+  "Free Traders": {
+    "name": "i Mercanti Liberi"
+  },
+  "Gorillos": {
+    "name": "i Gorillo"
+  },
+  "Gorillo": {
+    "name": "i Gorillo"
+  },
+  "Grass Pirates": {
+    "name": "i Pirati dell'Erba"
+  },
+  "Grayflayers": {
+    "name": "i Grayflayer"
+  },
+  "Gutters": {
+    "name": "gli Sventratori"
+  },
+  "Gutter": {
+    "name": "gli Sventratori"
+  },
+  "Herbivore": {
+    "name": "gli Erbivori"
+  },
+  "Holy Nation Outlaws": {
+    "name": "i Fuorilegge della Nazione Santa"
+  },
+  "Hounds": {
+    "name": "i Segugi"
+  },
+  "The Hounds": {
+    "name": "i Segugi"
+  },
+  "Imperial Lords": {
+    "name": "i Lord Imperiali"
+  },
+  "Machinists": {
+    "name": "i Macchinisti"
+  },
+  "Manhunters": {
+    "name": "i Cacciatori di Uomini"
+  },
+  "Medics Guild": {
+    "name": "la Gilda dei Medici"
+  },
+  "Medic Guild": {
+    "name": "la Gilda dei Medici"
+  },
+  "Medics": {
+    "name": "i Medici"
+  },
+  "Megacity": {
+    "name": "la Megalopoli"
+  },
+  "Mercenary Guild": {
+    "name": "la Gilda dei Mercenari"
+  },
+  "Mercenary Police": {
+    "name": "la Polizia Mercenaria"
+  },
+  "Mongrel": {
+    "name": "i Mongrel"
+  },
+  "Nameless": {
+    "name": "i Senza Nome"
+  },
+  "No Faction": {
+    "name": "nessuna fazione"
+  },
+  "Nomads": {
+    "name": "i Nomadi"
+  },
+  "Okranites": {
+    "name": "gli Okraniti"
+  },
+  "Old Machines": {
+    "name": "le Vecchie Macchine"
+  },
+  "Outlaw": {
+    "name": "i Fuorilegge"
+  },
+  "Outlaws": {
+    "name": "i Fuorilegge"
+  },
+  "Preacher Cult": {
+    "name": "il Culto del Predicatore"
+  },
+  "Raptors": {
+    "name": "i Raptor"
+  },
+  "Reavers": {
+    "name": "i Razziatori"
+  },
+  "Rebel Farmers": {
+    "name": "i Contadini Ribelli"
+  },
+  "Rebel Swordsmen": {
+    "name": "gli Spadaccini Ribelli"
+  },
+  "Rebirth Slaves": {
+    "name": "gli Schiavi di Rebirth"
+  },
+  "Red Sabres": {
+    "name": "le Sciabole Rosse"
+  },
+  "Republic of Tertius": {
+    "name": "la Repubblica di Tertius"
+  },
+  "Sand ninjas": {
+    "name": "i Ninja della Sabbia"
+  },
+  "Sand Ninjas": {
+    "name": "i Ninja della Sabbia"
+  },
+  "Scavengers": {
+    "name": "gli Spazzini"
+  },
+  "Second Empire": {
+    "name": "il Secondo Impero"
+  },
+  "Second Empire Exile": {
+    "name": "gli Esuli del Secondo Impero"
+  },
+  "Shek Kingdom": {
+    "name": "il Regno Shek"
+  },
+  "Shinobi Thieves": {
+    "name": "i Ladri Shinobi"
+  },
+  "Shrieking Bandits": {
+    "name": "i Banditi Urlanti"
+  },
+  "Skeleton Bandits": {
+    "name": "i Banditi Scheletro"
+  },
+  "Skeleton Legion": {
+    "name": "la Legione degli Scheletri"
+  },
+  "Skeleton MkII": {
+    "name": "gli Scheletri MkII"
+  },
+  "Skeleton MkII Log Head": {
+    "name": "i Log Head MkII"
+  },
+  "Skeleton MkII Screamer": {
+    "name": "gli Screamer MkII"
+  },
+  "Log-Head MkII": {
+    "name": "i Log Head MkII"
+  },
+  "Screamer MkII": {
+    "name": "gli Screamer MkII"
+  },
+  "Skeletons": {
+    "name": "gli Scheletri"
+  },
+  "Skimmers": {
+    "name": "gli Skimmer"
+  },
+  "Skin Bandits": {
+    "name": "i Banditi della Pelle"
+  },
+  "Skinners": {
+    "name": "gli Scuoiatori"
+  },
+  "Slave Hunters": {
+    "name": "i Cacciatori di Schiavi"
+  },
+  "Slave Traders": {
+    "name": "i Mercanti di Schiavi"
+  },
+  "Slaves": {
+    "name": "gli Schiavi"
+  },
+  "Southern Hive": {
+    "name": "l'Alveare del Sud"
+  },
+  "Spiders": {
+    "name": "i Ragni"
+  },
+  "Starving Bandits": {
+    "name": "i Banditi Affamati"
+  },
+  "Hungry Bandits": {
+    "name": "i Banditi Affamati"
+  },
+  "Stone Rats": {
+    "name": "i Ratti di Pietra"
+  },
+  "Swamp Creatures": {
+    "name": "le Creature della Palude"
+  },
+  "Swamp Ninjas": {
+    "name": "i Ninja della Palude"
+  },
+  "Swampers": {
+    "name": "i Paludani"
+  },
+  "Tech Hunters": {
+    "name": "i Cacciatori di Tecnologia"
+  },
+  "Temple of truth": {
+    "name": "il Tempio della Verità"
+  },
+  "Temple of Truth": {
+    "name": "il Tempio della Verità"
+  },
+  "The Gorrillo Bandits": {
+    "name": "i Banditi Gorillo"
+  },
+  "The Gorillo Bandits": {
+    "name": "i Banditi Gorillo"
+  },
+  "Gorillo Bandits": {
+    "name": "i Banditi Gorillo"
+  },
+  "The Holy Nation": {
+    "name": "la Nazione Santa"
+  },
+  "Holy Nation": {
+    "name": "la Nazione Santa"
+  },
+  "The Old Empire": {
+    "name": "il Vecchio Impero"
+  },
+  "Old Empire": {
+    "name": "il Vecchio Impero"
+  },
+  "Thrall Masters": {
+    "name": "i Padroni di Servi"
+  },
+  "Slave Masters": {
+    "name": "i Padroni di Schiavi"
+  },
+  "Trade Ninjas": {
+    "name": "i Ninja Mercanti"
+  },
+  "Traders Guild": {
+    "name": "la Gilda dei Mercanti"
+  },
+  "Twinblades": {
+    "name": "le Lame Gemelle"
+  },
+  "United Cities": {
+    "name": "le Città Unite"
+  },
+  "United Heroes League": {
+    "name": "la Lega degli Eroi Uniti"
+  },
+  "Vagrants": {
+    "name": "i Vagabondi"
+  },
+  "Western Hive": {
+    "name": "l'Alveare dell'Ovest"
+  },
+  "White Eyebrow Clan": {
+    "name": "il Clan del Sopracciglio Bianco"
+  },
+  "Wildlife": {
+    "name": "la fauna selvatica"
+  },
+  "Wolves": {
+    "name": "i Lupi"
+  },
+  "Yabuta Outlaws": {
+    "name": "i Fuorilegge di Yabuta"
+  },
+  "Band of Bones": {
+    "name": "la Banda delle Ossa"
+  },
+  "Bandits": {
+    "name": "i Banditi"
+  },
+  "Brigands": {
+    "name": "i Briganti"
+  },
+  "Marauders": {
+    "name": "i Saccheggiatori"
+  },
+  "Beak Thing": {
+    "name": "le Creature col Becco"
+  },
+  "Cloud Ninjas": {
+    "name": "i Ninja delle Nuvole"
+  },
+  "Crimper": {
+    "name": "i Crimper"
+  },
+  "Deadcat": {
+    "name": "i Deadcat"
+  },
+  "Deadhive": {
+    "name": "l'Alveare Morto"
+  },
+  "Error Skeletons": {
+    "name": "gli Scheletri Guasti"
+  },
+  "Fisherman": {
+    "name": "i Pescatori"
+  },
+  "Gurgler": {
+    "name": "i Gorgoglianti"
+  },
+  "Gurglers": {
+    "name": "i Gorgoglianti"
+  },
+  "Kral's Chosen": {
+    "name": "i Prescelti di Kral"
+  },
+  "Landbat": {
+    "name": "i Pipistrelli di Terra"
+  },
+  "Police": {
+    "name": "la Polizia"
+  },
+  "Shattered Cities": {
+    "name": "le Città Distrutte"
+  },
+  "Empire": {
+    "name": "l'Impero"
+  },
+  "The Empire": {
+    "name": "l'Impero"
+  }
+}

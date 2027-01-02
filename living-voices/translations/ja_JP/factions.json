@@ -1,0 +1,719 @@
+{
+  "Ancient Ruins": {
+    "name": "古代遺跡"
+  },
+  "Anti-Slavers": {
+    "name": "反奴隷主義者"
+  },
+  "Band of Bones": {
+    "name": "バンド・オブ・ボーンズ"
+  },
+  "Bandits": {
+    "name": "野盗"
+  },
+  "Bar Thugs": {
+    "name": "バーのチンピラ"
+  },
+  "Beak Thing": {
+    "name": "ビークシング"
+  },
+  "Berserkers": {
+    "name": "バーサーカー"
+  },
+  "Black Desert Ninjas": {
+    "name": "ブラックデザートニンジャ"
+  },
+  "Black Dog": {
+    "name": "ブラックドッグ"
+  },
+  "Black Dragon Ninjas": {
+    "name": "ブラックドラゴンニンジャ"
+  },
+  "Blackshifters": {
+    "name": "ブラックシフター"
+  },
+  "Bloodraiders": {
+    "name": "ブラッドレイダー"
+  },
+  "Bounty Hunters": {
+    "name": "賞金稼ぎ"
+  },
+  "Brigands": {
+    "name": "山賊"
+  },
+  "Broken Cities": {
+    "name": "破壊された都市"
+  },
+  "Broken Ones": {
+    "name": "壊れたスケルトン"
+  },
+  "Cannibal Hunters": {
+    "name": "カニバルハンター"
+  },
+  "Cannibals": {
+    "name": "カニバル"
+  },
+  "Cloud Ninjas": {
+    "name": "クラウドニンジャ"
+  },
+  "Crab Raiders": {
+    "name": "クラブレイダー"
+  },
+  "Crabs": {
+    "name": "クラブ"
+  },
+  "Crimper": {
+    "name": "クリンパー"
+  },
+  "Deadcat": {
+    "name": "デッドキャット"
+  },
+  "Deadhive": {
+    "name": "デッドハイブ"
+  },
+  "Drifters": {
+    "name": "放浪者"
+  },
+  "Dust Bandits": {
+    "name": "ダスト盗賊"
+  },
+  "Empire Peasants": {
+    "name": "帝国の百姓"
+  },
+  "Error Skeletons": {
+    "name": "エラースケルトン"
+  },
+  "Fisher": {
+    "name": "漁師"
+  },
+  "Fisherman": {
+    "name": "漁師"
+  },
+  "Fishmen": {
+    "name": "フィッシュマン"
+  },
+  "Floodland Ruins": {
+    "name": "フラッドランドの遺跡"
+  },
+  "Floodlands Ruins": {
+    "name": "フラッドランドの遺跡"
+  },
+  "Flotsam Ninjas": {
+    "name": "浮浪ニンジャ"
+  },
+  "Fogmen": {
+    "name": "フォグマン"
+  },
+  "Free Traders": {
+    "name": "フリートレーダー"
+  },
+  "Gorillo": {
+    "name": "ゴリロ"
+  },
+  "Gorillo Bandits": {
+    "name": "ゴリロ盗賊団"
+  },
+  "Gorillos": {
+    "name": "ゴリロ"
+  },
+  "Grass Pirates": {
+    "name": "グラス・パイレーツ"
+  },
+  "Grayflayers": {
+    "name": "グレイフレーヤー"
+  },
+  "Gurglers": {
+    "name": "ガーグラー"
+  },
+  "Gutter": {
+    "name": "ガッター"
+  },
+  "Gutters": {
+    "name": "ガッター"
+  },
+  "Herbivore": {
+    "name": "草食動物"
+  },
+  "Holy Nation": {
+    "name": "ホーリーネーション"
+  },
+  "Holy Nation Outlaws": {
+    "name": "ホーリーネーションの追放者"
+  },
+  "Hounds": {
+    "name": "ハウンズ"
+  },
+  "Hungry Bandits": {
+    "name": "飢えた野盗"
+  },
+  "Imperial Lords": {
+    "name": "帝国貴族"
+  },
+  "Kral's Chosen": {
+    "name": "クラルの選ばれし者"
+  },
+  "Landbat": {
+    "name": "ランドバット"
+  },
+  "Log-Head MkII": {
+    "name": "スケルトンMkII丸太頭"
+  },
+  "Machinists": {
+    "name": "マシニスト"
+  },
+  "Manhunters": {
+    "name": "人狩り"
+  },
+  "Marauders": {
+    "name": "略奪者"
+  },
+  "Medic Guild": {
+    "name": "医療士ギルド"
+  },
+  "Medics": {
+    "name": "医療士ギルド"
+  },
+  "Medics Guild": {
+    "name": "医療士ギルド"
+  },
+  "Megacity": {
+    "name": "メガシティ"
+  },
+  "Mercenary Guild": {
+    "name": "傭兵ギルド"
+  },
+  "Mercenary Police": {
+    "name": "雇われた憲兵(傭兵)"
+  },
+  "Nameless": {
+    "name": "未所属"
+  },
+  "No Faction": {
+    "name": "無所属"
+  },
+  "Nomads": {
+    "name": "遊牧民"
+  },
+  "Okranites": {
+    "name": "オクラン教徒"
+  },
+  "Old Empire": {
+    "name": "旧帝国"
+  },
+  "Old Machines": {
+    "name": "古い機械"
+  },
+  "Outlaw": {
+    "name": "アウトロー"
+  },
+  "Outlaws": {
+    "name": "アウトロー"
+  },
+  "Police": {
+    "name": "憲兵"
+  },
+  "Preacher Cult": {
+    "name": "カルト宣教者"
+  },
+  "Raptors": {
+    "name": "ラプター"
+  },
+  "Reavers": {
+    "name": "リーバー"
+  },
+  "Rebel Farmers": {
+    "name": "反乱分子農民"
+  },
+  "Rebel Swordsmen": {
+    "name": "反乱分子の剣士"
+  },
+  "Rebirth Slaves": {
+    "name": "リバースの奴隷"
+  },
+  "Red Sabres": {
+    "name": "レッドサーベル"
+  },
+  "Republic of Tertius": {
+    "name": "第三共和国"
+  },
+  "Sand Ninjas": {
+    "name": "砂ニンジャ"
+  },
+  "Sand ninjas": {
+    "name": "砂ニンジャ"
+  },
+  "Scavengers": {
+    "name": "スカベンジャー"
+  },
+  "Screamer MkII": {
+    "name": "スケルトンMkIIスクリーマー"
+  },
+  "Second Empire": {
+    "name": "第二帝国"
+  },
+  "Second Empire Exile": {
+    "name": "第二帝国亡命者"
+  },
+  "Shattered Cities": {
+    "name": "破壊された都市"
+  },
+  "Shek Kingdom": {
+    "name": "シェク王国"
+  },
+  "Shinobi Thieves": {
+    "name": "シノビ盗賊団"
+  },
+  "Shrieking Bandits": {
+    "name": "叫ぶ野盗"
+  },
+  "Skeleton Bandits": {
+    "name": "スケルトン盗賊"
+  },
+  "Skeleton Legion": {
+    "name": "スケルトン・レギオン"
+  },
+  "Skeleton MkII": {
+    "name": "スケルトンMkII"
+  },
+  "Skeleton MkII Log Head": {
+    "name": "スケルトンMkII丸太頭"
+  },
+  "Skeleton MkII Screamer": {
+    "name": "スケルトンMkIIスクリーマー"
+  },
+  "Skeletons": {
+    "name": "スケルトン"
+  },
+  "Skimmers": {
+    "name": "スキマー"
+  },
+  "Skin Bandits": {
+    "name": "皮剥ぎ盗賊"
+  },
+  "Skinners": {
+    "name": "皮剥ぎ"
+  },
+  "Slave Hunters": {
+    "name": "奴隷狩り"
+  },
+  "Slave Masters": {
+    "name": "奴隷商"
+  },
+  "Slave Traders": {
+    "name": "奴隷トレーダー"
+  },
+  "Slaves": {
+    "name": "奴隷"
+  },
+  "Southern Hive": {
+    "name": "サザンハイブ"
+  },
+  "Spiders": {
+    "name": "スパイダー"
+  },
+  "Starving Bandits": {
+    "name": "飢えた野盗"
+  },
+  "Stone Rats": {
+    "name": "ストーンラット"
+  },
+  "Swamp Creatures": {
+    "name": "スワンプの野生動物"
+  },
+  "Swamp Ninjas": {
+    "name": "スワンプニンジャ"
+  },
+  "Swampers": {
+    "name": "スワンパー"
+  },
+  "Tech Hunters": {
+    "name": "テックハンター"
+  },
+  "Temple of Truth": {
+    "name": "真理の神殿"
+  },
+  "Temple of truth": {
+    "name": "真理の神殿"
+  },
+  "The Gorillo Bandits": {
+    "name": "ゴリロ盗賊団"
+  },
+  "The Gorrillo Bandits": {
+    "name": "ゴリロ盗賊団"
+  },
+  "The Holy Nation": {
+    "name": "ホーリーネーション"
+  },
+  "The Hounds": {
+    "name": "ハウンズ"
+  },
+  "The Old Empire": {
+    "name": "旧帝国"
+  },
+  "Thrall Masters": {
+    "name": "スラルマスター"
+  },
+  "Trade Ninjas": {
+    "name": "トレード忍者"
+  },
+  "Traders Guild": {
+    "name": "トレーダーズギルド"
+  },
+  "Twinblades": {
+    "name": "ツインブレード"
+  },
+  "United Cities": {
+    "name": "都市連合"
+  },
+  "United Heroes League": {
+    "name": "ヒーロー・リーグ連合"
+  },
+  "Vagrants": {
+    "name": "放浪者"
+  },
+  "Western Hive": {
+    "name": "ウェスタンハイブ"
+  },
+  "White Eyebrow Clan": {
+    "name": "ホワイトアイブロウ・クラン"
+  },
+  "Wildlife": {
+    "name": "野生動物"
+  },
+  "Wolves": {
+    "name": "オオカミ"
+  },
+  "Yabuta Outlaws": {
+    "name": "ヤブタの無法者"
+  },
+  "アウトロー": {
+    "name": "アウトロー"
+  },
+  "ウェスタンハイブ": {
+    "name": "ウェスタンハイブ"
+  },
+  "エラースケルトン": {
+    "name": "エラースケルトン"
+  },
+  "オオカミ": {
+    "name": "オオカミ"
+  },
+  "オクラン教徒": {
+    "name": "オクラン教徒"
+  },
+  "カニバル": {
+    "name": "カニバル"
+  },
+  "カニバルハンター": {
+    "name": "カニバルハンター"
+  },
+  "カルト宣教者": {
+    "name": "カルト宣教者"
+  },
+  "ガッター": {
+    "name": "ガッター"
+  },
+  "ガーグラー": {
+    "name": "ガーグラー"
+  },
+  "クラウドニンジャ": {
+    "name": "クラウドニンジャ"
+  },
+  "クラブ": {
+    "name": "クラブ"
+  },
+  "クラブレイダー": {
+    "name": "クラブレイダー"
+  },
+  "クラルの選ばれし者": {
+    "name": "クラルの選ばれし者"
+  },
+  "クリンパー": {
+    "name": "クリンパー"
+  },
+  "グラス・パイレーツ": {
+    "name": "グラス・パイレーツ"
+  },
+  "グレイフレーヤー": {
+    "name": "グレイフレーヤー"
+  },
+  "ゴリロ": {
+    "name": "ゴリロ"
+  },
+  "ゴリロ盗賊団": {
+    "name": "ゴリロ盗賊団"
+  },
+  "サザンハイブ": {
+    "name": "サザンハイブ"
+  },
+  "シェク王国": {
+    "name": "シェク王国"
+  },
+  "シノビ盗賊団": {
+    "name": "シノビ盗賊団"
+  },
+  "スカベンジャー": {
+    "name": "スカベンジャー"
+  },
+  "スキマー": {
+    "name": "スキマー"
+  },
+  "スケルトン": {
+    "name": "スケルトン"
+  },
+  "スケルトンMkII": {
+    "name": "スケルトンMkII"
+  },
+  "スケルトンMkIIスクリーマー": {
+    "name": "スケルトンMkIIスクリーマー"
+  },
+  "スケルトンMkII丸太頭": {
+    "name": "スケルトンMkII丸太頭"
+  },
+  "スケルトン・レギオン": {
+    "name": "スケルトン・レギオン"
+  },
+  "スケルトン盗賊": {
+    "name": "スケルトン盗賊"
+  },
+  "ストーンラット": {
+    "name": "ストーンラット"
+  },
+  "スパイダー": {
+    "name": "スパイダー"
+  },
+  "スラルマスター": {
+    "name": "スラルマスター"
+  },
+  "スワンパー": {
+    "name": "スワンパー"
+  },
+  "スワンプの野生動物": {
+    "name": "スワンプの野生動物"
+  },
+  "スワンプニンジャ": {
+    "name": "スワンプニンジャ"
+  },
+  "ダスト盗賊": {
+    "name": "ダスト盗賊"
+  },
+  "ツインブレード": {
+    "name": "ツインブレード"
+  },
+  "テックハンター": {
+    "name": "テックハンター"
+  },
+  "デッドキャット": {
+    "name": "デッドキャット"
+  },
+  "デッドハイブ": {
+    "name": "デッドハイブ"
+  },
+  "トレーダーズギルド": {
+    "name": "トレーダーズギルド"
+  },
+  "トレード忍者": {
+    "name": "トレード忍者"
+  },
+  "ハウンズ": {
+    "name": "ハウンズ"
+  },
+  "バンド・オブ・ボーンズ": {
+    "name": "バンド・オブ・ボーンズ"
+  },
+  "バーのチンピラ": {
+    "name": "バーのチンピラ"
+  },
+  "バーサーカー": {
+    "name": "バーサーカー"
+  },
+  "ヒーロー・リーグ連合": {
+    "name": "ヒーロー・リーグ連合"
+  },
+  "ビークシング": {
+    "name": "ビークシング"
+  },
+  "フィッシュマン": {
+    "name": "フィッシュマン"
+  },
+  "フォグマン": {
+    "name": "フォグマン"
+  },
+  "フラッドランドの遺跡": {
+    "name": "フラッドランドの遺跡"
+  },
+  "フリートレーダー": {
+    "name": "フリートレーダー"
+  },
+  "ブラックシフター": {
+    "name": "ブラックシフター"
+  },
+  "ブラックデザートニンジャ": {
+    "name": "ブラックデザートニンジャ"
+  },
+  "ブラックドッグ": {
+    "name": "ブラックドッグ"
+  },
+  "ブラックドラゴンニンジャ": {
+    "name": "ブラックドラゴンニンジャ"
+  },
+  "ブラッドレイダー": {
+    "name": "ブラッドレイダー"
+  },
+  "ホワイトアイブロウ・クラン": {
+    "name": "ホワイトアイブロウ・クラン"
+  },
+  "ホーリーネーション": {
+    "name": "ホーリーネーション"
+  },
+  "ホーリーネーションの追放者": {
+    "name": "ホーリーネーションの追放者"
+  },
+  "マシニスト": {
+    "name": "マシニスト"
+  },
+  "メガシティ": {
+    "name": "メガシティ"
+  },
+  "ヤブタの無法者": {
+    "name": "ヤブタの無法者"
+  },
+  "ラプター": {
+    "name": "ラプター"
+  },
+  "ランドバット": {
+    "name": "ランドバット"
+  },
+  "リバースの奴隷": {
+    "name": "リバースの奴隷"
+  },
+  "リーバー": {
+    "name": "リーバー"
+  },
+  "レッドサーベル": {
+    "name": "レッドサーベル"
+  },
+  "人狩り": {
+    "name": "人狩り"
+  },
+  "傭兵ギルド": {
+    "name": "傭兵ギルド"
+  },
+  "医療士ギルド": {
+    "name": "医療士ギルド"
+  },
+  "反乱分子の剣士": {
+    "name": "反乱分子の剣士"
+  },
+  "反乱分子農民": {
+    "name": "反乱分子農民"
+  },
+  "反奴隷主義者": {
+    "name": "反奴隷主義者"
+  },
+  "古い機械": {
+    "name": "古い機械"
+  },
+  "古代遺跡": {
+    "name": "古代遺跡"
+  },
+  "叫ぶ野盗": {
+    "name": "叫ぶ野盗"
+  },
+  "壊れたスケルトン": {
+    "name": "壊れたスケルトン"
+  },
+  "奴隷": {
+    "name": "奴隷"
+  },
+  "奴隷トレーダー": {
+    "name": "奴隷トレーダー"
+  },
+  "奴隷商": {
+    "name": "奴隷商"
+  },
+  "奴隷狩り": {
+    "name": "奴隷狩り"
+  },
+  "山賊": {
+    "name": "山賊"
+  },
+  "帝国の百姓": {
+    "name": "帝国の百姓"
+  },
+  "帝国貴族": {
+    "name": "帝国貴族"
+  },
+  "憲兵": {
+    "name": "憲兵"
+  },
+  "放浪者": {
+    "name": "放浪者"
+  },
+  "旧帝国": {
+    "name": "旧帝国"
+  },
+  "未所属": {
+    "name": "未所属"
+  },
+  "浮浪ニンジャ": {
+    "name": "浮浪ニンジャ"
+  },
+  "漁師": {
+    "name": "漁師"
+  },
+  "無所属": {
+    "name": "無所属"
+  },
+  "略奪者": {
+    "name": "略奪者"
+  },
+  "皮剥ぎ": {
+    "name": "皮剥ぎ"
+  },
+  "皮剥ぎ盗賊": {
+    "name": "皮剥ぎ盗賊"
+  },
+  "真理の神殿": {
+    "name": "真理の神殿"
+  },
+  "砂ニンジャ": {
+    "name": "砂ニンジャ"
+  },
+  "破壊された都市": {
+    "name": "破壊された都市"
+  },
+  "第三共和国": {
+    "name": "第三共和国"
+  },
+  "第二帝国": {
+    "name": "第二帝国"
+  },
+  "第二帝国亡命者": {
+    "name": "第二帝国亡命者"
+  },
+  "草食動物": {
+    "name": "草食動物"
+  },
+  "賞金稼ぎ": {
+    "name": "賞金稼ぎ"
+  },
+  "遊牧民": {
+    "name": "遊牧民"
+  },
+  "都市連合": {
+    "name": "都市連合"
+  },
+  "野生動物": {
+    "name": "野生動物"
+  },
+  "野盗": {
+    "name": "野盗"
+  },
+  "雇われた憲兵(傭兵)": {
+    "name": "雇われた憲兵(傭兵)"
+  },
+  "飢えた野盗": {
+    "name": "飢えた野盗"
+  }
+}
