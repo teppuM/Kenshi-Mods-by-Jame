@@ -2597,9 +2597,7 @@ public sealed partial class FiefdomSystem
             }
 
             // If the pick-up order was rejected (unliftable) or canceled externally while carrying nothing, release the rescue slot at once.
-            if (world.Tick >= job.StartedAt + 2
-                && table.Next[slot].Task != (byte)CharacterTask.PickUp
-                && !PlayerOrders.Holds(world, slot))
+            if (LiftOrderGone(world, rescuerId, slot, cold, job.Target))
             {
                 if (world.Tick <= job.StartedAt + SettlerEvery)
                     _rescueRetry[job.TargetId] = world.Tick + 300;
@@ -2627,6 +2625,23 @@ public sealed partial class FiefdomSystem
     {
         _hauls[id] = new HaulWatch { Body = body, Since = world.Tick };
         EnqueueOrderForChar(world, c, new PickUpOrder([c], body) { Tick = world.Tick + 1 });
+    }
+
+    /// <summary>
+    /// True once a <see cref="SendToLift"/> order has had time to run (<c>world.Tick &gt;= haul.Since + 3</c>), yet the hauler is not carrying
+    /// <paramref name="body"/>, is not running <see cref="CharacterTask.PickUp"/> for it, and has no queued lift order for it (for example because
+    /// <see cref="MoveTo"/> toggled squad independence and dropped squad orders, or the lift was refused or cleared externally). Callers release the
+    /// stale haul job immediately instead of leaving the guard stuck off-post until <c>WalkLimit</c> expires.
+    /// </summary>
+    internal bool LiftOrderGone(World world, ulong hauler, int slot, CharacterCold cold, CharacterId body)
+    {
+        if (cold.Carrying == body) return false;
+        if (!_hauls.TryGetValue(hauler, out var haul) || haul.Body != body) return true;
+        if (world.Tick < haul.Since + 3) return false;
+        if (world.Characters.Next[slot].Task == (byte)CharacterTask.PickUp && cold.CarryTarget == body) return false;
+        if (cold.OrderQueue.Front is { Row: TaskType.LiftPersonPlayerOrder or TaskType.KidnapOrder } front && front.Target == body)
+            return false;
+        return true;
     }
 
     /// <summary>Whether a haul of <paramref name="body"/> by <paramref name="id"/> is still on.</summary>
@@ -2791,6 +2806,14 @@ public sealed partial class FiefdomSystem
                 {
                     // Someone else picked the body up first.
                     _corpseJobs.Remove(guardId);
+                    continue;
+                }
+                if (LiftOrderGone(world, guardId, slot, cold, job.Corpse))
+                {
+                    // Lift order was cleared externally (e.g., MoveTo toggled squad independence and dropped squad orders): release cleanly without
+                    // penalizing the corpse so StepHaulEnds restores gate posts right away and StepCorpseDisposal can re-dispatch cleanly.
+                    _corpseJobs.Remove(guardId);
+                    _walkWatch.Remove(guardId);
                     continue;
                 }
                 bool stuck = HaulWalkStuck(world, guardId, slot, cold, job.Corpse);

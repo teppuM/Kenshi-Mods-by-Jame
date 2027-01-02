@@ -846,6 +846,12 @@ public sealed partial class FiefdomSystem
             _captiveJobs.Remove(guardId);
             return;
         }
+        if (LiftOrderGone(world, guardId, slot, cold, job.Target))
+        {
+            _captiveJobs.Remove(guardId);
+            _walkWatch.Remove(guardId);
+            return;
+        }
         bool stuck = HaulWalkStuck(world, guardId, slot, cold, job.Target);
         if (stuck || world.Tick > job.WalkLimit)
         {

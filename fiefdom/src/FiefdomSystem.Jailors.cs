@@ -1972,6 +1972,10 @@ public sealed partial class FiefdomSystem
                     float pd = Vector2.Distance(new(table.Next[slot].Position.X, table.Next[slot].Position.Z), new(table.Next[ts].Position.X, table.Next[ts].Position.Z));
                     round.WalkLimit = world.Tick + TidyWalkTimeoutTicks + (long)(TidyTicksPerUnit * pd);
                 }
+                else if (LiftOrderGone(world, id, slot, cold, round.Target))
+                {
+                    FinishJailorRound(world, id, slot);
+                }
                 else if (HaulWalkStuck(world, id, slot, cold, round.Target) || world.Tick > round.WalkLimit)
                 {
                     _captiveRetry[round.Target] = world.Tick + 900;
@@ -2054,6 +2058,10 @@ public sealed partial class FiefdomSystem
                     round.WalkStarted = world.Tick;
                     float pd = Vector2.Distance(new(table.Next[slot].Position.X, table.Next[slot].Position.Z), new(table.Next[ts].Position.X, table.Next[ts].Position.Z));
                     round.WalkLimit = world.Tick + TidyWalkTimeoutTicks + (long)(TidyTicksPerUnit * pd);
+                }
+                else if (LiftOrderGone(world, id, slot, cold, round.Target))
+                {
+                    FinishJailorRound(world, id, slot);
                 }
                 else if (HaulWalkStuck(world, id, slot, cold, round.Target) || world.Tick > round.WalkLimit)
                 {

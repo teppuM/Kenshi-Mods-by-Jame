@@ -47,6 +47,27 @@ public static class EngineHooks
 
     internal static int TownSiteIndexOf(BuildSite site) => s_siteTownSiteIndex is not null ? s_siteTownSiteIndex(site) : -1;
 
+    static readonly Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>? s_craftNextJob = BindCraftNextJob();
+
+    static Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>? BindCraftNextJob()
+    {
+        try
+        {
+            var prop = typeof(Meitou.Simulation.Production.CraftState).GetProperty("NextCraft", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+            if (prop?.PropertyType != typeof(Meitou.Simulation.Production.CraftJob) || prop.GetMethod is null) return null;
+            return (Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>)
+                Delegate.CreateDelegate(typeof(Func<Meitou.Simulation.Production.CraftState, Meitou.Simulation.Production.CraftJob?>), prop.GetMethod);
+        }
+        catch { return null; }
+    }
+
+    /// <summary>
+    /// Whether <paramref name="craft"/> currently has an active runnable queued job (<c>NextCraft != null</c> on 0.62+ where stock-target bills
+    /// may pause queued entries, falling back to <c>Queue.Count &gt; 0</c> on older builds). Zero allocations, thread-safe.
+    /// </summary>
+    internal static bool HasRunnableCraft(Meitou.Simulation.Production.CraftState craft) =>
+        s_craftNextJob is not null ? s_craftNextJob(craft) is not null : craft.Queue.Count > 0;
+
     static Func<T, bool>? BindBoolProperty<T>(string name)
     {
         try

@@ -191,7 +191,7 @@ public sealed partial class FiefdomSystem
                 || runningFoodGoal);
 
         bool activeDuty = ignoreBand != ResidentPriorityBand.AssignedDuty
-            && HasActiveAssignedDuty(id, cold, task, allowYieldRoutineForCleanup, exclusiveDutyRoundsOnly, requestingCustomDuty);
+            && HasActiveAssignedDuty(world, id, cold, task, allowYieldRoutineForCleanup, exclusiveDutyRoundsOnly, requestingCustomDuty);
 
         bool excessCleanup = ignoreBand != ResidentPriorityBand.ExcessItemCleanup
             && (_unloadRounds.ContainsKey(id) || cold.Running is { Row: (TaskType)UnloadRow });
@@ -213,7 +213,7 @@ public sealed partial class FiefdomSystem
             idleRest));
     }
 
-    bool HasActiveAssignedDuty(ulong id, CharacterCold cold, CharacterTask task, bool allowYieldRoutineForCleanup,
+    bool HasActiveAssignedDuty(World world, ulong id, CharacterCold cold, CharacterTask task, bool allowYieldRoutineForCleanup,
         bool exclusiveDutyRoundsOnly, CustomDutyKind? requestingCustomDuty)
     {
         if (_sparByResident.ContainsKey(id)
@@ -263,7 +263,8 @@ public sealed partial class FiefdomSystem
             return false;
 
         if (task is CharacterTask.Haul or CharacterTask.DeliverMaterials or CharacterTask.Loot or CharacterTask.PickUp or CharacterTask.PutDown
-            || cold.HaulSite is not null)
+            || cold.HaulSite is not null
+            || IsActiveMachineDelivery(world, cold, task))
             return true;
 
         if (allowYieldRoutineForCleanup)

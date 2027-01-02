@@ -1767,22 +1767,123 @@ public sealed partial class FiefdomSystem
     }
 
     /// <summary>
-    /// Whether any machine or farm on <paramref name="cold"/>'s job list currently needs to fetch an empty input or pull out a finished/full output
-    /// that does not fit in <paramref name="inv"/> (for example 5x5 Water for a dry farm, a harvested crop, or a 7x1 crafted club sitting in a
-    /// full weapon smith output).
+    /// Whether <paramref name="siteId"/> refers to a live, usable machine site: a complete non-destroyed building in
+    /// <see cref="World.Buildings"/>, or an unbuilt world-owned natural vein (<see cref="ProductionSystem.IsNatural"/>) or public City Property
+    /// station (<see cref="ProductionSystem.IsTownWork"/>). Pure read-only check safe on any thread.
     /// </summary>
-    bool NeedsWorkRoom(World world, CharacterCold cold, Inventory inv)
+    internal static bool IsActiveMachineSite(World world, string siteId) =>
+        world.Buildings.Find(siteId) is { } site
+            ? site is { Complete: true, Destroyed: false }
+            : ProductionSystem.IsNatural(siteId) || ProductionSystem.IsTownWork(siteId);
+
+    /// <summary>
+    /// Whether <paramref name="input"/> draws its item and currently has room to accept another delivered unit.
+    /// </summary>
+    internal static bool InputHasFillRoom(InputSlot input) =>
+        !input.Idle && input.Rate > 0f && !string.IsNullOrEmpty(input.Item) && input.FillRoom > 0;
+
+    /// <summary>
+    /// Whether <paramref name="m"/> can currently accept carried inputs via a job of type <paramref name="jobType"/>
+    /// (<see cref="TaskType.OperateStorage"/> on a fillable workstation or <see cref="TaskType.OperateMachinery"/> on a working, powered,
+    /// non-full machine whose farm/bench state will actually accept inputs right now).
+    /// </summary>
+    internal static bool MachineAcceptsInputNow(Machine m, TaskType jobType, Inventory inv)
+    {
+        if (m.Inputs.Length == 0) return false;
+        if (m.Craft is { } craft && !EngineHooks.HasRunnableCraft(craft)) return false;
+        if (jobType == TaskType.OperateStorage)
+            return IsFillableWorkstation(m);
+        if (jobType != TaskType.OperateMachinery) return false;
+        if (m.Health * m.ProductionMult <= 0f) return false;
+        if (m.Data.IsConsumer && (!m.HasPower || !m.PowerOn)) return false;
+        if (m.Farm is { } farm)
+        {
+            if (farm.Growth >= 1f || !m.HasEmptyInputs || (m.Data.Farm is { } fd && farm.Death >= fd.DeathThreshold))
+                return false;
+        }
+        else if (m.Output is { Full: true })
+        {
+            return false;
+        }
+        if (m.Craft is { Done: [var done, ..] } && !inv.HasRoomFor(done)) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="m"/> currently has an open input slot whose item <paramref name="inv"/> already carries.
+    /// </summary>
+    internal static bool MachineAcceptsCarriedInput(Machine m, TaskType jobType, Inventory inv)
+    {
+        if (!MachineAcceptsInputNow(m, jobType, inv)) return false;
+        foreach (var input in m.Inputs)
+            if (InputHasFillRoom(input) && CarriesRecordAnywhere(inv, input.Item))
+                return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="cold"/> is mid-delivery on an active <see cref="CharacterTask.Operate"/> machine job
+    /// (carrying an input with room at <see cref="CharacterCold.OperateSite"/>, or carrying an automatic machine's output before handing it off).
+    /// Pure read-only check safe on any thread.
+    /// </summary>
+    internal static bool IsActiveMachineDelivery(World world, CharacterCold cold, CharacterTask task)
+    {
+        if (task != CharacterTask.Operate || string.IsNullOrEmpty(cold.OperateSite) || cold.Inventory is not { } inv)
+            return false;
+        if (cold.Running is not { } run) return false;
+        if (!IsActiveMachineSite(world, cold.OperateSite)) return false;
+        if (world.Machines.Find(cold.OperateSite) is not { } m) return false;
+
+        if (run.Row is TaskType.OperateStorage or TaskType.OperateMachinery)
+            return MachineAcceptsCarriedInput(m, run.Row, inv);
+
+        if (run.Row == TaskType.OperateAutomaticMachinery)
+            return m.Output is { } outp && !string.IsNullOrEmpty(outp.Recipe.Item) && CarriesRecordAnywhere(inv, outp.Recipe.Item);
+
+        return false;
+    }
+
+    /// <summary>
+    /// Whether <paramref name="inv"/> currently holds a loose item that any active, reachable machine job on <paramref name="cold"/>'s job list
+    /// can immediately deposit into an input with <see cref="InputSlot.FillRoom"/> &gt; 0. Pure read-only check safe on any thread.
+    /// </summary>
+    internal static bool CarriesDeliverableJobInput(World world, CharacterCold cold, Inventory inv)
     {
         for (int k = 0; k < cold.Jobs.Count; k++)
         {
             var job = cold.Jobs[k];
+            if (job.Type is not (TaskType.OperateStorage or TaskType.OperateMachinery) || string.IsNullOrEmpty(job.Site))
+                continue;
+            if (cold.IsUnreachable(job.Site, world.Tick)) continue;
+            if (!IsActiveMachineSite(world, job.Site)) continue;
+            if (world.Machines.Find(job.Site) is not { } m) continue;
+            if (MachineAcceptsCarriedInput(m, job.Type, inv))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Whether any machine or farm on <paramref name="cold"/>'s job list currently needs to fetch an empty input or pull out a finished/full output
+    /// that does not fit in <paramref name="inv"/> (for example 5x5 Water for a dry farm, a harvested crop, or a 7x1 crafted club sitting in a
+    /// full weapon smith output). Returns false when <paramref name="inv"/> already holds an immediately deliverable input for one of their machines,
+    /// since depositing it will free room naturally without dumping active haul loads back into storage.
+    /// </summary>
+    internal bool NeedsWorkRoom(World world, CharacterCold cold, Inventory inv)
+    {
+        if (CarriesDeliverableJobInput(world, cold, inv)) return false;
+
+        for (int k = 0; k < cold.Jobs.Count; k++)
+        {
+            var job = cold.Jobs[k];
             if (string.IsNullOrEmpty(job.Site)) continue;
+            if (!IsActiveMachineSite(world, job.Site)) continue;
             if (world.Machines.Find(job.Site) is not { } m) continue;
 
             if (job.Type == TaskType.OperateStorage)
             {
                 if (!IsFillableWorkstation(m)) continue;
-                if (m.Craft is { Queue.Count: 0 }) continue;
+                if (m.Craft is { } sc && !EngineHooks.HasRunnableCraft(sc)) continue;
                 foreach (var input in m.Inputs)
                 {
                     if (input.Rate <= 0 || input.Count > 0) continue;
@@ -1825,7 +1926,7 @@ public sealed partial class FiefdomSystem
                 continue;
             }
 
-            if (m.Craft is { Queue.Count: > 0 } craft)
+            if (m.Craft is { } craft && EngineHooks.HasRunnableCraft(craft))
             {
                 if (craft.Done is [var done, ..] && !inv.HasRoomFor(done))
                     return true;
@@ -1838,6 +1939,7 @@ public sealed partial class FiefdomSystem
                 }
                 continue;
             }
+            if (m.Craft is not null) continue;
 
             if (m.Output is { Full: true } mo)
             {
@@ -1859,41 +1961,46 @@ public sealed partial class FiefdomSystem
     /// <summary>
     /// Populates <paramref name="clutter"/> with loose items in <paramref name="inv"/>'s main grid and worn backpack that resident <paramref name="id"/>
     /// does not need on their person: keeps 1 best cooked meal (organics only), 1 best first aid kit, 1 robot repair kit (robots/robotics duty),
-    /// 1 splint kit (combat/guard roles), ammo for an equipped crossbow, items actively tracked as town cargo in <see cref="_carrying"/>, and
-    /// (unless <paramref name="includeJobInputs"/> is true) inputs of active machines on their job list. Worn equipment, locked items, and
-    /// containers with contents are never touched.
+    /// 1 splint kit (combat/guard roles), ammo for an equipped crossbow, items actively tracked as town cargo in <see cref="_carrying"/>,
+    /// inputs currently deliverable to active machines on their job list (<see cref="InputHasFillRoom"/>), and (unless <paramref name="includeJobInputs"/>
+    /// is true) all inputs of active machines on their job list. Worn equipment, locked items, and containers with contents are never touched.
     /// </summary>
-    void CollectWorkerClutter(World world, ulong id, CharacterCold cold, Inventory inv, PlayerTown town, List<(Inventory Container, ItemInstance Item)> clutter, bool includeJobInputs)
+    internal void CollectWorkerClutter(World world, ulong id, CharacterCold cold, Inventory inv, PlayerTown town, List<(Inventory Container, ItemInstance Item)> clutter, bool includeJobInputs)
     {
         clutter.Clear();
         _neededInputsScratch.Clear();
         _ammoScratch.Clear();
 
-        if (!includeJobInputs)
+        bool isBuilder = false;
+        for (int k = 0; k < cold.Jobs.Count; k++)
         {
-            bool isBuilder = false;
-            for (int k = 0; k < cold.Jobs.Count; k++)
+            var job = cold.Jobs[k];
+            if (job.Type == TaskType.JobBuilder) { isBuilder = true; continue; }
+            if (string.IsNullOrEmpty(job.Site)) continue;
+            if (includeJobInputs && cold.IsUnreachable(job.Site, world.Tick)) continue;
+            if (!IsActiveMachineSite(world, job.Site)) continue;
+            if (world.Machines.Find(job.Site) is not { } m) continue;
+            if (job.Type == TaskType.OperateMachinery || (job.Type == TaskType.OperateStorage && IsFillableWorkstation(m)))
             {
-                var job = cold.Jobs[k];
-                if (job.Type == TaskType.JobBuilder) { isBuilder = true; continue; }
-                if (string.IsNullOrEmpty(job.Site) || world.Machines.Find(job.Site) is not { } m) continue;
-                if (job.Type == TaskType.OperateMachinery || (job.Type == TaskType.OperateStorage && IsFillableWorkstation(m)))
+                if (m.Craft is { } craft && !EngineHooks.HasRunnableCraft(craft)) continue;
+                if (includeJobInputs && !MachineAcceptsInputNow(m, job.Type, inv)) continue;
+                foreach (var input in m.Inputs)
                 {
-                    if (m.Craft is { Queue.Count: 0 }) continue;
-                    foreach (var input in m.Inputs)
-                        if (input.Rate > 0 && !string.IsNullOrEmpty(input.Item))
-                            _neededInputsScratch.Add(input.Item);
+                    if (input.Rate <= 0 || string.IsNullOrEmpty(input.Item)) continue;
+                    if (includeJobInputs && !InputHasFillRoom(input)) continue;
+                    _neededInputsScratch.Add(input.Item);
                 }
             }
-            if (isBuilder)
+        }
+        if (isBuilder)
+        {
+            foreach (var site in GetWorldIndex(world).ForTown(town.Number).AllOwnedSites)
             {
-                foreach (var site in GetWorldIndex(world).ForTown(town.Number).AllOwnedSites)
-                {
-                    if (site.Complete || site.Destroyed) continue;
-                    foreach (var mat in site.Materials)
-                        if (mat.Delivered < mat.Required && !string.IsNullOrEmpty(mat.Item))
-                            _neededInputsScratch.Add(mat.Item);
-                }
+                if (site.Complete || site.Destroyed || site.Paused || site.Dismantling) continue;
+                if (includeJobInputs && cold.IsUnreachable(site.Id, world.Tick)) continue;
+                foreach (var mat in site.Materials)
+                    if (mat.Delivered < mat.Required && !string.IsNullOrEmpty(mat.Item))
+                        _neededInputsScratch.Add(mat.Item);
             }
         }
 
