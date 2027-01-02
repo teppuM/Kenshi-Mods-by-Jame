@@ -262,9 +262,10 @@ public sealed partial class FiefdomSystem
         if (exclusiveDutyRoundsOnly)
             return false;
 
-        if (task is CharacterTask.Haul or CharacterTask.DeliverMaterials or CharacterTask.Loot or CharacterTask.PickUp or CharacterTask.PutDown
+        if (task is CharacterTask.Haul or CharacterTask.FetchMaterials or CharacterTask.DeliverMaterials or CharacterTask.Loot or CharacterTask.PickUp or CharacterTask.PutDown
             || cold.HaulSite is not null
-            || IsActiveMachineDelivery(world, cold, task))
+            || IsActiveMachineDelivery(world, cold, task)
+            || IsActiveBuildDelivery(world, cold, task))
             return true;
 
         if (allowYieldRoutineForCleanup)

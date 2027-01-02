@@ -2824,7 +2824,7 @@ public sealed partial class FiefdomSystem
                 DropRow(world, slot, cold, row);
                 Log($"{cold.Name}: took off the leftover job row {row}, which no role of theirs runs");
             }
-            if (_holders.ContainsKey(id) || _farmers.ContainsKey(id) || IsSteward(id)) continue;
+            if (_holders.ContainsKey(id) || _farmers.ContainsKey(id) || _runners.ContainsKey(id) || IsSteward(id)) continue;
             bool isIndependent = world.Squads.Find(cold.SquadId) is { Independent: true };
             bool isRoadEscort = _caravanGuards.ContainsKey(id) || _roadGuards.ContainsKey(id) || IsInPrisonerConvoy(id);
             for (int i = cold.Jobs.Count - 1; i >= 0; i--)

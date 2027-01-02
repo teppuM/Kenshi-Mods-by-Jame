@@ -99,6 +99,8 @@ public sealed partial class FiefdomSystem
         _townStrollByTown.Clear();
         _patrolWaypointsTick = -1;
         _patrolWaypointsByTown.Clear();
+        _townNeedsEngTick = -1;
+        _townNeedsEngCache.Clear();
         _inTransitCaptives.Clear();
         _activeConvoyEscorts.Clear();
         _activeConvoyAnimals.Clear();

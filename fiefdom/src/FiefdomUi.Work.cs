@@ -987,8 +987,8 @@ sealed partial class FiefdomUi
                 PostKind.CaravanGuard => FiefdomText.T($"Each walks with their own caravan and rescues its downed ({roleDayWage}c/day). Click a guard's caravan to move them (* = set by hand)."),
                 PostKind.BeastHandler => FiefdomText.T($"Feeds, heals, repairs, trains town animals up to skill {FiefdomSettings.Current.BeastTrainingCap}, and butchers fallen wild animals ({roleDayWage}c/day)."),
                 PostKind.Runner => town.IsCityProperty
-                    ? FiefdomText.T($"Delivers food to residents and caged prisoners, sorts Drop storage, collects unowned loose items around town, buys Desired items locally using Buying budget, and services machines ({roleDayWage}c/day).")
-                    : FiefdomText.T($"Delivers food, sorts Drop storage, tidies loose items, buys Desired items from visiting traders using Buying budget, fills and empties automatic machines, and hauls to storage ({roleDayWage}c/day)."),
+                    ? FiefdomText.T($"Delivers food to residents and caged prisoners, sorts Drop storage, collects unowned loose items around town, buys Desired items locally using Buying budget, services machines, and builds or repairs owned structures ({roleDayWage}c/day).")
+                    : FiefdomText.T($"Delivers food, sorts Drop storage, tidies loose items, buys Desired items from visiting traders using Buying budget, fills and empties automatic machines, hauls to storage, and builds or repairs town structures ({roleDayWage}c/day)."),
                 PostKind.RoadGuard => FiefdomText.T($"Each walks the road with their own Road patrol, keeping its hours, and carries its downed home ({roadGuardDayWage}c/day). Click a guard's patrol to move them (* = set by hand)."),
                 _ when line.Key.StartsWith(FiefdomSystem.PackAnimalLine, StringComparison.Ordinal) => "Pack animals wearing a backpack haul extra goods for their own caravan's trader. Click an animal's caravan to move it (* = set by hand).",
                 _ when line.Key.StartsWith(FiefdomSystem.GuardAnimalLine, StringComparison.Ordinal) => "Guard animals patrol and muster with your town guards.",

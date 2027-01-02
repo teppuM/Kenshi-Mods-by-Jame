@@ -832,6 +832,8 @@ public sealed partial class FiefdomSystem
                 }
                 if (task is TaskType.OperateStorage or TaskType.OperateAutomaticMachinery)
                     return (ResidentActivityKind.Working, FiefdomText.T("Hauling town supplies"));
+                if (task is TaskType.JobBuilder or TaskType.Build or TaskType.Repair)
+                    return (ResidentActivityKind.Working, FiefdomText.T("Building / repairing"));
                 if (task is (TaskType)RestRow or (TaskType)IdleRestRow)
                     return (ResidentActivityKind.Resting, FiefdomText.T("Resting"));
                 return (ResidentActivityKind.Working, FiefdomText.T("Hauling around town"));

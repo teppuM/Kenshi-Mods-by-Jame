@@ -2007,6 +2007,13 @@ public sealed partial class FiefdomSystem
                     if (mat.Delivered < mat.Required && !string.IsNullOrEmpty(mat.Item))
                         _neededInputsScratch.Add(mat.Item);
             }
+            if (!string.IsNullOrEmpty(cold.BuildSite) && world.Buildings.Find(cold.BuildSite) is { Paused: false, Dismantling: false } activeBuildSite
+                && (!includeJobInputs || !cold.IsUnreachable(activeBuildSite.Id, world.Tick)))
+            {
+                foreach (var mat in activeBuildSite.Materials)
+                    if (mat.Delivered < mat.Required && !string.IsNullOrEmpty(mat.Item))
+                        _neededInputsScratch.Add(mat.Item);
+            }
         }
 
         // Keep crossbow bolts only if the resident actually has a crossbow equipped (up to the 3 fullest quivers).
@@ -2089,6 +2096,19 @@ public sealed partial class FiefdomSystem
             if (_neededInputsScratch.Count > 0 && _neededInputsScratch.Contains(item.Record)) continue;
             clutter.Add((container, item));
         }
+    }
+
+    /// <summary>
+    /// True when <paramref name="cold"/> is currently walking to build or repair an active, unpaused, non-dismantling site so excess-item
+    /// cleanup never interrupts an in-progress construction/repair walk or clears <c>BuildSite</c> mid-delivery.
+    /// </summary>
+    static bool IsActiveBuildDelivery(World world, CharacterCold cold, CharacterTask task)
+    {
+        if (task != CharacterTask.Build || string.IsNullOrEmpty(cold.BuildSite)) return false;
+        if (world.Buildings.Find(cold.BuildSite) is { NeedsWork: true, Paused: false, Dismantling: false })
+            return true;
+        return world.Fixtures.Find(cold.BuildSite) is { Kind: Meitou.Simulation.Locks.FixtureKind.Door } door
+            && (door.DoorBroken || door.DoorProgress < 1f);
     }
 
     /// <summary>

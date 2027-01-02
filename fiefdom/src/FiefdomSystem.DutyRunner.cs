@@ -20,6 +20,7 @@ public sealed partial class FiefdomSystem
         CustomDutyKind.TidyItems,
         CustomDutyKind.FillWorkstations,
         CustomDutyKind.HaulAllStorage,
+        CustomDutyKind.Engineer,
     ];
 
     static readonly CustomDutyKind[] s_butcherBaselineDuties =
@@ -235,6 +236,72 @@ public sealed partial class FiefdomSystem
         }
     }
 
+    long _townNeedsEngTick = -1;
+    readonly Dictionary<int, bool> _townNeedsEngCache = [];
+
+    /// <summary>
+    /// Whether <paramref name="town"/> currently has any owned incomplete/damaged structure or damaged door needing engineering work.
+    /// Cached once per tick per town so built-in Porters only receive the untargeted <see cref="TaskType.JobBuilder"/> job when their own
+    /// town actually has work (preventing City Property or Outpost Porters from marching kilometers away to another settlement or ally).
+    /// </summary>
+    internal bool TownNeedsEngineering(World world, PlayerTown town)
+    {
+        if (_townNeedsEngTick != world.Tick)
+        {
+            _townNeedsEngTick = world.Tick;
+            _townNeedsEngCache.Clear();
+        }
+        if (_townNeedsEngCache.TryGetValue(town.Number, out bool cached)) return cached;
+
+        bool needs = false;
+        var doorsByBuilding = world.Fixtures.DoorsByBuilding;
+        foreach (var site in GetWorldIndex(world).ForTown(town.Number).AllOwnedSites)
+        {
+            if (!site.Paused && !site.Dismantling && site.WallParent is null
+                && !(site.Destroyed && RuleRecords.Contains(site.Record))
+                && site.NeedsWork)
+            {
+                needs = true;
+                break;
+            }
+            if (doorsByBuilding.Contains(site.Id))
+            {
+                foreach (var door in doorsByBuilding[site.Id])
+                {
+                    if (door.Kind == FixtureKind.Door && (door.DoorBroken || door.DoorProgress < 1f))
+                    {
+                        needs = true;
+                        break;
+                    }
+                }
+                if (needs) break;
+            }
+        }
+        if (!needs && IsCityProperty(town))
+        {
+            var rt = EnsureCityPropertyRuntime(world);
+            for (int i = 0; i < rt.OwnedHosts.Count; i++)
+            {
+                var host = rt.OwnedHosts[i];
+                if (host.TownNumber != town.Number) continue;
+                if (doorsByBuilding.Contains(host.HostKey))
+                {
+                    foreach (var door in doorsByBuilding[host.HostKey])
+                    {
+                        if (door.Kind == FixtureKind.Door && (door.DoorBroken || door.DoorProgress < 1f))
+                        {
+                            needs = true;
+                            break;
+                        }
+                    }
+                    if (needs) break;
+                }
+            }
+        }
+        _townNeedsEngCache[town.Number] = needs;
+        return needs;
+    }
+
     /// <summary>
     /// Runs the shared native perma-job builder for built-in <see cref="TownRole.Porter"/> holders using the exact same
     /// <see cref="AppendTownFillWorkstations"/>, <see cref="AppendTownHaulStorage"/>, <see cref="OrderMachineFillsBeforeStorage"/>, and
@@ -257,6 +324,8 @@ public sealed partial class FiefdomSystem
             {
                 if (profile[i] == CustomDutyKind.FillWorkstations) AppendTownFillWorkstations(world, town, off);
                 else if (profile[i] == CustomDutyKind.HaulAllStorage) AppendTownHaulStorage(world, town, off);
+                else if (profile[i] == CustomDutyKind.Engineer && TownNeedsEngineering(world, town))
+                    _wanted.Add((new GivenJob(TaskType.JobBuilder, ""), TaskType.JobBuilder));
             }
             OrderMachineFillsBeforeStorage(world);
         }
